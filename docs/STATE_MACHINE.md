@@ -4,6 +4,6 @@ Task creation records an open task. Publishing an intent creates a new version t
 
 A claim is acquired only when absent, released or expired. Acquire increments its epoch. Renew/release must match owner and epoch and occur before expiry. A persisted high-water clock detects rollback and fences active claims; claims do not grant landing authority.
 
-Static classification is independent from the gate: TEXTUAL_CONFLICT and CONTRACT_BREAK indicate deterministic evidence; UNKNOWN means insufficient supported analysis; NO_DETECTED_CONFLICT is absence of a detected problem, not safety. Explicit intent-risk classification is not yet implemented.
+Static classification is independent from the gate: TEXTUAL_CONFLICT and CONTRACT_BREAK indicate deterministic evidence; UNKNOWN means insufficient supported analysis; NO_DETECTED_CONFLICT is absence of a detected problem, not safety. The separate intent conflicts command reports advisory POTENTIAL_SEMANTIC_CONFLICT for overlapping latest intents.
 
 A verification starts NOT_VERIFIED. Any absent/failed-to-start/timed-out/cancelled check cannot transition to PASS. A required check failure gives FAIL; static contract blockers also prevent acceptance. PASS requires all declared checks plus supported static analysis. A receipt is immutable and bound to the candidate. Landing validates that receipt against current inputs/policy/target, then uses Git CAS; receipt reuse after the target moves fails. Jobs can be running, completed, failed or cancelled and are ephemeral; receipt/event records persist.

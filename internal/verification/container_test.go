@@ -2,7 +2,9 @@ package verification
 
 import (
 	"context"
+	"github.com/DevChiniwala/atlas/internal/ledger"
 	"os"
+	"os/exec"
 	"strings"
 	"testing"
 )
@@ -50,6 +52,33 @@ func TestContainerDenialsAndIsolation(t *testing.T) {
 			t.Fatalf("status=%s truncated=%t bytes=%d", result.Status, result.Truncated, len(result.Log))
 		}
 	})
+}
+
+func TestExpiredContainerRecovery(t *testing.T) {
+	image := os.Getenv("ATLAS_TEST_IMAGE")
+	if image == "" {
+		t.Skip("set ATLAS_TEST_IMAGE for real Docker recovery test")
+	}
+	owner := ledger.Hash(t.TempDir())
+	cmd := exec.Command("docker", "run", "--detach", "--rm", "--pull=never", "--network=none", "--read-only", "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--memory=128m", "--pids-limit=64", "--label", "io.atlas.managed=1", "--label", "io.atlas.repository="+owner, "--label", "io.atlas.expires=1", "--entrypoint", "/usr/local/bin/node", image, "-e", "setInterval(()=>{},1000)")
+	b, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("start recovery fixture: %v %s", err, b)
+	}
+	id := strings.TrimSpace(string(b))
+	defer exec.Command("docker", "rm", "-f", id).Run()
+	found, err := RecoverContainers(context.Background(), owner, false)
+	if err != nil || len(found) != 1 || found[0].ID != id || !found[0].Expired || found[0].Removed {
+		t.Fatalf("dry run: %+v %v", found, err)
+	}
+	other, err := RecoverContainers(context.Background(), ledger.Hash("other repository"), true)
+	if err != nil || len(other) != 0 {
+		t.Fatalf("cross repository: %+v %v", other, err)
+	}
+	found, err = RecoverContainers(context.Background(), owner, true)
+	if err != nil || len(found) != 1 || !found[0].Removed {
+		t.Fatalf("apply: %+v %v", found, err)
+	}
 }
 
 func TestMissingDockerNeverFallsBackToHost(t *testing.T) {

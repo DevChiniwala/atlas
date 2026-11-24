@@ -8,4 +8,4 @@ Verification is opt-in through an approved policy hash and explicit verify invoc
 
 Landing accepts only receipt-bound staging refs under refs/heads/atlas/. Symbolic and checked-out targets are denied. Input refs and the target old OID are checked in one Git ref transaction. Receipts are local tamper-detecting hashes, not authenticated signatures. Same-user unrestricted agents are outside the isolation boundary and can bypass ATLAS using Git directly.
 
-Known hardening gaps: durable crash reconciliation for interrupted scratch runs/landed-event writes, external concurrent policy-file edits, exhaustive Windows filename semantics, and full hostile-container adversarial coverage. Do not treat this development build as production ready.
+Known hardening gaps: exhaustive power-loss testing of recovery (landing journal, expired-container and owned scratch recovery are implemented), external concurrent policy-file edits, exhaustive Windows filename semantics, and full hostile-container adversarial coverage. Do not treat this development build as production ready.

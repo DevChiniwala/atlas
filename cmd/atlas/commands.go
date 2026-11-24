@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/rand"
 	"encoding/json"
 	"fmt"
 	"github.com/DevChiniwala/atlas/internal/agents"
@@ -10,6 +11,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/coordination"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/scratch"
 	"github.com/DevChiniwala/atlas/internal/verification"
 	"io"
 	"os"
@@ -69,6 +71,11 @@ func command(ctx context.Context, args []string) int {
 	if len(pos) == 0 {
 		return failure(fmt.Errorf("usage: atlas init|doctor|status|preflight|verify|receipt|land|config|version"), 2)
 	}
+	if pos[0] != "open" && pos[0] != "mcp" {
+		var stop context.CancelFunc
+		ctx, stop = context.WithTimeout(ctx, 3*time.Hour)
+		defer stop()
+	}
 	switch pos[0] {
 	case "version", "--version":
 		fmt.Println("atlas 0.1.0-dev")
@@ -83,7 +90,7 @@ func command(ctx context.Context, args []string) int {
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]
   agents run codex PROMPT | agent-event claude | agent-event codex SESSION
-  connect opencrawl ENDPOINT | mcp | open | demo
+  connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply]
 JSON output; --json and --no-color accepted. Preflight never runs repository scripts.
 Verify requires an approved container policy. Provider execution is explicit and may incur costs.`)
 		return 0
@@ -111,7 +118,7 @@ Verify requires an approved container policy. Provider execution is explicit and
 		}
 		return 0
 	}
-	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true}
+	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true}
 	if !known[pos[0]] {
 		return failure(fmt.Errorf("unsupported command: %s", pos[0]), 2)
 	}
@@ -274,6 +281,44 @@ Verify requires an approved container policy. Provider execution is explicit and
 		return failure(e, 4)
 	}
 	defer s.Close()
+	if pos[0] == "recover" {
+		if len(pos) != 1 {
+			return failure(fmt.Errorf("recover [--apply]"), 2)
+		}
+		recoveryID := rand.Text()
+		if apply {
+			if err := s.Event("recovery:"+recoveryID, "recovery.requested", map[string]string{"repository": r.Common}); err != nil {
+				return failure(err, 4)
+			}
+		}
+		results, err := verification.Recover(ctx, r, s, apply)
+		if err != nil {
+			return failure(err, 4)
+		}
+		containers, containerErr := verification.RecoverContainers(ctx, ledger.Hash(r.Common), apply)
+		directories, scratchErr := scratch.Expired(os.TempDir(), scratch.Owner(r.Common), time.Now().Unix())
+		if scratchErr != nil {
+			return failure(scratchErr, 4)
+		}
+		if apply {
+			for _, dir := range directories {
+				if err = scratch.Remove(os.TempDir(), dir, scratch.Owner(r.Common), time.Now().Unix()); err != nil {
+					return failure(err, 4)
+				}
+			}
+		}
+		containerStatus := "available"
+		if containerErr != nil {
+			containerStatus = containerErr.Error()
+		}
+		if apply {
+			if err = s.Event("recovery-completed:"+recoveryID, "recovery.completed", map[string]any{"containers": containers, "status": containerStatus, "scratch_directories": directories}); err != nil {
+				return failure(err, 4)
+			}
+		}
+		output(map[string]any{"schema_version": "1", "attempts": results, "refs_modified": false, "containers": containers, "container_status": containerStatus, "scratch_directories": directories, "applied": apply})
+		return 0
+	}
 	if pos[0] == "open" {
 		exe, _ := os.Executable()
 		web := filepath.Join(filepath.Dir(exe), "..", "web", "out")
@@ -337,6 +382,17 @@ Verify requires an approved container policy. Provider execution is explicit and
 }
 func coordinate(ctx context.Context, r gitops.Repository, s *ledger.Store, pos []string) int {
 	service := coordination.Service{Store: s}
+	if len(pos) == 2 && pos[0] == "intent" && pos[1] == "conflicts" {
+		risks, err := service.Risks()
+		if err != nil {
+			return failure(err, 4)
+		}
+		output(map[string]any{"schema_version": "1", "risks": risks, "gate": "NOT_VERIFIED"})
+		if len(risks) > 0 {
+			return 1
+		}
+		return 0
+	}
 	if pos[0] == "task" && len(pos) == 3 && pos[1] == "create" {
 		id, e := service.Task(pos[2])
 		if e != nil {

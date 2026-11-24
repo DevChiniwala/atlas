@@ -61,6 +61,6 @@ After the web build, `./bin/atlas --repo /path/to/project open` serves the dashb
 
 Claude hooks are opt-in (`agents install claude` previews; add `--apply` to install). Codex uses an explicit `agents run codex "prompt"` wrapper and JSONL events, not pre-write enforcement. OpenCrawl provides optional read-only discovery/search; authenticated deployments remain unverified. See [adapters](docs/AGENT_ADAPTERS.md) and [OpenCrawl](docs/OPENCRAWL.md).
 
-Current limits include two local branches, one merge base, restricted TypeScript configuration, no external package resolution, advisory single-host leases, and incomplete crash recovery. Missing evidence returns `UNKNOWN` or `NOT_VERIFIED`. Hooks and local receipt hashes cannot stop a same-user process bypassing ATLAS with Git directly.
+Current limits include two local branches, one merge base, restricted TypeScript configuration, no external package resolution, advisory single-host leases, and incomplete power-loss/platform validation. Missing evidence returns `UNKNOWN` or `NOT_VERIFIED`. Hooks and local receipt hashes cannot stop a same-user process bypassing ATLAS with Git directly.
 
 Original source is Apache-2.0. Dependencies retain their [notices](THIRD_PARTY_NOTICES.md). See [CONTRIBUTING.md](CONTRIBUTING.md).

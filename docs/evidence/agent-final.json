@@ -1,0 +1,5 @@
+{
+    "output":  "=== RUN   TestNormalizePrivacyAndIdempotency\n--- PASS: TestNormalizePrivacyAndIdempotency (0.00s)\n=== RUN   TestCodexRequiresSession\n--- PASS: TestCodexRequiresSession (0.00s)\n=== RUN   TestSettingsPreserveAndDryRun\n--- PASS: TestSettingsPreserveAndDryRun (0.02s)\n=== RUN   TestCodexStreamHelper\n--- PASS: TestCodexStreamHelper (0.00s)\n=== RUN   TestControlledCodexProcess\n=== RUN   TestControlledCodexProcess/success\n=== RUN   TestControlledCodexProcess/malformed\n=== RUN   TestControlledCodexProcess/failure\n=== RUN   TestControlledCodexProcess/incomplete\n--- PASS: TestControlledCodexProcess (0.57s)\n    --- PASS: TestControlledCodexProcess/success (0.49s)\n    --- PASS: TestControlledCodexProcess/malformed (0.02s)\n    --- PASS: TestControlledCodexProcess/failure (0.02s)\n    --- PASS: TestControlledCodexProcess/incomplete (0.03s)\n=== RUN   TestSettingsLockPreservesExistingConfiguration\n--- PASS: TestSettingsLockPreservesExistingConfiguration (0.00s)\nPASS\nok  \tgithub.com/DevChiniwala/atlas/internal/agents\t1.760s",
+    "command":  "go test -v -count=1 ./internal/agents",
+    "exit_code":  0
+}

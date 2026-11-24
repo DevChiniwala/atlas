@@ -1,10 +1,10 @@
 {
-  "executed_at": "2026-11-24T16:22:32.850Z",
+  "executed_at": "2026-11-24T23:14:58.033Z",
   "image": "sha256:5fcf0becc0d9a024a28be07cef82d60b376ff39d2fc285b7c4595371c5e4e548",
   "evidence": [
     {
       "fixture": "incompatible",
-      "directory": "D:\\OpenSource\\temp\\windows\\atlas-demo-ghkbD0",
+      "directory": "D:\\OpenSource\\temp\\windows\\atlas-demo-JoUMtB",
       "classification": "CONTRACT_BREAK",
       "individual_diagnostics": {
         "left": 0,
@@ -12,22 +12,22 @@
       },
       "individual_receipts": [
         {
-          "id": "RTZRIELGWE5WRKRYTGGZABRZBK",
+          "id": "VAV2CRQRRJSPA2TWOGKK7VABDY",
           "report": {
             "schema_version": "1",
             "repository": {
-              "root": "D:/OpenSource/temp/windows/atlas-demo-ghkbD0",
-              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-ghkbD0\\.git"
+              "root": "D:/OpenSource/temp/windows/atlas-demo-JoUMtB",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-JoUMtB\\.git"
             },
             "refs": [
               "refs/heads/main",
               "refs/heads/agent/a"
             ],
             "input_shas": [
-              "ac13e14ad3e560ab6ff2831cff25b92f4e6dade7",
-              "ed3fa07f304606b827be6195612c7d7dc8890349"
+              "be2f3b7b6fab561ef4e583ecf548cad693a5898f",
+              "44bb743fd9f6e9e87a101a1bd84809465f90dc61"
             ],
-            "base_sha": "ac13e14ad3e560ab6ff2831cff25b92f4e6dade7",
+            "base_sha": "be2f3b7b6fab561ef4e583ecf548cad693a5898f",
             "candidate_tree_oid": "9cad835b9c34adda6a393401a38fa2c35b38feac",
             "classification": "NO_DETECTED_CONFLICT",
             "gate": "NOT_VERIFIED",
@@ -194,33 +194,33 @@
               ],
               "status": "PASS",
               "exit_code": 0,
-              "duration_ms": 4187,
+              "duration_ms": 4596,
               "log": "",
               "truncated": false
             }
           ],
           "verdict": "PASS",
           "reason": "all declared checks passed on the candidate tree",
-          "created_at": "2026-11-24T16:21:07.7709238Z",
-          "receipt_hash": "fa8ea0d80817624f409e278a92be92c270bf16ce9fed61107ee0576699707171"
+          "created_at": "2026-11-24T23:13:37.3437999Z",
+          "receipt_hash": "57d3beffbd8ee8fcd056bf5457ddf6e427a8c55a7f14666c9e7aab0739e5a0c3"
         },
         {
-          "id": "62RAGOJ3QUM7GAXFXZ6HR3PNO5",
+          "id": "DS5K5PIIPIO5ZKFVDCFPHCTXM2",
           "report": {
             "schema_version": "1",
             "repository": {
-              "root": "D:/OpenSource/temp/windows/atlas-demo-ghkbD0",
-              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-ghkbD0\\.git"
+              "root": "D:/OpenSource/temp/windows/atlas-demo-JoUMtB",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-JoUMtB\\.git"
             },
             "refs": [
               "refs/heads/main",
               "refs/heads/agent/b"
             ],
             "input_shas": [
-              "ac13e14ad3e560ab6ff2831cff25b92f4e6dade7",
-              "54298b3971cd3a829a97d1d9a795743416e60fa5"
+              "be2f3b7b6fab561ef4e583ecf548cad693a5898f",
+              "0690d0cb11cd8dbefc3ae81c562f8c0ce4142b43"
             ],
-            "base_sha": "ac13e14ad3e560ab6ff2831cff25b92f4e6dade7",
+            "base_sha": "be2f3b7b6fab561ef4e583ecf548cad693a5898f",
             "candidate_tree_oid": "51a2a980c1853f074d24d97192ca77daa6805731",
             "classification": "NO_DETECTED_CONFLICT",
             "gate": "NOT_VERIFIED",
@@ -477,35 +477,35 @@
               ],
               "status": "PASS",
               "exit_code": 0,
-              "duration_ms": 6393,
+              "duration_ms": 4416,
               "log": "",
               "truncated": false
             }
           ],
           "verdict": "PASS",
           "reason": "all declared checks passed on the candidate tree",
-          "created_at": "2026-11-24T16:21:20.3855066Z",
-          "receipt_hash": "eadaf53a5e0fa1b76efc21257f9aa5b061efe6ffd842006ec067a95103975a94"
+          "created_at": "2026-11-24T23:13:49.4381391Z",
+          "receipt_hash": "fcd2ce07e0de61f1a6b45488da034d0f99d47feb4fc1c0c6ee7b8ef11cf39822"
         }
       ],
       "tree": "e65b10b032a8b1b56172bb95f0fafc449e694e44",
       "receipt": {
-        "id": "VGE2WXYJLHAWJJFVRIQZAIFLTO",
+        "id": "V2TC3GFPZA7FTNWLPA7SKHCS65",
         "report": {
           "schema_version": "1",
           "repository": {
-            "root": "D:/OpenSource/temp/windows/atlas-demo-ghkbD0",
-            "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-ghkbD0\\.git"
+            "root": "D:/OpenSource/temp/windows/atlas-demo-JoUMtB",
+            "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-JoUMtB\\.git"
           },
           "refs": [
             "refs/heads/agent/a",
             "refs/heads/agent/b"
           ],
           "input_shas": [
-            "ed3fa07f304606b827be6195612c7d7dc8890349",
-            "54298b3971cd3a829a97d1d9a795743416e60fa5"
+            "44bb743fd9f6e9e87a101a1bd84809465f90dc61",
+            "0690d0cb11cd8dbefc3ae81c562f8c0ce4142b43"
           ],
-          "base_sha": "ac13e14ad3e560ab6ff2831cff25b92f4e6dade7",
+          "base_sha": "be2f3b7b6fab561ef4e583ecf548cad693a5898f",
           "candidate_tree_oid": "e65b10b032a8b1b56172bb95f0fafc449e694e44",
           "classification": "CONTRACT_BREAK",
           "gate": "FAIL",
@@ -824,20 +824,20 @@
             ],
             "status": "FAIL",
             "exit_code": 2,
-            "duration_ms": 5348,
+            "duration_ms": 3958,
             "log": "consumer.ts(1,80): error TS2339: Property 'userId' does not exist on type 'AuthResponse'.\n",
             "truncated": false
           }
         ],
         "verdict": "FAIL",
         "reason": "required check typecheck did not pass",
-        "created_at": "2026-11-24T16:21:34.1073762Z",
-        "receipt_hash": "4d5355fc0772d1b3c683a921e48c7b3ad3ef0ced0f9adea9d4e8b1b17643ae41"
+        "created_at": "2026-11-24T23:14:02.0373587Z",
+        "receipt_hash": "2dbdd64613db807dcd0a1a5382927054811f2edfcbc60e5174be1ac32648a3b5"
       }
     },
     {
       "fixture": "compatible",
-      "directory": "D:\\OpenSource\\temp\\windows\\atlas-demo-L4jMBr",
+      "directory": "D:\\OpenSource\\temp\\windows\\atlas-demo-eTFwyS",
       "classification": "NO_DETECTED_CONFLICT",
       "individual_diagnostics": {
         "left": 0,
@@ -845,22 +845,22 @@
       },
       "individual_receipts": [
         {
-          "id": "5U5CVEF75WN2IHYGO26DVFEUVO",
+          "id": "X3QDYXVPIK4CEZKCEPKETH4X3Q",
           "report": {
             "schema_version": "1",
             "repository": {
-              "root": "D:/OpenSource/temp/windows/atlas-demo-L4jMBr",
-              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-L4jMBr\\.git"
+              "root": "D:/OpenSource/temp/windows/atlas-demo-eTFwyS",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-eTFwyS\\.git"
             },
             "refs": [
               "refs/heads/main",
               "refs/heads/agent/a"
             ],
             "input_shas": [
-              "4123c696c856f4212e6dcd8bebb5deda36564de5",
-              "88ae1113baaeb4411bf15b65e71e84658c84117a"
+              "afe5979033861d1283cf1efc5a9d2b3491e6e814",
+              "7884aa59aacdaa6cd5a2fb59b049d0e0fcc1822a"
             ],
-            "base_sha": "4123c696c856f4212e6dcd8bebb5deda36564de5",
+            "base_sha": "afe5979033861d1283cf1efc5a9d2b3491e6e814",
             "candidate_tree_oid": "ae5ef58467ebe2b0e6b199c5fd3b340177f239e6",
             "classification": "NO_DETECTED_CONFLICT",
             "gate": "NOT_VERIFIED",
@@ -1042,33 +1042,33 @@
               ],
               "status": "PASS",
               "exit_code": 0,
-              "duration_ms": 4576,
+              "duration_ms": 4253,
               "log": "",
               "truncated": false
             }
           ],
           "verdict": "PASS",
           "reason": "all declared checks passed on the candidate tree",
-          "created_at": "2026-11-24T16:21:55.9898859Z",
-          "receipt_hash": "5f38eb43c5c277091351756db166236c7412bd69ba6f5b34c703e3f3ac8d1083"
+          "created_at": "2026-11-24T23:14:19.8453842Z",
+          "receipt_hash": "800dae44525fffaf52bb014e43aee4b36eaf6aeb50de51568957126241aaf495"
         },
         {
-          "id": "B6PHFR4QJWI4YX7IVRZET3ZTP7",
+          "id": "UCBDOL4BI5VZFUCTIEC727QECH",
           "report": {
             "schema_version": "1",
             "repository": {
-              "root": "D:/OpenSource/temp/windows/atlas-demo-L4jMBr",
-              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-L4jMBr\\.git"
+              "root": "D:/OpenSource/temp/windows/atlas-demo-eTFwyS",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-eTFwyS\\.git"
             },
             "refs": [
               "refs/heads/main",
               "refs/heads/agent/b"
             ],
             "input_shas": [
-              "4123c696c856f4212e6dcd8bebb5deda36564de5",
-              "e7a324a5cba4f988f90824fa8422f9bc7e7ac4e9"
+              "afe5979033861d1283cf1efc5a9d2b3491e6e814",
+              "813d9dd66ff0049a5a44a9c253834128a0573a37"
             ],
-            "base_sha": "4123c696c856f4212e6dcd8bebb5deda36564de5",
+            "base_sha": "afe5979033861d1283cf1efc5a9d2b3491e6e814",
             "candidate_tree_oid": "51a2a980c1853f074d24d97192ca77daa6805731",
             "classification": "NO_DETECTED_CONFLICT",
             "gate": "NOT_VERIFIED",
@@ -1325,35 +1325,35 @@
               ],
               "status": "PASS",
               "exit_code": 0,
-              "duration_ms": 3684,
+              "duration_ms": 4392,
               "log": "",
               "truncated": false
             }
           ],
           "verdict": "PASS",
           "reason": "all declared checks passed on the candidate tree",
-          "created_at": "2026-11-24T16:22:10.5630113Z",
-          "receipt_hash": "98f22834cd08800ffe993331a1a08bb3552dd90eebdb6e12cedeb383e1bb5f15"
+          "created_at": "2026-11-24T23:14:30.5149618Z",
+          "receipt_hash": "1efb2c19f08c93d8d78bc18eb4415553954500bd8707a66eeda44253d668c9ce"
         }
       ],
       "tree": "180c53312da81d7505cd61765e659a210e805e7e",
       "receipt": {
-        "id": "RQEJCKTRV7SNPVIPVB7KVQGGXY",
+        "id": "GF7VXKEE3TXR4UCZY5B3NI4C24",
         "report": {
           "schema_version": "1",
           "repository": {
-            "root": "D:/OpenSource/temp/windows/atlas-demo-L4jMBr",
-            "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-L4jMBr\\.git"
+            "root": "D:/OpenSource/temp/windows/atlas-demo-eTFwyS",
+            "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-demo-eTFwyS\\.git"
           },
           "refs": [
             "refs/heads/agent/a",
             "refs/heads/agent/b"
           ],
           "input_shas": [
-            "88ae1113baaeb4411bf15b65e71e84658c84117a",
-            "e7a324a5cba4f988f90824fa8422f9bc7e7ac4e9"
+            "7884aa59aacdaa6cd5a2fb59b049d0e0fcc1822a",
+            "813d9dd66ff0049a5a44a9c253834128a0573a37"
           ],
-          "base_sha": "4123c696c856f4212e6dcd8bebb5deda36564de5",
+          "base_sha": "afe5979033861d1283cf1efc5a9d2b3491e6e814",
           "candidate_tree_oid": "180c53312da81d7505cd61765e659a210e805e7e",
           "classification": "NO_DETECTED_CONFLICT",
           "gate": "NOT_VERIFIED",
@@ -1686,15 +1686,15 @@
             ],
             "status": "PASS",
             "exit_code": 0,
-            "duration_ms": 4005,
+            "duration_ms": 3357,
             "log": "",
             "truncated": false
           }
         ],
         "verdict": "PASS",
         "reason": "all declared checks passed on the candidate tree",
-        "created_at": "2026-11-24T16:22:20.6920851Z",
-        "receipt_hash": "a6a1056b551cfc6930fcf2e6d68328e63820f4ec6ef5ad762c26ccafed0b52cc"
+        "created_at": "2026-11-24T23:14:45.8939339Z",
+        "receipt_hash": "3f3953b4560dfd22599e2030994e44a349d29c27f102dff0be08a3b3d67feb73"
       }
     }
   ]

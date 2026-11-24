@@ -23,9 +23,9 @@ type Capabilities struct {
 func CapabilitiesFor(provider string) Capabilities {
 	switch provider {
 	case "claude":
-		return Capabilities{Observe: true, Stream: true, Intent: true}
+		return Capabilities{Observe: true, Stream: true}
 	case "codex":
-		return Capabilities{Observe: true, Stream: true, Intent: true, Exec: true}
+		return Capabilities{Observe: true, Stream: true, Exec: true}
 	default:
 		return Capabilities{}
 	}

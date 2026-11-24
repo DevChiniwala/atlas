@@ -76,7 +76,7 @@ func (s *Server) Handler() http.Handler {
 			}
 			if r.URL.Path == "/api/v1/state" {
 				state := map[string]any{"repository": s.Repo, "mode": "live", "tasks": []any{}, "claims": []any{}, "events": []any{}, "receipts": []any{}, "graph": []any{}}
-				queries := map[string]string{"tasks": "SELECT json_object('id',id,'title',title,'status',status) FROM tasks ORDER BY created_at DESC LIMIT 100", "claims": "SELECT json_object('scope',scope,'agent',agent,'epoch',epoch,'expires_ms',expires_ms,'state',state) FROM claims ORDER BY scope LIMIT 100", "events": "SELECT json_object('sequence',sequence,'type',type,'recorded_at',recorded_at,'payload',json(payload)) FROM events ORDER BY sequence DESC LIMIT 100", "receipts": "SELECT payload FROM receipts ORDER BY rowid DESC LIMIT 30", "graph": "SELECT payload FROM facts ORDER BY snapshot,kind,fingerprint LIMIT 500"}
+				queries := map[string]string{"tasks": "SELECT json_object('id',id,'title',title,'status',status) FROM tasks ORDER BY created_at DESC LIMIT 100", "claims": "SELECT json_object('scope',scope,'agent',agent,'epoch',epoch,'expires_ms',expires_ms,'state',state) FROM claims ORDER BY scope LIMIT 100", "events": "SELECT json_object('sequence',sequence,'type',type,'recorded_at',recorded_at,'payload',json(payload)) FROM events ORDER BY sequence DESC LIMIT 100", "receipts": "SELECT payload FROM receipts ORDER BY rowid DESC LIMIT 30", "graph": "SELECT json_object('snapshot',snapshot,'kind',kind,'fact',json(payload)) FROM facts ORDER BY snapshot,kind,fingerprint LIMIT 500"}
 				for k, q := range queries {
 					rows, e := s.Store.DB.QueryContext(r.Context(), q)
 					if e != nil {

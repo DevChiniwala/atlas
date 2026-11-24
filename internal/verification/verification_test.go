@@ -90,10 +90,30 @@ func TestLandingFencesAndCAS(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer c.Close()
-	v := Receipt{ID: "synthetic-test-only", Target: "refs/heads/atlas/staging", PolicyHash: ledger.Hash(p), Image: p.Image, Verdict: "PASS", Checks: []CheckResult{{Name: "test", Status: "PASS", Exit: 0}}, Report: conflicts.Report{Repository: r, Refs: c.Refs, Heads: c.Heads, Tree: c.Tree}}
+	v := Receipt{ID: "synthetic-test-only", Target: "refs/heads/atlas/staging", PolicyHash: ledger.Hash(p), Image: p.Image, Verdict: "PASS", Checks: []CheckResult{{Name: "test", Argv: p.Checks[0].Argv, Status: "PASS", Exit: 0}}, Report: conflicts.Report{Repository: r, Refs: c.Refs, Heads: c.Heads, Tree: c.Tree, Classification: "NO_DETECTED_CONFLICT"}}
 	v.Hash = v.Digest()
 	if e = s.Receipt(v.ID, v); e != nil {
 		t.Fatal(e)
+	}
+	for _, kind := range []string{"image", "classification", "argv"} {
+		bad := v
+		bad.ID = "inconsistent-" + kind
+		bad.Checks = append([]CheckResult(nil), v.Checks...)
+		switch kind {
+		case "image":
+			bad.Image = "sha256:" + strings.Repeat("b", 64)
+		case "classification":
+			bad.Report.Classification = "UNKNOWN"
+		case "argv":
+			bad.Checks[0].Argv = []string{"/bin/false"}
+		}
+		bad.Hash = bad.Digest()
+		if e = s.Receipt(bad.ID, bad); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = Land(ctx, r, p, s, bad.ID, bad.Target); e == nil {
+			t.Fatalf("inconsistent %s receipt accepted", kind)
+		}
 	}
 	changed := p
 	changed.Image = "sha256:" + strings.Repeat("b", 64)

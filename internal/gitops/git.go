@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/DevChiniwala/atlas/internal/scratch"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -122,7 +123,7 @@ func Prepare(ctx context.Context, r Repository, left, right string) (c *Candidat
 	if c.Refs[0] == c.Refs[1] {
 		return nil, errors.New("two distinct branches are required")
 	}
-	c.Dir, err = os.MkdirTemp("", "atlas-candidate-")
+	c.Dir, err = scratch.Create("candidate", r.Common)
 	if err != nil {
 		return nil, err
 	}

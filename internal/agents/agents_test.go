@@ -25,6 +25,11 @@ func TestNormalizePrivacyAndIdempotency(t *testing.T) {
 	if CapabilitiesFor("codex").Block {
 		t.Fatal("false interception claim")
 	}
+	for _, provider := range []string{"claude", "codex"} {
+		if CapabilitiesFor(provider).Intent {
+			t.Fatal("manual CLI intents are not provider-native adapter capabilities")
+		}
+	}
 }
 func TestCodexRequiresSession(t *testing.T) {
 	if _, e := Normalize("codex", "r", "w", "", []byte(`{"type":"turn.completed"}`)); e == nil {

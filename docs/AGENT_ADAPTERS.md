@@ -7,3 +7,7 @@ Claude supports SessionStart, PreToolUse, PostToolUse, PostToolUseFailure and St
 Codex integration uses the public `codex exec --json` subprocess. `atlas agents run codex "prompt"` explicitly invokes the configured client with workspace-write sandbox and streams JSONL metadata into the ledger. This command can consume the user's configured provider credits; it is never called by preflight, status or verification. No equivalent pre-write interception is claimed. `atlas agent-event codex SESSION` can ingest one JSON event from stdin for testing/bridging. There is no persistent Codex installation to remove.
 
 Only normalized metadata is retained: phase, tool name or item type. Raw transcripts, prompts, tool output and credentials are not stored. Events are capped at 1 MiB and use stable deduplication keys. Unknown provider formats are refused rather than interpreted as authorization. Capability flags and parser fixtures are tested; actual authenticated model runs have not been performed in this build.
+
+Fake subprocess tests cover normal completion, incomplete streams, malformed JSON, nonzero exit, event deduplication and non-retention of provider text. Settings writes use a local exclusive lock and a fully written temporary file; an abandoned lock is deliberately refused until inspected.
+
+Both adapters report supportsTaskIntent=false: the separate manual intent CLI is not a provider-native capability. Neither adapter claims pre-write blocking.

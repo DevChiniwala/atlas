@@ -28,4 +28,14 @@ Reports carry schema version, repository/common directory, base/input commit OID
 - GET `/api/v1/jobs/ID`: job state and eventual receipt.
 - POST `/api/v1/jobs/ID/cancel`: requests cancellation. Only one verifier runs at a time; jobs are retained in bounded process memory.
 
-API jobs are not durable across server restarts; receipts/events are durable. Schema files and a full route-level rate limiter remain unfinished. The stdio MCP server currently exposes only read-only `atlas_status` and `atlas_preflight`; verification remains CLI/local-HTTP only.
+API jobs are not durable across server restarts; receipts/events are durable. Authenticated API requests are limited to 120 per minute per server. Policy, report and receipt shapes are defined in pkg/protocol/contracts.schema.json and checked against real recorded receipts. Runtime checks additionally enforce approval, ref freshness, unique check names and executable paths; a schema-valid receipt alone never authorizes landing. The stdio MCP server currently exposes only read-only `atlas_status` and `atlas_preflight`; verification remains CLI/local-HTTP only.
+
+## Intent coordination
+
+atlas intent conflicts reports POTENTIAL_SEMANTIC_CONFLICT for distinct agents' latest intents on matching symbol/API scopes or overlapping file directory scopes. It is advisory, includes differing base-SHA warnings, and never overrides the verifier. Analysis is bounded to 500 active intents and 1,000 risks; exceeding a budget returns an error rather than an incomplete clean result.
+
+## Interrupted-operation recovery
+
+`atlas recover` is a dry-run report. Landing writes an intent event before its Git transaction. Recovery reports unresolved attempts whose current target matches the recorded commit; `--apply` records an `integration.reconciled` observation, never updates refs and never claims proof that the interrupted CAS ran. Changed targets remain unresolved.
+
+Verifier containers carry a repository hash and expiry label (check deadline plus 30 seconds). Recovery discovers only matching ATLAS labels, validates full container IDs and re-inspects ownership/expiry. `atlas recover --apply` may remove only those expired containers. Docker unavailability is reported without disabling ref-journal inspection. Scratch directories carry repository ownership and four-hour expiry markers outside mounted source. CLI operations that create scratch candidates have a three-hour deadline; API verification jobs have the same bound. Explicit recovery can remove expired matching directories only after resolving their absolute location as a direct nonsymlink child of the temporary root. Automatic background recovery is not implemented. No automatic crash-cleanup deletion is performed.

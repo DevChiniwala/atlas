@@ -10,11 +10,13 @@ import (
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/scratch"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -193,11 +195,15 @@ func Verify(ctx context.Context, c *gitops.Candidate, p Policy, s *ledger.Store,
 	if e != nil {
 		return finish(e.Error())
 	}
-	dir, e := os.MkdirTemp("", "atlas-verify-")
+	parent, e := scratch.Create("verify", c.Repo.Common)
 	if e != nil {
 		return r, e
 	}
-	defer os.RemoveAll(dir)
+	defer os.RemoveAll(parent)
+	dir := filepath.Join(parent, "source")
+	if e = os.Mkdir(dir, 0755); e != nil {
+		return r, e
+	}
 	// The nonroot container must be able to traverse the mounted source on Unix.
 	if e = os.Chmod(dir, 0755); e != nil {
 		return r, e
@@ -212,7 +218,7 @@ func Verify(ctx context.Context, c *gitops.Candidate, p Policy, s *ledger.Store,
 		}
 	}
 	for _, check := range p.Checks {
-		result := execute(ctx, dir, p.Image, check)
+		result := executeOwned(ctx, dir, p.Image, check, ledger.Hash(c.Repo.Common))
 		r.Checks = append(r.Checks, result)
 		if result.Status != "PASS" {
 			r.Verdict = result.Status
@@ -263,18 +269,30 @@ func (b *logBuffer) Write(p []byte) (int, error) {
 var secret = regexp.MustCompile(`(?i)(bearer\s+|(?:token|password|secret|api[_-]?key)\s*[:=]\s*)[^\s"']+`)
 
 func execute(ctx context.Context, dir, image string, c Check) CheckResult {
+	return executeOwned(ctx, dir, image, c, "")
+}
+func executeOwned(ctx context.Context, dir, image string, c Check, owner string) CheckResult {
 	started := time.Now()
 	ctx, cancel := context.WithTimeout(ctx, time.Duration(c.Timeout)*time.Second)
 	defer cancel()
 	name := "atlas-" + ledger.Hash(started)[:20]
 	args := []string{"run", "--rm", "--pull=never", "--name", name, "--network=none", "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--read-only", "--memory=512m", "--cpus=1", "--pids-limit=64", "--tmpfs=/tmp:rw,noexec,nosuid,size=64m", "--mount", "type=bind,src=" + dir + ",dst=/work", "--workdir=/work", "--entrypoint", c.Argv[0], image}
+	if owner != "" {
+		labels := []string{"--label", "io.atlas.managed=1", "--label", "io.atlas.repository=" + owner, "--label", "io.atlas.expires=" + strconv.FormatInt(started.Add(time.Duration(c.Timeout)*time.Second+30*time.Second).Unix(), 10)}
+		args = append(args[:len(args)-1], append(labels, image)...)
+	}
 	args = append(args, c.Argv[1:]...)
 	cmd := exec.CommandContext(ctx, "docker", args...)
 	var log logBuffer
 	cmd.Stdout = &log
 	cmd.Stderr = &log
 	e := cmd.Run()
-	result := CheckResult{Name: c.Name, Argv: c.Argv, Status: "PASS", Exit: 0, Duration: time.Since(started).Milliseconds(), Log: secret.ReplaceAllString(log.String(), "${1}[REDACTED]"), Truncated: log.truncated}
+	redacted := secret.ReplaceAllString(log.String(), "${1}[REDACTED]")
+	if len(redacted) > 65536 {
+		redacted = strings.ToValidUTF8(redacted[:65536], "")
+		log.truncated = true
+	}
+	result := CheckResult{Name: c.Name, Argv: c.Argv, Status: "PASS", Exit: 0, Duration: time.Since(started).Milliseconds(), Log: redacted, Truncated: log.truncated}
 	if e != nil {
 		result.Status = "NOT_VERIFIED"
 		result.Exit = -1
@@ -308,11 +326,14 @@ func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, i
 	if e := p.Validate(); e != nil {
 		return "", e
 	}
+	if receipt.Image != p.Image || receipt.Report.Classification != "NO_DETECTED_CONFLICT" {
+		return "", errors.New("receipt execution environment or static verdict is inconsistent")
+	}
 	if len(receipt.Checks) != len(p.Checks) {
 		return "", errors.New("incomplete receipt")
 	}
 	for i, v := range receipt.Checks {
-		if v.Status != "PASS" || v.Exit != 0 || v.Name != p.Checks[i].Name {
+		if v.Status != "PASS" || v.Exit != 0 || v.Name != p.Checks[i].Name || ledger.Hash(v.Argv) != ledger.Hash(p.Checks[i].Argv) {
 			return "", errors.New("required checks did not pass")
 		}
 	}
@@ -372,6 +393,10 @@ func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, i
 		old = strings.Repeat("0", len(commit))
 	}
 	txn := fmt.Sprintf("start\noption no-deref\nverify %s %s\noption no-deref\nverify %s %s\noption no-deref\nupdate %s %s %s\nprepare\ncommit\n", c.Refs[0], c.Heads[0], c.Refs[1], c.Heads[1], target, commit, old)
+	// Persist the intended ref transition before crossing the Git/SQLite boundary.
+	if e = s.Event("landing:"+id+":"+commit, "integration.landing", LandingAttempt{Receipt: id, Commit: commit, Target: target, Old: old}); e != nil {
+		return "", e
+	}
 	if _, e = gitops.Run(ctx, r.Root, []byte(txn), "update-ref", "--stdin"); e != nil {
 		return "", e
 	}
