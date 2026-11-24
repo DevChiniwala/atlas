@@ -1,0 +1,18 @@
+=== RUN   TestContainerDenialsAndIsolation
+=== RUN   TestContainerDenialsAndIsolation/nonroot_isolated_runtime
+=== RUN   TestContainerDenialsAndIsolation/failed_check
+=== RUN   TestContainerDenialsAndIsolation/missing_executable
+=== RUN   TestContainerDenialsAndIsolation/timeout
+=== RUN   TestContainerDenialsAndIsolation/cancelled
+=== RUN   TestContainerDenialsAndIsolation/bounded_redacted_output
+--- PASS: TestContainerDenialsAndIsolation (3.36s)
+    --- PASS: TestContainerDenialsAndIsolation/nonroot_isolated_runtime (0.48s)
+    --- PASS: TestContainerDenialsAndIsolation/failed_check (0.58s)
+    --- PASS: TestContainerDenialsAndIsolation/missing_executable (0.46s)
+    --- PASS: TestContainerDenialsAndIsolation/timeout (1.20s)
+    --- PASS: TestContainerDenialsAndIsolation/cancelled (0.10s)
+    --- PASS: TestContainerDenialsAndIsolation/bounded_redacted_output (0.53s)
+=== RUN   TestMissingDockerNeverFallsBackToHost
+--- PASS: TestMissingDockerNeverFallsBackToHost (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/verification	4.694s

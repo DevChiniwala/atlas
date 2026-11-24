@@ -1,0 +1,414 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"github.com/DevChiniwala/atlas/internal/agents"
+	"github.com/DevChiniwala/atlas/internal/api"
+	"github.com/DevChiniwala/atlas/internal/conflicts"
+	"github.com/DevChiniwala/atlas/internal/coordination"
+	"github.com/DevChiniwala/atlas/internal/gitops"
+	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/verification"
+	"io"
+	"os"
+	"os/exec"
+	"os/signal"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"syscall"
+	"time"
+)
+
+func output(v any) { json.NewEncoder(os.Stdout).Encode(v) }
+func failure(e error, code int) int {
+	output(map[string]any{"schema_version": "1", "error": e.Error(), "exit_code": code})
+	return code
+}
+func run(args []string) int {
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer cancel()
+	return command(ctx, args)
+}
+func command(ctx context.Context, args []string) int {
+	repo := "."
+	target := "refs/heads/atlas/staging"
+	receipt := ""
+	accept := false
+	apply := false
+	explicitTarget := false
+	pos := []string{}
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		switch a {
+		case "--json", "--no-color":
+		case "--repo", "--target", "--receipt":
+			if i+1 >= len(args) {
+				return failure(fmt.Errorf("%s requires a value", a), 2)
+			}
+			i++
+			switch a {
+			case "--repo":
+				repo = args[i]
+			case "--target":
+				target = args[i]
+				explicitTarget = true
+			case "--receipt":
+				receipt = args[i]
+			}
+		case "--accept-execution":
+			accept = true
+		case "--apply":
+			apply = true
+		default:
+			pos = append(pos, a)
+		}
+	}
+	if len(pos) == 0 {
+		return failure(fmt.Errorf("usage: atlas init|doctor|status|preflight|verify|receipt|land|config|version"), 2)
+	}
+	switch pos[0] {
+	case "version", "--version":
+		fmt.Println("atlas 0.1.0-dev")
+		return 0
+	case "--help", "help":
+		fmt.Println(`atlas [--repo PATH] COMMAND
+  init | doctor | status | version
+  preflight A B | verify A B [--target refs/heads/atlas/staging]
+  receipt show ID | land --receipt ID --target REF
+  config validate | config approve --accept-execution
+  task create TITLE | intent publish TASK AGENT SCOPE OPERATION
+  claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
+  agents list | agents install|uninstall claude [--apply]
+  agents run codex PROMPT | agent-event claude | agent-event codex SESSION
+  connect opencrawl ENDPOINT | mcp | open | demo
+JSON output; --json and --no-color accepted. Preflight never runs repository scripts.
+Verify requires an approved container policy. Provider execution is explicit and may incur costs.`)
+		return 0
+	case "demo":
+		exe, _ := os.Executable()
+		cmd := exec.CommandContext(ctx, "node", filepath.Join(filepath.Dir(exe), "..", "scripts", "demo.mjs"))
+		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+		if err := cmd.Run(); err != nil {
+			return failure(err, 4)
+		}
+		return 0
+	case "doctor":
+		return doctor(ctx)
+	case "connect":
+		if len(pos) != 3 || pos[1] != "opencrawl" {
+			return failure(fmt.Errorf("connect opencrawl ENDPOINT"), 2)
+		}
+		exe, _ := os.Executable()
+		script := filepath.Join(filepath.Dir(exe), "..", "adapters", "opencrawl", "cli.mjs")
+		cmd := exec.CommandContext(ctx, "node", script, pos[2])
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+		if e := cmd.Run(); e != nil {
+			return 4
+		}
+		return 0
+	}
+	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true}
+	if !known[pos[0]] {
+		return failure(fmt.Errorf("unsupported command: %s", pos[0]), 2)
+	}
+	if pos[0] == "land" && (receipt == "" || !explicitTarget) {
+		return failure(fmt.Errorf("land requires --receipt and --target"), 2)
+	}
+	r, e := gitops.Discover(ctx, repo)
+	if e != nil {
+		return failure(e, 4)
+	}
+	if pos[0] == "agents" {
+		if len(pos) == 4 && pos[1] == "run" && pos[2] == "codex" {
+			s, e := ledger.Open(r.Common)
+			if e != nil {
+				return failure(e, 4)
+			}
+			defer s.Close()
+			if e = agents.RunCodex(ctx, r.Root, ledger.Hash(r.Common), pos[3], s); e != nil {
+				return failure(e, 4)
+			}
+			output(map[string]string{"status": "completed"})
+			return 0
+		}
+		if len(pos) == 2 && pos[1] == "list" {
+			output(map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex"), "note": "Claude hooks and Codex event ingestion; no provider model calls or pre-write enforcement"})
+			return 0
+		}
+		if len(pos) == 3 && pos[2] == "claude" && (pos[1] == "install" || pos[1] == "uninstall") {
+			exe, _ := os.Executable()
+			settings, e := agents.ClaudeSettings(r.Root, exe, pos[1] == "install", apply)
+			if e != nil {
+				return failure(e, 2)
+			}
+			output(map[string]any{"applied": apply, "settings": settings})
+			return 0
+		}
+		return failure(fmt.Errorf("agents list | agents install|uninstall claude [--apply]"), 2)
+	}
+	if pos[0] == "mcp" {
+		exe, _ := os.Executable()
+		cmd := exec.CommandContext(ctx, "node", filepath.Join(filepath.Dir(exe), "..", "adapters", "mcp", "server.mjs"), r.Root)
+		cmd.Stdout = os.Stdout
+		cmd.Stdin = os.Stdin
+		cmd.Stderr = os.Stderr
+		if e := cmd.Run(); e != nil {
+			return 4
+		}
+		return 0
+	}
+	if pos[0] == "agent-event" {
+		if len(pos) < 2 || len(pos) > 3 {
+			return failure(fmt.Errorf("agent-event claude | agent-event codex SESSION"), 2)
+		}
+		raw, e := io.ReadAll(io.LimitReader(os.Stdin, (1<<20)+1))
+		if e != nil {
+			return failure(e, 4)
+		}
+		session := ""
+		if len(pos) == 3 {
+			session = pos[2]
+		}
+		event, e := agents.Normalize(pos[1], ledger.Hash(r.Common), r.Root, session, raw)
+		if e != nil {
+			return failure(e, 2)
+		}
+		s, e := ledger.Open(r.Common)
+		if e != nil {
+			return failure(e, 4)
+		}
+		defer s.Close()
+		if e = s.Event(event.ID, event.Type, event); e != nil {
+			return failure(e, 4)
+		}
+		return 0
+	}
+	if pos[0] == "init" {
+		dir := filepath.Join(r.Root, ".atlas")
+		if e = os.MkdirAll(dir, 0700); e != nil {
+			return failure(e, 4)
+		}
+		f, e := os.OpenFile(filepath.Join(dir, "config.json"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		if e == nil {
+			e = json.NewEncoder(f).Encode(verification.Policy{Version: 1, Checks: []verification.Check{}})
+			f.Close()
+		} else if os.IsExist(e) {
+			e = nil
+		}
+		if e != nil {
+			return failure(e, 4)
+		}
+		s, e := ledger.Open(r.Common)
+		if e != nil {
+			return failure(e, 4)
+		}
+		s.Close()
+		output(map[string]any{"initialized": true, "repository": r, "execution_approved": false})
+		return 0
+	}
+	if pos[0] == "status" {
+		b, e := gitops.Run(ctx, r.Root, nil, "worktree", "list", "--porcelain")
+		if e != nil {
+			return failure(e, 4)
+		}
+		dirty, e := gitops.Run(ctx, r.Root, nil, "status", "--porcelain=v1", "-z")
+		if e != nil {
+			return failure(e, 4)
+		}
+		output(map[string]any{"schema_version": "1", "repository": r, "worktrees": string(b), "dirty": len(dirty) > 0, "note": "only committed branch snapshots are analyzed"})
+		return 0
+	}
+	if pos[0] == "preflight" || pos[0] == "verify" {
+		if len(pos) != 3 {
+			return failure(fmt.Errorf("%s requires two branches", pos[0]), 2)
+		}
+		c, e := gitops.Prepare(ctx, r, pos[1], pos[2])
+		if e != nil {
+			return failure(e, 4)
+		}
+		defer c.Close()
+		if pos[0] == "preflight" {
+			report, e := conflicts.Preflight(ctx, c)
+			if e != nil {
+				return failure(e, 4)
+			}
+			output(report)
+			switch report.Classification {
+			case "CONTRACT_BREAK", "TEXTUAL_CONFLICT":
+				return 1
+			case "UNKNOWN":
+				return 3
+			default:
+				return 0
+			}
+		}
+		p, e := verification.Load(r.Root)
+		if e != nil {
+			return failure(e, 2)
+		}
+		s, e := ledger.Open(r.Common)
+		if e != nil {
+			return failure(e, 4)
+		}
+		defer s.Close()
+		v, e := verification.Verify(ctx, c, p, s, target)
+		if e != nil {
+			return failure(e, 4)
+		}
+		output(v)
+		switch v.Verdict {
+		case "PASS":
+			return 0
+		case "FAIL":
+			return 1
+		default:
+			return 3
+		}
+	}
+	s, e := ledger.Open(r.Common)
+	if e != nil {
+		return failure(e, 4)
+	}
+	defer s.Close()
+	if pos[0] == "open" {
+		exe, _ := os.Executable()
+		web := filepath.Join(filepath.Dir(exe), "..", "web", "out")
+		if _, e := os.Stat(filepath.Join(web, "index.html")); e != nil {
+			return failure(fmt.Errorf("build the web export first: pnpm --filter @atlas/web build"), 4)
+		}
+		if e := api.Serve(ctx, r, s, web); e != nil {
+			return failure(e, 4)
+		}
+		return 0
+	}
+	if pos[0] == "task" || pos[0] == "intent" || pos[0] == "claim" {
+		return coordinate(ctx, r, s, pos)
+	}
+	if pos[0] == "receipt" {
+		if len(pos) != 3 || pos[1] != "show" {
+			return failure(fmt.Errorf("usage: receipt show ID"), 2)
+		}
+		var v verification.Receipt
+		if e = s.ReadReceipt(pos[2], &v); e != nil {
+			return failure(e, 2)
+		}
+		output(v)
+		return 0
+	}
+	p, e := verification.Load(r.Root)
+	if e != nil {
+		return failure(e, 2)
+	}
+	if pos[0] == "land" {
+		commit, e := verification.Land(ctx, r, p, s, receipt, target)
+		if e != nil {
+			return failure(e, 1)
+		}
+		output(map[string]string{"commit": commit, "target": target})
+		return 0
+	}
+	if pos[0] == "config" {
+		if len(pos) != 2 {
+			return failure(fmt.Errorf("usage: config validate|approve"), 2)
+		}
+		if e = p.Validate(); e != nil {
+			return failure(e, 2)
+		}
+		switch pos[1] {
+		case "validate":
+		case "approve":
+			if !accept {
+				return failure(fmt.Errorf("review policy then supply --accept-execution"), 2)
+			}
+			if e = s.Approve(ledger.Hash(p)); e != nil {
+				return failure(e, 4)
+			}
+		default:
+			return failure(fmt.Errorf("unknown config action"), 2)
+		}
+		output(map[string]any{"policy_hash": ledger.Hash(p), "approved": s.Approved(ledger.Hash(p))})
+		return 0
+	}
+	return 2
+}
+func coordinate(ctx context.Context, r gitops.Repository, s *ledger.Store, pos []string) int {
+	service := coordination.Service{Store: s}
+	if pos[0] == "task" && len(pos) == 3 && pos[1] == "create" {
+		id, e := service.Task(pos[2])
+		if e != nil {
+			return failure(e, 2)
+		}
+		output(map[string]string{"id": id})
+		return 0
+	}
+	if pos[0] == "intent" && len(pos) == 6 && pos[1] == "publish" {
+		head, e := gitops.Run(ctx, r.Root, nil, "rev-parse", "--verify", "HEAD")
+		if e != nil {
+			return failure(e, 4)
+		}
+		id, e := service.Intent(pos[2], pos[3], pos[4], pos[5], strings.TrimSpace(string(head)))
+		if e != nil {
+			return failure(e, 2)
+		}
+		output(map[string]string{"id": id})
+		return 0
+	}
+	if pos[0] == "claim" && len(pos) >= 4 {
+		var epoch int64
+		ttl := 300
+		var e error
+		if pos[1] == "acquire" && len(pos) == 5 {
+			ttl, e = strconv.Atoi(pos[4])
+		} else if (pos[1] == "renew" || pos[1] == "release") && len(pos) == 6 {
+			epoch, e = strconv.ParseInt(pos[4], 10, 64)
+			if e == nil {
+				ttl, e = strconv.Atoi(pos[5])
+			}
+		} else {
+			return failure(fmt.Errorf("claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL"), 2)
+		}
+		if e != nil {
+			return failure(e, 2)
+		}
+		c, e := service.Lease(pos[1], pos[2], pos[3], epoch, ttl)
+		if e != nil {
+			return failure(e, 1)
+		}
+		output(c)
+		return 0
+	}
+	return failure(fmt.Errorf("task create TITLE | intent publish TASK AGENT SCOPE OPERATION | claim acquire AGENT SCOPE TTL"), 2)
+}
+func doctor(ctx context.Context) int {
+	tools := []map[string]any{}
+	missing := false
+	for _, name := range []string{"git", "node", "docker", "claude", "codex"} {
+		p, e := exec.LookPath(name)
+		item := map[string]any{"name": name, "available": e == nil}
+		if e == nil {
+			item["path"] = p
+		}
+		if name == "git" && e != nil {
+			missing = true
+		}
+		if name == "docker" && e == nil {
+			c, cancel := context.WithTimeout(ctx, 5*time.Second)
+			b, e := exec.CommandContext(c, "docker", "version", "--format", "{{.Server.Version}}").Output()
+			cancel()
+			item["engine_available"] = e == nil
+			if e == nil {
+				item["engine_version"] = strings.TrimSpace(string(b))
+			}
+		}
+		tools = append(tools, item)
+	}
+	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": "disabled unless explicitly connected", "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": "not probed", "verification": "NOT_VERIFIED"})
+	if missing {
+		return 4
+	}
+	return 0
+}

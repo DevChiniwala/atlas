@@ -1,0 +1,140 @@
+package ledger
+
+import (
+	"crypto/sha256"
+	"database/sql"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	_ "modernc.org/sqlite"
+	"os"
+	"path/filepath"
+	"time"
+)
+
+type Store struct{ DB *sql.DB }
+
+func Hash(v any) string {
+	b, _ := json.Marshal(v)
+	s := sha256.Sum256(b)
+	return hex.EncodeToString(s[:])
+}
+func Open(common string) (*Store, error) {
+	dir := filepath.Join(common, "atlas")
+	if e := os.MkdirAll(dir, 0700); e != nil {
+		return nil, e
+	}
+	db, e := sql.Open("sqlite", filepath.Join(dir, "ledger.sqlite"))
+	if e != nil {
+		return nil, e
+	}
+	db.SetMaxOpenConns(1)
+	s := &Store{db}
+	fail := func(e error) (*Store, error) { db.Close(); return nil, e }
+	if _, e = db.Exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;"); e != nil {
+		return fail(e)
+	}
+	var version int
+	if e = db.QueryRow("PRAGMA user_version").Scan(&version); e != nil {
+		return fail(e)
+	}
+	if version > 2 {
+		return fail(errors.New("ledger schema is newer than this binary"))
+	}
+	if version == 0 {
+		tx, e := db.Begin()
+		if e != nil {
+			return fail(e)
+		}
+		_, e = tx.Exec(`CREATE TABLE events(sequence INTEGER PRIMARY KEY AUTOINCREMENT, idempotency_key TEXT NOT NULL UNIQUE, type TEXT NOT NULL, payload TEXT NOT NULL, recorded_at TEXT NOT NULL);
+ CREATE TABLE receipts(id TEXT PRIMARY KEY, payload TEXT NOT NULL);
+ CREATE TABLE approvals(policy_hash TEXT PRIMARY KEY, approved_at TEXT NOT NULL);
+ CREATE TABLE facts(snapshot TEXT NOT NULL, kind TEXT NOT NULL, fingerprint TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(snapshot,kind,fingerprint));
+ PRAGMA user_version=1;`)
+		if e != nil {
+			tx.Rollback()
+			return fail(e)
+		}
+		if e = tx.Commit(); e != nil {
+			return fail(e)
+		}
+	}
+	if version < 2 {
+		tx, e := db.Begin()
+		if e != nil {
+			return fail(e)
+		}
+		_, e = tx.Exec(`CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE intents(id TEXT PRIMARY KEY,task_id TEXT NOT NULL REFERENCES tasks(id),agent TEXT NOT NULL,scope TEXT NOT NULL,operation TEXT NOT NULL,version INTEGER NOT NULL,base_sha TEXT NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE claims(scope TEXT PRIMARY KEY,agent TEXT NOT NULL,epoch INTEGER NOT NULL,expires_ms INTEGER NOT NULL,state TEXT NOT NULL);
+CREATE TABLE coordinator_clock(id INTEGER PRIMARY KEY CHECK(id=1),last_ms INTEGER NOT NULL);
+INSERT INTO coordinator_clock VALUES(1,0);
+PRAGMA user_version=2;`)
+		if e != nil {
+			tx.Rollback()
+			return fail(e)
+		}
+		if e = tx.Commit(); e != nil {
+			return fail(e)
+		}
+	}
+	return s, nil
+}
+func (s *Store) Close() { s.DB.Close() }
+func (s *Store) Event(key, kind string, payload any) error {
+	b, e := json.Marshal(payload)
+	if e != nil {
+		return e
+	}
+	if len(b) > 8<<20 {
+		return errors.New("event exceeds 8 MiB")
+	}
+	_, e = s.DB.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?) ON CONFLICT(idempotency_key) DO NOTHING", key, kind, string(b), time.Now().UTC().Format(time.RFC3339Nano))
+	return e
+}
+func (s *Store) Approve(hash string) error {
+	_, e := s.DB.Exec("INSERT OR IGNORE INTO approvals VALUES(?,?)", hash, time.Now().UTC().Format(time.RFC3339Nano))
+	return e
+}
+func (s *Store) Approved(hash string) bool {
+	var n int
+	return s.DB.QueryRow("SELECT 1 FROM approvals WHERE policy_hash=?", hash).Scan(&n) == nil
+}
+func (s *Store) Receipt(id string, v any) error {
+	b, e := json.Marshal(v)
+	if e != nil {
+		return e
+	}
+	tx, e := s.DB.Begin()
+	if e != nil {
+		return e
+	}
+	defer tx.Rollback()
+	if _, e = tx.Exec("INSERT INTO receipts VALUES(?,?)", id, string(b)); e != nil {
+		return e
+	}
+	if _, e = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?)", id, "verification.completed", string(b), time.Now().UTC().Format(time.RFC3339Nano)); e != nil {
+		return e
+	}
+	return tx.Commit()
+}
+func (s *Store) ReadReceipt(id string, v any) error {
+	var b string
+	if e := s.DB.QueryRow("SELECT payload FROM receipts WHERE id=?", id).Scan(&b); e != nil {
+		return e
+	}
+	return json.Unmarshal([]byte(b), v)
+}
+func (s *Store) Facts(snapshot, kind string, items []json.RawMessage) error {
+	tx, e := s.DB.Begin()
+	if e != nil {
+		return e
+	}
+	defer tx.Rollback()
+	for _, item := range items {
+		if _, e = tx.Exec("INSERT OR IGNORE INTO facts VALUES(?,?,?,?)", snapshot, kind, Hash(item), string(item)); e != nil {
+			return e
+		}
+	}
+	return tx.Commit()
+}

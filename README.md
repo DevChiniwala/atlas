@@ -1,0 +1,66 @@
+# atlas
+
+**Parallel agents. One verified result.**
+
+ATLAS detects incompatible TypeScript changes across Git branches and verifies their combined code before an explicit staging-ref update. This is a working development build, **not a release candidate**. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
+
+## Build and try it locally
+
+Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.1, Node 22.23.4, pnpm 10.33.2. Install dependencies once; preflight and the fixture then work offline without providers or API keys. No public repository URL has been published yet; start in a checkout of this source.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+go build -o bin/atlas ./cmd/atlas
+./bin/atlas doctor
+pnpm demo
+```
+
+On Windows, build `bin/atlas.exe` and invoke `.\bin\atlas.exe`. The demo chooses the platform executable automatically. Keep the binary in `bin/`: it finds the trusted analyzer and adapters relative to that location. A standalone installer is not yet provided.
+
+The demo creates disposable repositories. Both branches typecheck separately; one renames `AuthResponse.userId` while the other introduces a reference to the old field. Git merges cleanly. ATLAS reports `CONTRACT_BREAK` with compiler locations. A compatible control reports `NO_DETECTED_CONFLICT`. Without an approved verifier image, the gate remains `NOT_VERIFIED`.
+
+## Verify the exact candidate
+
+Docker is optional for static analysis, required for execution. Building the fixture image downloads the pinned base; subsequent verification uses its local immutable image ID, never pulls, and never falls back to host execution.
+
+```sh
+docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
+ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/offline-demo.json pnpm demo
+```
+
+PowerShell equivalent after building the image:
+
+```powershell
+$env:ATLAS_TEST_IMAGE = docker image inspect atlas-verifier:dev --format '{{.Id}}'
+$env:ATLAS_EVIDENCE_FILE = 'docs/evidence/offline-demo.json'
+pnpm demo
+```
+
+The container demo checks both branches and their combination, rejects failed and stale receipts, and lands the accepted control to a fixture's `refs/heads/atlas/staging` using compare-and-swap. It never lands into your active checkout.
+
+For your own repository:
+
+```sh
+./bin/atlas --repo /path/to/project init
+./bin/atlas --repo /path/to/project preflight agent/a agent/b
+```
+
+Review `.atlas/config.json` and the [policy documentation](docs/PROTOCOL.md) before approving execution. `init` deliberately creates an incomplete, unapproved policy. A clean textual merge or static report never constitutes a verification receipt.
+
+## Test and explore
+
+```sh
+go test ./...
+go vet ./...
+pnpm test
+pnpm --filter @atlas/web build
+pnpm bench
+```
+
+After the web build, `./bin/atlas --repo /path/to/project open` serves the dashboard. Open the private URL it prints. Public pages use a labeled simulation; dashboard data comes from the local ledger. No source, transcript or telemetry upload is enabled by default.
+
+Claude hooks are opt-in (`agents install claude` previews; add `--apply` to install). Codex uses an explicit `agents run codex "prompt"` wrapper and JSONL events, not pre-write enforcement. OpenCrawl provides optional read-only discovery/search; authenticated deployments remain unverified. See [adapters](docs/AGENT_ADAPTERS.md) and [OpenCrawl](docs/OPENCRAWL.md).
+
+Current limits include two local branches, one merge base, restricted TypeScript configuration, no external package resolution, advisory single-host leases, and incomplete crash recovery. Missing evidence returns `UNKNOWN` or `NOT_VERIFIED`. Hooks and local receipt hashes cannot stop a same-user process bypassing ATLAS with Git directly.
+
+Original source is Apache-2.0. Dependencies retain their [notices](THIRD_PARTY_NOTICES.md). See [CONTRIBUTING.md](CONTRIBUTING.md).

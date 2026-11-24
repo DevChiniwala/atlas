@@ -1,0 +1,27 @@
+# ATLAS — Prompts to use with Claude Code and Codex
+
+Place `ATLAS_MASTER_BUILD_PROMPT.md` at the root of the repository before using any prompt below. The full requirements are in that file; these launchers are designed to prevent the coding agent from stopping at a plan.
+
+## 1. Build prompt — paste into whichever agent will implement the project first
+
+You are the principal engineer implementing ATLAS in this repository. Read `ATLAS_MASTER_BUILD_PROMPT.md` completely and treat it as the binding product specification and execution contract. Read `AGENTS.md` and `CLAUDE.md` if present. Inspect git status and current files before changing anything. Start executing Phase A, B, and C immediately, without stopping after a plan. Create a real working Go CLI, local event/data model, deterministic two-branch Git fixture, and TypeScript semantic conflict detection. Add and run tests; fix failures. Then continue the other phases in priority order. Record all decisions, upstream licenses, current functionality, precise commands and actual test results in `docs/IMPLEMENTATION_STATUS.md`. Do not fake features, tests, benchmarks, backend data, or deployment status. Respect local privacy, credentials, repo changes, and license obligations. Do not push or deploy without approval. If a later phase is blocked by absent credentials, complete offline mocked tests and other unblocked work; report the exact limitation rather than claiming completion. At the end show implemented files, passing/failing test commands, git status, remaining acceptance gaps, and the next action. Begin now by inspecting the repository and shipping the first functional vertical slice.
+
+## 2. Independent review prompt — paste into the other agent, in its own worktree
+
+You are the independent staff-level reviewer and red-team engineer for ATLAS. First read `ATLAS_MASTER_BUILD_PROMPT.md`, `docs/IMPLEMENTATION_STATUS.md`, `docs/ARCHITECTURE.md`, `AGENTS.md` and `CLAUDE.md` where present. Read the actual Go/TypeScript code and run the documented test suite in your own dedicated Git worktree. Do NOT work in the active implementation agent's worktree or edit overlapping files. Audit Git ref safety, verify/land TOCTOU races, test sandbox trust boundaries, OpenCrawl prompt injection, TypeScript semantic graph precision, provenance and receipt binding, API redaction, open-source notices, reproducible fixtures, and README/website truthfulness. Find real defects with reproductions and add regression tests and narrowly scoped fixes on your own branch. Report severity, file/line evidence, reproduction, exact tests run and the branch/commit containing fixes. Do not give an ungrounded 'looks good' review and do not silently merge.
+
+## 3. Continue prompt — paste in any later coding session
+
+Continue building ATLAS from the real repository state, not from memory. Read `ATLAS_MASTER_BUILD_PROMPT.md`, `docs/IMPLEMENTATION_STATUS.md`, any active ADRs and all git changes. Identify the highest-priority incomplete acceptance criterion. Implement the next unblocked vertical slice, add tests, run tests and lint, correct failures, and update the status document with evidence. Avoid repetitive planning or rewriting completed components. Preserve user modifications and existing license notices. Do not mark a feature complete without executing a verification command. End with the current git state, working capabilities, exact tests and remaining blockers.
+
+## 4. Website prompt — only after backend and fixture are runnable
+
+Read `ATLAS_MASTER_BUILD_PROMPT.md`, especially the website, brand and dashboard requirements, then inspect actual API contracts and deterministic demo data. Build the complete premium responsive ATLAS website and local dashboard using the specified charcoal/ivory/yellow-green identity and the lowercase atlas wordmark. Use real API data for product states, plus explicitly labeled fixture mode. Build accessible dark and light themes, precise terminal-style live demo, motion restrained by reduced-motion preferences, docs, metadata, OpenGraph, mobile polish and Playwright tests. No fake users, benchmarks, testimonials, pricing or uptime. Run full frontend typecheck, lint, build and e2e tests. Do not touch engine modules outside a separately approved interface change. Update implementation status with screenshots/test results and remaining limitations.
+
+## 5. Release audit prompt — last
+
+Audit ATLAS against every checkbox in section 20 of `ATLAS_MASTER_BUILD_PROMPT.md`. Do not trust the checklist: inspect running behavior and execute clean-clone setup, offline demo, negative conflict fixtures, positive compatible fixture, stale-receipt rejection, concurrency/CAS test, mock OpenCrawl integration, frontend smoke, security checks, license audit and benchmark harness. Produce a truthful pass/fail table with commands and evidence. Fix release-blocking defects within your assigned files, rerun the relevant tests, and prepare accurate release notes. Do not claim production readiness or publish a release if required gates fail.
+
+## Collaboration rule
+
+Safest order: one primary builder -> independent reviewer in a separate Git worktree -> controlled integration -> release audit. If simultaneously assigning feature implementation, assign non-overlapping paths, separate branches/worktrees and explicit API contracts. Don't have two agents edit the same repo worktree or push to `main` concurrently.

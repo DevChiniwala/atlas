@@ -1,0 +1,130 @@
+package api
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/subtle"
+	"encoding/json"
+	"fmt"
+	"github.com/DevChiniwala/atlas/internal/gitops"
+	"github.com/DevChiniwala/atlas/internal/ledger"
+	"net"
+	"net/http"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+)
+
+type Server struct {
+	Repo          gitops.Repository
+	Store         *ledger.Store
+	Token         string
+	Host          string
+	Web           string
+	Context       context.Context
+	mu            sync.Mutex
+	jobs          map[string]*Job
+	requestWindow time.Time
+	requestCount  int
+}
+
+func (s *Server) Handler() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Referrer-Policy", "no-referrer")
+		w.Header().Set("Cache-Control", "no-store")
+		if r.Host != s.Host {
+			http.Error(w, "invalid host", 403)
+			return
+		}
+		origin := r.Header.Get("Origin")
+		if origin != "" && origin != "http://"+s.Host {
+			http.Error(w, "origin denied", 403)
+			return
+		}
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			w.Header().Set("Content-Type", "application/json")
+			if r.URL.Path == "/api/v1/health" && r.Method == "GET" {
+				json.NewEncoder(w).Encode(map[string]string{"status": "ok", "version": "1"})
+				return
+			}
+			token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+			if subtle.ConstantTimeCompare([]byte(token), []byte(s.Token)) != 1 {
+				http.Error(w, "unauthorized", 401)
+				return
+			}
+			s.mu.Lock()
+			if time.Since(s.requestWindow) >= time.Minute {
+				s.requestWindow = time.Now()
+				s.requestCount = 0
+			}
+			s.requestCount++
+			limited := s.requestCount > 120
+			s.mu.Unlock()
+			if limited {
+				w.Header().Set("Retry-After", "60")
+				http.Error(w, "local API rate limit", http.StatusTooManyRequests)
+				return
+			}
+			if s.jobsHandler(w, r) {
+				return
+			}
+			if r.Method != "GET" {
+				http.Error(w, "method not allowed", 405)
+				return
+			}
+			if r.URL.Path == "/api/v1/state" {
+				state := map[string]any{"repository": s.Repo, "mode": "live", "tasks": []any{}, "claims": []any{}, "events": []any{}, "receipts": []any{}, "graph": []any{}}
+				queries := map[string]string{"tasks": "SELECT json_object('id',id,'title',title,'status',status) FROM tasks ORDER BY created_at DESC LIMIT 100", "claims": "SELECT json_object('scope',scope,'agent',agent,'epoch',epoch,'expires_ms',expires_ms,'state',state) FROM claims ORDER BY scope LIMIT 100", "events": "SELECT json_object('sequence',sequence,'type',type,'recorded_at',recorded_at,'payload',json(payload)) FROM events ORDER BY sequence DESC LIMIT 100", "receipts": "SELECT payload FROM receipts ORDER BY rowid DESC LIMIT 30", "graph": "SELECT payload FROM facts ORDER BY snapshot,kind,fingerprint LIMIT 500"}
+				for k, q := range queries {
+					rows, e := s.Store.DB.QueryContext(r.Context(), q)
+					if e != nil {
+						http.Error(w, "ledger unavailable", 500)
+						return
+					}
+					items := []json.RawMessage{}
+					for rows.Next() {
+						var raw string
+						if e = rows.Scan(&raw); e != nil {
+							break
+						}
+						items = append(items, json.RawMessage(raw))
+					}
+					iterationErr := rows.Err()
+					rows.Close()
+					if e != nil || iterationErr != nil {
+						http.Error(w, "ledger read failed", 500)
+						return
+					}
+					state[k] = items
+				}
+				json.NewEncoder(w).Encode(state)
+				return
+			}
+			http.NotFound(w, r)
+			return
+		}
+		http.FileServer(http.Dir(s.Web)).ServeHTTP(w, r)
+	})
+}
+func Serve(ctx context.Context, r gitops.Repository, s *ledger.Store, web string) error {
+	listener, e := net.Listen("tcp", "127.0.0.1:7431")
+	if e != nil {
+		return e
+	}
+	server := &Server{Repo: r, Store: s, Token: rand.Text(), Host: listener.Addr().String(), Web: filepath.Clean(web), Context: ctx}
+	fmt.Printf("Local dashboard: http://%s/dashboard/#token=%s\n", server.Host, server.Token)
+	httpServer := &http.Server{Handler: server.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16384}
+	go func() {
+		<-ctx.Done()
+		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		httpServer.Shutdown(shutdown)
+	}()
+	e = httpServer.Serve(listener)
+	if e == http.ErrServerClosed {
+		return nil
+	}
+	return e
+}

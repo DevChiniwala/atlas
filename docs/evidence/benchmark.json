@@ -1,0 +1,403 @@
+{
+  "schema_version": "1",
+  "fixture_version": "1",
+  "executed_at": "2026-11-24T16:12:06.540Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 7435HS                             ",
+    "node": "v22.23.4"
+  },
+  "methodology": "20 deterministic synthetic cross-file fixtures, one run each; no agents, models or OpenCrawl. Timing is descriptive, not a comparative performance claim. Container verification is separately evidenced by scripts/demo.mjs.",
+  "summary": {
+    "fixtures": 20,
+    "expected_conflicts": 10,
+    "detected_conflicts": 10,
+    "false_positives": 0,
+    "unknown": 0,
+    "p50_ms": 4633.073300000004,
+    "p95_ms": 4970.102500000001
+  },
+  "rows": [
+    {
+      "name": "rename field",
+      "label": "conflict",
+      "sources": {
+        "base": "export interface A { userId:string }",
+        "left": "export interface A { subjectId:string }",
+        "consumer": "export const f=(a:A)=>a.userId"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 5028.9071,
+      "base_sha": "c93f870b3abfdfd22db880526b7a10884abd1167",
+      "input_shas": [
+        "364276e86c001d7dd21bc819ff56f8151e5b1969",
+        "0c0518a93476cbb51d452760f481bc6ced054f93"
+      ],
+      "candidate_tree_oid": "7556f618730aa95f5e23e8ef70a4639e7c87f467"
+    },
+    {
+      "name": "remove field",
+      "label": "conflict",
+      "sources": {
+        "base": "export interface A { id:string; name:string }",
+        "left": "export interface A { id:string }",
+        "consumer": "export const f=(a:A)=>a.name"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4539.4097,
+      "base_sha": "d1c6aa69a3872350b1d74665cdf2813d89a55dc7",
+      "input_shas": [
+        "77acb9b9d34cbad31a3542b3c4df441ff72ae4a7",
+        "d978dd4fee6b0c65be2fac63e4baa7987d5f0880"
+      ],
+      "candidate_tree_oid": "046f83d7fbe58cbf263f89d732d14f9dca285b3a"
+    },
+    {
+      "name": "change field type",
+      "label": "conflict",
+      "sources": {
+        "base": "export interface A { id:string }",
+        "left": "export interface A { id:number }",
+        "consumer": "export const f=(a:A)=>a.id.toUpperCase()"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4748.8279999999995,
+      "base_sha": "a26160437977a5481ef2414a279f91493aa5b0f0",
+      "input_shas": [
+        "fc8dd94cf0cbfd8710822fbc8b641a0795ce3855",
+        "6acfc0fe351aa9dfbe7b9769791e7c616d56e17a"
+      ],
+      "candidate_tree_oid": "29efe4fb43780e2faf1b7df7f0849c70c03d47eb"
+    },
+    {
+      "name": "required field added",
+      "label": "conflict",
+      "sources": {
+        "base": "export interface A { id:string }",
+        "left": "export interface A { id:string; name:string }",
+        "consumer": "export const f:A={id:\"1\"}"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4673.3277,
+      "base_sha": "a26160437977a5481ef2414a279f91493aa5b0f0",
+      "input_shas": [
+        "2a05e83598b63711d4f8920516109c21282c6250",
+        "98d6974283c76be57d3381cce8c09b6f8b8ac05f"
+      ],
+      "candidate_tree_oid": "77dc554396888f8f982590c40d631209c0a20cd6"
+    },
+    {
+      "name": "narrow union",
+      "label": "conflict",
+      "sources": {
+        "base": "export type A=\"a\"|\"b\"",
+        "left": "export type A=\"a\"",
+        "consumer": "export const f:A=\"b\""
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4727.534899999999,
+      "base_sha": "dea39943c02669c3b42c742566b5ec09ca9329ba",
+      "input_shas": [
+        "022e553f03078a1baec9f9293c46ac3f788bfad0",
+        "c21596c6db1f687aa9d44543ff059c7c14387e2f"
+      ],
+      "candidate_tree_oid": "e639bbaa74c4e5be0cde26387b919102731c6184"
+    },
+    {
+      "name": "function argument added",
+      "label": "conflict",
+      "sources": {
+        "base": "export function A(a:string){return a}",
+        "left": "export function A(a:string,b:number){return a+b}",
+        "consumer": "export const f=A(\"x\")"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4970.102500000001,
+      "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
+      "input_shas": [
+        "6da7ca029629b136cb2c3e330b2db372fc890ed8",
+        "cdedc69270df8b55938c879182b90bdc5bf228de"
+      ],
+      "candidate_tree_oid": "5ab1b3fe77e05d32156ab6796ad8f4a64e5232fe"
+    },
+    {
+      "name": "function argument changed",
+      "label": "conflict",
+      "sources": {
+        "base": "export function A(a:string){return a}",
+        "left": "export function A(a:number){return a}",
+        "consumer": "export const f=A(\"x\")"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4633.073300000004,
+      "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
+      "input_shas": [
+        "387703a423a0f21a14244ab09e4f4df558fc7692",
+        "cdedc69270df8b55938c879182b90bdc5bf228de"
+      ],
+      "candidate_tree_oid": "51eeda2a860dba910dd545ab3a7622423f09648b"
+    },
+    {
+      "name": "function return changed",
+      "label": "conflict",
+      "sources": {
+        "base": "export function A(){return {id:\"a\"}}",
+        "left": "export function A(){return {subject:\"a\"}}",
+        "consumer": "export const f=A().id"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4762.227700000003,
+      "base_sha": "892f249101d246b68cbd72340bbd2f64a0f7c46d",
+      "input_shas": [
+        "95083b7b8035e357ef0ed30547f9d0c4f1584ace",
+        "6521448b4cdda378de4dba1d0674418f4910331b"
+      ],
+      "candidate_tree_oid": "45a8d195c0d443e16e23088c899f87559f1f8881"
+    },
+    {
+      "name": "enum member removed",
+      "label": "conflict",
+      "sources": {
+        "base": "export enum A {One,Two}",
+        "left": "export enum A {One}",
+        "consumer": "export const f=A.Two"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4792.221099999995,
+      "base_sha": "4c569ec577ff9751572cfc99c06ee6e1804db1f3",
+      "input_shas": [
+        "e3a98648f7d2db3504cf106bace5d322940c7cdb",
+        "70b9e5531a8e7808f2ebf716e4eff6f39b9fc246"
+      ],
+      "candidate_tree_oid": "d891b959b922a57ba0b37c7f1302366268ed33c6"
+    },
+    {
+      "name": "schema field changed",
+      "label": "conflict",
+      "sources": {
+        "base": "export interface A { version:1; body:string }",
+        "left": "export interface A { version:2; body:string }",
+        "consumer": "export const f:A={version:1,body:\"x\"}"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "CONTRACT_BREAK",
+      "preflight_ms": 4765.107800000005,
+      "base_sha": "a890059b34e3cb6d50d147d181edcba7c47064a9",
+      "input_shas": [
+        "580b1398a76bbe051078f99e3295e3a5f7da8884",
+        "f34266ccb1b4b75154e6010bacbb60152328681a"
+      ],
+      "candidate_tree_oid": "d5e1bc90d6b4084104e257a311ffe8ab0da2b37d"
+    },
+    {
+      "name": "optional field added",
+      "label": "compatible",
+      "sources": {
+        "base": "export interface A { id:string }",
+        "left": "export interface A { id:string; name?:string }",
+        "consumer": "export const f:A={id:\"x\"}"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4929.272499999999,
+      "base_sha": "a26160437977a5481ef2414a279f91493aa5b0f0",
+      "input_shas": [
+        "59dde97996004c0e240538c7a0f964f10cb19809",
+        "8ddb19fbd52cf4445f36afeea539c8f894df143e"
+      ],
+      "candidate_tree_oid": "1680f8d46a09822f122a3cda46c7caf2213f52d5"
+    },
+    {
+      "name": "union widened",
+      "label": "compatible",
+      "sources": {
+        "base": "export type A=\"a\"",
+        "left": "export type A=\"a\"|\"b\"",
+        "consumer": "export const f:A=\"a\""
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4372.6679,
+      "base_sha": "e84442b7683ada500767785c0aeeb3178a7543ec",
+      "input_shas": [
+        "5b5108f92bf4b95cec6de6b73777d9989de18fbd",
+        "6ea099bcc6262b1715cdaaefae16ad0bf5543346"
+      ],
+      "candidate_tree_oid": "69f5cb65238c2edb384dbfe8e028647437a8a1a6"
+    },
+    {
+      "name": "optional argument added",
+      "label": "compatible",
+      "sources": {
+        "base": "export function A(a:string){return a}",
+        "left": "export function A(a:string,b?:number){return a}",
+        "consumer": "export const f=A(\"x\")"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4361.4677999999985,
+      "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
+      "input_shas": [
+        "906f29437a40970dabd4ce71b67ac00de1f87394",
+        "cdedc69270df8b55938c879182b90bdc5bf228de"
+      ],
+      "candidate_tree_oid": "6217091f7e485495e170ca3b9daf547a9ecc12fa"
+    },
+    {
+      "name": "enum member added",
+      "label": "compatible",
+      "sources": {
+        "base": "export enum A {One}",
+        "left": "export enum A {One,Two}",
+        "consumer": "export const f=A.One"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4291.712299999999,
+      "base_sha": "07b570046a539529f9cb1b1ed4ac5cf1a59401de",
+      "input_shas": [
+        "74894c3e69042ee3243d7ef051958312bcf19142",
+        "95e2dc36e67b5d9d09691afd14d7eeb629979631"
+      ],
+      "candidate_tree_oid": "ae2051cd856de07ca8d07d45db5383f8385b3965"
+    },
+    {
+      "name": "readonly removed",
+      "label": "compatible",
+      "sources": {
+        "base": "export interface A { readonly id:string }",
+        "left": "export interface A { id:string }",
+        "consumer": "export const f=(a:A)=>a.id"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4213.596300000005,
+      "base_sha": "36db163683ed96628a3717a899e6867e31d3a308",
+      "input_shas": [
+        "0ecaa077f53c7fde9364aa7a740172675d6cf9df",
+        "744150119d5d627315301bac26dcd2346af50cb2"
+      ],
+      "candidate_tree_oid": "267170b3ec5703f427e8943039477a21d06f2af2"
+    },
+    {
+      "name": "field widened",
+      "label": "compatible",
+      "sources": {
+        "base": "export interface A { id:\"x\" }",
+        "left": "export interface A { id:string }",
+        "consumer": "export const f:A={id:\"x\"}"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4299.158100000001,
+      "base_sha": "b75daf5f91d1c4f3142592cb1232632a86422981",
+      "input_shas": [
+        "1fcdbe67f3206c9cf5c5452196cc817f1431461b",
+        "af084dbf192d6cd8c62fb58cc7950e2a3301f74f"
+      ],
+      "candidate_tree_oid": "f4a9f2579c5ebf5ab77ff5dbde0d23610e3aa998"
+    },
+    {
+      "name": "extra export",
+      "label": "compatible",
+      "sources": {
+        "base": "export type A=string",
+        "left": "export type A=string;export const extra=1",
+        "consumer": "export const f:A=\"x\""
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4216.982900000003,
+      "base_sha": "a3bcfae47d57e1fd00e635dc285c85296163edc4",
+      "input_shas": [
+        "9dcb353771786d76d8bb8182fd1fc56268242aa2",
+        "22eb4a74d1086cf644ca5e7e9560200015ef020f"
+      ],
+      "candidate_tree_oid": "adce892034ffae55ef96e55ad8a1d188ae412601"
+    },
+    {
+      "name": "optional property relaxed",
+      "label": "compatible",
+      "sources": {
+        "base": "export interface A { id:string; name:string }",
+        "left": "export interface A { id:string; name?:string }",
+        "consumer": "export const f:A={id:\"x\",name:\"n\"}"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4248.2081000000035,
+      "base_sha": "d1c6aa69a3872350b1d74665cdf2813d89a55dc7",
+      "input_shas": [
+        "86b64d1b245301ba26dd21ce7972bd3bd88ae766",
+        "dc6f94b3778ae87dce6db3d42990e39bd054b9aa"
+      ],
+      "candidate_tree_oid": "1176e3aa8af8256bc47b5f2d54008d5d9b7a5ba4"
+    },
+    {
+      "name": "function compatible body",
+      "label": "compatible",
+      "sources": {
+        "base": "export function A(a:string){return a}",
+        "left": "export function A(a:string){return a.toUpperCase()}",
+        "consumer": "export const f=A(\"x\")"
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4261.468599999993,
+      "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
+      "input_shas": [
+        "b294f6772af93ef94306b2d010aea7291eeb9e52",
+        "cdedc69270df8b55938c879182b90bdc5bf228de"
+      ],
+      "candidate_tree_oid": "32edec8205edce834ecbe8ba8eb90c75686e3c18"
+    },
+    {
+      "name": "type alias equivalence",
+      "label": "compatible",
+      "sources": {
+        "base": "export type A=string",
+        "left": "export type A=StringAlias;type StringAlias=string",
+        "consumer": "export const f:A=\"x\""
+      },
+      "git_clean": true,
+      "file_overlap": false,
+      "atlas_classification": "NO_DETECTED_CONFLICT",
+      "preflight_ms": 4319.28300000001,
+      "base_sha": "a3bcfae47d57e1fd00e635dc285c85296163edc4",
+      "input_shas": [
+        "da790549646a4d61d6a04ab8b0053f4f09120b3d",
+        "22eb4a74d1086cf644ca5e7e9560200015ef020f"
+      ],
+      "candidate_tree_oid": "760da34ac6deea480c0c69d86287dd49f701020a"
+    }
+  ]
+}

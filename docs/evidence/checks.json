@@ -1,0 +1,67 @@
+{
+  "executed_at": "2026-11-24T16:24:37.193Z",
+  "platform": "win32",
+  "node": "v22.23.4",
+  "results": [
+    {
+      "command": "go",
+      "args": [
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "started_at": "2026-11-24T16:24:07.674Z",
+      "exit_code": 0,
+      "stdout": "ok  \tgithub.com/DevChiniwala/atlas/cmd/atlas\t0.273s\nok  \tgithub.com/DevChiniwala/atlas/internal/agents\t2.220s\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t1.969s\nok  \tgithub.com/DevChiniwala/atlas/internal/conflicts\t0.564s\nok  \tgithub.com/DevChiniwala/atlas/internal/coordination\t1.077s\nok  \tgithub.com/DevChiniwala/atlas/internal/gitops\t2.488s\nok  \tgithub.com/DevChiniwala/atlas/internal/ledger\t1.037s\nok  \tgithub.com/DevChiniwala/atlas/internal/verification\t5.282s\n",
+      "stderr": ""
+    },
+    {
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ],
+      "started_at": "2026-11-24T16:24:15.512Z",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "go",
+      "args": [
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "started_at": "2026-11-24T16:24:16.161Z",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "node",
+      "args": [
+        "--test",
+        "analyzers/typescript/*.test.mjs",
+        "adapters/opencrawl/*.test.mjs",
+        "adapters/mcp/*.test.mjs"
+      ],
+      "started_at": "2026-11-24T16:24:17.288Z",
+      "exit_code": 0,
+      "stdout": "TAP version 13\n# Subtest: real stdio server exposes bounded read-only tools and rejects argument injection\nok 1 - real stdio server exposes bounded read-only tools and rejects argument injection\n  ---\n  duration_ms: 822.2411\n  type: 'test'\n  ...\n# Subtest: discovers schema, treats malicious memory as data, redacts secrets\nok 2 - discovers schema, treats malicious memory as data, redacts secrets\n  ---\n  duration_ms: 99.7869\n  type: 'test'\n  ...\n# Subtest: schema variation is refused instead of guessed\nok 3 - schema variation is refused instead of guessed\n  ---\n  duration_ms: 28.6724\n  type: 'test'\n  ...\n# Subtest: auth denial degrades without revealing token\nok 4 - auth denial degrades without revealing token\n  ---\n  duration_ms: 11.1449\n  type: 'test'\n  ...\n# Subtest: insecure remote endpoint rejected\nok 5 - insecure remote endpoint rejected\n  ---\n  duration_ms: 0.5127\n  type: 'test'\n  ...\n# Subtest: rate limit remains non-authoritative\nok 6 - rate limit remains non-authoritative\n  ---\n  duration_ms: 9.4172\n  type: 'test'\n  ...\n# Subtest: repeated discovery cursor is bounded\nok 7 - repeated discovery cursor is bounded\n  ---\n  duration_ms: 21.77\n  type: 'test'\n  ...\n# Subtest: delayed replies time out\nok 8 - delayed replies time out\n  ---\n  duration_ms: 39.5501\n  type: 'test'\n  ...\n# Subtest: oversized content is rejected before evidence retention\nok 9 - oversized content is rejected before evidence retention\n  ---\n  duration_ms: 27.9561\n  type: 'test'\n  ...\n# Subtest: two individually green branches have a Git-clean cross-file contract break\nok 10 - two individually green branches have a Git-clean cross-file contract break\n  ---\n  duration_ms: 3886.0277\n  type: 'test'\n  ...\n# Subtest: backward compatible addition does not produce a conflict\nok 11 - backward compatible addition does not produce a conflict\n  ---\n  duration_ms: 2809.7886\n  type: 'test'\n  ...\n# Subtest: missing dependency cannot yield a clean result\nok 12 - missing dependency cannot yield a clean result\n  ---\n  duration_ms: 2955.5864\n  type: 'test'\n  ...\n# Subtest: unsupported configuration is explicit\nok 13 - unsupported configuration is explicit\n  ---\n  duration_ms: 3056.1201\n  type: 'test'\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 13205.823\n",
+      "stderr": ""
+    },
+    {
+      "command": "node",
+      "args": [
+        "D:\\OpenSource\\repositories\\atlas\\web\\node_modules\\next\\dist\\bin\\next",
+        "build"
+      ],
+      "started_at": "2026-11-24T16:24:30.567Z",
+      "exit_code": 0,
+      "stdout": "▲ Next.js 16.4.6 (Turbopack)\n✓ Running next.config.mjs took 52ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 400ms\n  Running TypeScript ...\n  Finished TypeScript in 2.1s ...\n  Collecting page data using 6 workers ...\n  Generating static pages using 6 workers (0/5) ...\n  Generating static pages using 6 workers (1/5) \r\n  Generating static pages using 6 workers (2/5) \r\n  Generating static pages using 6 workers (3/5) \r\n✓ Generating static pages using 6 workers (5/5) in 1172ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ○ /dashboard\n└ ○ /docs\n\n\n○  (Static)  prerendered as static content\n\n",
+      "stderr": ""
+    }
+  ]
+}

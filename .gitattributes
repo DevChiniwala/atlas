@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+# Preserve upstream notice bytes and intentional original whitespace.
+docs/licenses/** -text -whitespace
+ATLAS_MASTER_BUILD_PROMPT.md -whitespace
+ATLAS_LAUNCH_PROMPTS.md -whitespace
+README_FIRST.md -whitespace

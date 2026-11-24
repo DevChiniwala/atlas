@@ -1,0 +1,30 @@
+import {spawnSync} from 'node:child_process';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';import {performance} from 'node:perf_hooks';
+const root=path.resolve(import.meta.dirname,'..');const binary=path.join(root,'bin',process.platform==='win32'?'atlas.exe':'atlas');
+const cases=[
+ ['rename field','export interface A { userId:string }','export interface A { subjectId:string }','export const f=(a:A)=>a.userId',true],
+ ['remove field','export interface A { id:string; name:string }','export interface A { id:string }','export const f=(a:A)=>a.name',true],
+ ['change field type','export interface A { id:string }','export interface A { id:number }','export const f=(a:A)=>a.id.toUpperCase()',true],
+ ['required field added','export interface A { id:string }','export interface A { id:string; name:string }','export const f:A={id:"1"}',true],
+ ['narrow union','export type A="a"|"b"','export type A="a"','export const f:A="b"',true],
+ ['function argument added','export function A(a:string){return a}','export function A(a:string,b:number){return a+b}','export const f=A("x")',true],
+ ['function argument changed','export function A(a:string){return a}','export function A(a:number){return a}','export const f=A("x")',true],
+ ['function return changed','export function A(){return {id:"a"}}','export function A(){return {subject:"a"}}','export const f=A().id',true],
+ ['enum member removed','export enum A {One,Two}','export enum A {One}','export const f=A.Two',true],
+ ['schema field changed','export interface A { version:1; body:string }','export interface A { version:2; body:string }','export const f:A={version:1,body:"x"}',true],
+ ['optional field added','export interface A { id:string }','export interface A { id:string; name?:string }','export const f:A={id:"x"}',false],
+ ['union widened','export type A="a"','export type A="a"|"b"','export const f:A="a"',false],
+ ['optional argument added','export function A(a:string){return a}','export function A(a:string,b?:number){return a}','export const f=A("x")',false],
+ ['enum member added','export enum A {One}','export enum A {One,Two}','export const f=A.One',false],
+ ['readonly removed','export interface A { readonly id:string }','export interface A { id:string }','export const f=(a:A)=>a.id',false],
+ ['field widened','export interface A { id:"x" }','export interface A { id:string }','export const f:A={id:"x"}',false],
+ ['extra export','export type A=string','export type A=string;export const extra=1','export const f:A="x"',false],
+ ['optional property relaxed','export interface A { id:string; name:string }','export interface A { id:string; name?:string }','export const f:A={id:"x",name:"n"}',false],
+ ['function compatible body','export function A(a:string){return a}','export function A(a:string){return a.toUpperCase()}','export const f=A("x")',false],
+ ['type alias equivalence','export type A=string','export type A=StringAlias;type StringAlias=string','export const f:A="x"',false]
+];
+const env={...process.env,ATLAS_ANALYZER:path.join(root,'analyzers/typescript/worker.mjs'),GIT_CONFIG_GLOBAL:process.platform==='win32'?'NUL':'/dev/null',GIT_CONFIG_NOSYSTEM:'1',GIT_AUTHOR_NAME:'ATLAS fixture',GIT_AUTHOR_EMAIL:'fixture@atlas.invalid',GIT_COMMITTER_NAME:'ATLAS fixture',GIT_COMMITTER_EMAIL:'fixture@atlas.invalid',GIT_AUTHOR_DATE:'2000-01-01T00:00:00Z',GIT_COMMITTER_DATE:'2000-01-01T00:00:00Z'};
+const rows=[];
+for(const [name,base,left,consumer,conflict] of cases){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-bench-'));const git=(...args)=>{const r=spawnSync('git',['-C',dir,...args],{env,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim()};const write=(p,s)=>fs.writeFileSync(path.join(dir,p),s+'\n');git('init','-b','main');write('api.ts',base);write('consumer.ts','export {}');git('add','.');git('commit','-m','base');git('checkout','-b','a');write('api.ts',left);git('commit','-am','provider');git('checkout','-b','b','main');write('consumer.ts',`import {A} from './api';${consumer}`);git('commit','-am','consumer');
+ const merged=spawnSync('git',['-C',dir,'merge-tree','--write-tree','a','b'],{env,encoding:'utf8'});const start=performance.now();const r=spawnSync(binary,['--repo',dir,'preflight','a','b'],{cwd:root,env,encoding:'utf8',timeout:60000,maxBuffer:8*1024*1024});const ms=performance.now()-start;assert.ok([0,1,3].includes(r.status),r.stderr+r.stdout);const report=JSON.parse(r.stdout);const individuallyGreen=['base','left','right'].every(k=>report.evidence.states[k].diagnostics.length===0);assert.equal(individuallyGreen,true,name);assert.equal(report.classification,conflict?'CONTRACT_BREAK':'NO_DETECTED_CONFLICT',name);rows.push({name,label:conflict?'conflict':'compatible',sources:{base,left,consumer},git_clean:merged.status===0,file_overlap:false,atlas_classification:report.classification,preflight_ms:ms,base_sha:report.base_sha,input_shas:report.input_shas,candidate_tree_oid:report.candidate_tree_oid});console.error(`${rows.length}/${cases.length} ${name}: ${report.classification}`);
+}
+const times=rows.map(r=>r.preflight_ms).sort((a,b)=>a-b);const result={schema_version:'1',fixture_version:'1',executed_at:new Date().toISOString(),environment:{platform:os.platform(),arch:os.arch(),cpu:os.cpus()[0].model,node:process.version},methodology:'20 deterministic synthetic cross-file fixtures, one run each; no agents, models or OpenCrawl. Timing is descriptive, not a comparative performance claim. Container verification is separately evidenced by scripts/demo.mjs.',summary:{fixtures:rows.length,expected_conflicts:10,detected_conflicts:rows.filter(r=>r.atlas_classification==='CONTRACT_BREAK').length,false_positives:rows.filter(r=>r.label==='compatible'&&r.atlas_classification==='CONTRACT_BREAK').length,unknown:rows.filter(r=>r.atlas_classification==='UNKNOWN').length,p50_ms:times[Math.floor(times.length*.5)],p95_ms:times[Math.min(times.length-1,Math.ceil(times.length*.95)-1)]},rows};fs.writeFileSync(path.join(root,'docs/evidence/benchmark.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result.summary));

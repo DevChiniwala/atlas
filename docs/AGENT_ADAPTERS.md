@@ -1,0 +1,9 @@
+# Agent adapters
+
+The core does not require Claude or Codex. `atlas agents list` reports declared capabilities; `doctor` checks executable availability without probing provider authentication or making model calls.
+
+Claude supports SessionStart, PreToolUse, PostToolUse, PostToolUseFailure and Stop metadata ingestion according to the official hook documentation linked in research/upstreams.md. `atlas agents install claude` prints a dry-run settings merge. Add `--apply` to write only repo-local `.claude/settings.local.json`. `atlas agents uninstall claude --apply` removes only ATLAS-owned handlers. Existing unrelated permissions and hooks are preserved. No global settings are changed. Hooks observe; this adapter does not claim pre-write blocking or an unbypassable security boundary.
+
+Codex integration uses the public `codex exec --json` subprocess. `atlas agents run codex "prompt"` explicitly invokes the configured client with workspace-write sandbox and streams JSONL metadata into the ledger. This command can consume the user's configured provider credits; it is never called by preflight, status or verification. No equivalent pre-write interception is claimed. `atlas agent-event codex SESSION` can ingest one JSON event from stdin for testing/bridging. There is no persistent Codex installation to remove.
+
+Only normalized metadata is retained: phase, tool name or item type. Raw transcripts, prompts, tool output and credentials are not stored. Events are capped at 1 MiB and use stable deduplication keys. Unknown provider formats are refused rather than interpreted as authorization. Capability flags and parser fixtures are tested; actual authenticated model runs have not been performed in this build.

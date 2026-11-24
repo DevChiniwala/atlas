@@ -1,0 +1,22 @@
+# Upstream audit — 2026-11-24
+
+Inspected official repository files, releases and documentation during this build.
+
+| Upstream | Inspected revision | License | Decision |
+|---|---|---|---|
+| [Radar](https://github.com/Jake-Network/radar/tree/v0.2.0) | v0.2.0, d13bf0e87220c5b48965575349797511ec328efe | MIT | Architectural reference; no source copied. Original private Git candidate implementation. |
+| [Foremerge](https://github.com/naw103/foremerge/tree/v0.7.0) | v0.7.0, 5e9222a411a0575e59c23e725257ecbccec663da | Apache-2.0 | Intent coordination reference; no source copied. |
+| [Agent Semaphore](https://github.com/alwh1te/agent-semaphore/tree/ba82beb3d876f4313ee9caa192bc8f6b300ad5e5) | ba82beb3d876f4313ee9caa192bc8f6b300ad5e5; package 0.1.0; no published latest release | MIT | Fencing/queue reference; no source copied. |
+| [OpenCrawl](https://github.com/getopencrawl/opencrawl-core/tree/v0.6.0) | v0.6.0, 21a809a5be6a2da8692e97531f488ad42ddb4205 | Apache-2.0 | Optional MCP integration, not a correctness authority. |
+
+## API sources
+
+- [Git merge-tree](https://git-scm.com/docs/git-merge-tree): distinguish exit 1 conflicts from execution errors, parse the tree OID and structured conflict output. Tested Git 2.53.0.windows.2.
+- [Git update-ref](https://git-scm.com/docs/git-update-ref): transactional verify/update with expected old OIDs; no-deref protects symbolic targets.
+- [TypeScript compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API) and [6.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html): pin 6.0.3. Current 7.x has a changed programmatic surface; do not silently substitute it.
+- [Claude hooks](https://code.claude.com/docs/en/hooks): SessionStart, PreToolUse, PostToolUse, PostToolUseFailure and Stop documented; PreToolUse decisions use hookSpecificOutput.permissionDecision. Installed client 2.1.331. Adapter not yet implemented.
+- [Codex noninteractive](https://learn.chatgpt.com/docs/non-interactive-mode): exec --json emits JSONL thread/turn/item events. Installed client 0.170.0. [Native hooks](https://learn.chatgpt.com/docs/hooks) now exist, but the planned stream adapter does not claim interception capability.
+- [OpenCrawl MCP](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/docs/mcp.md): tools/list then tools/call; prefer discovered opencrawl_search_v1, then opencrawl_search, then search. Board tools are runtime-dependent. Exact argument schemas must be discovered. Real connection not tested.
+- [MCP versioning](https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning): current revision 2026-07-28. Advertise only protocol versions verified against the selected SDK.
+
+Dependencies are pinned by go.sum and pnpm-lock.yaml. Registry metadata was checked before selecting modernc.org/sqlite v1.63.0 and TypeScript 6.0.3. Full transitive notice audit is tracked separately and must finish before release.

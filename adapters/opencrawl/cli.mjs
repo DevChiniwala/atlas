@@ -1,0 +1,2 @@
+import {connect} from './client.mjs';
+const endpoint=process.argv[2];if(!endpoint){console.error('usage: node adapters/opencrawl/cli.mjs ENDPOINT [QUERY]');process.exitCode=2}else{try{const c=await connect(endpoint,{token:process.env.ATLAS_OPENCRAWL_TOKEN});try{console.log(JSON.stringify(process.argv[3]?await c.search(process.argv[3]):{capabilities:c.capabilities,capture_enabled:false,board_posting_enabled:false}))}finally{await c.close()}}catch(e){console.error(e.message);process.exitCode=4}}
