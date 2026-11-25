@@ -60,3 +60,29 @@ func TestIntentVersion(t *testing.T) {
 		t.Fatal(v)
 	}
 }
+func TestIntentLeaseEnforcement(t *testing.T) {
+	db, e := ledger.Open(t.TempDir())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	now := time.Unix(1000, 0)
+	s := Service{db, func() time.Time { return now }}
+	taskID, e := s.Task("Auth refactor")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.Lease("acquire", "agent-a", "file:src/auth.ts", 0, 60); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.Intent(taskID, "agent-b", "file:src/auth.ts", "modify", "sha1"); e == nil {
+		t.Fatal("expected lease enforcement to block intent from non-holder")
+	}
+	if _, e = s.Intent(taskID, "agent-a", "file:src/auth.ts", "modify", "sha1"); e != nil {
+		t.Fatalf("lease holder should be allowed to publish intent: %v", e)
+	}
+	now = now.Add(61 * time.Second)
+	if _, e = s.Intent(taskID, "agent-b", "file:src/auth.ts", "modify", "sha2"); e != nil {
+		t.Fatalf("expired lease should allow other agents: %v", e)
+	}
+}

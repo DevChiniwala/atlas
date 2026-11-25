@@ -41,6 +41,90 @@
         "verdict":{"enum":["PASS","FAIL","NOT_VERIFIED"]},"reason":{"type":"string"},"created_at":{"type":"string","minLength":20},"receipt_hash":{"$ref":"#/definitions/hash"}
       },
       "allOf":[{"if":{"properties":{"verdict":{"const":"PASS"}}},"then":{"properties":{"executor_image_digest":{"pattern":"^sha256:[a-f0-9]{64}$"},"checks":{"minItems":1,"items":{"properties":{"status":{"const":"PASS"},"exit_code":{"const":0}}}}}}}]
+    },
+    "event": {
+      "type":"object","additionalProperties":false,
+      "required":["sequence","type","recorded_at","payload"],
+      "properties":{
+        "sequence":{"type":"integer","minimum":1},
+        "type":{"type":"string","minLength":1,"maxLength":128},
+        "recorded_at":{"type":"string","minLength":20},
+        "payload":{"type":"object"}
+      }
+    },
+    "session": {
+      "type":"object","additionalProperties":false,
+      "required":["id","agent","repo","worktree","branch_ref","base_sha","started_at","status"],
+      "properties":{
+        "id":{"type":"string","minLength":1},
+        "agent":{"type":"string","minLength":1,"maxLength":256},
+        "repo":{"type":"string","minLength":1},
+        "task_id":{"type":"string"},
+        "worktree":{"type":"string"},
+        "branch_ref":{"type":"string"},
+        "base_sha":{"type":"string"},
+        "started_at":{"type":"string","minLength":20},
+        "ended_at":{"type":"string"},
+        "status":{"enum":["active","completed","abandoned"]}
+      }
+    },
+    "changeset": {
+      "type":"object","additionalProperties":false,
+      "required":["id","session_id","base_sha","head_sha","candidate_sha","analyzer_version","content_fingerprint","created_at"],
+      "properties":{
+        "id":{"type":"string","minLength":1},
+        "session_id":{"type":"string","minLength":1},
+        "receipt_id":{"type":"string"},
+        "base_sha":{"type":"string"},
+        "head_sha":{"type":"string"},
+        "candidate_sha":{"type":"string"},
+        "analyzer_version":{"type":"string","minLength":1},
+        "content_fingerprint":{"type":"string","minLength":1},
+        "created_at":{"type":"string","minLength":20}
+      }
+    },
+    "graph_symbol": {
+      "type":"object","additionalProperties":false,
+      "required":["id","changeset_id","snapshot","path","qualified_name","kind","signature_hash"],
+      "properties":{
+        "id":{"type":"string","minLength":1},
+        "changeset_id":{"type":"string","minLength":1},
+        "snapshot":{"type":"string","minLength":1},
+        "path":{"type":"string","minLength":1},
+        "qualified_name":{"type":"string","minLength":1},
+        "kind":{"type":"string","minLength":1},
+        "signature_hash":{"type":"string","minLength":1},
+        "source_line":{"type":"integer","minimum":0},
+        "source_column":{"type":"integer","minimum":0}
+      }
+    },
+    "graph_edge": {
+      "type":"object","additionalProperties":false,
+      "required":["id","changeset_id","from_symbol_id","to_symbol_id","edge_kind","confidence"],
+      "properties":{
+        "id":{"type":"string","minLength":1},
+        "changeset_id":{"type":"string","minLength":1},
+        "from_symbol_id":{"type":"string","minLength":1},
+        "to_symbol_id":{"type":"string","minLength":1},
+        "edge_kind":{"enum":["reference","import","extends","implements"]},
+        "confidence":{"type":"string","minLength":1}
+      }
+    },
+    "decision": {
+      "type":"object","additionalProperties":false,
+      "required":["id","receipt_id","changeset_id","contract_path","contract_name","contract_signature_hash","assessment","reason","created_at"],
+      "properties":{
+        "id":{"type":"string","minLength":1},
+        "receipt_id":{"type":"string","minLength":1},
+        "changeset_id":{"type":"string","minLength":1},
+        "contract_path":{"type":"string","minLength":1},
+        "contract_name":{"type":"string","minLength":1},
+        "contract_signature_hash":{"type":"string","minLength":1},
+        "assessment":{"enum":["COMPATIBLE","INCOMPATIBLE","UNKNOWN"]},
+        "reason":{"type":"string"},
+        "created_at":{"type":"string","minLength":20},
+        "superseded_by":{"type":"string"}
+      }
     }
   }
 }

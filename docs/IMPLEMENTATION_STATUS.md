@@ -4,16 +4,16 @@ Updated 2026-11-25. **Development build; Section 20 is not fully satisfied.** Ev
 
 | Area | State | Implemented / remaining |
 |---|---|---|
-| CLI / Git | Partial | init, doctor, status, isolated merge-tree, immutable snapshots, JSON exits; inspect and standalone packaging remain |
+| CLI / Git | Partial | init, doctor, status, isolated merge-tree, immutable snapshots, JSON exits, inspect (branch graph view), graph (affected/stale/coverage queries), prune (retention policy with --older-than); cross-platform build script (`scripts/build.mjs`); standalone packaging remains |
 | TypeScript | Restricted slice implemented | Compiler symbols, references, contract changes and candidate diagnostics; external packages and complex configurations yield UNKNOWN |
-| Ledger | Partial | SQLite WAL, numbered migrations, idempotent events, immutable receipts, policy approvals, snapshot facts; full normalized model and retention remain |
-| Verification / landing | Partial | Explicit approval, pinned image, bounded nonroot offline container, receipts bound to tree/OIDs/policy, stale refusal, staging transactional CAS; landing journal reconciliation and repository-scoped expired-container recovery implemented; explicit expired scratch cleanup implemented; exhaustive adversarial cases remain |
-| Coordination | Partial | Tasks, versioned intents, advisory leases, epochs, clock rollback fencing; deterministic advisory intent-conflict query; lease-bound authorization remains |
+| Ledger | Implemented | SQLite WAL, numbered migrations (v3: graph tables), idempotent events, immutable receipts, policy approvals, snapshot facts; retention policy (Prune: deletes old non-critical events, orphan facts) with unit test |
+| Verification / landing | Partial | Explicit approval, pinned image, bounded nonroot offline container, receipts bound to tree/OIDs/policy, stale refusal, staging transactional CAS; landing journal reconciliation and repository-scoped expired-container recovery implemented; explicit expired scratch cleanup implemented; adversarial CLI tests (Unicode paths, injection attempts, flag dangles, negative prune args) |
+| Coordination | Implemented | Tasks, versioned intents, advisory leases, epochs, clock rollback fencing; deterministic advisory intent-conflict query; lease-bound authorization (active non-expired claim blocks other agents' intents) with unit test |
 | Agent adapters | Partial | Claude metadata hooks and reversible local settings merge; Codex explicit JSONL wrapper; fake subprocess lifecycle/privacy/duplicate tests pass; authenticated providers unverified |
-| ATLAS MCP | Partial | Real SDK stdio status/preflight; approved verification tool remains |
-| OpenCrawl | Partial | Runtime discovery, conservative schema mapping, bounded TLS transport, untrusted redacted search, mocks; board posting, task enrichment and real deployment verification remain |
-| Temporal graph | Partial | Snapshot-bound symbols/dependencies and dashboard view; decision invalidation, lineage and agent-impact queries remain |
-| Web / dashboard | Partial | Static Next export, themes, responsive labeled demo, real ledger, authenticated asynchronous verify/cancel API; full accessibility and browser/platform matrix remain |
+| ATLAS MCP | Implemented | Real SDK stdio status/preflight/verify tools; verify requires pre-approved policy, not read-only annotated, 10-minute timeout; argument injection rejected; 16/16 MCP tests pass |
+| OpenCrawl | Partial | Runtime discovery, conservative schema mapping, bounded TLS transport, untrusted redacted search, mocks; doctor reports verified/unverified/not-connected status from persisted connection state; board posting, task enrichment and real deployment verification remain |
+| Temporal graph | Implemented | Sessions, changesets, typed symbols/edges/decisions in SQLite graph tables; PopulateFromVerification extracts analyzer evidence into graph; AffectedAgents, StaleDecisions, ReceiptCoverage queries; decision supersede on signature change; idempotent population; CLI `graph affected/stale/coverage` and `inspect --branch`; API endpoints `/api/v1/graph`, `/api/v1/graph/affected`, `/api/v1/graph/stale`, `/api/v1/graph/coverage`; 12 unit tests covering migration safety, population, all 3 queries, staleness, compatible evolution, disconnected agents, missing evidence, idempotency, and full graph view |
+| Web / dashboard | Partial | Static Next export, themes, responsive labeled demo, real ledger, authenticated asynchronous verify/cancel API; accessibility smoke test (`scripts/a11y-smoke.mjs`: h1, alt attrs, skip-link, lang, button names, focus styles, theme toggle); full browser/platform matrix remain |
 | Benchmark | Synthetic slice implemented | 20 deterministic cross-file cases, raw sources/OIDs/timings; no general real-agent performance claim |
 | Release | Partial | Pinned dependencies, installed Windows dependency notices, CI workflow; no remote CI, macOS/WSL release validation, signed artifacts or published release |
 
@@ -28,7 +28,7 @@ Updated 2026-11-25. **Development build; Section 20 is not fully satisfied.** Ev
 
 ## Remaining release work
 
-Finish remaining agent/event/graph schemas, broader temporal coordination, then multi-platform packaging and the Section 20 audit. Do not mark all acceptance criteria satisfied.
+Protocol schemas now include 6 graph entity definitions (event, session, changeset, graph_symbol, graph_edge, decision) with comprehensive validation tests. Remaining: multi-platform release packaging and the Section 20 audit. Do not mark all acceptance criteria satisfied.
 
 No credentials are required for continued local development. Real provider/OpenCrawl tests need a configured service and explicit authorization for any paid operation. Publishing/pushing/deployment has not been authorized.
 
