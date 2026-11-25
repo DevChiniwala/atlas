@@ -160,7 +160,7 @@ _Codex: Update this section after completing work. Include what was changed, wha
 
 | Date | Work done | Files | Tests |
 |---|---|---|---|
-| | | | |
+| 2026-11-25 | Implemented first locked-V2 website batch: responsive dark/cream landing, supplied merge-mark concept, mobile menu, six-scene interactive sample, docs API/policy references, modular dashboard and keyboard-operable SVG graph with recorded session/contract relationships. Fixed live graph failure displaying fixture data. Full kit remains partial; see website tracker. | web/app/page.tsx, components.tsx, style.css, marketing.css; experience/HeroPreview.tsx; demo/page.tsx; docs/page.tsx; dashboard/page.tsx, types.ts, fixtures.ts, components/{Sidebar,OverviewTab,RunsTab,SettingsTab,GraphTab}.tsx, components/graph.css; scripts/{web-smoke,a11y-smoke,website-v2-smoke}.mjs; docs/design/ATLAS_FINAL_WEBSITE_KIT; docs/WEBSITE_IMPLEMENTATION_STATUS.md; docs/evidence/* | Static export/typecheck PASS; Go 10 packages PASS; Node 26 tests PASS; real Docker negative/positive demo PASS; existing web 12 and a11y 9 PASS; new V2 browser 23 checks PASS. No Go/API contract changes. |
 
 ---
 

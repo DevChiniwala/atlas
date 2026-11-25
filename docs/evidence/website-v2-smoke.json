@@ -1,0 +1,31 @@
+{
+  "executed_at": "2026-11-25T05:08:20.334Z",
+  "browser": "158.0.8127.38",
+  "checks": [
+    "dark landing layout 320",
+    "dark landing layout 375",
+    "dark landing layout 390",
+    "dark landing layout 768",
+    "dark landing layout 1024",
+    "dark landing layout 1280",
+    "dark landing layout 1440",
+    "dark landing layout 1920",
+    "light landing layout 320",
+    "light landing layout 375",
+    "light landing layout 390",
+    "light landing layout 768",
+    "light landing layout 1024",
+    "light landing layout 1280",
+    "light landing layout 1440",
+    "light landing layout 1920",
+    "mobile navigation opens and Escape restores page",
+    "all six chapters keep landing blocked until sample success",
+    "diff dialog opens and Escape closes",
+    "scene permalink and keyboard navigation",
+    "fixture graph keyboard inspection, filtering, reset and zoom",
+    "API and policy reference rendered",
+    "failed live graph request never displays fixture contracts"
+  ],
+  "passed": 23,
+  "page_errors": []
+}

@@ -59,3 +59,10 @@ Owned scratch recovery now validates canonical temporary-root containment, match
 - Dependency inventory remains 132 installed packages with preserved notices and no missing notice entries; cross-platform release inventories remain required.
 
 PR #1 (temporal graph + protocol schemas + coordination) and PR #2 (resource-scoped API + OpenCrawl board + adversarial tests + packaging) are both merged to master. All locally-implementable features are complete. Remaining release work: real OpenCrawl deployment verification, macOS/WSL native validation, code signing, and authorized remote CI/publication. None of those is being claimed complete.
+## 2026-11-25 Codex locked-V2 frontend batch
+
+Frontend work continues on `codex/dashboard-redesign`, isolated from Claude's checkout. Implemented V2 landing composition, interactive six-scene sample, responsive navigation, modular dashboard graph with session/contract provenance, and API/configuration documentation. Fixed failed live graph loads retaining sample data. Backend contracts unchanged.
+
+Verified: static export/typecheck; `go test ./...` (10 packages); `pnpm test` (26 tests); Docker demo (individually green branches, incompatible FAIL, compatible PASS); `node scripts/web-smoke.mjs` (12); `node scripts/a11y-smoke.mjs` (9); `node scripts/website-v2-smoke.mjs` (23). Fresh screenshots and JSON results are under `docs/evidence/`.
+
+The earlier blanket statement that all locally implementable work is complete does not cover the newly supplied V2 website kit. That kit remains **partial**, with remaining panel polish, dedicated static routes, accessibility audits and dashboard extraction tracked in [WEBSITE_IMPLEMENTATION_STATUS.md](WEBSITE_IMPLEMENTATION_STATUS.md). No deployment, release-readiness claim or paid integration run was made.

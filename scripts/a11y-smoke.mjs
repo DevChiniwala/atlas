@@ -32,7 +32,7 @@ try {
   // Landing page a11y
   const landing = await context.newPage();
   await landing.goto('http://127.0.0.1:7431/');
-  await landing.getByRole('heading', {name: 'Parallel agents. One verified result.'}).waitFor();
+  await landing.getByRole('heading', {name: 'Run parallel coding agents without breaking main.'}).waitFor();
 
   const h1 = await landing.locator('h1').count();
   assert.ok(h1 >= 1, 'landing page must have at least one h1');
