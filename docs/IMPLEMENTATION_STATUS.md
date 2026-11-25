@@ -15,7 +15,7 @@ Updated 2026-11-25. **Development build; Section 20 is not fully satisfied.** Ev
 | Temporal graph | Implemented | Sessions, changesets, typed symbols/edges/decisions in SQLite graph tables; PopulateFromVerification extracts analyzer evidence into graph; AffectedAgents, StaleDecisions, ReceiptCoverage queries; decision supersede on signature change; idempotent population; CLI `graph affected/stale/coverage` and `inspect --branch`; API endpoints `/api/v1/graph`, `/api/v1/graph/affected`, `/api/v1/graph/stale`, `/api/v1/graph/coverage`; resource-scoped API: `/api/v1/tasks`, `/api/v1/agents`, `/api/v1/changesets`, `/api/v1/decisions`; 12 unit tests covering migration safety, population, all 3 queries, staleness, compatible evolution, disconnected agents, missing evidence, idempotency, and full graph view |
 | Web / dashboard | Partial | Static Next export, themes, responsive labeled demo, real ledger, authenticated asynchronous verify/cancel API; accessibility smoke test (`scripts/a11y-smoke.mjs`: h1, alt attrs, skip-link, lang, button names, focus styles, theme toggle); full browser/platform matrix remain |
 | Benchmark | Synthetic slice implemented | 20 deterministic cross-file cases, raw sources/OIDs/timings; no general real-agent performance claim |
-| Release | Partial | Pinned dependencies, installed Windows dependency notices, CI workflow, cross-platform build with SHA256 checksums, standalone packaging archives; no remote CI execution, macOS/WSL native validation, signed artifacts or published release |
+| Release | Partial | Pinned dependencies, installed Windows dependency notices, CI workflow, cross-platform build with SHA256 checksums (5 targets), standalone packaging archives (5 × 61 files with SHA256SUMS), `ATLAS_GO` env var support; fresh evidence: checks.json (10 Go packages + 26 Node tests + Next build), linux-race.json (race detector clean), web-smoke.json (12 checks), a11y-smoke.json (9 checks); no remote CI execution, macOS/WSL native validation, signed artifacts or published release |
 
 ## Evidence and reproduction
 
@@ -47,12 +47,15 @@ Owned scratch recovery now validates canonical temporary-root containment, match
 
 ## 2026-11-25 session evidence
 
-- `docs/evidence/checks.json`: Go tests/vet/build, 16 Node tests (all passing, no skips) and production Next build passed. The recorded run explicitly supplied the local verifier image.
-- `docs/evidence/core-final.json`: final `go test -v -count=1 ./...` passed all nine Go packages, including real container isolation/recovery and Windows scratch symlink-denial tests; no skips. Landing consistency cases reject mismatched image, argv and UNKNOWN static verdict despite a syntactically PASS receipt.
+- `docs/evidence/checks.json`: Go tests/vet/build (10 packages), 26 Node tests (all passing, no skips) and production Next build passed. `ATLAS_GO` env var now supported for custom Go path.
+- `docs/evidence/core-final.json`: final `go test -v -count=1 ./...` passed all ten Go packages, including real container isolation/recovery, Windows scratch symlink-denial tests, adversarial gitops (cancelled context, submodule rejection, multiple merge base detection), and prune retention; no skips.
 - `docs/evidence/agent-final.json`: subsequent capability correction passed the agent package; native intent capability is false for both providers. Binary rebuilt successfully.
-- `docs/evidence/linux-race.json`: reproducible Linux race runner and exact results. Run `node scripts/linux-race.mjs`.
-- `docs/evidence/web-smoke.json`: 12 real Chrome checks passed with no page errors. Final container demo still records separately green branches, incompatible FAIL, compatible PASS and controlled landing.
+- `docs/evidence/linux-race.json`: reproducible Linux race runner passed all 10 packages with `-race` flag in Docker (`golang:1.27.1`). Run `node scripts/linux-race.mjs`.
+- `docs/evidence/web-smoke.json`: 12 real Chrome checks passed with no page errors (desktop, mobile, themes, ledger, verify, cancel, skip link, auth).
+- `docs/evidence/a11y-smoke.json`: 9 accessibility checks passed (h1, alt attrs, skip-link, lang, button names, focus styles, dashboard buttons, contrast, theme toggle).
 - `atlas recover` and `atlas recover --apply` were exercised against the generated compatible fixture: empty pending attempts/resources, no refs modified, explicit approval/outcome journaled.
+- Cross-platform build: 5 binaries (linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, windows/amd64) with SHA256 checksums in `dist/manifest.json`.
+- Standalone packaging: 5 archives (61 files each) with `SHA256SUMS` in `dist/packages/`.
 - Dependency inventory remains 132 installed packages with preserved notices and no missing notice entries; cross-platform release inventories remain required.
 
-Temporal graph, decision lineage, protocol schemas, coordination hardening, MCP verify, OpenCrawl board module, resource-scoped API, and adversarial tests are all implemented. Remaining release work: real OpenCrawl deployment verification, cross-platform release packaging with signed artifacts, and authorized remote CI/publication. None of those is being claimed complete.
+PR #1 (temporal graph + protocol schemas + coordination) and PR #2 (resource-scoped API + OpenCrawl board + adversarial tests + packaging) are both merged to master. All locally-implementable features are complete. Remaining release work: real OpenCrawl deployment verification, macOS/WSL native validation, code signing, and authorized remote CI/publication. None of those is being claimed complete.

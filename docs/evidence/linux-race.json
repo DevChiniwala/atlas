@@ -1,11 +1,11 @@
 {
-  "started_at": "2026-11-24T23:17:14.176Z",
+  "started_at": "2026-11-25T04:35:45.988Z",
   "command": "docker",
   "args": [
     "run",
     "--rm",
     "--mount",
-    "type=bind,src=D:\\OpenSource\\repositories\\atlas,dst=/src,readonly",
+    "type=bind,src=D:\\OpenSource\\repositories\\atlas-claude-temporal,dst=/src,readonly",
     "--workdir",
     "/src",
     "golang:1.27.1",
@@ -16,7 +16,7 @@
     "./..."
   ],
   "exit_code": 0,
-  "stdout": "ok  \tgithub.com/DevChiniwala/atlas/cmd/atlas\t1.050s\nok  \tgithub.com/DevChiniwala/atlas/internal/agents\t3.332s\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t1.192s\nok  \tgithub.com/DevChiniwala/atlas/internal/conflicts\t1.291s\nok  \tgithub.com/DevChiniwala/atlas/internal/coordination\t1.266s\nok  \tgithub.com/DevChiniwala/atlas/internal/gitops\t2.088s\nok  \tgithub.com/DevChiniwala/atlas/internal/ledger\t1.164s\nok  \tgithub.com/DevChiniwala/atlas/internal/scratch\t1.054s\nok  \tgithub.com/DevChiniwala/atlas/internal/verification\t1.910s\n",
-  "stderr": "go: downloading modernc.org/sqlite v1.63.0\ngo: downloading modernc.org/libc v1.80.1\ngo: downloading golang.org/x/sys v0.49.0\ngo: downloading modernc.org/memory v1.12.1\ngo: downloading github.com/google/uuid v1.6.0\ngo: downloading github.com/dustin/go-humanize v1.1.0\ngo: downloading modernc.org/mathutil v1.7.1\ngo: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec\n",
+  "stdout": "ok  \tgithub.com/DevChiniwala/atlas/cmd/atlas\t1.249s\nok  \tgithub.com/DevChiniwala/atlas/internal/agents\t3.445s\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t1.364s\nok  \tgithub.com/DevChiniwala/atlas/internal/conflicts\t1.340s\nok  \tgithub.com/DevChiniwala/atlas/internal/coordination\t1.483s\nok  \tgithub.com/DevChiniwala/atlas/internal/gitops\t2.742s\nok  \tgithub.com/DevChiniwala/atlas/internal/graph\t2.038s\nok  \tgithub.com/DevChiniwala/atlas/internal/ledger\t1.348s\nok  \tgithub.com/DevChiniwala/atlas/internal/scratch\t1.052s\nok  \tgithub.com/DevChiniwala/atlas/internal/verification\t2.074s\n",
+  "stderr": "go: downloading modernc.org/sqlite v1.63.0\ngo: downloading modernc.org/libc v1.80.1\ngo: downloading golang.org/x/sys v0.49.0\ngo: downloading modernc.org/memory v1.12.1\ngo: downloading modernc.org/mathutil v1.7.1\ngo: downloading github.com/dustin/go-humanize v1.1.0\ngo: downloading github.com/google/uuid v1.6.0\ngo: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec\n",
   "note": "Linux container unit/race tests; optional nested Docker integration tests are skipped. Real verifier containers are tested separately on the host."
 }
