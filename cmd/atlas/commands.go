@@ -267,6 +267,9 @@ Verify requires an approved container policy. Provider execution is explicit and
 		if e != nil {
 			return failure(e, 4)
 		}
+		if len(v.Report.Evidence) > 0 {
+			populateGraph(s, v, c, pos[1], pos[2])
+		}
 		output(v)
 		switch v.Verdict {
 		case "PASS":
@@ -580,4 +583,35 @@ func doctor(ctx context.Context) int {
 		return 4
 	}
 	return 0
+}
+func populateGraph(s *ledger.Store, receipt verification.Receipt, c *gitops.Candidate, leftRef, rightRef string) {
+	svc := graph.Service{Store: s}
+	_, _ = s.DB.Exec("INSERT OR IGNORE INTO tasks(id,title,status,created_at) VALUES(?,?,?,?)",
+		"verify:"+receipt.ID, "Verify "+leftRef+" + "+rightRef, "completed", receipt.Created)
+	sessionID, e := svc.CreateSession(
+		"atlas-verify", ledger.Hash(c.Repo.Common), "verify:"+receipt.ID,
+		c.Dir, leftRef+"+"+rightRef, c.Base,
+	)
+	if e != nil {
+		return
+	}
+	_ = svc.EndSession(sessionID, "completed")
+	csID, e := svc.PopulateFromVerification(graph.PopulateInput{
+		ReceiptID:       receipt.ID,
+		SessionID:       sessionID,
+		BaseSHA:         c.Base,
+		HeadSHAs:        c.Heads,
+		CandidateSHA:    c.Tree,
+		AnalyzerVersion: "typescript-compiler-api",
+		Evidence:        receipt.Report.Evidence,
+	})
+	if e != nil || csID == "" {
+		return
+	}
+	assessment := "COMPATIBLE"
+	reason := receipt.Reason
+	if receipt.Report.Classification == "CONTRACT_BREAK" {
+		assessment = "INCOMPATIBLE"
+	}
+	_, _ = svc.RecordDecision(receipt.ID, csID, leftRef, rightRef, ledger.Hash(receipt.Report.Evidence), assessment, reason)
 }
