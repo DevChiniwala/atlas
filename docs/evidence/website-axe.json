@@ -1,0 +1,190 @@
+{
+  "executed_at": "2026-11-25T10:51:50.268Z",
+  "browser": "158.0.8127.38",
+  "results": [
+    {
+      "route": "/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/demo/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr"
+      ]
+    },
+    {
+      "route": "/docs/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/dashboard/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/integrations/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/benchmarks/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/getting-started/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/concepts/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/cli/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/integrations/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/opencrawl/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/security/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/dashboard/#Graph",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/#Verification",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/#Settings",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "route": "/demo/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr"
+      ]
+    },
+    {
+      "route": "/docs/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/dashboard/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/integrations/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/benchmarks/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/getting-started/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/concepts/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/cli/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/integrations/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/opencrawl/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/docs/security/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/dashboard/#Graph",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/#Verification",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/dashboard/#Settings",
+      "theme": "light",
+      "violations": []
+    }
+  ]
+}

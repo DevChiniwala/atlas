@@ -20,3 +20,7 @@ Inspected official repository files, releases and documentation during this buil
 - [MCP versioning](https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning): current revision 2026-07-28. Advertise only protocol versions verified against the selected SDK.
 
 Dependencies are pinned by go.sum and pnpm-lock.yaml. Registry metadata was checked before selecting modernc.org/sqlite v1.63.0 and TypeScript 6.0.3. Full transitive notice audit is tracked separately and must finish before release.
+
+## Website quality tooling, 2026-11-25
+
+Verified npm package metadata and installed documentation: @axe-core/playwright 4.14.1 (MPL-2.0), lighthouse 13.6.0 (Apache-2.0), prettier 3.10.1 (MIT). Axe uses `new AxeBuilder({page}).withTags(...).analyze()` per its bundled README. Lighthouse uses its documented Node CLI against a local static server; reports remain local. Prettier is scoped to web/app, not backend or user-supplied design documents. Primary references: https://github.com/dequelabs/axe-core-npm, https://github.com/GoogleChrome/lighthouse, https://prettier.io/docs/cli. No telemetry or paid provider integration added.

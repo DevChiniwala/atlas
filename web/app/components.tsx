@@ -1,6 +1,164 @@
-'use client';
-import {useEffect,useRef,useState} from 'react';
-export function Logo(){return <a href="/" className="wordmark" aria-label="atlas home"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 2h21c4 0 6 1 9 4l15 13-9 9-17-14H6zM0 39l10-13c2-3 4-4 8-4h9q3 0 5 3h-3L16 39z" fill="currentColor"/><path d="M20 39l13-13h22L45 37q-2 2-6 2z" fill="currentColor"/><path d="M40 26l9-11q1-1 3-1h12l-9 11q-1 1-3 1z" fill="var(--lime)"/></svg>atlas</a>}
-export function Theme(){const [light,setLight]=useState(false);useEffect(()=>{const l=localStorage.getItem('atlas-theme')==='light';setLight(l);document.documentElement.dataset.theme=l?'light':'dark'},[]);return <button className="theme" aria-label="Toggle light and dark theme" onClick={()=>{setLight(!light);document.documentElement.dataset.theme=!light?'light':'dark';localStorage.setItem('atlas-theme',!light?'light':'dark')}}>{light?'◐ Dark':'◑ Light'}</button>}
-export function Header(){const menu=useRef<HTMLDialogElement>(null);return <header className="site-header"><Logo/><nav className="desktop-nav" aria-label="Main navigation"><details className="product-menu"><summary>Product</summary><div><a href="/#product">Overview</a><a href="/#capabilities">Capabilities</a><a href="/dashboard/">Local dashboard</a></div></details><a href="/#how">How it works</a><a href="/docs/">Docs</a><a href="/demo/">Demo</a><Theme/></nav><button className="mobile-menu-button theme" onClick={()=>menu.current?.showModal()}>Menu</button><dialog ref={menu} className="mobile-menu" aria-label="Site navigation"><button className="theme" autoFocus onClick={()=>menu.current?.close()}>Close menu</button><nav aria-label="Mobile navigation">{[['Product','/#product'],['How it works','/#how'],['Docs','/docs/'],['Demo','/demo/'],['Local dashboard','/dashboard/']].map(([name,href])=><a key={name} href={href} onClick={()=>menu.current?.close()}>{name}</a>)}<Theme/></nav></dialog></header>}
-export function Demo(){const [enabled,setEnabled]=useState(true);return <div className="terminal"><div className="terminal-top"><span><i/> auth-contract / deterministic fixture</span><span className="muted">SIMULATION</span></div><div className="switch" aria-label="Integration comparison"><button aria-pressed={!enabled} onClick={()=>setEnabled(false)}>Without ATLAS</button><button aria-pressed={enabled} onClick={()=>setEnabled(true)}>With ATLAS</button></div><div className="terminal-body" aria-live="polite"><div className="command">$ {enabled?'atlas preflight agent/auth agent/client':'git merge agent/auth agent/client'}</div><div className="term-row"><span>agent/auth</span><span className="good">✓ typecheck passed</span></div><div className="term-row"><span>agent/client</span><span className="good">✓ typecheck passed</span></div><div className="term-row"><span>Git merge</span><span className="good">✓ no textual conflict</span></div><div className="divider"/>{enabled?<><p className="bad">× CONTRACT_BREAK</p><pre>{'auth.ts       − userId: string\n              + subjectId: string\nconsumer.ts   → response.userId'}</pre><p className="muted">The consumer still depends on the removed contract.</p><div className="outcome">Integration blocked <span>FAIL</span></div></>:<><p className="bad">× Combined typecheck failed</p><pre>{"Property 'userId' does not exist\non type 'AuthResponse'."}</pre><p className="muted">A clean Git merge did not establish compatibility.</p><div className="outcome">Failure found after combining <span>NO GATE</span></div></>}</div><p className="terminal-foot">Illustrative replay of the automated fixture. No agents or model calls run here.</p></div>}
+"use client";
+import { useEffect, useRef, useState } from "react";
+export function Logo() {
+  return (
+    <a href="/" className="wordmark" aria-label="atlas home">
+      <svg viewBox="0 0 64 40" aria-hidden="true">
+        <path
+          d="M6 2h21c4 0 6 1 9 4l15 13-9 9-17-14H6zM0 39l10-13c2-3 4-4 8-4h9q3 0 5 3h-3L16 39z"
+          fill="currentColor"
+        />
+        <path d="M20 39l13-13h22L45 37q-2 2-6 2z" fill="currentColor" />
+        <path d="M40 26l9-11q1-1 3-1h12l-9 11q-1 1-3 1z" fill="var(--lime)" />
+      </svg>
+      atlas
+    </a>
+  );
+}
+export function Theme() {
+  const [light, setLight] = useState(false);
+  useEffect(() => {
+    const l = localStorage.getItem("atlas-theme") === "light";
+    setLight(l);
+    document.documentElement.dataset.theme = l ? "light" : "dark";
+  }, []);
+  return (
+    <button
+      className="theme"
+      aria-label="Toggle light and dark theme"
+      onClick={() => {
+        setLight(!light);
+        document.documentElement.dataset.theme = !light ? "light" : "dark";
+        localStorage.setItem("atlas-theme", !light ? "light" : "dark");
+      }}
+    >
+      {light ? "◐ Dark" : "◑ Light"}
+    </button>
+  );
+}
+export function Header() {
+  const menu = useRef<HTMLDialogElement>(null);
+  return (
+    <header className="site-header">
+      <Logo />
+      <nav className="desktop-nav" aria-label="Main navigation">
+        <details className="product-menu">
+          <summary>Product</summary>
+          <div>
+            <a href="/#product">Overview</a>
+            <a href="/#capabilities">Capabilities</a>
+            <a href="/dashboard/">Local dashboard</a>
+          </div>
+        </details>
+        <a href="/#how">How it works</a>
+        <a href="/docs/">Docs</a>
+        <a href="/demo/">Demo</a>
+        <Theme />
+      </nav>
+      <button
+        className="mobile-menu-button theme"
+        onClick={() => menu.current?.showModal()}
+      >
+        Menu
+      </button>
+      <dialog ref={menu} className="mobile-menu" aria-label="Site navigation">
+        <button
+          className="theme"
+          autoFocus
+          onClick={() => menu.current?.close()}
+        >
+          Close menu
+        </button>
+        <nav aria-label="Mobile navigation">
+          {[
+            ["Product", "/#product"],
+            ["How it works", "/#how"],
+            ["Docs", "/docs/"],
+            ["Demo", "/demo/"],
+            ["Local dashboard", "/dashboard/"],
+          ].map(([name, href]) => (
+            <a key={name} href={href} onClick={() => menu.current?.close()}>
+              {name}
+            </a>
+          ))}
+          <Theme />
+        </nav>
+      </dialog>
+    </header>
+  );
+}
+export function Demo() {
+  const [enabled, setEnabled] = useState(true);
+  return (
+    <div className="terminal">
+      <div className="terminal-top">
+        <span>
+          <i /> auth-contract / deterministic fixture
+        </span>
+        <span className="muted">SIMULATION</span>
+      </div>
+      <div className="switch" aria-label="Integration comparison">
+        <button aria-pressed={!enabled} onClick={() => setEnabled(false)}>
+          Without ATLAS
+        </button>
+        <button aria-pressed={enabled} onClick={() => setEnabled(true)}>
+          With ATLAS
+        </button>
+      </div>
+      <div className="terminal-body" aria-live="polite">
+        <div className="command">
+          ${" "}
+          {enabled
+            ? "atlas preflight agent/auth agent/client"
+            : "git merge agent/auth agent/client"}
+        </div>
+        <div className="term-row">
+          <span>agent/auth</span>
+          <span className="good">✓ typecheck passed</span>
+        </div>
+        <div className="term-row">
+          <span>agent/client</span>
+          <span className="good">✓ typecheck passed</span>
+        </div>
+        <div className="term-row">
+          <span>Git merge</span>
+          <span className="good">✓ no textual conflict</span>
+        </div>
+        <div className="divider" />
+        {enabled ? (
+          <>
+            <p className="bad">× CONTRACT_BREAK</p>
+            <pre>
+              {
+                "auth.ts       − userId: string\n              + subjectId: string\nconsumer.ts   → response.userId"
+              }
+            </pre>
+            <p className="muted">
+              The consumer still depends on the removed contract.
+            </p>
+            <div className="outcome">
+              Integration blocked <span>FAIL</span>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="bad">× Combined typecheck failed</p>
+            <pre>
+              {"Property 'userId' does not exist\non type 'AuthResponse'."}
+            </pre>
+            <p className="muted">
+              A clean Git merge did not establish compatibility.
+            </p>
+            <div className="outcome">
+              Failure found after combining <span>NO GATE</span>
+            </div>
+          </>
+        )}
+      </div>
+      <p className="terminal-foot">
+        Illustrative replay of the automated fixture. No agents or model calls
+        run here.
+      </p>
+    </div>
+  );
+}

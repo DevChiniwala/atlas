@@ -66,3 +66,9 @@ Frontend work continues on `codex/dashboard-redesign`, isolated from Claude's ch
 Verified: static export/typecheck; `go test ./...` (10 packages); `pnpm test` (26 tests); Docker demo (individually green branches, incompatible FAIL, compatible PASS); `node scripts/web-smoke.mjs` (12); `node scripts/a11y-smoke.mjs` (9); `node scripts/website-v2-smoke.mjs` (23). Fresh screenshots and JSON results are under `docs/evidence/`.
 
 The earlier blanket statement that all locally implementable work is complete does not cover the newly supplied V2 website kit. That kit remains **partial**, with remaining panel polish, dedicated static routes, accessibility audits and dashboard extraction tracked in [WEBSITE_IMPLEMENTATION_STATUS.md](WEBSITE_IMPLEMENTATION_STATUS.md). No deployment, release-readiness claim or paid integration run was made.
+
+## 2026-11-25 local-preview plan completion
+
+The planned local website milestone is implemented: scenario reducer and receipt matching, six panels, workflow stages, extracted live dashboard controls/polling, graph table alternative, six static guide routes plus integrations and benchmarks, expanded CI browser checks and measured accessibility/performance audits. Details and limitations are in WEBSITE_IMPLEMENTATION_STATUS.md. No Go API/schema change, public deployment, main merge, or authenticated model/OpenCrawl validation is claimed.
+
+Evidence: 10 Go packages passed (one existing multiple-merge-base test skipped on this Git version); 29 Node tests; 28 V2 browser checks; 12 existing web and 9 a11y smoke checks; 30 axe states without serious/critical violations; real Docker demo; static export/typecheck/formatting; local Lighthouse reports. The product-wide release contract is still broader than this website milestone.

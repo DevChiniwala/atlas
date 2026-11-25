@@ -40,17 +40,41 @@ The demo uses `ATLAS_TEST_IMAGE` set to the installed `atlas-verifier:dev` image
 
 Go: all 10 packages passed. Node: 26 tests passed, no skips. Static export and TypeScript checking passed. Browser evidence is in `docs/evidence/website-v2-smoke.json` (23 checks), `web-smoke.json` (12 checks), and `a11y-smoke.json` (9 checks), with corresponding screenshots. Accessibility smoke is not a complete WCAG audit. Race tests were not rerun for this frontend-only batch.
 
-## Partial and unverified
+## Current completion and limits
 
-- This is a tested implementation batch, **not completion of the full V2 kit or release contract**.
-- Remaining design work: exact typography/spacing refinement, richer panel-specific demo content and workflow stage interactions, dedicated integration/benchmark/docs subroutes, complete receipt and verification component extraction.
-- Native SVG uses fixed grid placement and scroll/zoom rather than force-directed layout or drag/pan. Large-graph interaction budgets and screen-reader graph traversal need additional evaluation.
-- Demo pass state is illustrative; it has no genuine receipt hash. The browser cannot authorize integration.
-- Full axe/Lighthouse audits, screenshot baselines, WebKit/Firefox and physical-device testing remain unverified. Local Chrome checks do not substitute for these.
-- No public deployment or main-branch merge performed. Private-source access is still required to clone the repository.
+The approved **local-preview-first implementation** is complete and locally verified. This is not a declaration that the full ATLAS product is production-ready or publicly deployed.
+
+Completed follow-up: centralized scenario reducer and tree-bound sample receipt eligibility; distinct six demo panels; accessible activity transcript; stage tabs; dedicated guide, integrations and benchmark routes; extracted verification/receipt/polling components; persistent request errors; graph table alternative; readable formatting; icon metadata; CI browser/audit wiring.
+
+Still outside this local milestone: public hosting/domain configuration, main-branch merge, physical-device and Firefox/WebKit validation, field Core Web Vitals, formal accessibility certification, large-scale graph performance guarantees, and real authenticated provider/OpenCrawl validation. SVG grid layout is intentional; no force layout or drag editing is claimed. All demo receipt identifiers remain explicitly sample data.
 
 ## Reference audit
 
 On 2026-11-25 the public [Memorable](https://www.memorable.sh/) and [gitta](https://gitta.io/) pages were accessible for text-level reference inspection. Progressive mechanism explanations and inspectable concrete examples informed structure; no artwork/code or comparative claims were copied. [Luminary](https://meetluminary.ai/) and [OpenCrawl](https://getopencrawl.com/) could not be retrieved with the browsing tool; their animation and visual behavior were not independently verified. The supplied audit is retained verbatim as user-provided design context.
 
-Next batch: finish remaining dashboard extraction and panel-specific demo views, then dedicated static documentation/integration routes and comprehensive accessibility review.
+Next milestone: review the running local site and PR, then decide on public hosting separately.
+
+## Local preview checkpoint
+
+The Next development preview is running at http://127.0.0.1:3001 (process 3528). Real Chrome navigation returned HTTP 200 for /, /demo/, /docs/, and /dashboard/ with their expected headings. The dashboard on this origin is fixture mode, not the authenticated Go API. Restart from web with: pnpm dev --port 3001. Stop only the recorded process after verifying its identity. No public deployment occurred. Remaining V2 implementation and expanded QA are still pending.
+
+
+## Final local validation, 2026-11-25
+
+- `go test -v -count=1 ./...`: 10 packages passed with real Docker image configured. One existing test, `TestMultipleMergeBasesRejected`, skipped because this Git version resolves its fixture to one merge base. Raw output: `docs/evidence/v2-go-tests.txt`.
+- `go vet ./...`, Go binary build and Next static export/typecheck passed (`checks.json`).
+- `pnpm test`: 29 tests passed, zero skips (`v2-node-tests.txt`), including invalidated/missing/failing sample receipt and playback/replay invariants.
+- `pnpm format:web:check`: passed.
+- `node scripts/demo.mjs` with immutable local Docker image: negative candidate FAIL, compatible PASS, each input individually PASS; stale/refusal/landing checks passed.
+- `node scripts/web-smoke.mjs`: 12 checks; `node scripts/a11y-smoke.mjs`: 9 checks; `node scripts/website-v2-smoke.mjs`: 28 checks, no page errors. New routes checked at 320px; homepage at all eight planned sizes in both themes.
+- `node scripts/website-audit.mjs`: 30 page/theme/tab states, zero serious/critical axe violations. Automated checks do not establish full WCAG conformance.
+- `node scripts/website-performance.mjs`: Lighthouse 13.6.0, local Chrome, mobile and desktop presets. Both scored 100 in performance/accessibility/best-practices/SEO. Mobile LCP 1066.72ms, TBT 67ms; desktop LCP 288.97ms, TBT 0ms; CLS 0 in both. Single local observations, not field p75 or INP. Raw reports retained.
+- `node scripts/licenses.mjs`: 236 packages inventoried, zero missing notices on this Windows installation. Other-platform inventory still needs its own regeneration.
+
+CI now installs bundled Chromium on Linux, generates fresh fixture evidence, runs the three browser suites plus axe, and uploads artifacts. Exact CI conclusion is reported with the PR; local pass is not represented as remote success.
+
+### Preview operation
+
+From the repository root with Node 22/pnpm available: `pnpm --filter @atlas/web dev --port 3001`. Website: http://127.0.0.1:3001. This is a development process, not an installed Windows service; stop its owning terminal with Ctrl+C or stop the specifically verified preview PID. Port 3000 is reserved for the user's other application.
+
+For the production static export and live Go API: build the website and CLI, then run `bin/atlas.exe --repo FIXTURE_DIRECTORY open` (POSIX: `bin/atlas`). It listens at 127.0.0.1:7431 and prints a private token URL. Use that URL for the live dashboard; a disconnected dashboard remains a labeled fixture.

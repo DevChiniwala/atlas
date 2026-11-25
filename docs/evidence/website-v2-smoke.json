@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-25T05:08:20.334Z",
+  "executed_at": "2026-11-25T10:53:21.307Z",
   "browser": "158.0.8127.38",
   "checks": [
     "dark landing layout 320",
@@ -19,13 +19,18 @@
     "light landing layout 1440",
     "light landing layout 1920",
     "mobile navigation opens and Escape restores page",
+    "workflow tabs pointer and arrow navigation",
+    "all six scenario panels render",
     "all six chapters keep landing blocked until sample success",
     "diff dialog opens and Escape closes",
+    "clipboard failure offers visible fallback",
     "scene permalink and keyboard navigation",
     "fixture graph keyboard inspection, filtering, reset and zoom",
+    "all new static routes load directly without 320px overflow",
     "API and policy reference rendered",
-    "failed live graph request never displays fixture contracts"
+    "failed live graph request never displays fixture contracts",
+    "pending submission disabled and cancellation failure remains visible after polling"
   ],
-  "passed": 23,
+  "passed": 28,
   "page_errors": []
 }

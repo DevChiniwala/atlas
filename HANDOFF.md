@@ -182,3 +182,17 @@ _Codex: Update this section after completing work. Include what was changed, wha
 4. **Run the full test suite** before pushing: Go tests, Node tests, web smoke, a11y smoke.
 5. **No secrets, no telemetry, no remote calls without explicit user approval.**
 6. **Static export** — the web build must produce `web/out/` with no server dependency.
+
+### Codex local preview checkpoint
+Started loopback-only Next preview on port 3001; Chrome verified homepage, demo, docs and fixture dashboard (HTTP 200). Process 3528 is retained for user review. Next generated web/AGENTS.md and updated web/next-env.d.ts during startup; these runtime changes are uncommitted. Remaining V2 plan is not complete.
+
+
+### Codex completed local-preview plan (2026-11-25)
+
+- Scenario reducer, sample receipt/tree invariants, six distinct panels, workflow tabs and transcript; tests in scripts/scenario.test.mjs.
+- Extracted dashboard VerificationTab, ReceiptCard and useLocalLedger; persistent cancellation failures, guarded submissions, projection loading and graph table alternative.
+- Added six docs subroutes, integrations and benchmarks pages; reference content matches repository commands and known limitations. Formatted web/app with pinned Prettier.
+- Added pinned axe and Lighthouse tooling, retained transitive notices (236 packages, none missing locally), refreshed screenshots and exact evidence. No backend/API contract changes.
+- Local validation: Go 10 packages (one existing Git-version-dependent skip); Node 29/29; V2 browser 28; existing browser 12 and a11y 9; axe 30 states with zero serious/critical violations; static build/typecheck; formatter; Docker incompatible FAIL/compatible PASS. Lighthouse mobile/desktop categories all 100 in a single local observation each; not field metrics.
+- CI now runs bundled Chromium suites and axe after generating fresh Linux Docker fixtures. No public deployment or main merge. Public release/provider verification and other browser/device platforms are not claimed complete.
+- Exact implemented paths and evidence: docs/WEBSITE_IMPLEMENTATION_STATUS.md plus the Git diff for this branch.

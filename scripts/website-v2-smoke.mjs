@@ -18,7 +18,7 @@ const base=`http://127.0.0.1:${server.address().port}`;
 let browser;
 const checks=[],errors=[];
 try{
-  browser=await chromium.launch({channel:process.env.ATLAS_BROWSER_CHANNEL||'chrome',headless:true});
+  browser=await chromium.launch({...(process.env.ATLAS_BROWSER_CHANNEL==='bundled'?{}:{channel:process.env.ATLAS_BROWSER_CHANNEL||'chrome'}),headless:true});
   const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
   page.on('pageerror',e=>errors.push(e.message));
   for(const theme of ['dark','light']){
@@ -40,8 +40,14 @@ try{
   checks.push('mobile navigation opens and Escape restores page');
   await page.screenshot({path:path.join(root,'docs/evidence/website-v2-mobile.png'),fullPage:true});
   await page.setViewportSize({width:1440,height:1000});
+  await page.getByRole('tab',{name:'Coordinate',exact:false}).click();
+  await page.getByRole('tabpanel').getByText('atlas graph affected auth.ts AuthResponse',{exact:true}).waitFor();
+  await page.keyboard.press('ArrowRight');await page.getByRole('tabpanel').getByText('atlas verify agent/a agent/b',{exact:true}).waitFor();
+  checks.push('workflow tabs pointer and arrow navigation');
   await page.goto(base+'/demo/');
   const preview=page.locator('#example');
+  for(const name of ['Graph','Conflicts','Verify','Merge','Activity','Agents']){await preview.getByRole('button',{name,exact:true}).click();}
+  checks.push('all six scenario panels render');
   await preview.getByText('Scene 1 / 6',{exact:true}).waitFor();
   for(let i=1;i<=6;i++){
     await preview.getByRole('button',{name:new RegExp(`^Scene ${i}:`)}).click();
@@ -52,6 +58,9 @@ try{
   await preview.getByRole('button',{name:'Inspect diff',exact:true}).click();
   await page.getByRole('dialog').waitFor();await page.keyboard.press('Escape');
   assert.equal(await page.getByRole('dialog').isVisible(),false);checks.push('diff dialog opens and Escape closes');
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}}));
+  await preview.getByRole('button',{name:'Copy evidence'}).click();await preview.getByRole('status').getByText('Clipboard unavailable.',{exact:false}).waitFor();
+  checks.push('clipboard failure offers visible fallback');
   await page.goto(base+'/demo/?scene=4');
   await preview.getByText('Scene 4 / 6',{exact:true}).waitFor();
   await preview.getByRole('button',{name:'Next',exact:true}).focus();await page.keyboard.press('ArrowLeft');
@@ -68,6 +77,8 @@ try{
   await page.getByLabel('Graph zoom',{exact:true}).filter({hasText:'125%'}).waitFor();
   checks.push('fixture graph keyboard inspection, filtering, reset and zoom');
   await page.screenshot({path:path.join(root,'docs/evidence/dashboard-v2-graph.png'),fullPage:true});
+  for(const route of ['/integrations/','/benchmarks/',...['getting-started','concepts','cli','integrations','opencrawl','security'].map(slug=>`/docs/${slug}/`)]){const response=await page.goto(base+route);assert.equal(response.status(),200);await page.locator('h1').waitFor();await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`mobile overflow: ${route}`);await page.setViewportSize({width:1440,height:1000});}
+  checks.push('all new static routes load directly without 320px overflow');
   await page.goto(base+'/docs/');await page.getByRole('heading',{name:'Local API reference'}).waitFor();
   await page.getByRole('heading',{name:'Configuration reference'}).waitFor();checks.push('API and policy reference rendered');
   await page.route('**/api/v1/state',route=>route.fulfill({json:{mode:'live',repository:{root:'mock-local-api'},tasks:[],claims:[],events:[],receipts:[],graph:[]}}));
@@ -78,6 +89,15 @@ try{
   await page.getByText('No live graph loaded.',{exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Inspect AuthResponse in src/auth.ts'}).count(),0);
   checks.push('failed live graph request never displays fixture contracts');
+  await page.route('**/api/v1/verify',async route=>{await new Promise(resolve=>setTimeout(resolve,500));return route.fulfill({status:202,json:{id:'sample-job',state:'running'}})});
+  await page.route('**/api/v1/jobs/sample-job',route=>route.fulfill({json:{id:'sample-job',state:'running'}}));
+  await page.route('**/api/v1/jobs/sample-job/cancel',route=>route.fulfill({status:500,body:'Unavailable'}));
+  await page.getByRole('button',{name:'Verification',exact:false}).click();await page.getByRole('checkbox').check();
+  await page.getByRole('button',{name:'Verify candidate'}).click();assert.equal(await page.getByRole('button',{name:'Verify candidate'}).isDisabled(),true);
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();await page.getByRole('alert').filter({hasText:'Cancellation request returned 500'}).waitFor();
+  await page.waitForResponse(response=>response.url().endsWith('/api/v1/jobs/sample-job')&&response.status()===200);
+  assert.equal(await page.getByRole('alert').filter({hasText:'Cancellation request returned 500'}).isVisible(),true);
+  checks.push('pending submission disabled and cancellation failure remains visible after polling');
   assert.deepEqual(errors,[]);
   const result={executed_at:new Date().toISOString(),browser:browser.version(),checks,passed:checks.length,page_errors:errors};
   fs.writeFileSync(path.join(root,'docs/evidence/website-v2-smoke.json'),JSON.stringify(result,null,2));

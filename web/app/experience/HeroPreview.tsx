@@ -1,20 +1,183 @@
-'use client';
-import {useEffect,useRef,useState} from 'react';
-const scenes=[
- {title:'Start with one shared contract',check:'Not run',risk:'No change observed',detail:'Two isolated worktrees start from the same AuthResponse contract.'},
- {title:'Two branches pass independently',check:'Not run',risk:'Combined result unknown',detail:'The API branch renames userId. The client branch introduces a consumer of userId.'},
- {title:'Follow the changed dependency',check:'Not run',risk:'Potential incompatibility',detail:'AuthResponse changed while consumer.ts still depends on the old property.'},
- {title:'Git clean. Combined check failed.',check:'Failed',risk:'Verified failing / sample',detail:"consumer.ts: Property 'userId' does not exist on type 'AuthResponse'."},
- {title:'Review a coordinated repair',check:'Not run',risk:'Repair proposed',detail:'Proposed consumer change: response.userId to response.subjectId. Reverification is required.'},
- {title:'Reverify the combined result',check:'Passed',risk:'Resolved / sample',detail:'Illustrated repaired candidate passes the declared typecheck. This is not a live repository action.'}
-] as const;
-export default function HeroPreview(){
- const [step,setStep]=useState(0),[panel,setPanel]=useState('Agents'),[node,setNode]=useState('AuthResponse');
- const [playing,setPlaying]=useState(false),[copied,setCopied]=useState('');
- const dialog=useRef<HTMLDialogElement>(null);
- useEffect(()=>{if(location.pathname.startsWith('/demo')){const value=Number(new URLSearchParams(location.search).get('scene'));if(Number.isInteger(value)&&value>=1&&value<=6)setStep(value-1)}},[]);
- useEffect(()=>{if(!playing)return;const timer=setInterval(()=>setStep(current=>{if(current===5){setPlaying(false);return current}return current+1}),4500);return()=>clearInterval(timer)},[playing]);
- function go(next:number){setStep(Math.max(0,Math.min(5,next)));setPlaying(false);setCopied('');if(location.pathname.startsWith('/demo')){const url=new URL(location.href);url.searchParams.set('scene',String(Math.max(0,Math.min(5,next))+1));history.replaceState(null,'',url)}}
- async function copyEvidence(){try{await navigator.clipboard.writeText(`ATLAS simulated example / scene ${step+1}: ${scenes[step].title}\n${scenes[step].detail}\nNo live verification performed.`);setCopied('Example evidence copied')}catch{setCopied('Clipboard unavailable. Select the visible evidence to copy.')}}
- const scene=scenes[step];
- return <div className="preview-shell" id="example" onKeyDown={e=>{if(e.target instanceof HTMLInputElement)return;if(e.key==='ArrowRight'){e.preventDefault();go(step+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(step-1)}}}><div className="preview-bar"><b>atlas / demo-app</b><span>Interactive example</span></div><div className="preview-layout"><nav aria-label="Example panels">{['Agents','Graph','Conflicts','Verify','Merge','Activity'].map(name=><button key={name} aria-pressed={panel===name} onClick={()=>setPanel(name)}>{name}</button>)}</nav><div className="preview-content"><h2>{scene.title}</h2>{panel==='Agents'?<div className="agent-pair"><div><b>Claude Code</b><small>API contract / agent/auth</small><span>{step===0?'Ready':'Isolated branch PASS / fixture'}</span></div><div><b>Codex</b><small>Consumer / agent/client</small><span>{step===0?'Ready':'Isolated branch PASS / fixture'}</span></div></div>:<div className="preview-detail"><h3>{panel}</h3><p>{panel==='Merge'?(step===5?'Eligible to land in this example. Real landing is a separate explicit action.':'Landing blocked. A matching passing receipt is required.'):scene.detail}</p></div>}<div className="preview-graph" aria-label="Sample contract relationship">{['Backend API','AuthResponse','Mobile client'].map((name,i)=><span key={name}>{i>0&&<span aria-hidden="true"> / </span>}<button aria-pressed={node===name} onClick={()=>{setNode(name);setPanel('Graph')}}>{name}</button></span>)}</div><p className="preview-evidence"><b>{node}</b> / {scene.detail}</p><div className="preview-risk">{scene.risk}</div><div className="preview-verdict"><span>Verification <b>{scene.check}</b></span><strong>{step===5?'Eligible to land':'Landing blocked'}</strong></div></div></div><div className="preview-controls"><button disabled={step===0} onClick={()=>go(step-1)}>Back</button><span aria-live="polite">Scene {step+1} / 6</span><button onClick={()=>go(step===5?0:step+1)}>{step===5?'Replay':'Next'}</button></div><div className="preview-chapters" aria-label="Scenario chapters">{scenes.map((item,index)=><button key={item.title} aria-label={`Scene ${index+1}: ${item.title}`} aria-pressed={step===index} onClick={()=>go(index)}>{index+1}</button>)}<button onClick={()=>{if(step===5)setStep(0);setPlaying(!playing)}}>{playing?'Pause':'Play'}</button><button onClick={()=>dialog.current?.showModal()}>Inspect diff</button><button onClick={copyEvidence}>Copy evidence</button></div><p role="status" className="preview-disclosure">{copied}</p><dialog ref={dialog} className="example-dialog" aria-labelledby="diff-title"><h2 id="diff-title">Sample contract change</h2><p>Illustrative source. No repository is read or modified.</p><pre>{'- userId: string\n+ subjectId: string\n\nConsumer still reads: response.userId'}</pre><p>The proposed consumer repair reads subjectId. It still requires a fresh combined check.</p><button autoFocus onClick={()=>dialog.current?.close()}>Close diff</button></dialog><p className="preview-disclosure">Sample scenario / No live repository actions</p></div>}
+"use client";
+import { useEffect, useReducer, useRef, useState } from "react";
+import ScenarioPanel, { panels, type Panel } from "./ScenarioPanel";
+import {
+  scenarioAt,
+  landingEligible,
+  scenarioReducer,
+  scenes,
+} from "./scenario";
+export default function HeroPreview() {
+  const [scenario, dispatch] = useReducer(scenarioReducer, scenarioAt(0));
+  const step = scenario.scene,
+    playing = scenario.playing;
+  const [panel, setPanel] = useState<Panel>("Agents"),
+    [node, setNode] = useState("AuthResponse");
+  const [copied, setCopied] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (location.pathname.startsWith("/demo")) {
+      const value = Number(new URLSearchParams(location.search).get("scene"));
+      if (Number.isInteger(value) && value >= 1 && value <= 6)
+        dispatch({ type: "go", scene: value - 1 });
+    }
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => dispatch({ type: "tick" }), 4500);
+    return () => clearInterval(timer);
+  }, [playing]);
+  useEffect(() => {
+    if (location.pathname.startsWith("/demo")) {
+      const url = new URL(location.href);
+      url.searchParams.set("scene", String(step + 1));
+      history.replaceState(null, "", url);
+    }
+    setCopied("");
+  }, [step]);
+  function go(next: number) {
+    dispatch({ type: "go", scene: next });
+  }
+  async function copyEvidence() {
+    try {
+      await navigator.clipboard.writeText(
+        `ATLAS simulated example / scene ${step + 1}: ${scenes[step][0]}\n${scenes[step][2]}\nNo live verification performed.`,
+      );
+      setCopied("Example evidence copied");
+    } catch {
+      setCopied("Clipboard unavailable. Select the visible evidence to copy.");
+    }
+  }
+  const scene = scenes[step];
+  const eligible = landingEligible(scenario);
+  return (
+    <div
+      className="preview-shell"
+      id="example"
+      onKeyDown={(e) => {
+        if (dialog.current?.open || e.target instanceof HTMLInputElement)
+          return;
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          go(step + 1);
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          go(step - 1);
+        }
+      }}
+    >
+      <div className="preview-bar">
+        <b>atlas / demo-app</b>
+        <span>Interactive example</span>
+      </div>
+      <div className="preview-layout">
+        <nav aria-label="Example panels">
+          {panels.map((name) => (
+            <button
+              key={name}
+              aria-pressed={panel === name}
+              onClick={() => setPanel(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </nav>
+        <div className="preview-content">
+          <h2>{scene[0]}</h2>
+          <ScenarioPanel panel={panel} scenario={scenario} />
+          <div
+            className="preview-graph"
+            aria-label="Sample contract relationship"
+          >
+            {["Backend API", "AuthResponse", "Mobile client"].map((name, i) => (
+              <span key={name}>
+                {i > 0 && <span aria-hidden="true"> / </span>}
+                <button
+                  aria-pressed={node === name}
+                  onClick={() => {
+                    setNode(name);
+                    setPanel("Graph");
+                  }}
+                >
+                  {name}
+                </button>
+              </span>
+            ))}
+          </div>
+          <p className="preview-evidence">
+            <b>{node}</b> / {scene[2]}
+          </p>
+          <p className="preview-disclosure">
+            Sample candidate: {scenario.tree}. Sample receipt:{" "}
+            {scenario.receipt
+              ? `${scenario.receipt.verdict} / ${scenario.receipt.tree}`
+              : "not issued"}
+            .
+          </p>
+          <div className="preview-risk">{scene[1]}</div>
+          <div className="preview-verdict">
+            <span>
+              Verification <b>{scenario.receipt?.verdict || "Not run"}</b>
+            </span>
+            <strong>{eligible ? "Eligible to land" : "Landing blocked"}</strong>
+          </div>
+        </div>
+      </div>
+      <div className="preview-controls">
+        <button disabled={step === 0} onClick={() => go(step - 1)}>
+          Back
+        </button>
+        <span aria-live="polite">Scene {step + 1} / 6</span>
+        <button onClick={() => go(step === 5 ? 0 : step + 1)}>
+          {step === 5 ? "Replay" : "Next"}
+        </button>
+      </div>
+      <div className="preview-chapters" aria-label="Scenario chapters">
+        {scenes.map((item, index) => (
+          <button
+            key={item[0]}
+            aria-label={`Scene ${index + 1}: ${item[0]}`}
+            aria-pressed={step === index}
+            onClick={() => go(index)}
+          >
+            {index + 1}
+          </button>
+        ))}
+        <button onClick={() => dispatch({ type: playing ? "pause" : "play" })}>
+          {playing ? "Pause" : "Play"}
+        </button>
+        <button onClick={() => dialog.current?.showModal()}>
+          Inspect diff
+        </button>
+        <button onClick={copyEvidence}>Copy evidence</button>
+      </div>
+      <p role="status" className="preview-disclosure">
+        {copied}
+      </p>
+      <dialog
+        ref={dialog}
+        className="example-dialog"
+        aria-labelledby="diff-title"
+      >
+        <h2 id="diff-title">Sample contract change</h2>
+        <p>Illustrative source. No repository is read or modified.</p>
+        <pre>
+          {
+            "- userId: string\n+ subjectId: string\n\nConsumer still reads: response.userId"
+          }
+        </pre>
+        <p>
+          The proposed consumer repair reads subjectId. It still requires a
+          fresh combined check.
+        </p>
+        <button autoFocus onClick={() => dialog.current?.close()}>
+          Close diff
+        </button>
+      </dialog>
+      <p className="preview-disclosure">
+        Sample scenario / No live repository actions
+      </p>
+    </div>
+  );
+}

@@ -1,22 +1,83 @@
-'use client';
-import {useEffect,useState} from 'react';
-import OverviewTab from './components/OverviewTab';
-import RunsTab from './components/RunsTab';
-import SettingsTab from './components/SettingsTab';
-import Sidebar from './components/Sidebar';
-import type {State,GraphView} from './types';
-import GraphTab from './components/GraphTab';
-import {fixture,fixtureGraph} from './fixtures';
-export default function Dashboard(){const [state,setState]=useState<State>(fixture),[tab,setTab]=useState('Overview'),[error,setError]=useState(''),[selected,setSelected]=useState(0),[token,setToken]=useState(''),[left,setLeft]=useState('agent/a'),[right,setRight]=useState('agent/b'),[approved,setApproved]=useState(false),[job,setJob]=useState<{id:string;state:string}>(),[graphView,setGraphView]=useState<GraphView>(fixtureGraph),[graphReady,setGraphReady]=useState(false),[graphError,setGraphError]=useState('');
- async function verify(){try{const response=await fetch('/api/v1/verify',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({left,right,approved})});if(!response.ok)throw Error(await response.text());setJob(await response.json());setError('')}catch(e){setError(e instanceof Error?e.message:'Verification request failed')}}
- useEffect(()=>{if(!job||job.state!=='running')return;const id=setInterval(async()=>{try{const r=await fetch(`/api/v1/jobs/${job.id}`,{headers:{Authorization:`Bearer ${token}`}});if(r.ok)setJob(await r.json())}catch{setError('Job status unavailable')}},1500);return()=>clearInterval(id)},[job,token]);
- useEffect(()=>{const t=new URLSearchParams(location.hash.slice(1)).get('token')||sessionStorage.getItem('atlas-token')||'';if(t){sessionStorage.setItem('atlas-token',t);history.replaceState(null,'',location.pathname);setToken(t)}},[]);
- useEffect(()=>{if(!token)return;let active=true;const refresh=async()=>{try{const r=await fetch('/api/v1/state',{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error(`Local API returned ${r.status}`);const data=await r.json();if(active){setState(data);setError('')}}catch(e){if(active)setError(e instanceof Error?e.message:'Local API unavailable')}};refresh();const id=setInterval(refresh,5000);return()=>{active=false;clearInterval(id)}},[token]);
- useEffect(()=>{if(!token)return;let active=true;const refresh=async()=>{try{const r=await fetch('/api/v1/graph',{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error(`Graph API returned ${r.status}`);const data=await r.json();if(active){setGraphView(data);setGraphReady(true);setGraphError('')}}catch(e){if(active)setGraphError(e instanceof Error?e.message:'Graph unavailable')}};refresh();const id=setInterval(refresh,8000);return()=>{active=false;clearInterval(id)}},[token]);
- return <div className="dashboard"><Sidebar tab={tab} setTab={setTab}/><main id="main"><div className="dash-top"><span>{state.mode==='live'?'LOCAL LEDGER':'LAB / DETERMINISTIC FIXTURE'}</span><span className="dot"/> <span>{state.mode==='live'?'Polling every 5 seconds':'Simulated display'}</span></div><h1>{tab}</h1><p className="muted">{state.repository.root}</p>{error&&<div role="alert" className="notice bad">{error}. Displayed data may be stale. Use the token URL printed by <code>atlas open</code>.</div>}{state.mode==='fixture'&&<div className="notice">Fixture mode. These examples explain the workflow; they are not live agent activity. Run <code>atlas open</code> to inspect your ledger.</div>}
- {['Overview','Verification','Conflicts'].includes(tab)&&<OverviewTab state={state} selected={selected} setSelected={setSelected}/>}
- {tab==='Verification'&&state.mode==='live'&&<div className="panel"><h2>Run approved policy</h2><p>Checks execute in a restricted local container. Review and approve the policy with the CLI first.</p><div className="verify-form"><label>Left branch<input value={left} onChange={e=>setLeft(e.target.value)}/></label><label>Right branch<input value={right} onChange={e=>setRight(e.target.value)}/></label><label><input type="checkbox" checked={approved} onChange={e=>setApproved(e.target.checked)}/> I approve executing the configured checks.</label><button className="primary" disabled={!approved||job?.state==='running'} onClick={verify}>Verify candidate</button>{job&&<p role="status">Job {job.state} {job.state==='running'&&<button className="theme" onClick={()=>fetch(`/api/v1/jobs/${job.id}/cancel`,{method:'POST',headers:{Authorization:`Bearer ${token}`}})}>Cancel</button>}</p>}</div></div>}
- {tab==='Runs'&&<RunsTab state={state}/>}
- {tab==='Graph'&&<>{graphError&&<p role="alert" className="notice bad">{graphError}. Previously loaded graph data may be stale.</p>}{token&&!graphReady?<p role="status">{graphError?'No live graph loaded.':'Loading local graph...'}</p>:<GraphTab graph={graphView} fixture={!token}/>}</>}
- {tab==='Settings'&&<SettingsTab state={state}/>}
- </main></div>}
+"use client";
+import { useState } from "react";
+import OverviewTab from "./components/OverviewTab";
+import RunsTab from "./components/RunsTab";
+import SettingsTab from "./components/SettingsTab";
+import Sidebar from "./components/Sidebar";
+import GraphTab from "./components/GraphTab";
+import VerificationTab from "./components/VerificationTab";
+import { useLocalLedger } from "./useLocalLedger";
+export default function Dashboard() {
+  const [tab, setTab] = useState("Overview"),
+    [selected, setSelected] = useState(0);
+  const { token, initialized, state: ledger, graph } = useLocalLedger();
+  const state = ledger.data,
+    live = !!token,
+    loading = !initialized || (live && !ledger.ready);
+  return (
+    <div className="dashboard">
+      <Sidebar tab={tab} setTab={setTab} />
+      <main id="main">
+        <div className="dash-top">
+          <span>{live ? "LOCAL LEDGER" : "LAB / DETERMINISTIC FIXTURE"}</span>
+          <span className="dot" />
+          <span>{live ? "Polling every 5 seconds" : "Simulated display"}</span>
+        </div>
+        <h1>{tab}</h1>
+        {ledger.error && (
+          <p role="alert" className="notice bad">
+            {ledger.error}. Previously loaded data may be stale. Use the token
+            URL printed by atlas open.
+          </p>
+        )}
+        {loading ? (
+          <p role="status">
+            {ledger.error
+              ? "No live ledger loaded."
+              : "Loading local ledger..."}
+          </p>
+        ) : (
+          <>
+            <p className="muted">{state.repository.root}</p>
+            {!live && (
+              <div className="notice">
+                Fixture mode. These examples are not live agent activity. Run{" "}
+                <code>atlas open</code> to inspect your ledger.
+              </div>
+            )}
+            {["Overview", "Verification", "Conflicts"].includes(tab) && (
+              <OverviewTab
+                state={state}
+                selected={selected}
+                setSelected={setSelected}
+              />
+            )}
+            {tab === "Verification" && live && (
+              <VerificationTab token={token} />
+            )}
+            {tab === "Runs" && <RunsTab state={state} />}
+            {tab === "Graph" && (
+              <>
+                {graph.error && (
+                  <p role="alert" className="notice bad">
+                    {graph.error}. Previously loaded graph data may be stale.
+                  </p>
+                )}
+                {live && !graph.ready ? (
+                  <p role="status">
+                    {graph.error
+                      ? "No live graph loaded."
+                      : "Loading local graph..."}
+                  </p>
+                ) : (
+                  <GraphTab graph={graph.data} fixture={!live} />
+                )}
+              </>
+            )}
+            {tab === "Settings" && <SettingsTab state={state} />}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

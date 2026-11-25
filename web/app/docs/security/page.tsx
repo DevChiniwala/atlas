@@ -1,0 +1,45 @@
+import Guide from "../Guide";
+export const metadata = { title: "Local control. Explicit execution." };
+export default function Page() {
+  return (
+    <Guide
+      title={"Local control. Explicit execution."}
+      description={
+        "Understand the boundaries before approving a repository policy."
+      }
+    >
+      <h2>Execution boundary</h2>
+      <p>
+        Repository checks run only through approved container policies with
+        pinned image IDs, a nonroot user, restricted network, dropped
+        capabilities and resource limits. Missing Docker never silently enables
+        host execution. Containers are defense-in-depth, not hostile
+        multi-tenant isolation.
+      </p>
+      <h2>Dashboard boundary</h2>
+      <p>
+        The Go server binds to loopback. Authenticated endpoints require a
+        bearer token and validate host/origin. The marketing demo contains
+        sample data only; it cannot access your Git repository.
+      </p>
+      <h2>Evidence boundary</h2>
+      <p>
+        Local receipt hashes are not identity signatures. Direct Git access can
+        bypass ATLAS; production branch protections remain necessary. Remote
+        histories and agent events cannot override deterministic checks.
+      </p>
+      <h2>Data retention</h2>
+      <p>
+        Raw provider transcripts are not retained by default. Inspect ledger
+        contents and the documented prune behavior before deleting history.
+        Preserve receipts needed to explain integrations.
+      </p>
+      <h2>Reporting a vulnerability</h2>
+      <p>
+        Follow SECURITY.md in the private repository. Do not post credentials,
+        private source or exploitable details publicly. No independent security
+        certification is claimed.
+      </p>
+    </Guide>
+  );
+}

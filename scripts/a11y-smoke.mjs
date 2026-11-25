@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 
 const root = path.resolve(import.meta.dirname, '..');
 const binary = path.join(root, 'bin', process.platform === 'win32' ? 'atlas.exe' : 'atlas');
-const evidence = JSON.parse(fs.readFileSync(path.join(root, 'docs/evidence/offline-demo.json'), 'utf8'));
+const evidence = JSON.parse(fs.readFileSync(path.resolve(root, process.env.ATLAS_DEMO_EVIDENCE || 'docs/evidence/offline-demo.json'), 'utf8'));
 
 const server = spawn(binary, ['--repo', evidence.evidence[1].directory, 'open'], {
   cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
@@ -25,7 +25,7 @@ try {
     server.on('exit', () => { clearTimeout(timer); reject(Error('exited')); });
   });
 
-  browser = await chromium.launch({channel: process.env.ATLAS_BROWSER_CHANNEL || 'chrome', headless: true});
+  browser = await chromium.launch({...(process.env.ATLAS_BROWSER_CHANNEL==='bundled'?{}:{channel:process.env.ATLAS_BROWSER_CHANNEL||'chrome'}), headless: true});
   const context = await browser.newContext({viewport: {width: 1440, height: 1000}, reducedMotion: 'reduce'});
   const checks = [];
 
