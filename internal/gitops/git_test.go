@@ -76,6 +76,160 @@ func TestCandidateIsolation(t *testing.T) {
 		t.Fatal("textual conflict missing")
 	}
 }
+func TestMultipleMergeBasesRejected(t *testing.T) {
+	ctx := context.Background()
+	root := t.TempDir()
+	git := func(args ...string) string {
+		t.Helper()
+		cmd := exec.Command("git", append([]string{"-C", root}, args...)...)
+		cmd.Env = append(Env(), "GIT_AUTHOR_NAME=Fixture", "GIT_AUTHOR_EMAIL=fixture@atlas.invalid", "GIT_COMMITTER_NAME=Fixture", "GIT_COMMITTER_EMAIL=fixture@atlas.invalid")
+		b, e := cmd.CombinedOutput()
+		if e != nil {
+			t.Fatalf("%v: %s %v", args, b, e)
+		}
+		return strings.TrimSpace(string(b))
+	}
+	write := func(p, s string) {
+		t.Helper()
+		os.WriteFile(filepath.Join(root, p), []byte(s), 0600)
+	}
+	git("init", "-b", "main")
+	write("a.ts", "base")
+	git("add", ".")
+	git("commit", "-m", "root")
+	git("checkout", "-b", "left")
+	write("left.ts", "left-1")
+	git("add", ".")
+	git("commit", "-m", "left-1")
+	git("checkout", "main")
+	git("checkout", "-b", "right")
+	write("right.ts", "right-1")
+	git("add", ".")
+	git("commit", "-m", "right-1")
+	git("merge", "left", "-m", "merge-to-right")
+	git("checkout", "left")
+	git("merge", "right", "-m", "merge-to-left")
+	// After cross-merge, check if merge-base --all returns multiple bases
+	b, _ := exec.Command("git", "-C", root, "merge-base", "--all", "left", "right").CombinedOutput()
+	bases := strings.Fields(strings.TrimSpace(string(b)))
+	if len(bases) <= 1 {
+		t.Skip("this git version resolves criss-cross to a single base; test not applicable")
+	}
+	r, e := Discover(ctx, root)
+	if e != nil {
+		t.Fatal(e)
+	}
+	_, e = Prepare(ctx, r, "left", "right")
+	if e == nil {
+		t.Fatal("expected multiple merge bases to be rejected")
+	}
+	if !strings.Contains(e.Error(), "multiple merge bases") {
+		t.Fatalf("unexpected error: %v", e)
+	}
+}
+
+func TestCancelledContextDuringSnapshot(t *testing.T) {
+	ctx := context.Background()
+	root := t.TempDir()
+	git := func(args ...string) string {
+		t.Helper()
+		cmd := exec.Command("git", append([]string{"-C", root}, args...)...)
+		cmd.Env = append(Env(), "GIT_AUTHOR_NAME=Fixture", "GIT_AUTHOR_EMAIL=fixture@atlas.invalid", "GIT_COMMITTER_NAME=Fixture", "GIT_COMMITTER_EMAIL=fixture@atlas.invalid")
+		b, e := cmd.CombinedOutput()
+		if e != nil {
+			t.Fatalf("%v: %s %v", args, b, e)
+		}
+		return strings.TrimSpace(string(b))
+	}
+	write := func(p, s string) {
+		t.Helper()
+		os.WriteFile(filepath.Join(root, p), []byte(s), 0600)
+	}
+	git("init", "-b", "main")
+	write("a.ts", "export const a = 1;")
+	git("add", ".")
+	git("commit", "-m", "base")
+	git("checkout", "-b", "agent/a")
+	write("b.ts", "export const b = 2;")
+	git("add", ".")
+	git("commit", "-m", "add-b")
+	git("checkout", "-b", "agent/b", "main")
+	write("c.ts", "export const c = 3;")
+	git("add", ".")
+	git("commit", "-m", "add-c")
+	r, e := Discover(ctx, root)
+	if e != nil {
+		t.Fatal(e)
+	}
+	c, e := Prepare(ctx, r, "agent/a", "agent/b")
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer c.Close()
+	cancelled, cancel := context.WithCancel(ctx)
+	cancel()
+	_, e = c.Snapshot(cancelled, c.Tree)
+	if e == nil {
+		t.Fatal("expected cancelled context to cause snapshot failure")
+	}
+}
+
+func TestSubmoduleRejected(t *testing.T) {
+	ctx := context.Background()
+	root := t.TempDir()
+	gitEnv := append(Env(),
+		"GIT_AUTHOR_NAME=Fixture", "GIT_AUTHOR_EMAIL=fixture@atlas.invalid",
+		"GIT_COMMITTER_NAME=Fixture", "GIT_COMMITTER_EMAIL=fixture@atlas.invalid",
+		"GIT_CONFIG_COUNT=1",
+		"GIT_CONFIG_KEY_0=protocol.file.allow",
+		"GIT_CONFIG_VALUE_0=always",
+	)
+	git := func(dir string, args ...string) string {
+		t.Helper()
+		cmd := exec.Command("git", append([]string{"-C", dir}, args...)...)
+		cmd.Env = gitEnv
+		b, e := cmd.CombinedOutput()
+		if e != nil {
+			t.Fatalf("%v: %s %v", args, b, e)
+		}
+		return strings.TrimSpace(string(b))
+	}
+	sub := filepath.Join(root, "sub")
+	os.MkdirAll(sub, 0700)
+	git(sub, "init", "-b", "main")
+	os.WriteFile(filepath.Join(sub, "lib.ts"), []byte("export const x = 1;"), 0600)
+	git(sub, "add", ".")
+	git(sub, "commit", "-m", "sub-init")
+	git(root, "init", "-b", "main")
+	os.WriteFile(filepath.Join(root, "app.ts"), []byte("export const y = 2;"), 0600)
+	git(root, "add", ".")
+	git(root, "commit", "-m", "init")
+	git(root, "submodule", "add", sub, "vendor/sub")
+	git(root, "commit", "-m", "add-submodule")
+	git(root, "checkout", "-b", "agent/a")
+	os.WriteFile(filepath.Join(root, "app.ts"), []byte("export const y = 3;"), 0600)
+	git(root, "commit", "-am", "modify")
+	git(root, "checkout", "-b", "agent/b", "main")
+	os.WriteFile(filepath.Join(root, "app.ts"), []byte("export const y = 4;"), 0600)
+	git(root, "commit", "-am", "modify-2")
+	r, e := Discover(ctx, root)
+	if e != nil {
+		t.Fatal(e)
+	}
+	c, e := Prepare(ctx, r, "agent/a", "agent/b")
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer c.Close()
+	_, e = c.Snapshot(ctx, c.Tree)
+	if e == nil {
+		t.Fatal("expected submodule to be rejected in snapshot")
+	}
+	if !strings.Contains(e.Error(), "symlink/submodule") {
+		t.Fatalf("unexpected error: %v", e)
+	}
+}
+
 func TestPaths(t *testing.T) {
 	for _, p := range []string{"../x", "a/../../x", ".git/config", "a\\b", "C:/x", "/root", "a/.GIT/config"} {
 		if ValidPath(p) {

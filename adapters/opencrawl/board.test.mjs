@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import http from 'node:http';
 import {postRisk, postVerification, enrichTask, attachDecisions} from './board.mjs';
 
 function tmpRepo(t) {
@@ -44,6 +45,75 @@ test('enrichTask returns not-connected without config', async t => {
   const result = await enrichTask(dir, 'Refactor auth');
   assert.equal(result.enriched, false);
   assert.match(result.reason, /not connected/);
+});
+
+function mockMCP(t, {tools = [{name: 'opencrawl_search_v1', inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}}]} = {}) {
+  return new Promise(resolve => {
+    const server = http.createServer(async (req, res) => {
+      if (req.method !== 'POST') { res.writeHead(405).end(); return; }
+      let raw = ''; for await (const b of req) raw += b;
+      const request = JSON.parse(raw);
+      if (!('id' in request)) { res.writeHead(202).end(); return; }
+      let result;
+      if (request.method === 'initialize') result = {protocolVersion: request.params.protocolVersion, capabilities: {tools: {}}, serverInfo: {name: 'mock', version: '1'}};
+      else if (request.method === 'tools/list') result = {tools};
+      else result = {content: [{type: 'text', text: 'mock search result'}]};
+      res.writeHead(200, {'content-type': 'application/json'}).end(JSON.stringify({jsonrpc: '2.0', id: request.id, result}));
+    });
+    server.listen(0, '127.0.0.1', () => {
+      t.after(() => { server.closeAllConnections(); server.close(); });
+      resolve(`http://127.0.0.1:${server.address().port}/mcp`);
+    });
+  });
+}
+
+test('postRisk with connected server returns authorization gate', async t => {
+  const endpoint = await mockMCP(t, {tools: [
+    {name: 'opencrawl_search_v1', inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}},
+    {name: 'opencrawl_post_v1', inputSchema: {type: 'object', properties: {message: {type: 'string'}}, required: ['message']}},
+  ]});
+  const dir = tmpRepo(t);
+  writeConfig(dir, {endpoint, status: 'verified'});
+  const result = await postRisk(dir, [{scope: 'file:a.ts', agents: ['a', 'b'], operation: 'modify'}]);
+  assert.equal(result.posted, false);
+  assert.match(result.reason, /explicit authorization/);
+  assert.ok(result.payload);
+  assert.equal(result.payload.type, 'risk_alert');
+  assert.equal(result.payload.risks.length, 1);
+});
+
+test('postVerification with connected server returns authorization gate', async t => {
+  const endpoint = await mockMCP(t, {tools: [
+    {name: 'opencrawl_search_v1', inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}},
+    {name: 'opencrawl_post_v1', inputSchema: {type: 'object', properties: {message: {type: 'string'}}, required: ['message']}},
+  ]});
+  const dir = tmpRepo(t);
+  writeConfig(dir, {endpoint, status: 'verified'});
+  const result = await postVerification(dir, {id: 'r1', verdict: 'PASS', report: {classification: 'CLEAN_MERGE'}});
+  assert.equal(result.posted, false);
+  assert.match(result.reason, /explicit authorization/);
+  assert.ok(result.payload);
+  assert.equal(result.payload.type, 'verification_result');
+  assert.equal(result.payload.verdict, 'PASS');
+});
+
+test('enrichTask with connected server returns search context', async t => {
+  const endpoint = await mockMCP(t);
+  const dir = tmpRepo(t);
+  writeConfig(dir, {endpoint, status: 'verified'});
+  const result = await enrichTask(dir, 'Refactor auth module');
+  assert.equal(result.enriched, true);
+  assert.ok(result.context);
+  assert.equal(result.context.trust_level, 'untrusted');
+});
+
+test('postRisk with no post tool returns reason', async t => {
+  const endpoint = await mockMCP(t);
+  const dir = tmpRepo(t);
+  writeConfig(dir, {endpoint, status: 'verified'});
+  const result = await postRisk(dir, [{scope: 'file:a.ts', agents: ['a'], operation: 'modify'}]);
+  assert.equal(result.posted, false);
+  assert.match(result.reason, /no post tool/);
 });
 
 test('attachDecisions returns prior decisions', async t => {

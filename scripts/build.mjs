@@ -42,6 +42,14 @@ for (const {goos, goarch, ext} of targets) {
   }
 }
 
+import {createHash} from 'node:crypto';
+for (const r of results) {
+  if (!r.ok) continue;
+  const hash = createHash('sha256');
+  hash.update(fs.readFileSync(path.join(outDir, r.file)));
+  r.sha256 = hash.digest('hex');
+}
+
 const manifest = {built_at: new Date().toISOString(), version, targets: results};
 fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 console.log(failed ? '\nSome builds failed.' : `\nAll ${targets.length} builds succeeded.`);

@@ -625,6 +625,14 @@ func doctor(ctx context.Context) int {
 				item["engine_version"] = strings.TrimSpace(string(b))
 			}
 		}
+		if (name == "claude" || name == "codex") && e == nil {
+			c, cancel := context.WithTimeout(ctx, 5*time.Second)
+			b, e := exec.CommandContext(c, name, "--version").Output()
+			cancel()
+			if e == nil {
+				item["version"] = strings.TrimSpace(string(b))
+			}
+		}
 		tools = append(tools, item)
 	}
 	opencrawlStatus := "not connected"
@@ -640,7 +648,14 @@ func doctor(ctx context.Context) int {
 			}
 		}
 	}
-	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": "not probed", "verification": "NOT_VERIFIED"})
+	providerAuth := "not probed"
+	for _, t := range tools {
+		if (t["name"] == "claude" || t["name"] == "codex") && t["version"] != nil {
+			providerAuth = "cli detected"
+			break
+		}
+	}
+	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": providerAuth, "verification": "NOT_VERIFIED"})
 	if missing {
 		return 4
 	}
