@@ -47,6 +47,30 @@ For your own repository:
 
 Review `.atlas/config.json` and the [policy documentation](docs/PROTOCOL.md) before approving execution. `init` deliberately creates an incomplete, unapproved policy. A clean textual merge or static report never constitutes a verification receipt.
 
+## Temporal graph and coordination
+
+After verification, ATLAS automatically populates a temporal change impact graph tracking which agents changed which symbols and how they depend on each other.
+
+```sh
+./bin/atlas --repo /path/to/project graph                      # full graph view
+./bin/atlas --repo /path/to/project graph affected src/auth.ts AuthService  # which agents depend on this contract
+./bin/atlas --repo /path/to/project graph stale                # decisions referencing changed signatures
+./bin/atlas --repo /path/to/project graph coverage src/auth.ts AuthService  # which receipts cover this symbol
+./bin/atlas --repo /path/to/project inspect --branch agent/a   # branch-scoped graph view
+./bin/atlas --repo /path/to/project prune --older-than 30      # delete old events (default 30 days)
+```
+
+Coordination claims are advisory and lease-bound: an agent holding an active claim on a scope blocks other agents from publishing intents on that scope until the lease expires.
+
+## Cross-platform build
+
+```sh
+node scripts/build.mjs                           # builds linux/darwin/windows amd64+arm64
+ATLAS_GO=/path/to/go node scripts/build.mjs      # explicit Go path
+```
+
+Binaries are output to `dist/` with a `manifest.json`. Set `ATLAS_VERSION` to override the version string.
+
 ## Test and explore
 
 ```sh
@@ -58,6 +82,8 @@ pnpm bench
 ```
 
 After the web build, `./bin/atlas --repo /path/to/project open` serves the dashboard. Open the private URL it prints. Public pages use a labeled simulation; dashboard data comes from the local ledger. No source, transcript or telemetry upload is enabled by default.
+
+The local API exposes resource-scoped endpoints: `/api/v1/tasks`, `/api/v1/agents`, `/api/v1/changesets`, `/api/v1/decisions`, plus graph queries at `/api/v1/graph/*`.
 
 Claude hooks are opt-in (`agents install claude` previews; add `--apply` to install). Codex uses an explicit `agents run codex "prompt"` wrapper and JSONL events, not pre-write enforcement. OpenCrawl provides optional read-only discovery/search; authenticated deployments remain unverified. See [adapters](docs/AGENT_ADAPTERS.md) and [OpenCrawl](docs/OPENCRAWL.md).
 

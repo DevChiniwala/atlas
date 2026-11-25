@@ -5,6 +5,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const outDir = path.join(root, 'dist');
 fs.mkdirSync(outDir, {recursive: true});
+const goCmd = process.env.ATLAS_GO || 'go';
 
 const targets = [
   {goos: 'linux', goarch: 'amd64', ext: ''},
@@ -23,7 +24,7 @@ for (const {goos, goarch, ext} of targets) {
   const name = `atlas-${goos}-${goarch}${ext}`;
   const out = path.join(outDir, name);
   console.log(`Building ${name}...`);
-  const r = spawnSync('go', ['build', '-trimpath', '-ldflags', ldflags, '-o', out, './cmd/atlas/'], {
+  const r = spawnSync(goCmd, ['build', '-trimpath', '-ldflags', ldflags, '-o', out, './cmd/atlas/'], {
     cwd: root,
     env: {...process.env, GOOS: goos, GOARCH: goarch, CGO_ENABLED: '0'},
     encoding: 'utf8',

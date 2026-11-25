@@ -255,7 +255,26 @@ Verify requires an approved container policy. Provider execution is explicit and
 			if e != nil {
 				return failure(e, 4)
 			}
-			output(report)
+			enriched := map[string]any{
+				"schema_version":     report.Schema,
+				"repository":         report.Repository,
+				"refs":               report.Refs,
+				"input_shas":         report.Heads,
+				"base_sha":           report.Base,
+				"candidate_tree_oid": report.Tree,
+				"classification":     report.Classification,
+				"gate":               report.Gate,
+				"evidence":           report.Evidence,
+				"reason":             report.Reason,
+			}
+			if ls, le := ledger.Open(r.Common); le == nil {
+				defer ls.Close()
+				svc := graph.Service{Store: ls}
+				if stale, se := svc.StaleDecisions(); se == nil && len(stale) > 0 {
+					enriched["stale_decisions"] = stale
+				}
+			}
+			output(enriched)
 			switch report.Classification {
 			case "CONTRACT_BREAK", "TEXTUAL_CONFLICT":
 				return 1
