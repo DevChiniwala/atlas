@@ -5,6 +5,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const outDir = path.join(root, 'dist');
 fs.mkdirSync(outDir, {recursive: true});
+const goCmd = process.env.ATLAS_GO || 'go';
 
 const targets = [
   {goos: 'linux', goarch: 'amd64', ext: ''},
@@ -23,7 +24,7 @@ for (const {goos, goarch, ext} of targets) {
   const name = `atlas-${goos}-${goarch}${ext}`;
   const out = path.join(outDir, name);
   console.log(`Building ${name}...`);
-  const r = spawnSync('go', ['build', '-trimpath', '-ldflags', ldflags, '-o', out, './cmd/atlas/'], {
+  const r = spawnSync(goCmd, ['build', '-trimpath', '-ldflags', ldflags, '-o', out, './cmd/atlas/'], {
     cwd: root,
     env: {...process.env, GOOS: goos, GOARCH: goarch, CGO_ENABLED: '0'},
     encoding: 'utf8',
@@ -39,6 +40,14 @@ for (const {goos, goarch, ext} of targets) {
     const stat = fs.statSync(out);
     console.log(`  OK (${(stat.size / 1024 / 1024).toFixed(1)} MB)`);
   }
+}
+
+import {createHash} from 'node:crypto';
+for (const r of results) {
+  if (!r.ok) continue;
+  const hash = createHash('sha256');
+  hash.update(fs.readFileSync(path.join(outDir, r.file)));
+  r.sha256 = hash.digest('hex');
 }
 
 const manifest = {built_at: new Date().toISOString(), version, targets: results};

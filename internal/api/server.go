@@ -127,6 +127,82 @@ func (s *Server) Handler() http.Handler {
 				json.NewEncoder(w).Encode(map[string]any{"coverage": coverage})
 				return
 			}
+			if r.URL.Path == "/api/v1/tasks" {
+				rows, e := s.Store.DB.QueryContext(r.Context(), "SELECT json_object('id',id,'title',title,'status',status,'created_at',created_at) FROM tasks ORDER BY created_at DESC LIMIT 200")
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				items := []json.RawMessage{}
+				for rows.Next() {
+					var raw string
+					rows.Scan(&raw)
+					items = append(items, json.RawMessage(raw))
+				}
+				rows.Close()
+				json.NewEncoder(w).Encode(map[string]any{"tasks": items})
+				return
+			}
+			if r.URL.Path == "/api/v1/agents" {
+				rows, e := s.Store.DB.QueryContext(r.Context(), "SELECT json_object('scope',scope,'agent',agent,'epoch',epoch,'expires_ms',expires_ms,'state',state) FROM claims ORDER BY scope LIMIT 200")
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				claims := []json.RawMessage{}
+				for rows.Next() {
+					var raw string
+					rows.Scan(&raw)
+					claims = append(claims, json.RawMessage(raw))
+				}
+				rows.Close()
+				sessions, e := s.Store.DB.QueryContext(r.Context(), "SELECT json_object('id',id,'agent',agent,'repo',repo,'worktree',worktree,'branch_ref',branch_ref,'base_sha',base_sha,'started_at',started_at,'ended_at',ended_at,'status',status) FROM sessions ORDER BY started_at DESC LIMIT 200")
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				sess := []json.RawMessage{}
+				for sessions.Next() {
+					var raw string
+					sessions.Scan(&raw)
+					sess = append(sess, json.RawMessage(raw))
+				}
+				sessions.Close()
+				json.NewEncoder(w).Encode(map[string]any{"claims": claims, "sessions": sess})
+				return
+			}
+			if r.URL.Path == "/api/v1/changesets" {
+				rows, e := s.Store.DB.QueryContext(r.Context(), "SELECT json_object('id',id,'session_id',session_id,'receipt_id',receipt_id,'base_sha',base_sha,'head_sha',head_sha,'candidate_sha',candidate_sha,'analyzer_version',analyzer_version,'content_fingerprint',content_fingerprint,'created_at',created_at) FROM changesets ORDER BY created_at DESC LIMIT 200")
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				items := []json.RawMessage{}
+				for rows.Next() {
+					var raw string
+					rows.Scan(&raw)
+					items = append(items, json.RawMessage(raw))
+				}
+				rows.Close()
+				json.NewEncoder(w).Encode(map[string]any{"changesets": items})
+				return
+			}
+			if r.URL.Path == "/api/v1/decisions" {
+				rows, e := s.Store.DB.QueryContext(r.Context(), "SELECT json_object('id',id,'receipt_id',receipt_id,'changeset_id',changeset_id,'contract_path',contract_path,'contract_name',contract_name,'contract_signature_hash',contract_signature_hash,'assessment',assessment,'reason',reason,'created_at',created_at,'superseded_by',superseded_by) FROM decisions ORDER BY created_at DESC LIMIT 200")
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				items := []json.RawMessage{}
+				for rows.Next() {
+					var raw string
+					rows.Scan(&raw)
+					items = append(items, json.RawMessage(raw))
+				}
+				rows.Close()
+				json.NewEncoder(w).Encode(map[string]any{"decisions": items})
+				return
+			}
 			if r.URL.Path == "/api/v1/state" {
 				state := map[string]any{"repository": s.Repo, "mode": "live", "tasks": []any{}, "claims": []any{}, "events": []any{}, "receipts": []any{}, "graph": []any{}}
 				queries := map[string]string{"tasks": "SELECT json_object('id',id,'title',title,'status',status) FROM tasks ORDER BY created_at DESC LIMIT 100", "claims": "SELECT json_object('scope',scope,'agent',agent,'epoch',epoch,'expires_ms',expires_ms,'state',state) FROM claims ORDER BY scope LIMIT 100", "events": "SELECT json_object('sequence',sequence,'type',type,'recorded_at',recorded_at,'payload',json(payload)) FROM events ORDER BY sequence DESC LIMIT 100", "receipts": "SELECT payload FROM receipts ORDER BY rowid DESC LIMIT 30", "graph": "SELECT json_object('snapshot',snapshot,'kind',kind,'fact',json(payload)) FROM facts ORDER BY snapshot,kind,fingerprint LIMIT 500"}

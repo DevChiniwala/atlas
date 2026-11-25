@@ -23,12 +23,29 @@ Reports carry schema version, repository/common directory, base/input commit OID
 `atlas open` binds only `127.0.0.1:7431`. The random token is printed in a URL fragment, removed from the address bar and retained in browser session storage. Except GET `/api/v1/health`, API requests require `Authorization: Bearer TOKEN`. Host and Origin are checked; no cross-origin access is enabled.
 
 - GET `/api/v1/state`: bounded repository/tasks/claims/events/receipts/graph projection.
+- GET `/api/v1/tasks`: task list with id, title, status, created_at.
+- GET `/api/v1/agents`: agent claims and sessions.
+- GET `/api/v1/changesets`: changeset list with session/receipt/SHA references.
+- GET `/api/v1/decisions`: decision list with contract/assessment/supersede state.
+- GET `/api/v1/graph`: full temporal graph view (sessions, changesets, symbols, edges, decisions).
+- GET `/api/v1/graph/affected?path=X&name=Y`: which active sessions depend on a contract.
+- GET `/api/v1/graph/stale`: decisions referencing changed contract signatures.
+- GET `/api/v1/graph/coverage?path=X&name=Y`: which receipts verified a symbol.
 - POST `/api/v1/preflight`: JSON `{ "left":"a", "right":"b" }`.
 - POST `/api/v1/verify`: same fields plus `"approved":true`; requires a separately approved policy. Returns a job ID, HTTP 202.
 - GET `/api/v1/jobs/ID`: job state and eventual receipt.
 - POST `/api/v1/jobs/ID/cancel`: requests cancellation. Only one verifier runs at a time; jobs are retained in bounded process memory.
 
-API jobs are not durable across server restarts; receipts/events are durable. Authenticated API requests are limited to 120 per minute per server. Policy, report and receipt shapes are defined in pkg/protocol/contracts.schema.json and checked against real recorded receipts. Runtime checks additionally enforce approval, ref freshness, unique check names and executable paths; a schema-valid receipt alone never authorizes landing. The stdio MCP server currently exposes only read-only `atlas_status` and `atlas_preflight`; verification remains CLI/local-HTTP only.
+API jobs are not durable across server restarts; receipts/events are durable. Authenticated API requests are limited to 120 per minute per server. Policy, report and receipt shapes are defined in pkg/protocol/contracts.schema.json and checked against real recorded receipts. Runtime checks additionally enforce approval, ref freshness, unique check names and executable paths; a schema-valid receipt alone never authorizes landing. The stdio MCP server exposes `atlas_status`, `atlas_preflight`, and `atlas_verify` tools. Verify requires a pre-approved container policy, is not read-only annotated, and has a 10-minute timeout. Argument injection is rejected.
+
+## Temporal graph CLI
+
+- `atlas graph`: full graph view (sessions, changesets, symbols, edges, decisions).
+- `atlas graph affected PATH NAME`: which active sessions have changesets depending on the named contract. Exit 1 if any are affected.
+- `atlas graph stale`: decisions whose referenced contract signature no longer matches the latest. Exit 1 if any are stale.
+- `atlas graph coverage PATH NAME`: which receipts verified edges involving the named symbol.
+- `atlas inspect --branch NAME`: branch-scoped graph view filtered by matching sessions.
+- `atlas prune [--older-than N]`: delete events older than N days (default 30), preserving critical types (integration.landed, verification.completed, recovery.requested, recovery.completed) and facts referenced by receipts.
 
 ## Intent coordination
 

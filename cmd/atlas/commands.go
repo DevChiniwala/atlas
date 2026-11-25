@@ -255,7 +255,26 @@ Verify requires an approved container policy. Provider execution is explicit and
 			if e != nil {
 				return failure(e, 4)
 			}
-			output(report)
+			enriched := map[string]any{
+				"schema_version":     report.Schema,
+				"repository":         report.Repository,
+				"refs":               report.Refs,
+				"input_shas":         report.Heads,
+				"base_sha":           report.Base,
+				"candidate_tree_oid": report.Tree,
+				"classification":     report.Classification,
+				"gate":               report.Gate,
+				"evidence":           report.Evidence,
+				"reason":             report.Reason,
+			}
+			if ls, le := ledger.Open(r.Common); le == nil {
+				defer ls.Close()
+				svc := graph.Service{Store: ls}
+				if stale, se := svc.StaleDecisions(); se == nil && len(stale) > 0 {
+					enriched["stale_decisions"] = stale
+				}
+			}
+			output(enriched)
 			switch report.Classification {
 			case "CONTRACT_BREAK", "TEXTUAL_CONFLICT":
 				return 1
@@ -606,6 +625,14 @@ func doctor(ctx context.Context) int {
 				item["engine_version"] = strings.TrimSpace(string(b))
 			}
 		}
+		if (name == "claude" || name == "codex") && e == nil {
+			c, cancel := context.WithTimeout(ctx, 5*time.Second)
+			b, e := exec.CommandContext(c, name, "--version").Output()
+			cancel()
+			if e == nil {
+				item["version"] = strings.TrimSpace(string(b))
+			}
+		}
 		tools = append(tools, item)
 	}
 	opencrawlStatus := "not connected"
@@ -621,7 +648,14 @@ func doctor(ctx context.Context) int {
 			}
 		}
 	}
-	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": "not probed", "verification": "NOT_VERIFIED"})
+	providerAuth := "not probed"
+	for _, t := range tools {
+		if (t["name"] == "claude" || t["name"] == "codex") && t["version"] != nil {
+			providerAuth = "cli detected"
+			break
+		}
+	}
+	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": providerAuth, "verification": "NOT_VERIFIED"})
 	if missing {
 		return 4
 	}
