@@ -211,3 +211,35 @@ func (s *Store) Facts(snapshot, kind string, items []json.RawMessage) error {
 	}
 	return tx.Commit()
 }
+
+type PruneResult struct {
+	Events int64 `json:"events_deleted"`
+	Facts  int64 `json:"facts_deleted"`
+}
+
+func (s *Store) Prune(olderThan time.Time) (PruneResult, error) {
+	var r PruneResult
+	cutoff := olderThan.UTC().Format(time.RFC3339Nano)
+	tx, e := s.DB.Begin()
+	if e != nil {
+		return r, e
+	}
+	defer tx.Rollback()
+	res, e := tx.Exec("DELETE FROM events WHERE recorded_at < ? AND type NOT IN ('integration.landed','verification.completed','recovery.requested','recovery.completed')", cutoff)
+	if e != nil {
+		return r, e
+	}
+	r.Events, _ = res.RowsAffected()
+	res, e = tx.Exec(`DELETE FROM facts WHERE snapshot NOT IN (
+		SELECT DISTINCT json_extract(payload,'$.report.candidate_tree_oid') FROM receipts
+		WHERE json_extract(payload,'$.report.candidate_tree_oid') IS NOT NULL
+	) AND snapshot NOT IN (
+		SELECT DISTINCT json_extract(payload,'$.report.base_sha') FROM receipts
+		WHERE json_extract(payload,'$.report.base_sha') IS NOT NULL
+	)`)
+	if e != nil {
+		return r, e
+	}
+	r.Facts, _ = res.RowsAffected()
+	return r, tx.Commit()
+}

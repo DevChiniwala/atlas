@@ -91,7 +91,7 @@ func command(ctx context.Context, args []string) int {
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]
   agents run codex PROMPT | agent-event claude | agent-event codex SESSION
-  connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply]
+  connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply] | prune
 JSON output; --json and --no-color accepted. Preflight never runs repository scripts.
 Verify requires an approved container policy. Provider execution is explicit and may incur costs.`)
 		return 0
@@ -130,7 +130,7 @@ Verify requires an approved container policy. Provider execution is explicit and
 		}
 		return 0
 	}
-	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true}
+	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true, "prune": true}
 	if !known[pos[0]] {
 		return failure(fmt.Errorf("unsupported command: %s", pos[0]), 2)
 	}
@@ -458,6 +458,25 @@ Verify requires an approved container policy. Provider execution is explicit and
 			"edges":      matchedEdges,
 			"decisions":  matchedDecisions,
 		})
+		return 0
+	}
+	if pos[0] == "prune" {
+		days := 30
+		for i, a := range pos[1:] {
+			if a == "--older-than" && i+2 <= len(pos[1:]) {
+				d, e := strconv.Atoi(pos[i+2])
+				if e != nil || d < 1 {
+					return failure(fmt.Errorf("--older-than requires a positive integer (days)"), 2)
+				}
+				days = d
+			}
+		}
+		cutoff := time.Now().UTC().AddDate(0, 0, -days)
+		result, e := s.Prune(cutoff)
+		if e != nil {
+			return failure(e, 4)
+		}
+		output(map[string]any{"pruned": result, "older_than_days": days, "cutoff": cutoff.Format(time.RFC3339)})
 		return 0
 	}
 	if pos[0] == "receipt" {
