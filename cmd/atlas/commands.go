@@ -114,7 +114,18 @@ Verify requires an approved container policy. Provider execution is explicit and
 		cmd := exec.CommandContext(ctx, "node", script, pos[2])
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
-		if e := cmd.Run(); e != nil {
+		connectErr := cmd.Run()
+		if r, e := gitops.Discover(ctx, repo); e == nil {
+			dir := filepath.Join(r.Root, ".atlas")
+			_ = os.MkdirAll(dir, 0700)
+			status := "verified"
+			if connectErr != nil {
+				status = "unverified"
+			}
+			state := fmt.Sprintf(`{"endpoint":%q,"status":%q,"checked_at":%q}`, pos[2], status, time.Now().UTC().Format(time.RFC3339))
+			_ = os.WriteFile(filepath.Join(dir, "opencrawl.json"), []byte(state), 0600)
+		}
+		if connectErr != nil {
 			return 4
 		}
 		return 0
@@ -578,7 +589,20 @@ func doctor(ctx context.Context) int {
 		}
 		tools = append(tools, item)
 	}
-	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": "disabled unless explicitly connected", "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": "not probed", "verification": "NOT_VERIFIED"})
+	opencrawlStatus := "not connected"
+	if r, e := gitops.Discover(ctx, "."); e == nil {
+		if b, e := os.ReadFile(filepath.Join(r.Root, ".atlas", "opencrawl.json")); e == nil {
+			var oc struct {
+				Endpoint  string `json:"endpoint"`
+				Status    string `json:"status"`
+				CheckedAt string `json:"checked_at"`
+			}
+			if json.Unmarshal(b, &oc) == nil && oc.Status != "" {
+				opencrawlStatus = oc.Status + " (" + oc.Endpoint + ", " + oc.CheckedAt + ")"
+			}
+		}
+	}
+	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": "not probed", "verification": "NOT_VERIFIED"})
 	if missing {
 		return 4
 	}
