@@ -78,3 +78,7 @@ CI now installs bundled Chromium on Linux, generates fresh fixture evidence, run
 From the repository root with Node 22/pnpm available: `pnpm --filter @atlas/web dev --port 3001`. Website: http://127.0.0.1:3001. This is a development process, not an installed Windows service; stop its owning terminal with Ctrl+C or stop the specifically verified preview PID. Port 3000 is reserved for the user's other application.
 
 For the production static export and live Go API: build the website and CLI, then run `bin/atlas.exe --repo FIXTURE_DIRECTORY open` (POSIX: `bin/atlas`). It listens at 127.0.0.1:7431 and prints a private token URL. Use that URL for the live dashboard; a disconnected dashboard remains a labeled fixture.
+
+### CI runner correction
+
+The first expanded CI run failed before browser tests because ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.58.2. Linux is now pinned to ubuntu-24.04, present in the installed Playwright dependency manifest. No browser assertions were disabled or relaxed. The failed run is retained at https://github.com/DevChiniwala/atlas/actions/runs/45599631679.

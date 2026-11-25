@@ -196,3 +196,5 @@ Started loopback-only Next preview on port 3001; Chrome verified homepage, demo,
 - Local validation: Go 10 packages (one existing Git-version-dependent skip); Node 29/29; V2 browser 28; existing browser 12 and a11y 9; axe 30 states with zero serious/critical violations; static build/typecheck; formatter; Docker incompatible FAIL/compatible PASS. Lighthouse mobile/desktop categories all 100 in a single local observation each; not field metrics.
 - CI now runs bundled Chromium suites and axe after generating fresh Linux Docker fixtures. No public deployment or main merge. Public release/provider verification and other browser/device platforms are not claimed complete.
 - Exact implemented paths and evidence: docs/WEBSITE_IMPLEMENTATION_STATUS.md plus the Git diff for this branch.
+
+CI follow-up: pinned Linux to ubuntu-24.04 after ubuntu-latest moved to unsupported Ubuntu 26.04 for Playwright 1.58.2. Initial remote browser installation failed; assertions were not weakened. See website tracker for exact evidence.
