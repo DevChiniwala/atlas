@@ -38,7 +38,7 @@ func Open(common string) (*Store, error) {
 	if e = db.QueryRow("PRAGMA user_version").Scan(&version); e != nil {
 		return fail(e)
 	}
-	if version > 2 {
+	if version > 3 {
 		return fail(errors.New("ledger schema is newer than this binary"))
 	}
 	if version == 0 {
@@ -70,6 +70,79 @@ CREATE TABLE claims(scope TEXT PRIMARY KEY,agent TEXT NOT NULL,epoch INTEGER NOT
 CREATE TABLE coordinator_clock(id INTEGER PRIMARY KEY CHECK(id=1),last_ms INTEGER NOT NULL);
 INSERT INTO coordinator_clock VALUES(1,0);
 PRAGMA user_version=2;`)
+		if e != nil {
+			tx.Rollback()
+			return fail(e)
+		}
+		if e = tx.Commit(); e != nil {
+			return fail(e)
+		}
+	}
+	if version < 3 {
+		tx, e := db.Begin()
+		if e != nil {
+			return fail(e)
+		}
+		_, e = tx.Exec(`CREATE TABLE sessions(
+  id TEXT PRIMARY KEY,
+  agent TEXT NOT NULL,
+  repo TEXT NOT NULL,
+  task_id TEXT REFERENCES tasks(id),
+  worktree TEXT NOT NULL,
+  branch_ref TEXT NOT NULL,
+  base_sha TEXT NOT NULL,
+  started_at TEXT NOT NULL,
+  ended_at TEXT,
+  status TEXT NOT NULL DEFAULT 'active'
+);
+CREATE TABLE changesets(
+  id TEXT PRIMARY KEY,
+  session_id TEXT NOT NULL REFERENCES sessions(id),
+  receipt_id TEXT REFERENCES receipts(id),
+  base_sha TEXT NOT NULL,
+  head_sha TEXT NOT NULL,
+  candidate_sha TEXT NOT NULL,
+  analyzer_version TEXT NOT NULL,
+  content_fingerprint TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE graph_symbols(
+  id TEXT PRIMARY KEY,
+  changeset_id TEXT NOT NULL REFERENCES changesets(id),
+  snapshot TEXT NOT NULL,
+  path TEXT NOT NULL,
+  qualified_name TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  signature_hash TEXT NOT NULL,
+  source_line INTEGER,
+  source_column INTEGER
+);
+CREATE INDEX idx_graph_symbols_contract ON graph_symbols(path, qualified_name);
+CREATE INDEX idx_graph_symbols_changeset ON graph_symbols(changeset_id);
+CREATE TABLE graph_edges(
+  id TEXT PRIMARY KEY,
+  changeset_id TEXT NOT NULL REFERENCES changesets(id),
+  from_symbol_id TEXT NOT NULL REFERENCES graph_symbols(id),
+  to_symbol_id TEXT NOT NULL REFERENCES graph_symbols(id),
+  edge_kind TEXT NOT NULL,
+  confidence TEXT NOT NULL
+);
+CREATE INDEX idx_graph_edges_to ON graph_edges(to_symbol_id);
+CREATE TABLE decisions(
+  id TEXT PRIMARY KEY,
+  receipt_id TEXT NOT NULL REFERENCES receipts(id),
+  changeset_id TEXT NOT NULL REFERENCES changesets(id),
+  contract_path TEXT NOT NULL,
+  contract_name TEXT NOT NULL,
+  contract_signature_hash TEXT NOT NULL,
+  assessment TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  superseded_by TEXT
+);
+CREATE INDEX idx_decisions_contract ON decisions(contract_path, contract_name);
+CREATE INDEX idx_decisions_receipt ON decisions(receipt_id);
+PRAGMA user_version=3;`)
 		if e != nil {
 			tx.Rollback()
 			return fail(e)

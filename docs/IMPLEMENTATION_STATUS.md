@@ -4,15 +4,15 @@ Updated 2026-11-25. **Development build; Section 20 is not fully satisfied.** Ev
 
 | Area | State | Implemented / remaining |
 |---|---|---|
-| CLI / Git | Partial | init, doctor, status, isolated merge-tree, immutable snapshots, JSON exits; inspect and standalone packaging remain |
+| CLI / Git | Partial | init, doctor, status, isolated merge-tree, immutable snapshots, JSON exits, inspect (branch graph view), graph (affected/stale/coverage queries); standalone packaging remains |
 | TypeScript | Restricted slice implemented | Compiler symbols, references, contract changes and candidate diagnostics; external packages and complex configurations yield UNKNOWN |
-| Ledger | Partial | SQLite WAL, numbered migrations, idempotent events, immutable receipts, policy approvals, snapshot facts; full normalized model and retention remain |
+| Ledger | Partial | SQLite WAL, numbered migrations (v3: graph tables), idempotent events, immutable receipts, policy approvals, snapshot facts; retention policy remains |
 | Verification / landing | Partial | Explicit approval, pinned image, bounded nonroot offline container, receipts bound to tree/OIDs/policy, stale refusal, staging transactional CAS; landing journal reconciliation and repository-scoped expired-container recovery implemented; explicit expired scratch cleanup implemented; exhaustive adversarial cases remain |
 | Coordination | Partial | Tasks, versioned intents, advisory leases, epochs, clock rollback fencing; deterministic advisory intent-conflict query; lease-bound authorization remains |
 | Agent adapters | Partial | Claude metadata hooks and reversible local settings merge; Codex explicit JSONL wrapper; fake subprocess lifecycle/privacy/duplicate tests pass; authenticated providers unverified |
 | ATLAS MCP | Partial | Real SDK stdio status/preflight; approved verification tool remains |
 | OpenCrawl | Partial | Runtime discovery, conservative schema mapping, bounded TLS transport, untrusted redacted search, mocks; board posting, task enrichment and real deployment verification remain |
-| Temporal graph | Partial | Snapshot-bound symbols/dependencies and dashboard view; decision invalidation, lineage and agent-impact queries remain |
+| Temporal graph | Implemented | Sessions, changesets, typed symbols/edges/decisions in SQLite graph tables; PopulateFromVerification extracts analyzer evidence into graph; AffectedAgents, StaleDecisions, ReceiptCoverage queries; decision supersede on signature change; idempotent population; CLI `graph affected/stale/coverage` and `inspect --branch`; API endpoints `/api/v1/graph`, `/api/v1/graph/affected`, `/api/v1/graph/stale`, `/api/v1/graph/coverage`; 12 unit tests covering migration safety, population, all 3 queries, staleness, compatible evolution, disconnected agents, missing evidence, idempotency, and full graph view |
 | Web / dashboard | Partial | Static Next export, themes, responsive labeled demo, real ledger, authenticated asynchronous verify/cancel API; full accessibility and browser/platform matrix remain |
 | Benchmark | Synthetic slice implemented | 20 deterministic cross-file cases, raw sources/OIDs/timings; no general real-agent performance claim |
 | Release | Partial | Pinned dependencies, installed Windows dependency notices, CI workflow; no remote CI, macOS/WSL release validation, signed artifacts or published release |

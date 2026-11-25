@@ -10,6 +10,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/coordination"
 	"github.com/DevChiniwala/atlas/internal/gitops"
+	"github.com/DevChiniwala/atlas/internal/graph"
 	"github.com/DevChiniwala/atlas/internal/ledger"
 	"github.com/DevChiniwala/atlas/internal/scratch"
 	"github.com/DevChiniwala/atlas/internal/verification"
@@ -118,7 +119,7 @@ Verify requires an approved container policy. Provider execution is explicit and
 		}
 		return 0
 	}
-	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true}
+	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true}
 	if !known[pos[0]] {
 		return failure(fmt.Errorf("unsupported command: %s", pos[0]), 2)
 	}
@@ -332,6 +333,118 @@ Verify requires an approved container policy. Provider execution is explicit and
 	}
 	if pos[0] == "task" || pos[0] == "intent" || pos[0] == "claim" {
 		return coordinate(ctx, r, s, pos)
+	}
+	if pos[0] == "graph" {
+		svc := graph.Service{Store: s}
+		if len(pos) == 1 {
+			view, e := svc.FullGraph()
+			if e != nil {
+				return failure(e, 4)
+			}
+			output(view)
+			return 0
+		}
+		switch pos[1] {
+		case "affected":
+			if len(pos) != 4 {
+				return failure(fmt.Errorf("usage: graph affected PATH NAME"), 2)
+			}
+			affected, e := svc.AffectedAgents(pos[2], pos[3])
+			if e != nil {
+				return failure(e, 4)
+			}
+			output(map[string]any{"affected": affected})
+			if len(affected) > 0 {
+				return 1
+			}
+			return 0
+		case "stale":
+			stale, e := svc.StaleDecisions()
+			if e != nil {
+				return failure(e, 4)
+			}
+			output(map[string]any{"stale_decisions": stale})
+			if len(stale) > 0 {
+				return 1
+			}
+			return 0
+		case "coverage":
+			if len(pos) != 4 {
+				return failure(fmt.Errorf("usage: graph coverage PATH NAME"), 2)
+			}
+			coverage, e := svc.ReceiptCoverage(pos[2], pos[3])
+			if e != nil {
+				return failure(e, 4)
+			}
+			output(map[string]any{"coverage": coverage})
+			return 0
+		default:
+			return failure(fmt.Errorf("usage: graph [affected PATH NAME | stale | coverage PATH NAME]"), 2)
+		}
+	}
+	if pos[0] == "inspect" {
+		branch := ""
+		for i, a := range pos[1:] {
+			if a == "--branch" && i+2 <= len(pos[1:]) {
+				branch = pos[i+2]
+			}
+		}
+		if branch == "" && len(pos) > 1 {
+			branch = pos[1]
+		}
+		if branch == "" {
+			return failure(fmt.Errorf("usage: inspect --branch NAME"), 2)
+		}
+		svc := graph.Service{Store: s}
+		view, e := svc.FullGraph()
+		if e != nil {
+			return failure(e, 4)
+		}
+		var matchedSessions []graph.Session
+		for _, sess := range view.Sessions {
+			if strings.HasSuffix(sess.BranchRef, "/"+branch) || sess.BranchRef == branch {
+				matchedSessions = append(matchedSessions, sess)
+			}
+		}
+		sessionIDs := map[string]bool{}
+		for _, s := range matchedSessions {
+			sessionIDs[s.ID] = true
+		}
+		var matchedChangesets []graph.Changeset
+		changesetIDs := map[string]bool{}
+		for _, cs := range view.Changesets {
+			if sessionIDs[cs.SessionID] {
+				matchedChangesets = append(matchedChangesets, cs)
+				changesetIDs[cs.ID] = true
+			}
+		}
+		var matchedSymbols []graph.Symbol
+		for _, sym := range view.Symbols {
+			if changesetIDs[sym.ChangesetID] {
+				matchedSymbols = append(matchedSymbols, sym)
+			}
+		}
+		var matchedEdges []graph.Edge
+		for _, edge := range view.Edges {
+			if changesetIDs[edge.ChangesetID] {
+				matchedEdges = append(matchedEdges, edge)
+			}
+		}
+		var matchedDecisions []graph.Decision
+		for _, d := range view.Decisions {
+			if changesetIDs[d.ChangesetID] {
+				matchedDecisions = append(matchedDecisions, d)
+			}
+		}
+		output(map[string]any{
+			"branch":     branch,
+			"sessions":   matchedSessions,
+			"changesets": matchedChangesets,
+			"symbols":    matchedSymbols,
+			"edges":      matchedEdges,
+			"decisions":  matchedDecisions,
+		})
+		return 0
 	}
 	if pos[0] == "receipt" {
 		if len(pos) != 3 || pos[1] != "show" {

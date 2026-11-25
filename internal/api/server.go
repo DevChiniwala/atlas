@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/DevChiniwala/atlas/internal/gitops"
+	"github.com/DevChiniwala/atlas/internal/graph"
 	"github.com/DevChiniwala/atlas/internal/ledger"
 	"net"
 	"net/http"
@@ -72,6 +73,58 @@ func (s *Server) Handler() http.Handler {
 			}
 			if r.Method != "GET" {
 				http.Error(w, "method not allowed", 405)
+				return
+			}
+			if r.URL.Path == "/api/v1/graph" {
+				svc := graph.Service{Store: s.Store}
+				view, e := svc.FullGraph()
+				if e != nil {
+					http.Error(w, "graph unavailable", 500)
+					return
+				}
+				json.NewEncoder(w).Encode(view)
+				return
+			}
+			if r.URL.Path == "/api/v1/graph/affected" {
+				path := r.URL.Query().Get("path")
+				name := r.URL.Query().Get("name")
+				if path == "" || name == "" {
+					http.Error(w, `{"error":"path and name query params required"}`, 400)
+					return
+				}
+				svc := graph.Service{Store: s.Store}
+				affected, e := svc.AffectedAgents(path, name)
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				json.NewEncoder(w).Encode(map[string]any{"affected": affected})
+				return
+			}
+			if r.URL.Path == "/api/v1/graph/stale" {
+				svc := graph.Service{Store: s.Store}
+				stale, e := svc.StaleDecisions()
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				json.NewEncoder(w).Encode(map[string]any{"stale_decisions": stale})
+				return
+			}
+			if r.URL.Path == "/api/v1/graph/coverage" {
+				path := r.URL.Query().Get("path")
+				name := r.URL.Query().Get("name")
+				if path == "" || name == "" {
+					http.Error(w, `{"error":"path and name query params required"}`, 400)
+					return
+				}
+				svc := graph.Service{Store: s.Store}
+				coverage, e := svc.ReceiptCoverage(path, name)
+				if e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
+				json.NewEncoder(w).Encode(map[string]any{"coverage": coverage})
 				return
 			}
 			if r.URL.Path == "/api/v1/state" {
