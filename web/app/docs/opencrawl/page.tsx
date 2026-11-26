@@ -1,5 +1,9 @@
+import { publicMetadataFor } from "../../../publication.mjs";
 import Guide from "../Guide";
-export const metadata = { title: "Context is supporting evidence." };
+export const metadata = {
+  ...publicMetadataFor("/docs/opencrawl/"),
+  title: "Context is supporting evidence.",
+};
 export default function Page() {
   return (
     <Guide

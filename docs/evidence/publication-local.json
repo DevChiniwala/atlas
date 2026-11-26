@@ -1,0 +1,38 @@
+{
+  "tested_at": "2026-11-26T09:15:45.297Z",
+  "mode": "local",
+  "origin": null,
+  "deployed": false,
+  "checks": [
+    "/ canonical, social URL/image and crawler policy",
+    "/demo/ canonical, social URL/image and crawler policy",
+    "/docs/ canonical, social URL/image and crawler policy",
+    "/integrations/ canonical, social URL/image and crawler policy",
+    "/benchmarks/ canonical, social URL/image and crawler policy",
+    "/docs/getting-started/ canonical, social URL/image and crawler policy",
+    "/docs/concepts/ canonical, social URL/image and crawler policy",
+    "/docs/cli/ canonical, social URL/image and crawler policy",
+    "/docs/integrations/ canonical, social URL/image and crawler policy",
+    "/docs/opencrawl/ canonical, social URL/image and crawler policy",
+    "/docs/security/ canonical, social URL/image and crawler policy",
+    "dashboard always noindex and without a public canonical",
+    "robots.txt matches the configured publication mode",
+    "sitemap contains exactly the public routes, or no URLs in local mode"
+  ],
+  "hashes": {
+    "index.html": "d6788df6b53cad31862ecaf0e20be541ee17cd178261ef64d1df7ccadc4f6782",
+    "demo\\index.html": "f2cbced1ef662ff870e877a581ba5c1c30243999426433c0866ed7697e1d898a",
+    "docs\\index.html": "399ce3fee42fd9d57803f6a621537419dbb59482194bab642f4e8edfb916651a",
+    "integrations\\index.html": "2c02bf069a0a2692f76d6c105e07cf452962042dc80faf10b70bcbd752f9dc79",
+    "benchmarks\\index.html": "c48ee053898e79f8cc2a0b2a72dc3a670958808ce7b206cfe7f791d9975cfc14",
+    "docs\\getting-started\\index.html": "9eb91541e46c78931b5b2e063349dff52bfb3c9edea2dedcdad90aa09894d264",
+    "docs\\concepts\\index.html": "bf4676af3085a0736649d6da9f8471df5e138648df91103b6ff2a1358bb68814",
+    "docs\\cli\\index.html": "c7f4618cee9c47f9bd835cfc5949e34b4e5b2b0970e4d0f76ece406e94e0f304",
+    "docs\\integrations\\index.html": "592850ef9fd37a02671c68926c5a8599d9d61d04103532cbff35cf6210f802ad",
+    "docs\\opencrawl\\index.html": "2f441d1164448e0f47c87fedb10fa4d8e5837b633e50e8da157c480f1faeb307",
+    "docs\\security\\index.html": "688b3b1238a73e48ff470737011c301b6306f3f4fa01b7a7dfd84b68f9f293e7",
+    "dashboard/index.html": "e429b95672cd7b48e16df4a115b976985d01268b996c48ddd3d6793a3898d591",
+    "robots.txt": "d17b641665bc0d4e8b0836dc3b4539a0cddbfceb72ccfb01a0b733683238dcd5",
+    "sitemap.xml": "1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df"
+  }
+}

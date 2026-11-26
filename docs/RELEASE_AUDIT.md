@@ -1,53 +1,85 @@
-﻿# Release acceptance audit
+# Release acceptance audit
 
-Updated 2026-11-26. This audit maps Section 20 of the master specification to
-recorded evidence. It does not declare a signed or publicly published release.
-The website source baseline 6a09b3c passed Linux/macOS/Windows CI; final code d9a2a05 passed clean-checkout and Linux/macOS/Windows native CI ([45759269504](https://github.com/DevChiniwala/atlas/actions/runs/45759269504)).
+Updated 2026-11-26. Private master bd46302 includes approved PR #3/#4 and passed
+[Linux/macOS/Windows CI 45763131656](https://github.com/DevChiniwala/atlas/actions/runs/45763131656).
+This is verified development-package evidence, not a signed/public release. The
+current codex/release-readiness batch has separate local evidence and needs its
+own CI/review. Prior detailed audit history is preserved in
+[pre-readiness history](handoffs/2026-11-26-pre-readiness.md).
 
-| Section 20 criterion | Evidence / current result |
+| Section 20 criterion | Evidence / status |
 |---|---|
-| Clone and build documented commands | Baseline fresh-checkout CI passed on three OSes. Release branch clean checkout d9a2a05 passed with source_dirty=false |
-| Doctor reports tools/adapters/optional OpenCrawl accurately | Extracted Windows package doctor identifies tools and analyzer and reports OpenCrawl not connected; CLI presence is not authentication evidence |
-| Preflight works offline without keys | Extracted package installs pinned production dependencies offline from cache and runs both fixture cases without providers |
-| Git-clean semantic conflict has actionable evidence | Real demo and analyzer tests: contract rename plus old consumer yields CONTRACT_BREAK with locations; dashboard renders changed contracts and consumers |
-| Compatible candidate checks pass | Real Docker demo: individually PASS branches and compatible combined PASS; exact receipt/image/tree/policy evidence retained |
-| Textual conflicts cannot auto-land | TestCandidateIsolation and verification/landing tests; no automatic landing UI |
-| Required checks execute on exact tree; missing checks NOT_VERIFIED | Real Docker receipt plus policy/receipt tests; extracted static-only demo deliberately returns NOT_VERIFIED |
-| Changed branch/target/policy invalidates receipt | TestLandingFencesAndCAS and real demo rejection assertions; integrity tests reject edited receipts |
-| Staging update uses expected-old OID | Git transaction/CAS implementation and concurrent landing tests |
-| No implicit protected-main mutation | TestProtectedAndSymbolicTargets; changes and tests confined to fixtures and codex branches |
-| Agent install/uninstall preserves unrelated settings | TestSettingsPreserveAndDryRun and settings lock test; Codex is a controlled JSONL wrapper, not a write hook; authenticated runs unverified |
-| Optional OpenCrawl mock works; real status honest | Offline MCP mocks cover discovery/schema variation, auth, rate limits, delay, oversized/malicious text; real deployment remains unverified |
-| No sensitive history capture/transmission by default | Provider privacy/idempotency tests and explicit optional connector authorization; no model calls during this audit |
-| Website/dashboard mobile and desktop with truthful data | Baseline three-engine workflow, responsive/theme, live-server and accessibility evidence; demo replies labeled; 30 axe states without serious/critical findings |
-| Core integration/adversarial checks pass in CI | Baseline CI passed; new archive/helper and packaging failure tests pass locally; final release branch CI passed on Linux/macOS/Windows. Full power-loss/physical-device validation is not claimed |
-| Benchmarks reproducible with raw data | pnpm bench generates 20 deterministic synthetic cases with source/OIDs/timings/environment; no real-agent productivity claims |
-| Licenses/notices preserved | Local inventory: 237 components (including Go LICENSE/PATENTS), zero missing notice files. Package now includes docs/licenses and rejects incomplete inventories. CI regenerates inventory on each host |
-| README/status/handoff reflect implementation | Source/package instructions distinguish production dependency installation, static-only NOT_VERIFIED and actual Docker runs; current release scope recorded in HANDOFF.md |
+| Clone and build documented commands | Clean source audit d9a2a05 passed; integrated master CI passed on three OSes; exact checks and source manifests retained |
+| Doctor accurate | Native extracted packages report actual tools/analyzer and OpenCrawl not connected; installed provider CLI is not authentication evidence |
+| Offline preflight without keys | Master extracted packages and native WSL static fixture pass without providers; initial dependency install is separate |
+| Git-clean semantic conflict explained | AuthResponse rename / old consumer yields CONTRACT_BREAK with compiler locations; real combined Docker gate FAIL |
+| Compatible candidate checks pass | Real Docker individual branches PASS, compatible combined PASS on master/native package and current Windows source |
+| Textual conflict cannot auto-land | Candidate-isolation/landing tests; UI has no implicit landing action |
+| Required checks on exact combined tree | Receipt/image/tree/policy binding tests and actual Docker demos; static-only WSL deliberately returns NOT_VERIFIED |
+| Branch/target/policy changes invalidate receipt | TestLandingFencesAndCAS plus real stale-branch/policy/repeated-land rejection and receipt-integrity tests |
+| Staging expected-old OID CAS | Git transaction implementation and concurrent/stale landing tests |
+| No implicit protected-main edits/push | TestProtectedAndSymbolicTargets; user-approved #3/#4 merges only. GitHub master observed without server protection; ATLAS does not configure it |
+| Agent install/uninstall preserves config | Offline settings lock/merge/dry-run/uninstall and subprocess/privacy tests; live provider runs unverified, quota approval pending |
+| OpenCrawl mock and honest real status | Adversarial offline MCP discovery/search mocks pass. Real endpoint unverified. Board writes are authorization-required previews, not implemented writes |
+| No sensitive capture/transmission by default | Privacy/idempotency tests and explicit opt-in connector; no live provider/OpenCrawl calls in this batch |
+| Website/dashboard mobile/desktop truthful data | Current 28 V2, 19 Chromium workflow, 12 actual Go-server and 9 a11y checks pass; baseline three-engine/30-state axe evidence retained |
+| Core/adversarial CI evidence | Master native CI passed; current batch requires new CI. Local 11 Go packages, 40 Node tests, real container failure/isolation/timeout/recovery/CAS tests pass |
+| Reproducible benchmarks | Twenty deterministic synthetic cases with raw timings/source/OIDs/environment; not real-agent productivity evidence |
+| Licenses/notices | Per-host inventories/package notices verified in master CI; local 237-component inventory and pinned libvips notice supplement; no new dependency in this batch |
+| README/status/handoff accurate | Current records consolidate merged state, new batch provenance, WSL evidence and unresolved external gates; exact file/command manifest in readiness-session.json |
 
-## Packaging gaps fixed during the audit
+## Current source and native evidence
 
-- Windows-target archives produced on Unix were tar data named ZIP. The Go
-  standard-library helper now creates ZIP for Windows and tar.gz for Linux/macOS
-  on every host, with fixed metadata and executable modes.
-- Missing binaries could be silently skipped. All five targets, binary hashes,
-  source revision, built dashboard and complete notice inventory are now required.
-- Dependency notices were omitted from packages. Required texts and runtime
-  documentation are included and listed in the payload manifest.
-- Shell-built compression commands were replaced with argument-array execution.
-  Staged payload symlinks are rejected. A package lock prevents concurrent writers.
-  Failed packaging invalidates old success metadata rather than reporting success.
+`node scripts/check.mjs` records Go tests/vet/build, forty Node tests and static
+build/typecheck in checks.json. The initial no-image run skipped Docker tests;
+`go test -v -count=1 ./internal/verification` with explicit ATLAS_TEST_IMAGE then
+passed them (readiness-verification-tests.txt). One multiple-merge-base test is
+Git-version dependent and locally inapplicable. No skip is reported as a pass.
+Linux CI now reruns the verification package with the built immutable image and
+race detection, retaining ci-verification-tests.txt. This closes the earlier gap
+where container-specific Go tests were skipped before the image existed even
+though the separate Docker demonstration ran later.
+The publication smoke initially wrote tracked evidence before the build source
+fingerprint. Independently downloaded d6b86cd packages therefore had source_dirty
+set and were rejected by the audit. Smoke now runs after packaging, and a new
+CI assertion requires clean source at the exact checkout SHA before notices or
+reports are generated. Those earlier dirty artifacts are not release evidence.
 
-Tests use synthetic binaries only for archive/validation boundary cases; those
-are not runtime evidence. Native package smoke extracts an actual compiled binary,
-installs production dependencies, runs doctor and tests both fixture scenarios.
-With explicit ATLAS_PACKAGE_TEST_IMAGE it also requires actual Docker FAIL/PASS,
-individual PASS and stale landing assertions. Cross-compilation alone is never
-reported as native execution.
+readiness-docker-demo.json tests current Windows source. wsl-smoke.json and
+wsl-docker-demo.json test the actual master Linux amd64 package in native WSL2
+Ubuntu-24.04 with Node 22.23.4 on a Linux filesystem. Archive/tool hashes are
+retained; native package production installation disables lifecycle scripts.
+The initial install used the registry, so the installation itself is not claimed
+to be offline. Tests run after dependencies are installed require no model keys.
 
-## Release commands and boundaries
+Native runtime coverage: Linux amd64, macOS arm64, Windows amd64 and WSL2 Linux
+amd64. Linux arm64/macOS amd64 are cross-built only. Native WSL master-package
+results do not prove a native WSL build of this batch's changed source.
 
-From a source checkout with pinned dependencies:
+publication-local.json/publication-public.json validate fourteen groups of checks
+against actual exported HTML/robots/sitemap. Public uses a reserved test hostname,
+not a deployed site. Local default export is restored afterwards. New local
+embedding headers are regression-tested on normal/unauthorized/error responses.
+
+## Reproduction and boundaries
+
+Use pinned Go 1.27.1, Node 22.23.4 and pnpm 10.33.2. Normal source checks:
+
+    node scripts/check.mjs
+    node scripts/publication-smoke.mjs
+    pnpm format:web:check
+    node scripts/website-v2-smoke.mjs
+    node scripts/dashboard-inspection-smoke.mjs
+    node scripts/web-smoke.mjs
+    node scripts/a11y-smoke.mjs
+
+Browser live-server scripts require a fresh Docker demo and ATLAS_DEMO_EVIDENCE
+pointing at its evidence, plus free loopback port 7431. Exact environment/commands
+are in readiness-session.json. Public build instructions: WEBSITE_DEPLOYMENT.md.
+The WSL script takes explicit checksum-verified archive/tool paths and writes its
+static result to a supplied report; the separate Docker invocation is recorded.
+
+Development package commands remain:
 
     pnpm --filter @atlas/web build
     node scripts/build.mjs
@@ -55,25 +87,14 @@ From a source checkout with pinned dependencies:
     node scripts/package.mjs
     node scripts/package-smoke.mjs
 
-Set ATLAS_PACKAGE_OFFLINE=1 to require cache-only installation in the smoke test.
-Set ATLAS_PACKAGE_TEST_IMAGE to an approved immutable local Docker image ID for
-container verification. SHA256SUMS provides integrity, not publisher identity.
-Artifacts are development packages; release signing keys and public deployment have not been authorized. No signing identity is invented.
+Leave ATLAS_PUBLIC_ORIGIN unset when creating local development packages. The
+five downloaded master archives match SHA256SUMS and bind to clean master bd46302.
+Checksums/receipt hashes are integrity mechanisms, not publisher signatures.
 
-If packaging crashes, an exclusive dist/packages/.packaging.lock may remain.
-Inspect the owning process before removing that one lock manually; there is no
-automatic stale-lock override or background deletion.
-
-Next gates: record clean-checkout evidence for the release branch, run native
-package smoke/notice inventory in Linux/macOS/Windows CI, review the resulting PR,
-and separately validate optional authenticated services with configured credentials.
-
-Local packaged Docker verification and all 20 benchmark cases passed. Clean-checkout reproduction: `node scripts/clean-release-check.mjs`; optional `ATLAS_AUDIT_OFFLINE=1` requires cached dependencies. The audit preserves its clone and writes docs/evidence/clean-release-check.json with the exact source SHA and commands.
-
-Clean checkout da9aa62 passed locally (docs/evidence/clean-release-check.json). Initial macOS CI correctly failed on the published libvips 1.3.4 license-text omission. The correction retains the pinned upstream table, package README and GNU LGPLv3/GPLv3 texts, with SRI/file hashes and three regression tests. This does not waive any upstream license obligation; native build binaries are excluded. Updated native CI passed on all three operating systems.
-
-## Verified development-package checkpoint
-
-Code d9a2a05 is verified locally and in CI. Native extracted execution passed on Linux amd64, macOS arm64 and Windows amd64; other targets are cross-build evidence only. Per-host reports are summarized in docs/evidence/native-package-ci-summary.json, and complete workflow results in release-ci-d9a2a05.json. The clean-checkout report and clean build/package manifests record exact source IDs, commands and hashes. GitHub PR CI tested merge commit 3213d0d for head d9a2a05; local clean packages bind directly to d9a2a05. Do not conflate those commit IDs.
-
-User authorized normal tested GitHub merges of #3/#4; integration state is recorded on those PRs. Remaining: optional live provider/OpenCrawl credentials and model-quota approval, signing/publication choices, and WSL/remaining architecture native execution. No signed/public release or broad production certification is claimed.
+Remaining gates: current batch CI/review; deployment target/domain and approval;
+minimal live provider quota approval; actual OpenCrawl endpoint/auth configuration;
+signing/publication decisions and additional native architecture validation.
+The local product works without optional external services. No public deployment,
+signed release, formal accessibility/physical-device certification or field
+performance claim. Automatic OpenCrawl enrichment and board writes remain future
+work. No production-readiness declaration is made.

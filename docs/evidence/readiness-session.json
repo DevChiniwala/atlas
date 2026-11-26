@@ -1,0 +1,244 @@
+{
+  "recorded_at": "2026-11-26T09:22:14.873849+00:00",
+  "repository": "DevChiniwala/atlas",
+  "branch": "codex/release-readiness",
+  "tested_source_base": "bd463025b0f551cf9d6c11f04f47c8b395aaa1ba",
+  "source_dirty_during_local_checks": true,
+  "source_files_sha256": {
+    ".github/workflows/ci.yml": "596942e518a2e71b07b8da31b9a8356ebd25f59e445fec4a86f71c18b6bd8996",
+    "HANDOFF.md": "6f46fa60de11806a1948386dc9ab4c8df489ecde2dc8707d5790d6bfd1ef99f4",
+    "README.md": "85d24deddf8a27231a75d9f0f89ab8adb42ae82e74f33de30487168b07a591e5",
+    "docs/DECISIONS.md": "0b551395c5efae7bf0a564a1b34920ff521e2859422aeeee10ff4d9c409c578a",
+    "docs/IMPLEMENTATION_STATUS.md": "05bb810a9d9ec5532fe97d42cbebc715a687977ee24d71b883fb850ef6b50691",
+    "docs/RELEASE_AUDIT.md": "98fe6b39a5438c854d0de8b6c469793d62dbe5c37d1297aa3f0a32071ccedf1c",
+    "docs/WEBSITE_DEPLOYMENT.md": "d7525afc042a26d6c537d5c3404a7e614d191068ff6686d6d1cd3482567648f4",
+    "docs/WEBSITE_IMPLEMENTATION_STATUS.md": "d38bfdba48db919e6e3d3fce35d20573d5e07e66b7caa6780c8945f6bc54f4fb",
+    "docs/research/upstreams.md": "a620d509b54b0a2b94f3a1c25e9b1c737db7b6ec3140192c0f25a7ad5158c597",
+    "internal/api/security_headers_test.go": "7e3691f2f9fbad70937e1f514dd78677ff81c0460ebe5ad18be6064ee0df3cb4",
+    "internal/api/server.go": "d32916c45cb3fc02b0f47493f8e974b85d86ed6c5fb4204ab028ac8efe7cac34",
+    "package.json": "2a1966c3be7ddfbc5634c4f478efe5c6daa3d3eba47b9a367325e80f87535b18",
+    "scripts/check.mjs": "88339209e395987001bbcf689a14a9a6721fc57a43f3fbd6cc7fa152522c2140",
+    "scripts/publication-smoke.mjs": "fc4be2f528924a079c8dfec4ef904cf0759c2d9927598b01605a8db739a88f37",
+    "scripts/publication.test.mjs": "9baba03946453389021a167853eff52a98c59fac67444a872c268636cf01ff37",
+    "scripts/wsl-smoke.sh": "be0559410ec2d18cf76d3cbed759ba9e0342548b27fb9a80d5e65c3465f3064c",
+    "web/app/benchmarks/page.tsx": "553f237bfb752f34e27b28726d98a72829c2b6ddc09437ec5fc7381605114994",
+    "web/app/dashboard/layout.tsx": "2853f9653d1b1ad9539150ac22b915a069d45b556aa60005c516523e480ee873",
+    "web/app/demo/page.tsx": "30ad71c1683234389a63f6ebded863297c062645a3751d7fa817478fb61b1ec7",
+    "web/app/docs/cli/page.tsx": "0ee5d899e873fe05cbe9a0eb3204d9af6027bd6e1e67ec90760f86a9a300691b",
+    "web/app/docs/concepts/page.tsx": "79792b635e8815a6a06357713fa37d4125f968ddf702827d619c96dd5c008dbe",
+    "web/app/docs/getting-started/page.tsx": "0550c6b338a5de7246aa23f65f6f39049ead17212dcc31e9b94b59d4ed8becf7",
+    "web/app/docs/integrations/page.tsx": "0713aa3579b78de50e0aaa80af49f5cc0b344cf4ebeaade7c6c81249474fd0e4",
+    "web/app/docs/opencrawl/page.tsx": "2afe8a45bdbe558840ef98474e78c1956391ba37183c93bf57f7a3919a8a60b0",
+    "web/app/docs/page.tsx": "a95e7d91d6f8b94eee0cb911e9b77bf2102898fb26c52cec4043a0c65cc8d3da",
+    "web/app/docs/security/page.tsx": "2b234a90c83aa3ec80e4174c457e3b5f20ad7261ffeb9d73ab476c85d3fd9cec",
+    "web/app/integrations/page.tsx": "ae36910ed96dcfffe8525434c9b93f07106fb73b09dd29590447a9ebef4ffd4f",
+    "web/app/layout.tsx": "f3adac59b66f2d9ecc251c666ef0025a6300a634508b5e427ef0727317bd5985",
+    "web/app/page.tsx": "fa6ea0fea0581ad490946e1a4b570a6b0cf9d9e5312186d4ffac478a7615d1b5",
+    "web/app/robots.ts": "d74bdd00d26c1d8c27bd7e34241a65d9d9b713a81801a2a70d1005a03dda28b7",
+    "web/app/sitemap.ts": "7157e39e04ad391f9d7a876f45d7956d417a0c7bfc1b9d34859ed437900767db",
+    "web/publication.d.mts": "29e1cc74ebe940f993ff58a64202f8cf21b52fc19c810ae754f2c83a4f36756d",
+    "web/publication.mjs": "10e8ec53b28624abfdbcd76fce036096d217900a0dbc454afe58262cd50bdd8f",
+    "scripts/check-build-provenance.mjs": "1839de00ffffc2f85f00cbe2ec2117ef621fc94da37304f7cd3fdd4b437665e9"
+  },
+  "implemented_or_updated_files": [
+    ".github/workflows/ci.yml",
+    "HANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/RELEASE_AUDIT.md",
+    "docs/WEBSITE_DEPLOYMENT.md",
+    "docs/WEBSITE_IMPLEMENTATION_STATUS.md",
+    "docs/evidence/a11y-smoke.json",
+    "docs/evidence/checks.json",
+    "docs/evidence/dashboard-conflicts-chromium-mobile.png",
+    "docs/evidence/dashboard-live.png",
+    "docs/evidence/master-ci-bd46302.json",
+    "docs/evidence/master-integration.json",
+    "docs/evidence/publication-local.json",
+    "docs/evidence/publication-public.json",
+    "docs/evidence/readiness-docker-demo.json",
+    "docs/evidence/readiness-session.json",
+    "docs/evidence/readiness-verification-tests.txt",
+    "docs/evidence/web-smoke.json",
+    "docs/evidence/website-v2-light.png",
+    "docs/evidence/website-v2-smoke.json",
+    "docs/evidence/wsl-docker-demo.json",
+    "docs/evidence/wsl-smoke.json",
+    "docs/handoffs/2026-11-26-pre-readiness.md",
+    "docs/research/upstreams.md",
+    "internal/api/security_headers_test.go",
+    "internal/api/server.go",
+    "package.json",
+    "scripts/check-build-provenance.mjs",
+    "scripts/check.mjs",
+    "scripts/publication-smoke.mjs",
+    "scripts/publication.test.mjs",
+    "scripts/wsl-smoke.sh",
+    "web/app/benchmarks/page.tsx",
+    "web/app/dashboard/layout.tsx",
+    "web/app/demo/page.tsx",
+    "web/app/docs/cli/page.tsx",
+    "web/app/docs/concepts/page.tsx",
+    "web/app/docs/getting-started/page.tsx",
+    "web/app/docs/integrations/page.tsx",
+    "web/app/docs/opencrawl/page.tsx",
+    "web/app/docs/page.tsx",
+    "web/app/docs/security/page.tsx",
+    "web/app/integrations/page.tsx",
+    "web/app/layout.tsx",
+    "web/app/page.tsx",
+    "web/app/robots.ts",
+    "web/app/sitemap.ts",
+    "web/publication.d.mts",
+    "web/publication.mjs"
+  ],
+  "commands": [
+    {
+      "command": "node scripts/check.mjs",
+      "exit_code": 0,
+      "result": "11 Go packages, vet/build, 40 Node tests, default Next export/typecheck",
+      "evidence": "docs/evidence/checks.json",
+      "skipped": "One Git-version-dependent merge-base test; Docker tests require explicit image and passed in separate invocation"
+    },
+    {
+      "command": "go test -v -count=1 ./internal/verification",
+      "environment": {
+        "ATLAS_TEST_IMAGE": "immutable local atlas-verifier:dev image ID recorded in readiness-docker-demo.json"
+      },
+      "exit_code": 0,
+      "evidence": "docs/evidence/readiness-verification-tests.txt"
+    },
+    {
+      "command": "node scripts/demo.mjs",
+      "environment": {
+        "ATLAS_TEST_IMAGE": "immutable local image ID",
+        "ATLAS_EVIDENCE_FILE": "docs/evidence/readiness-docker-demo.json"
+      },
+      "exit_code": 0,
+      "result": "individual PASS; incompatible FAIL; compatible PASS; failed/stale/repeated landing assertions passed"
+    },
+    {
+      "command": "$env:ATLAS_PUBLIC_ORIGIN='https://atlas.example.invalid'; pnpm --filter @atlas/web build; node scripts/publication-smoke.mjs",
+      "exit_code": 0,
+      "result": "14 actual-export checks, no deployment",
+      "evidence": "docs/evidence/publication-public.json"
+    },
+    {
+      "command": "Remove-Item Env:ATLAS_PUBLIC_ORIGIN; pnpm --filter @atlas/web build; node scripts/publication-smoke.mjs",
+      "exit_code": 0,
+      "result": "14 actual-export checks, local noindex/default restored",
+      "evidence": "docs/evidence/publication-local.json"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "checks": 12,
+      "evidence": "docs/evidence/web-smoke.json",
+      "sha256": "4cec35c1025f1f8004b9fd007204c8cb864137a53ef74bdfea6f8437cfcdab9e",
+      "environment": {
+        "ATLAS_DEMO_EVIDENCE": "docs/evidence/readiness-docker-demo.json"
+      }
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "checks": 9,
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "sha256": "9b4d2aa9c5a38d05941897b3a62b63f0cb7d17f14afeb2156de001a008162e36",
+      "environment": {
+        "ATLAS_DEMO_EVIDENCE": "docs/evidence/readiness-docker-demo.json"
+      }
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "exit_code": 0,
+      "checks": 28,
+      "evidence": "docs/evidence/website-v2-smoke.json",
+      "sha256": "8ef634648ce4646a6fb09203a5ded195f349a012ff2a36cfe82a562f32e448dc",
+      "environment": {}
+    },
+    {
+      "command": "node scripts/dashboard-inspection-smoke.mjs",
+      "exit_code": 0,
+      "checks": 19,
+      "evidence": "docs/evidence/dashboard-inspection-chromium.json",
+      "sha256": "4c604eafadf8d18c01d12d5d9d72205bdb4266cf7fe6f0d65080891ffd7d80c5",
+      "environment": {}
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs dist/ci-d6b86cd-macos/manifest.json",
+      "exit_code": 1,
+      "expected": "nonzero rejection of actual dirty artifact; log outside source at D:/OpenSource/reviews/atlas/readiness-dirty-package-rejection.txt"
+    }
+  ],
+  "wsl": {
+    "source_commit": "bd463025b0f551cf9d6c11f04f47c8b395aaa1ba",
+    "package_sha256": "9f7b6d1bb38c4edfde9e625a89fb980962e763df6c69bad8c616c7edead85667",
+    "distribution": "Ubuntu-24.04",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "node": "v22.23.4",
+    "workspace": "/home/devch/oss-campaign/atlas-wsl-check.lEde6A",
+    "static_command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/repositories/atlas-codex-readiness/scripts/wsl-smoke.sh /mnt/d/OpenSource/repositories/atlas-codex-release/dist/master-bd46302/atlas-0.1.0-dev-linux-amd64.tar.gz 9f7b6d1bb38c4edfde9e625a89fb980962e763df6c69bad8c616c7edead85667 /mnt/d/OpenSource/toolchains/wsl-validation-node22/node-v22.23.4-linux-x64.tar.xz 1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce /mnt/d/OpenSource/toolchains/wsl-validation-pnpm/pnpm-10.33.2.tgz 7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610 /mnt/d/OpenSource/repositories/atlas-codex-readiness/docs/evidence/wsl-smoke.json",
+    "archives": {
+      "package": "D:/OpenSource/repositories/atlas-codex-release/dist/master-bd46302/atlas-0.1.0-dev-linux-amd64.tar.gz",
+      "node": "D:/OpenSource/toolchains/wsl-validation-node22/node-v22.23.4-linux-x64.tar.xz",
+      "pnpm": "D:/OpenSource/toolchains/wsl-validation-pnpm/pnpm-10.33.2.tgz"
+    },
+    "report": "docs/evidence/wsl-smoke.json",
+    "hash_arguments": "Recorded in wsl-smoke.json",
+    "docker_command": "wsl.exe -d Ubuntu-24.04 --user devch --exec env ATLAS_TEST_IMAGE=sha256:5fcf0becc0d9a024a28be07cef82d60b376ff39d2fc285b7c4595371c5e4e548 PATH=/home/devch/oss-campaign/atlas-wsl-check.lEde6A/tools/node-v22.23.4-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TMPDIR=/home/devch/oss-campaign/atlas-wsl-check.lEde6A/tmp XDG_CACHE_HOME=/home/devch/oss-campaign/atlas-wsl-check.lEde6A/cache XDG_STATE_HOME=/home/devch/oss-campaign/atlas-wsl-check.lEde6A/state ATLAS_EVIDENCE_FILE=/mnt/d/OpenSource/repositories/atlas-codex-readiness/docs/evidence/wsl-docker-demo.json /home/devch/oss-campaign/atlas-wsl-check.lEde6A/tools/node-v22.23.4-linux-x64/bin/node /home/devch/oss-campaign/atlas-wsl-check.lEde6A/atlas/scripts/demo.mjs",
+    "docker_evidence": "docs/evidence/wsl-docker-demo.json",
+    "exit_code": 0,
+    "limitations": "Native execution of master package, not native compilation of changed source. Initial dependency installation used registry."
+  },
+  "corrected_harness_failure": {
+    "command": "First additional WSL Docker demo launch",
+    "exit_code": 1,
+    "reason": "Launch environment omitted native Node directory from PATH; analyzer returned UNKNOWN/NOT_VERIFIED instead of acceptance",
+    "resolution": "Scoped native PATH/TMPDIR/cache/state were supplied; complete Docker demo passed on retry. No product code change required."
+  },
+  "approval_rejection": {
+    "action": "Replace the existing persistent local preview with this batch",
+    "reason": "Automatic review returned blocked by policy without further details",
+    "result": "No retry or preview replacement; existing preview retained. Actual new server tested through temporary browser smoke."
+  },
+  "external_work": {
+    "deployed": false,
+    "model_calls": 0,
+    "real_opencrawl_verified": false,
+    "signing": false,
+    "pending": [
+      "Hosting hostname/project and deployment authorization",
+      "Minimal provider quota approval",
+      "OpenCrawl endpoint and credential environment-variable name",
+      "New batch CI/review and separate merge approval"
+    ]
+  },
+  "git_status_at_recording": "Uncommitted tested batch based on bd46302; exact changed paths above. Commit and PR identifiers are recorded after creation in HANDOFF/PR.",
+  "pushed_implementation_commit": "dfcf27585e5a718900679cd90f57bb66d4f3b9a9",
+  "pull_request": "https://github.com/DevChiniwala/atlas/pull/5",
+  "ci_at_this_record": "Current CI outcome and head are authoritative on PR #5; obsolete head runs were cancelled, not reported as passed",
+  "evidence_encoding": "PowerShell UTF-16 verification output converted losslessly to UTF-8 for readable review",
+  "ci_coverage_correction": {
+    "change": "Linux image-enabled go test -race -v -count=1 ./internal/verification after Docker build, with pipefail and tee",
+    "reason": "Initial cross-platform tests have no ATLAS_TEST_IMAGE and intentionally skip container tests; the demo alone did not execute those Go adversarial cases",
+    "evidence_on_ci": "docs/evidence/ci-verification-tests.txt",
+    "verification": "Windows explicit-image local invocation passed; current PR checks verify Linux race execution"
+  },
+  "corrected_provenance_failure": {
+    "source": "d6b86cd macOS CI packages",
+    "result": "Independent download validation rejected source_dirty=true; WSL execution did not proceed",
+    "cause": "Publication smoke wrote tracked report before build fingerprint",
+    "fix": "Move smoke after packaging and require clean/current checkout provenance in CI",
+    "regression": "node scripts/check-build-provenance.mjs dist/ci-d6b86cd-macos/manifest.json rejects the actual dirty artifact; final corrected CI must pass"
+  }
+}

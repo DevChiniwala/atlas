@@ -1,5 +1,7 @@
+import { publicMetadataFor } from "../../publication.mjs";
 import { guideLinks } from "./Guide";
 import { Header } from "../components";
+export const metadata = publicMetadataFor("/docs/");
 export default function Docs() {
   return (
     <>

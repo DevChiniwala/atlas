@@ -28,13 +28,18 @@ jobs:
       - run: pnpm format:web:check
       - run: pnpm --filter @atlas/web build
       - run: node scripts/build.mjs
+      - run: node scripts/check-build-provenance.mjs
       - run: node scripts/licenses.mjs
       - run: node scripts/package.mjs
       - run: node scripts/package-smoke.mjs
+      # This writes tracked evidence, so run it after the source fingerprint.
+      - run: node scripts/publication-smoke.mjs
       - if: runner.os == 'Linux'
         run: |
+          set -euo pipefail
           docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
           export ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
+          go test -race -v -count=1 ./internal/verification | tee docs/evidence/ci-verification-tests.txt
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-demo.json
           pnpm demo
           export ATLAS_PACKAGE_TEST_IMAGE="$ATLAS_TEST_IMAGE"
@@ -53,6 +58,14 @@ jobs:
           node scripts/web-smoke.mjs
           node scripts/a11y-smoke.mjs
           node scripts/website-audit.mjs
+      # Packages and browser suites above use the default local-only export.
+      # This separate build tests publication metadata; it is never deployed.
+      - name: Test public static-export metadata
+        env:
+          ATLAS_PUBLIC_ORIGIN: https://atlas.example.invalid
+        run: |
+          pnpm --filter @atlas/web build
+          node scripts/publication-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
