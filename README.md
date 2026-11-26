@@ -92,6 +92,8 @@ pnpm bench
 
 After the web build, `./bin/atlas --repo /path/to/project open` serves the dashboard. Open the private URL it prints. Public pages use a labeled simulation; dashboard data comes from the local ledger. No source, transcript or telemetry upload is enabled by default.
 
+For public static hosting, see the [deployment guide](docs/WEBSITE_DEPLOYMENT.md). Local builds discourage indexing; an explicit validated `ATLAS_PUBLIC_ORIGIN` enables public canonical URLs and the sitemap. The dashboard remains noindex. No public deployment is configured by default.
+
 The local API exposes resource-scoped endpoints: `/api/v1/tasks`, `/api/v1/agents`, `/api/v1/changesets`, `/api/v1/decisions`, plus graph queries at `/api/v1/graph/*`.
 
 Claude hooks are opt-in (`agents install claude` previews; add `--apply` to install). Codex uses an explicit `agents run codex "prompt"` wrapper and JSONL events, not pre-write enforcement. OpenCrawl provides optional read-only discovery/search; authenticated deployments remain unverified. See [adapters](docs/AGENT_ADAPTERS.md) and [OpenCrawl](docs/OPENCRAWL.md).

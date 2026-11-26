@@ -1,25 +1,32 @@
 # Website implementation status
 
-Updated 2026-11-26. The approved local website/dashboard milestone is implemented. Final response-validation hardening (9e641c0) passed Linux, macOS and Windows CI. [HANDOFF.md](../HANDOFF.md) is the current coordination document.
+Updated 2026-11-26. The locked V2 website/dashboard is implemented and merged via
+PR #3; packaging followed in #4. Private master bd46302 passed Linux/macOS/Windows
+CI 45763131656. Current batch codex/release-readiness adds publication metadata
+and local embedding protection; its CI/review are separate from baseline evidence.
 
-## Design and implementation
+The user selected the kit's V2 design as authoritative. The inline SVG simplifies
+the supplied merged-path concept; the separate PNG is secondary inspiration.
+Next 16.4.6 / React 19.2.3 / TypeScript 6.0.3 remain static-export only. Public
+routes cover home/demo/integrations/benchmarks/docs and six guides; dashboard
+retains labeled fixture and actual local API modes. Responsive layouts, themes,
+keyboard graph inspection, preflight/receipts/jobs and visible failures remain.
 
-The user selected the kit's locked V2 design as authoritative. Source instructions/images remain under docs/design/ATLAS_FINAL_WEBSITE_KIT. The inline SVG logo is a simplified redraw of the supplied merged-path concept. The separate landing PNG is secondary inspiration.
+The current batch emits canonical/social URLs, robots.txt and sitemap.xml only
+under an explicit validated public build origin. Local exports discourage
+indexing; dashboard always carries noindex. Actual exported artifacts pass fourteen
+checks per mode. The reserved test origin is not a deployment. See
+[deployment instructions](WEBSITE_DEPLOYMENT.md).
 
-Next.js 16.4.6 / React 19.2.3 / TypeScript 6.0.3 use static export only. Routes: home, demo, dashboard, integrations, benchmarks, docs, and six documentation guides. The landing page has the V2 headline, dashboard hero, paper problem/benchmark bands and truthful installation/security/integration content. No invented metrics or provider connection claims.
+Baseline browser evidence includes nineteen workflow checks in each of three
+engines, twenty-eight V2 checks, twelve actual Go-server checks, nine accessibility
+smoke checks and thirty axe states with no serious/critical findings. This batch's
+commands/results and source manifest are in docs/evidence/readiness-session.json;
+source-specific CI and baseline evidence must not be conflated. This is not
+physical-device or formal accessibility certification.
 
-The simulated demo has six panels, chapters, keyboard/playback controls, copy fallback, diff dialog, transcript and sample-receipt eligibility tied to its candidate. The local dashboard uses actual Go API data with a clearly separate fixture mode. Branch preflight, structured conflicts, graph investigation, recorded sessions, policy projection, receipt deep links/export and persistent verification jobs work. Connection failures, stale jobs and missing evidence remain explicit. Protected actions stay in the CLI.
-
-## Evidence
-
-- CI for final code 9e641c0 passed Linux, macOS and Windows: [45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099). Linux includes Docker and browser/a11y checks.
-- Final local hardening: 19 checks each in Chromium, Firefox and WebKit. Evidence: docs/evidence/dashboard-inspection-{engine}.json; mock API data is labeled.
-- 28 V2 browser checks; 12 actual Go-server web checks; 9 accessibility smoke checks; axe across 30 page/theme/tab states with zero serious/critical violations.
-- Static build/typecheck, formatting, 29 Node tests and 10 Go packages pass. Fresh Docker fixture has individual PASS, combined incompatible FAIL and compatible PASS, with stale receipt/landing rejection.
-- Command/source manifest: docs/evidence/inspection-session.json. New fields and read-only routes are documented in docs/PROTOCOL.md and the site docs page.
-
-This is local/CI evidence, not physical-device or formal accessibility certification. Reticle tools are not connected; verification uses Playwright and recorded evidence. No public hosting, main merge, paid calls or global provider config changes occurred.
-
-## Next action and limits
-
-The local milestone is complete. Review PR #3 and obtain merge authorization; then perform the broader product release audit separately. Real authenticated provider/OpenCrawl validation, signed releases, physical-device testing, public domain/hosting and field Core Web Vitals remain unverified. Historical tracker entries are archived in docs/handoffs/2026-11-26-website-status-history.md.
+Remaining: current batch CI/review, actual hostname/hosting project and deployment
+authorization, then verification on the actual HTTPS host. Live providers and
+OpenCrawl remain separately configured/authorized tests. No public deployment,
+model calls or global provider changes occurred. Coordination: [HANDOFF](../HANDOFF.md).
+Historical records are preserved in docs/handoffs/2026-11-26-pre-readiness.md.

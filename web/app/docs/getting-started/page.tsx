@@ -1,5 +1,9 @@
+import { publicMetadataFor } from "../../../publication.mjs";
 import Guide from "../Guide";
-export const metadata = { title: "Run your first integration." };
+export const metadata = {
+  ...publicMetadataFor("/docs/getting-started/"),
+  title: "Run your first integration.",
+};
 export default function Page() {
   return (
     <Guide

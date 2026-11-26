@@ -8,3 +8,4 @@
 6. Receipts are hashed local records, not signatures. A process with unrestricted access as the same OS user can alter the database or Git refs; ATLAS protects its controlled landing workflow, not arbitrary direct Git commands.
 7. Source file changes by verification checks invalidate acceptance. Additional build outputs may be created in the disposable candidate directory. No host Git metadata is mounted into the container.
 8. SQLite WAL is local single-host state, not distributed coordination. Migrations refuse unknown newer schema versions.
+9. The same static export serves marketing and the local dashboard. Public metadata requires an explicit HTTPS build origin; local builds discourage indexing and the dashboard always carries noindex. A sitemap lists only public routes. Crawler directives are not access controls. External hosting and its headers are configured separately from the loopback Go server.

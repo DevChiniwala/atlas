@@ -1,5 +1,9 @@
+import { publicMetadataFor } from "../../publication.mjs";
 import Guide from "../docs/Guide";
-export const metadata = { title: "ATLAS benchmark methodology" };
+export const metadata = {
+  ...publicMetadataFor("/benchmarks/"),
+  title: "ATLAS benchmark methodology",
+};
 export default function Page() {
   return (
     <Guide

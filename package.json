@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@10.33.2",
   "scripts": {
-    "test": "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs scripts/scenario.test.mjs scripts/package.test.mjs scripts/licenses.test.mjs",
+    "test": "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs scripts/scenario.test.mjs scripts/package.test.mjs scripts/licenses.test.mjs scripts/publication.test.mjs",
     "demo": "node scripts/demo.mjs",
     "bench": "node benchmarks/run.mjs",
     "test:web": "node scripts/website-v2-smoke.mjs",

@@ -1,74 +1,101 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-26. Website baseline branch: `codex/dashboard-redesign`; [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`, `9e641c0`. The scoped local milestone is complete and CI-verified; this follow-up records its evidence. This is the authoritative current status; earlier records are archived below.
+Updated 2026-11-26. This is the current coordination record. Prior records are
+preserved in [pre-readiness history](docs/handoffs/2026-11-26-pre-readiness.md).
 
-## Release audit completion
+## Integrated baseline
 
-Worktree: `D:/OpenSource/repositories/atlas-codex-release`, branch `codex/release-audit`, stacked [PR #4](https://github.com/DevChiniwala/atlas/pull/4) on #3. Keep the website worktree/services separate and preserve Claude/original checkouts.
+Private repository: DevChiniwala/atlas. The user explicitly approved normal merges
+of PR #3 then #4 after CI. Both are merged: #3 at `8c4acb4`, #4 at
+`bd463025b0f551cf9d6c11f04f47c8b395aaa1ba`. The master tree matches the tested
+candidate. [Master CI 45763131656](https://github.com/DevChiniwala/atlas/actions/runs/45763131656)
+passed Linux, macOS and Windows, including native extracted packages; Linux also
+ran Docker and browser suites. Exact records: docs/evidence/master-integration.json
+and master-ci-bd46302.json. Master was observed without server branch protection;
+no settings changed, force merge or administrative bypass was used. ATLAS's own
+staging CAS gate is separate from GitHub branch protection.
 
-Final code d9a2a05 passed both remote runs on Linux/macOS/Windows: [45759269504](https://github.com/DevChiniwala/atlas/actions/runs/45759269504) and 45759262798. Each host built all five targets, generated its notice inventory, created target-correct archives and ran its native extracted package. Native runtime evidence covers Linux amd64, macOS arm64 and Windows amd64; Linux arm64/macOS amd64 are cross-built, not natively executed. Linux additionally passed packaged Docker and all browser/a11y suites.
+## Current batch and ownership
 
-Clean-checkout audit d9a2a05 passed with source_dirty=false and cache-only dependency installation. It ran 11 Go packages, 36 Node tests, vet/build/doctor, static web build, all five target builds, notice collection, packaging and extracted-package Docker checks. Exact output: docs/evidence/clean-release-check.json. Clean-source build/package manifests and SHA256 checksums are retained; the five local archives are copied to this worktree's dist/packages/. They are unsigned development packages, not a public release.
-
-Implemented packaging corrections: Go standard-library ZIP/tar.gz with fixed metadata, executable modes and symlink rejection; mandatory five-target/hash/source/dashboard/notice validation; exclusive output lock and private staging; runtime setup instructions and retained Go/third-party notices. Tests distinguish synthetic archive payloads from actual binary execution. The initial macOS license failure was corrected with a pinned libvips 1.3.4 notice supplement, preserving the declared LGPL/GPL terms and upstream table; native build libraries are excluded. A malformed regression fixture was corrected and the complete 36-test Node suite passed before the final code push.
-
-Evidence: docs/evidence/release-ci-d9a2a05.json, native-package-ci-summary.json, release-build-clean.json, release-packages-clean.json, package-smoke-windows-amd64.json and libvips-license-provenance.json. Section 20 map: docs/RELEASE_AUDIT.md. Benchmark rerun: 20 designed cases, 10 breaks caught and 10 compatible controls; raw times are non-isolated observations with concurrency disclosed.
-
-The user explicitly approved merging #3, then #4 into master after current CI passes. PR #3 merged as 8c4acb4fb35aa5aee8cc6bf010021dba5556da10 using the expected tested head SHA. PR #4 was retargeted to master and the release branch updated from that merge; its candidate tree stayed identical (7986ba533170ea0d184cae13164c08ef9582660f). Current integration status and the eventual merge SHA are authoritative on PR #4. All required checks must pass on its latest head before an expected-head GitHub merge; no administrative bypass. This authorization does not include signing/publication, public deployment, model quota or real OpenCrawl workspace calls. Provider CLIs are installed; authenticated live adapter execution and a real OpenCrawl endpoint remain unverified. Private repository and offline defaults are preserved.
-
-## Website completion
-
-The approved local website/dashboard inspection-and-verification scope is implemented. The Go engine remains authoritative. Final code commit `9e641c064f93c56b7c5222dc72af5dbc0dd09e7f` passed CI on Linux Ubuntu 24.04, macOS and Windows: [run 45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099). Linux includes the fresh Docker fixture, three-browser workflow and accessibility checks. Both push and PR runs passed (45754387539 and 45754395099). Exact step results: docs/evidence/ci-inspection-9e641c0.json.
-
-Working directory: `D:/OpenSource/repositories/atlas-codex-ui`. Keep new work/caches on D:. Preserve the original checkout and Claude's separate worktree. Use codex/* branches; concurrent agents must have separate worktrees and nonoverlapping ownership.
+Worktree: `D:/OpenSource/repositories/atlas-codex-readiness`, branch
+`codex/release-readiness`, based on master bd46302. Keep all new work/caches on D:.
+Preserve the original checkout's uncommitted CI work, Claude's worktree, and the
+separate UI/release worktrees. This batch requires its own CI/review; baseline CI
+is not evidence for new source. No new merge authorization is inferred from the
+specific approval for #3/#4.
 
 ## Codex completed work
 
-- Locked V2 landing design, six-scene clearly simulated demo, static guide routes, integrations and benchmark methodology. Dark/light themes and responsive navigation work without paid credentials.
-- Dashboard components split by responsibility. Overview selects receipts by ID; Runs shows recorded sessions/changesets/events. Conflicts has real branch selectors, explicit static preflight, immutable input/tree evidence, diagnostics with source locations, changed contracts and cross-branch consumers. Investigation survives tab navigation; selection changes or a branch refresh detecting changed heads invalidate the report.
-- Interactive SVG graph has recorded dependency/provenance edges, keyboard inspection, filters, zoom and a table alternative. Selected symbols query affected sessions and receipt coverage; errors remain visible.
-- Verification retains running jobs across tabs/reloads using repository-scoped IDs, never automatically resubmits, distinguishes completion from PASS, and displays final receipts/errors. Missing jobs explain possible server restart. Receipt lookup/export and `?receipt=ID` links work beyond the recent-history list.
-- Settings reads actual policy validity/hash/image/approval with names and commands withheld. Landing, policy approval, adapter installation and task/claim mutations remain explicit CLI actions.
-- Authenticated GET `/api/v1/branches`, `/api/v1/policy`, `/api/v1/receipts/:id` preserve existing responses. Tests cover authorization, malformed/missing/corrupt receipts, policy change invalidation, credential omission and nonmutation of Git refs.
-- Connection retry/disconnect and last refresh are visible. Token fragments are removed without losing query parameters. Theme controls synchronize and tolerate unavailable storage. Nested ledger/graph/receipt/job responses are validated; incomplete PASS evidence is rejected; polling honors Retry-After and bounds stalled reads.
+- Locked V2 website/dashboard is integrated: component-based dashboard, interactive
+  keyboard-accessible graph, real branch preflight/evidence/policy/receipt/job
+  inspection, local/fixture distinction, six-scene labeled simulation, guides,
+  responsive layouts and dark/light themes. The Go API remains authoritative.
+- Development packaging is integrated: all five targets required, actual ZIP/tar.gz,
+  checksums/provenance, executable modes, symlink rejection, complete notices,
+  exclusive packaging lock, native extraction and clean-checkout audit tooling.
+- This batch adds validated build-time public origins, per-route canonical/social
+  URLs, static robots/sitemap files and permanent dashboard noindex. Local builds
+  default to noindex/disallow-all and no public canonical. No runtime Next server
+  or API routes were introduced. Public hosting remains unconfigured.
+- The local Go server now denies framing and restricts base/object embedding;
+  regression tests include unauthenticated/error responses. API JSON contracts
+  are unchanged. External hosting headers are not configured by this change.
+- Native Ubuntu-24.04 WSL2 validation used the downloaded master Linux amd64
+  package, checksum-verified native Node and pnpm, a Linux filesystem, nonroot
+  execution and production dependencies without lifecycle scripts. Static
+  conflict/control and NOT_VERIFIED outcomes passed. Additional WSL Docker checks
+  passed individual branches, combined FAIL/PASS and stale/failed landing denial.
+- Static publication checks inspect actual exported HTML/robots/sitemap in both
+  modes. CI tests local mode before packaging and a separate test-origin public
+  build afterwards. Deployment instructions: docs/WEBSITE_DEPLOYMENT.md.
 
-## Validation and evidence
+## Validation for this batch
 
-Commands are from the repository root with pinned Node 22.23.4, pnpm 10.33.2 and Go 1.27.1. `NEXT_TELEMETRY_DISABLED=1` is used for builds. No global provider config changed.
+Pinned local tools: Go 1.27.1, Node 22.23.4, pnpm 10.33.2. No model calls or global
+provider configuration changes. Exact commands, results, changed-file hashes and
+known harness correction are retained in docs/evidence/readiness-session.json.
 
-| Check | Observed result / evidence |
-|---|---|
-| `go test ./...`, `go vet ./...` | 10 packages pass; exact output in docs/evidence/inspection-go-tests.txt; remote CI also runs race tests |
-| `go test -count=1 -v ./internal/api` | passes; inspection-api-tests.txt |
-| `pnpm test` | 29 pass; analyzer/MCP/OpenCrawl/protocol/scenario tests |
-| `pnpm --filter @atlas/web build` | static export and TypeScript pass |
-| `node scripts/dashboard-inspection-smoke.mjs` with ATLAS_BROWSER=chromium/firefox/webkit | 19 checks per engine in final local hardening suite; JSON in dashboard-inspection-{engine}.json; API replies are explicitly mocked |
-| `node scripts/website-v2-smoke.mjs` | 28 checks; viewport/theme/demo/navigation/error checks |
-| `node scripts/web-smoke.mjs` | 12 checks against the actual Go server |
-| `node scripts/a11y-smoke.mjs` | 9 checks |
-| `node scripts/website-audit.mjs` | axe: 30 states, no serious/critical violations; not formal WCAG certification |
-| `pnpm format:web:check`, `git diff --check` | pass |
-| Fresh Docker `node scripts/demo.mjs` | inspection-release-demo.json: branches PASS individually, incompatible FAIL, compatible PASS; stale branch/policy and repeated land denied |
+- `node scripts/check.mjs`: 11 Go packages, vet/build, 40 Node tests and static
+  export/typecheck passed. Docker tests skipped in this initial no-image run;
+  they passed separately with the explicit immutable local image. One
+  Git-version-dependent multiple-merge-base test remains inapplicable locally.
+- `go test -v -count=1 ./internal/verification` with ATLAS_TEST_IMAGE passed real
+  isolation/failure/missing-command/timeout/cancel/redaction/recovery/CAS tests.
+- Fresh `node scripts/demo.mjs` passed Docker individual PASS, incompatible FAIL,
+  compatible PASS and failed/stale/repeated landing rejection.
+- Both-mode `node scripts/publication-smoke.mjs`: 14 checks per mode passed. The
+  test origin is https://atlas.example.invalid, not a deployed hostname. Default
+  local export was rebuilt afterwards.
+- Browser checks and exact results are in readiness-session.json. Existing baseline
+  evidence also includes three engines and axe; do not confuse baseline and batch
+  execution. Required web/a11y smoke must pass before pushing this branch.
+- WSL master-package evidence: wsl-smoke.json and wsl-docker-demo.json. This tests
+  master bd46302, not a native WSL build of this batch's source changes.
 
-Docker requires explicit immutable ATLAS_TEST_IMAGE. ATLAS_EVIDENCE_FILE selects demo output. ATLAS_DEMO_EVIDENCE selects the live browser fixture. Never substitute mocked receipts for real execution evidence. One existing multiple-merge-base test is Git-version dependent; CI/logs distinguish skips from passes. Lighthouse reports are single local observations, not field metrics. Reticle MCP tools are unavailable; no Reticle verification verdict is claimed.
+## Local previews
 
-## Running locally
+Website development preview: http://localhost:3001. Local engine: loopback 7431,
+private token URL opened by the local helper. Never record that token. Port 3000
+belongs to another app. Validate executable/path before stopping a listener.
+Browser smoke owns 7431 briefly, then restores the previous preview.
 
-- `pnpm --filter @atlas/web dev --port 3001` serves development/fixture pages.
-- `atlas --repo PATH open` serves the static export and live API on loopback port 7431. Use its private token URL. Never persist tokens in source, evidence or handoff.
-- Existing port 3000 belongs to another app. Validate the actual executable before stopping a listener; never reuse old recorded PIDs.
-- CI uses Ubuntu 24.04 and pinned Playwright. Linux installs all three engines; macOS/Windows run core tests and static build. Workflow evidence artifacts contain exact outputs.
+## Remaining work and next action
 
-## Remaining release boundary and next action
+Finish review/CI for this batch and record the exact PR/head. Deployment needs the
+chosen hostname/hosting project and explicit authorization. Minimal live provider
+calls need quota approval; real OpenCrawl needs an endpoint and credential-variable
+name (never a secret in chat). Those questions are pending. Signing/public
+publication is not authorized. No external deployment or authenticated provider/
+OpenCrawl verification is claimed.
 
-Final hardening CI passed. PR #3 has the final implementation and exact validation results. No feature implementation remains for this scoped local dashboard milestone. The user has granted normal GitHub merge authorization; the release audit/integration record above is current. The release audit above covers local/native packages. Further external validation requires authorization to authenticate optional providers/OpenCrawl only with the user's configured credentials, verify clean-clone packaging on supported native platforms, and obtain any needed signing/deployment authorization.
+OpenCrawl search/discovery is mock-verified. Board posting currently returns a
+sanitized preview and authorization-required result; there is no implemented
+approved-write path. Capture remains off. Unsupported configurations return
+UNKNOWN/NOT_VERIFIED. Hooks are bypassable; local hashes are not identity
+signatures; SQLite leases are single-host advisory coordination. Linux arm64 and
+macOS amd64 packages are cross-built, not natively executed. Physical-device,
+formal accessibility and field performance certification are not claimed.
 
-The full ATLAS release is still a development build. Public deployment, main merge, physical-device validation, formal accessibility certification, field performance, signed releases and real authenticated OpenCrawl/provider validation are not claimed. Missing credentials do not block the offline dashboard.
-
-## History
-
-Earlier coordination records are preserved in [original website history](docs/handoffs/2026-11-25-website-history.md), [inspection history](docs/handoffs/2026-11-26-inspection-history.md), and [website tracker history](docs/handoffs/2026-11-26-website-status-history.md), and [product status history](docs/handoffs/2026-11-26-product-status-history.md). Current trackers: docs/IMPLEMENTATION_STATUS.md and docs/WEBSITE_IMPLEMENTATION_STATUS.md. Do not read historical claims as current completion status.
-
-Final delivery record: 9e641c0 is pushed and CI-verified; the following documentation/evidence commit changes no application, test or workflow behavior. Master integration was explicitly authorized; see PR #3/#4 for completed merge state. No public deployment performed.
-
-Release audit update: clean checkout da9aa62 passed every documented build/package step with source_dirty=false and extracted-package Docker checks. CI caught a macOS libvips notice omission; the published package was inspected against its lockfile SRI and a pinned-version notice supplement added with three regression tests. Other missing notices still fail. Native build binaries remain excluded from runtime archives. CI must pass after this correction before distribution readiness is claimed.
+Current implementation/acceptance maps: docs/IMPLEMENTATION_STATUS.md and
+RELEASE_AUDIT.md. Keep the development-build designation until remaining required
+release evidence and decisions are resolved. Never promise background work.

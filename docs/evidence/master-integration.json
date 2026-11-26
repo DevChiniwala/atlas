@@ -1,0 +1,45 @@
+{
+  "repository": "DevChiniwala/atlas",
+  "authorization": "User explicitly approved normal GitHub merges of PR #3 then #4 after current checks, without protection bypass",
+  "pr3": {
+    "tested_head": "6a09b3c050b5bcafc97a614a99b42ce223be5b28",
+    "merge_commit": "8c4acb4fb35aa5aee8cc6bf010021dba5556da10",
+    "merged": true
+  },
+  "pr4": {
+    "expected_head": "0810dd606c28ee710fec088eba05c6a5ed412be2",
+    "candidate_tree": "a02d1accbcfef8cc2e1246f34ddea7612fa26a39",
+    "base": "master",
+    "base_sha": "8c4acb4fb35aa5aee8cc6bf010021dba5556da10",
+    "ci_run": 45761281403,
+    "merged": true,
+    "merge_commit": "bd463025b0f551cf9d6c11f04f47c8b395aaa1ba",
+    "ci_runs": [
+      45761281403,
+      45761274667
+    ]
+  },
+  "observed_branch_protection": false,
+  "method": "GitHub normal merge API with expected head SHA; no admin/force bypass",
+  "not_authorized": [
+    "public deployment",
+    "signing",
+    "paid provider/model calls"
+  ],
+  "record_kind": "local review record, not an identity signature",
+  "master_tree": "a02d1accbcfef8cc2e1246f34ddea7612fa26a39",
+  "verified_candidate_tree": "a02d1accbcfef8cc2e1246f34ddea7612fa26a39",
+  "trees_match": true,
+  "master_ci": {
+    "run": 45763131656,
+    "conclusion": "success",
+    "url": "https://github.com/DevChiniwala/atlas/actions/runs/45763131656"
+  },
+  "master_packages": {
+    "path": "D:\\OpenSource\\repositories\\atlas-codex-release\\dist\\master-bd46302",
+    "source_commit": "bd463025b0f551cf9d6c11f04f47c8b395aaa1ba",
+    "source_dirty": false,
+    "archives": 5,
+    "all_checksums_match": true
+  }
+}

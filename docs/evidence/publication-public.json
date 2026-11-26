@@ -1,0 +1,38 @@
+{
+  "tested_at": "2026-11-26T09:15:38.524Z",
+  "mode": "public-build-test",
+  "origin": "https://atlas.example.invalid",
+  "deployed": false,
+  "checks": [
+    "/ canonical, social URL/image and crawler policy",
+    "/demo/ canonical, social URL/image and crawler policy",
+    "/docs/ canonical, social URL/image and crawler policy",
+    "/integrations/ canonical, social URL/image and crawler policy",
+    "/benchmarks/ canonical, social URL/image and crawler policy",
+    "/docs/getting-started/ canonical, social URL/image and crawler policy",
+    "/docs/concepts/ canonical, social URL/image and crawler policy",
+    "/docs/cli/ canonical, social URL/image and crawler policy",
+    "/docs/integrations/ canonical, social URL/image and crawler policy",
+    "/docs/opencrawl/ canonical, social URL/image and crawler policy",
+    "/docs/security/ canonical, social URL/image and crawler policy",
+    "dashboard always noindex and without a public canonical",
+    "robots.txt matches the configured publication mode",
+    "sitemap contains exactly the public routes, or no URLs in local mode"
+  ],
+  "hashes": {
+    "index.html": "a0479fb33b8f52bf2e54dc3b49d036a5b6cb2b84fcc8bf3edaaaa5a99f8d8779",
+    "demo\\index.html": "51f482c789d59d63407a11d0207e9194929948dc2c15658a273947534b98c3f0",
+    "docs\\index.html": "0d0215d13ecc5ba39b804170f4df85efc68783f04443601c456b9865cfffbf6d",
+    "integrations\\index.html": "2de37fe7cbe7efe371f3fec6811336f7e95ccd9d7bec78485f30229ae5af4d2c",
+    "benchmarks\\index.html": "85eaa148df8af32553509b9b1c890c30671fe8b2444baeb8825ad6a45b1dbaee",
+    "docs\\getting-started\\index.html": "9fb25c519cb61a5fa6a43c6e43dbab69c67f34be1814440e9a28101c1b8d6cd1",
+    "docs\\concepts\\index.html": "11a38187ceec50b44853b80d7b6d4a84725a7f39f3b7a5edd2509043f492569c",
+    "docs\\cli\\index.html": "a55c517fc22d5c46f7d8334271b49be94ebe9311f61d5e04f909d3797ff1a6c2",
+    "docs\\integrations\\index.html": "098097b8f6ab71476e8684f93acb7d61befea9eac270e4526c4d9243321bb952",
+    "docs\\opencrawl\\index.html": "4065d66a100fbf63d80a1e004747334ece1fe238ed7e0211f3d169b91e863e97",
+    "docs\\security\\index.html": "f21a836b4be861a6615882a52fec44f0a2974e4c6fdb6503db3c131a56135be2",
+    "dashboard/index.html": "036a709cc0f3ad5654f11b69bdeb4bf936fcb02286b398cdb9a50490d6f2ecec",
+    "robots.txt": "233301e461b447a00bedf8481ace0ad067573c1fca1f2a6fe9bd4eb428335c2b",
+    "sitemap.xml": "3f8a10eb400580d1e1b77bd2f31d3f368030527cfa4dde17901d2376698d9bb9"
+  }
+}

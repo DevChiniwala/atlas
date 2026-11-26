@@ -1,3 +1,4 @@
+import { publicMetadataFor } from "../publication.mjs";
 import { Header, Demo } from "./components";
 import Workflow from "./experience/Workflow";
 import HeroPreview from "./experience/HeroPreview";
@@ -41,6 +42,7 @@ const features = [
     "Retrieve untrusted supporting context through discovered MCP tools.",
   ],
 ];
+export const metadata = publicMetadataFor("/");
 export default function Home() {
   return (
     <>
