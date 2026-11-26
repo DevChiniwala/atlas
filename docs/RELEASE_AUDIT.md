@@ -1,5 +1,14 @@
 # Release acceptance audit
 
+PR #7 merged as 5e1de07 with identical tested/merged trees; master push CI
+45856268006 also passed Linux/macOS/Windows. The current TypeScript v3 follow-up
+adds root local-config inheritance/file selection/aliases and explicit coverage
+metadata. Native Windows configured Docker demo, Go race/vet and 54 Node tests
+passed locally. Clean 2cfbc03 archives passed native Windows flat/configured
+Docker and native WSL static/configured Docker checks. Final branch CI/review
+is tracked in PR #8;
+these changes are not yet declared integrated. See TYPESCRIPT_ANALYZER.md.
+
 Current follow-up: `codex/core-reliability` from master 82c19fe implements private
 connector state, mode-preserving exact-input execution and shared graph projection.
 Native Windows Docker tests/demo and Go race tests passed; source evidence is in
@@ -86,7 +95,8 @@ Use pinned Go 1.27.1, Node 22.23.4 and pnpm 10.33.2. Normal source checks:
     node scripts/a11y-smoke.mjs
 
 Browser live-server scripts require a fresh Docker demo and ATLAS_DEMO_EVIDENCE
-pointing at its evidence, plus free loopback port 7431. Exact environment/commands
+pointing at its evidence. Set ATLAS_DASHBOARD_PORT=0 for an ephemeral loopback
+port; existing previews remain untouched. Exact environment/commands
 are in readiness-session.json. Public build instructions: WEBSITE_DEPLOYMENT.md.
 The WSL script takes explicit checksum-verified archive/tool paths and writes its
 static result to a supplied report; the separate Docker invocation is recorded.

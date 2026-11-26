@@ -128,3 +128,47 @@ func TestObservedBranchProjectionAndReplay(t *testing.T) {
 		t.Fatal("stale branch graph treated as current")
 	}
 }
+
+func TestUnselectedContractIsNotReportedRemoved(t *testing.T) {
+	s := openTestStore(t)
+	projectFixture(t, s, "original", "PASS", testEvidence())
+	var evidence map[string]any
+	if e := json.Unmarshal(testEvidence(), &evidence); e != nil {
+		t.Fatal(e)
+	}
+	candidate := evidence["states"].(map[string]any)["candidate"].(map[string]any)
+	symbols := candidate["symbols"].([]any)
+	candidate["symbols"] = symbols[1:]
+	candidate["configuration"] = map[string]any{"unselected_typescript_files": []string{"src/auth.ts"}}
+	b, _ := json.Marshal(evidence)
+	projectFixture(t, s, "narrowed", "NOT_VERIFIED", b)
+	stale, e := (&Service{Store: s}).StaleDecisions()
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, d := range stale {
+		if d.ContractPath == "src/auth.ts" {
+			t.Fatal("unselected contract falsely marked removed")
+		}
+	}
+}
+
+func TestUnknownAnalysisCannotEstablishContractDeletion(t *testing.T) {
+	s := openTestStore(t)
+	projectFixture(t, s, "original", "PASS", testEvidence())
+	var evidence map[string]any
+	if e := json.Unmarshal(testEvidence(), &evidence); e != nil {
+		t.Fatal(e)
+	}
+	candidate := evidence["states"].(map[string]any)["candidate"].(map[string]any)
+	candidate["symbols"] = []any{}
+	b, _ := json.Marshal(evidence)
+	input := VerificationInput{ID: "incomplete", Verdict: "NOT_VERIFIED", Created: "2026-11-27T00:00:00Z", Report: conflicts.Report{Classification: "UNKNOWN", Evidence: b}}
+	if e := s.ReceiptWith(input.ID, map[string]string{"verdict": "NOT_VERIFIED"}, func(tx *sql.Tx) error { return ProjectVerification(tx, input) }); e != nil {
+		t.Fatal(e)
+	}
+	stale, e := (&Service{Store: s}).StaleDecisions()
+	if e != nil || len(stale) != 0 {
+		t.Fatalf("incomplete analysis inferred deletion: %+v %v", stale, e)
+	}
+}

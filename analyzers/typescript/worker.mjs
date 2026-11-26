@@ -2,37 +2,28 @@ import ts from 'typescript';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {snapshotFS,loadProject,ROOT} from './project.mjs';
 
 const hash = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const libRoot = path.resolve(path.dirname(ts.getDefaultLibFilePath({})));
 const normalize = p => p.replaceAll('\\', '/');
 export function analyze(files) {
-  const root = '/atlas/';
-  const virtual = new Map(Object.entries(files).map(([p,v])=>[root+p,v]));
+  const root = ROOT+'/';
   const limitations=[];
-  let config={};
-  if(files['tsconfig.json']) {
-    const parsed=ts.parseConfigFileTextToJson('tsconfig.json', files['tsconfig.json']);
-    if(parsed.error) limitations.push('Invalid tsconfig.json'); else config=parsed.config;
-  }
-  for(const key of ['extends','references','include','exclude']) if(config[key]) limitations.push(`tsconfig.${key} is not supported by analyzer v1`);
-  if(config.compilerOptions?.plugins?.length) limitations.push('Compiler plugins are not executed');
-  const converted=ts.convertCompilerOptionsFromJson(config.compilerOptions||{},root);
-  limitations.push(...converted.errors.map(d=>ts.flattenDiagnosticMessageText(d.messageText,'\n')));
-  const options={strict:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.NodeNext,moduleResolution:ts.ModuleResolutionKind.NodeNext,...converted.options,noEmit:true,incremental:false,composite:false,types:[]};
-  if(config.compilerOptions?.types?.length) limitations.push('External type packages are not loaded');
-  const allNames=[...virtual.keys()].filter(p=>/\.(tsx?|mts|cts)$/.test(p));
-  const names=config.files ? config.files.map(p=>path.posix.resolve(root,p)) : allNames;
-  if(!names.length)limitations.push('No TypeScript source files');
+  const fs=snapshotFS(files,limitations),project=loadProject(fs,limitations);
+  const {options,names}=project;
   const allowedLib=p=>path.resolve(p).startsWith(libRoot+path.sep)&&/^lib\..*\.d\.ts$/.test(path.basename(p));
-  const read=p=>virtual.get(normalize(p)) ?? (allowedLib(p)?ts.sys.readFile(p):undefined);
-  const host={...ts.createCompilerHost(options),getCurrentDirectory:()=>root,fileExists:p=>read(p)!==undefined,readFile:read,writeFile:()=>{throw Error('emit disabled')},directoryExists:p=>[...virtual.keys()].some(k=>k.startsWith(normalize(p).replace(/\/$/,'')+'/')),realpath:p=>p,getSourceFile:(p,lang)=>{const s=read(p);return s===undefined?undefined:ts.createSourceFile(p,s,lang,true)}};
+  const read=p=>fs.readFile(p) ?? (allowedLib(p)?ts.sys.readFile(p):undefined);
+  const host={...ts.createCompilerHost(options),getCurrentDirectory:()=>ROOT,getCanonicalFileName:normalize,useCaseSensitiveFileNames:()=>true,fileExists:p=>read(p)!==undefined,readFile:read,readDirectory:fs.readDirectory,getDirectories:fs.getDirectories,writeFile:()=>{throw Error('emit disabled')},directoryExists:fs.directoryExists,realpath:p=>fs.canonical(p)||normalize(p),getSourceFile:(p,lang)=>{const s=read(p);return s===undefined?undefined:ts.createSourceFile(p,s,lang,true)}};
+  host.trace=()=>{}; // Repository traceResolution must not corrupt the JSON channel.
   const program=ts.createProgram(names,options,host), checker=program.getTypeChecker();
-  const diagnostics=ts.getPreEmitDiagnostics(program).map(d=>{
+  const diagnostics=[...project.errors,...ts.getPreEmitDiagnostics(program)].map(d=>{
     const loc=d.file&&d.start!==undefined?d.file.getLineAndCharacterOfPosition(d.start):null;
     return {code:d.code,path:d.file?normalize(d.file.fileName).replace(root,''):'tsconfig.json',line:loc?loc.line+1:0,column:loc?loc.character+1:0,message:ts.flattenDiagnosticMessageText(d.messageText,'\n')};
   }).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
   if(diagnostics.some(d=>[2307,2688,6053,2318].includes(d.code))) limitations.push('Missing modules, files or type dependencies');
+  const programFiles=program.getSourceFiles().filter(s=>s.fileName.startsWith(root)).map(s=>s.fileName.slice(root.length)).sort();
+  if(programFiles.some(p=>/\.[cm]?jsx?$/.test(p)))limitations.push('JavaScript sources are not supported by this analyzer');
   const symbols=[],dependencies=[],scopes=new Map();
   const location=n=>{const sf=n.getSourceFile(),loc=sf.getLineAndCharacterOfPosition(n.getStart());return {path:normalize(sf.fileName).replace(root,''),line:loc.line+1,column:loc.character+1}};
   const identity=(decl,fallback)=>{
@@ -71,7 +62,7 @@ export function analyze(files) {
     }visit(sf);
   }
   symbols.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
-  return {diagnostics,symbols,scopes:[...scopes.values()].sort((a,b)=>a.symbol_key.localeCompare(b.symbol_key)),dependencies:dependencies.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))),limitations:[...new Set(limitations)].sort()};
+  return {diagnostics,symbols,scopes:[...scopes.values()].sort((a,b)=>a.symbol_key.localeCompare(b.symbol_key)),dependencies:dependencies.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))),configuration:{...project.metadata,program_files:programFiles,unselected_typescript_files:[...fs.virtual.keys()].filter(p=>/\.(tsx?|mts|cts)$/.test(p)&&!programFiles.includes(p.slice(root.length))).map(p=>p.slice(root.length)).sort()},limitations:[...new Set(limitations)].sort()};
 }
 export function compare(snapshots) {
   const states=Object.fromEntries(Object.entries(snapshots).map(([k,v])=>[k,analyze(v)]));
@@ -79,13 +70,16 @@ export function compare(snapshots) {
   const existing=new Set(['base','left','right'].flatMap(k=>states[k].diagnostics.map(key)));
   const introduced=states.candidate.diagnostics.filter(d=>!existing.has(key(d)));
   const limitations=[...new Set(Object.values(states).flatMap(s=>s.limitations))];
+  const candidateFiles=new Set(states.candidate.configuration.program_files);
+  const previousFiles=new Set(['base','left','right'].flatMap(k=>states[k].configuration.program_files));
+  for(const file of [...previousFiles].sort())if(Object.hasOwn(snapshots.candidate,file)&&!candidateFiles.has(file))limitations.push(`Candidate configuration omits previously analyzed TypeScript source: ${file}`);
   if(['base','left','right'].some(k=>states[k].diagnostics.length))limitations.push('Baseline or individual branch has compiler errors; combination attribution is limited');
   const changes=[];
-  for(const side of ['left','right'])for(const old of states.base.symbols){const current=states[side].symbols.find(s=>s.name===old.name&&s.path===old.path);if(!current||current.signature_hash!==old.signature_hash)changes.push({side,name:old.name,path:old.path,line:old.line,before:old.signature,after:current?.signature??null,consumers:states[side==='left'?'right':'left'].dependencies.filter(d=>d.to.name===old.name&&d.to.path===old.path)});}
-  return {schema_version:'1',analyzer_version:`atlas-ts/2 typescript/${ts.version}`,classification:limitations.length?'UNKNOWN':introduced.length?'CONTRACT_BREAK':'NO_DETECTED_CONFLICT',introduced,changes,states,limitations};
+  for(const side of ['left','right'])for(const old of states.base.symbols){const current=states[side].symbols.find(s=>s.name===old.name&&s.path===old.path);if(!current||current.signature_hash!==old.signature_hash){const scopeChanged=!current&&Object.hasOwn(snapshots[side],old.path)&&!states[side].configuration.program_files.includes(old.path);changes.push({side,name:old.name,path:old.path,line:old.line,before:old.signature,after:current?.signature??null,...(scopeChanged?{scope_changed:true}:{}),consumers:states[side==='left'?'right':'left'].dependencies.filter(d=>d.to.name===old.name&&d.to.path===old.path)});}}
+  return {schema_version:'1',analyzer_version:`atlas-ts/3 typescript/${ts.version}`,classification:limitations.length?'UNKNOWN':introduced.length?'CONTRACT_BREAK':'NO_DETECTED_CONFLICT',introduced,changes,states,limitations};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1])){
-  if(process.argv[2]==='--health')process.stdout.write(JSON.stringify({schema_version:'1',analyzer_version:`atlas-ts/2 typescript/${ts.version}`}));
+  if(process.argv[2]==='--health')process.stdout.write(JSON.stringify({schema_version:'1',analyzer_version:`atlas-ts/3 typescript/${ts.version}`}));
   else {let data='';for await(const chunk of process.stdin){data+=chunk;if(data.length>128*1024*1024)throw Error('input limit exceeded')}
   process.stdout.write(JSON.stringify(compare(JSON.parse(data))));}
 }

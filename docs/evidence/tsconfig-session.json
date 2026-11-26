@@ -1,0 +1,246 @@
+{
+  "captured_at": "2026-11-26T19:57:37.899Z",
+  "branch": "codex/typescript-project-config",
+  "base_commit": "5e1de07adaddf27d823646fc8239515e4d01fd52",
+  "tested_base_commit": "2cfbc03f2867147b4d7d3283f4ec6a81687a6284",
+  "working_changes_recorded": true,
+  "pull_request": "https://github.com/DevChiniwala/atlas/pull/8",
+  "source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "a0b8fec93097764005bf5b43e1a805aebbe5f6744780f80876fa7026915c7345"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "b0d7f79d9fd2c5d5f275d27c67ca44216653d3964e3fcad877dbe8f98d8e47d6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c6121e862a8a95a9338b18eb744befd850d644b634c4680ff57906ab651d1b1d"
+    },
+    {
+      "path": "analyzers/typescript/project.mjs",
+      "sha256": "05f2158e4bd8ed5d5cb9220fa7c92f3aedf600b4a17e84ff011a0a18750acd53"
+    },
+    {
+      "path": "analyzers/typescript/project.test.mjs",
+      "sha256": "7b044d648fd96c338fcba637a737a7190dd309cf701dc67cc844accfc7305f09"
+    },
+    {
+      "path": "analyzers/typescript/worker.mjs",
+      "sha256": "d99d430fc2464a676d6a83861e18d723e5a180d69e78855efeeaae7ee2c5a38c"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "e7846199229562cc6d012e278fb205cd2b1648f8385c014637350c0b8b0a6397"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "4d5792d8f1507fe5d84f445cdcfebf0a3b00a20772a19963d63bcc86e687fa53"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "11f3ba1646993e0e5633830b7aaa09fabaa1a100cb05b117b9d7e572e560797b"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "bdc04c623ca8c466120ab90b3c532957d32e7fb2794f852cf46422c7d6f4e331"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "ee35aa413dcbe88461997bb3cd97a715ef12b5b9b233948e6527633d198775f8"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "9b089405b2a92d868ce08fc045b7460990e65964b58515252dff733d31f12882"
+    },
+    {
+      "path": "docs/TYPESCRIPT_ANALYZER.md",
+      "sha256": "91200ed2f6530e22d0888520267186a7a8b73ff3ddc57968f9d8b381ce1f0741"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "63f3a1d80f67c5258472bd778595611169d576292f42ae674ebc90e6721d400e"
+    },
+    {
+      "path": "internal/api/graph_projection_test.go",
+      "sha256": "6214d3e7b97cb7fe5bfa500a15c86414ece81fdf842171a93e7f423b742c42be"
+    },
+    {
+      "path": "internal/graph/projector.go",
+      "sha256": "25840a1efd440d5a8a2176959653ce7559e5ae171999e61e0ab22b7330fee83f"
+    },
+    {
+      "path": "internal/graph/projector_test.go",
+      "sha256": "12f3e8a7bab625344fc0780aa456c4c5f93c5b76e28de180878ec03c36665162"
+    },
+    {
+      "path": "scripts/demo.mjs",
+      "sha256": "201a68fa9ad752ee62327877d12c079f3a775e848ffed0562335af5c04c5183b"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "d585ee11587b4c63fbc03b2f33e46aa7302b7ce51f8bc3e05f3a39ca3c846d34"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "8a0fc343d50651e131c52c02926177806a8a2fa4e03aab88bd6dd07e71937516"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "cdc6010c6f88aaa0026a76e5e5642984616d2c42e8d675253de4349a6e0fd158"
+    },
+    {
+      "path": "web/app/dashboard/components/ConflictEvidence.tsx",
+      "sha256": "45c01c63c05b2e83bfdf6c3bf8caa8d47210512de759180210fd7b15a363b770"
+    },
+    {
+      "path": "web/app/docs/page.tsx",
+      "sha256": "c49a56dbf78bfd60345cbe81795afbe4952ab8c726950158a1d3cbc03cdbbbfa"
+    }
+  ],
+  "go": {
+    "command": "go test -race -v -count=1 -timeout 180s ./...",
+    "packages": 13,
+    "pass_lines": 104,
+    "skips": [],
+    "failures": []
+  },
+  "commands": [
+    {
+      "command": "go vet ./...",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "passed": 54
+    },
+    {
+      "command": "node --test scripts/package.test.mjs",
+      "exit_code": 0,
+      "passed": 4
+    },
+    {
+      "command": "node --test --test-name-pattern=\"dropping previously\" analyzers/typescript/project.test.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "checks": 12
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "checks": 9
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "records": 237,
+      "missing": 0
+    },
+    {
+      "command": "node scripts/build.mjs",
+      "exit_code": 0,
+      "targets": 5,
+      "source_commit": "2cfbc03f2867147b4d7d3283f4ec6a81687a6284",
+      "source_dirty": false
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/package.mjs",
+      "exit_code": 0,
+      "targets": 5
+    },
+    {
+      "command": "node scripts/demo.mjs --project-config",
+      "exit_code": 0,
+      "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+      "evidence": "tsconfig-demo-windows.json"
+    },
+    {
+      "command": "ATLAS_PACKAGE_OFFLINE=1 ATLAS_PACKAGE_TEST_IMAGE=<local image ID> node scripts/package-smoke.mjs",
+      "exit_code": 0,
+      "source_commit": "2cfbc03f2867147b4d7d3283f4ec6a81687a6284",
+      "evidence": "package-smoke-windows-amd64.json"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash scripts/wsl-smoke.sh <verified archives>",
+      "exit_code": 0,
+      "evidence": "tsconfig-wsl-package.json",
+      "executable": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-24.04",
+        "--user",
+        "devch",
+        "--exec",
+        "bash",
+        "/mnt/d/OpenSource/repositories/atlas-codex-core/scripts/wsl-smoke.sh",
+        "/mnt/d/OpenSource/repositories/atlas-codex-core/dist/packages/atlas-0.1.0-dev-linux-amd64.tar.gz",
+        "ae487a8c6ff4f291a0e7af01e0ecc6116318f81f26757e420821ab61dcfb8fc7",
+        "/mnt/d/OpenSource/toolchains/wsl-validation-node22/node-v22.23.4-linux-x64.tar.xz",
+        "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce",
+        "/mnt/d/OpenSource/toolchains/wsl-validation-pnpm/pnpm-10.33.2.tgz",
+        "7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610",
+        "/mnt/d/OpenSource/repositories/atlas-codex-core/docs/evidence/tsconfig-wsl-package.json"
+      ]
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec env ATLAS_TEST_IMAGE=<local image ID> node scripts/demo.mjs --project-config",
+      "exit_code": 0,
+      "evidence": "tsconfig-wsl-docker-demo.json",
+      "executable": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-24.04",
+        "--user",
+        "devch",
+        "--exec",
+        "env",
+        "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+        "PATH=/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tools/node-v22.23.4-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "TMPDIR=/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp",
+        "XDG_CACHE_HOME=/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/cache",
+        "XDG_STATE_HOME=/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/state",
+        "ATLAS_EVIDENCE_FILE=/mnt/d/OpenSource/repositories/atlas-codex-core/docs/evidence/tsconfig-wsl-docker-demo.json",
+        "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tools/node-v22.23.4-linux-x64/bin/node",
+        "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/atlas/scripts/demo.mjs",
+        "--project-config"
+      ]
+    }
+  ],
+  "source_docker_verdicts": [
+    "FAIL",
+    "PASS"
+  ],
+  "scope_reduction": {
+    "static": "UNKNOWN",
+    "required_check": "PASS",
+    "gate": "NOT_VERIFIED"
+  },
+  "wsl_scope_reduction": {
+    "static": "UNKNOWN",
+    "required_check": "PASS",
+    "gate": "NOT_VERIFIED"
+  },
+  "limits": [
+    "Project references and package-name config inheritance remain UNKNOWN",
+    "Unavailable external types, disabled checking, invalid/cyclic/escaping configs remain UNKNOWN",
+    "Only root tsconfig.json or documented ATLAS defaults are analyzed",
+    "Final branch CI/review tracked in PR #8; no merge/deploy of this slice yet"
+  ]
+}

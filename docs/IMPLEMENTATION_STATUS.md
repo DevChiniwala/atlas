@@ -1,5 +1,28 @@
 # Implementation status
 
+## TypeScript project configuration follow-up
+
+PR #7 merged as 5e1de07 after green three-platform CI. New work is isolated on
+codex/typescript-project-config. Local JSON extends (including arrays), files,
+include/exclude and path aliases are implemented in the snapshot-backed parser;
+root/program file lists and config hashes are reported. Focused analyzer suite:
+14 passed, no skips. Full Node suite: 54 passed. Go race/vet and native Windows
+Docker configured demo passed: each branch passes, incompatible combined code
+fails, compatible control passes, stale/failed/repeated landing is refused.
+Clean 2cfbc03 archives passed native Windows flat/configured Docker fixtures and
+native WSL static/configured Docker checks. Go race: 13 packages, 104 test/subtest
+PASS lines, no skips. Web export/formatting, 12 live browser checks and 9 a11y
+checks passed. [PR #8 checks](https://github.com/DevChiniwala/atlas/pull/8/checks)
+track final branch validation/review. Master 5e1de07 CI 45856268006 passed all
+three hosts independently of the PR checks.
+Project references, external config packages, unavailable types and disabled
+checking stay UNKNOWN. The hosted static preview is unchanged.
+
+Candidate configs that omit still-present, previously analyzed TS source are
+UNKNOWN. The graph no longer infers deletion from such exclusions. A dedicated
+Docker case requires NOT_VERIFIED even when the narrowed compiler check passes;
+its receipt and landing denial are retained in tsconfig-demo-windows.json.
+
 ## Core reliability follow-up (codex/core-reliability)
 
 Implemented locally, based on master 82c19fe:
@@ -39,8 +62,8 @@ raw timings are descriptive, not real-agent productivity evidence.
 Exact outputs: docs/evidence/core-* and benchmark.json. Older evidence below describes its named
 revision only; it does not certify the current branch.
 
-Remaining: finish/review PR #7 CI, broader TypeScript
-project/config coverage, live providers/OpenCrawl (authorization/endpoint needed),
+Remaining: PR #8 final CI/review, project-reference/installed
+dependency coverage, live providers/OpenCrawl (authorization/endpoint needed),
 background graph refresh and any signed/public release. Hosted preview remains
 the earlier owner-only static version; no deployment or audience change occurred.
 
@@ -105,8 +128,8 @@ release, formal WCAG/physical-device certification or field performance claim.
 GitHub master was observed without server branch protection; no setting changed.
 The controlled ATLAS staging gate does not prevent same-user direct Git bypass.
 
-Next milestone: finish PR #7 CI/review, then expand supported TypeScript project
-configurations with honest UNKNOWN handling. Owner preview feedback and any public
+Next milestone: finish/review PR #8, then tackle
+project references with honest UNKNOWN handling. Owner preview feedback and any public
 audience/custom-domain or live-provider work remain separate requests. Detailed
 criterion map: [RELEASE_AUDIT](RELEASE_AUDIT.md). Earlier records are in
 [history](handoffs/2026-11-26-pre-readiness.md).

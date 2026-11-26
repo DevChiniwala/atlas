@@ -37,6 +37,7 @@ function fixture() {
     "docs/PROTOCOL.md",
     "docs/AGENT_ADAPTERS.md",
     "docs/OPENCRAWL.md",
+    "docs/TYPESCRIPT_ANALYZER.md",
     "docs/SECURITY.md",
     "scripts/demo.mjs",
     "scripts/verifier.Dockerfile",
@@ -46,6 +47,7 @@ function fixture() {
     "cmd/atlas-runner/main_linux.go",
     "internal/sandbox/protocol.go",
     "analyzers/typescript/worker.mjs",
+    "analyzers/typescript/project.mjs",
     "adapters/mcp/server.mjs",
     "pkg/protocol/contracts.schema.json",
     "docs/licenses/inventory.json",
@@ -126,6 +128,8 @@ test("five target-correct archives retain notices and matching checksums", () =>
     assert.ok(pkg.files.includes("docs/licenses/dependency-LICENSE"));
     assert.ok(pkg.files.includes("web/out/index.html"));
     assert.ok(pkg.files.includes("README.md"));
+    assert.equal(pkg.files.filter(f=>f==='analyzers/typescript/project.mjs').length,1);
+    assert.equal(new Set(pkg.files).size,pkg.files.length,'payload paths must be unique');
     assert.deepEqual(
       [...raw.subarray(0, 2)],
       pkg.target.startsWith("windows/") ? [0x50, 0x4b] : [0x1f, 0x8b],
@@ -141,8 +145,10 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "empty-inventory",
     "stale-source",
     "native-payload",
+    "missing-project-loader",
   ]) {
     const { root, manifest, put } = fixture();
+    if(condition==='missing-project-loader')fs.unlinkSync(path.join(root,'analyzers/typescript/project.mjs'));
     if (condition === "stale-source") {
       manifest.source_commit = "0".repeat(40);
       put("dist/manifest.json", JSON.stringify(manifest));

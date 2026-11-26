@@ -2,6 +2,24 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Snapshot configuration parsing, 2026-11-27
+
+Verified the installed pinned TypeScript 6.0.3 `lib/typescript.d.ts` declarations
+for ParseConfigHost, ParseConfigFileHost, getParsedCommandLineOfConfigFile and
+parseJsonConfigFileContent, and the `matchFiles` export/signature in
+lib/typescript.js. The latter is an implementation helper absent from public
+declarations; isolate it behind an exact 6.0.3 guard and parity-test file selection
+against the same compiler on disk. A version mismatch yields UNKNOWN. All
+enumeration/read callbacks use the Git snapshot; no project plugin is imported.
+
+Primary references: [Compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API),
+[extends](https://www.typescriptlang.org/tsconfig/extends.html),
+[top-level include/exclude](https://www.typescriptlang.org/tsconfig/), and
+[multiple bases](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#supporting-multiple-configuration-files-in-extends).
+Paths in inherited configs resolve from their origin and child file-selection
+properties replace parent values. TypeScript's compiler implementation is reused
+through the existing MIT-licensed dependency; no source or new package is copied.
+
 ## Exact-input execution follow-up, 2026-11-26
 
 Verified against local Docker client/server 29.3.1 and official references:

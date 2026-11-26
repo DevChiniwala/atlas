@@ -103,7 +103,7 @@ func TestAPIJobUsesSharedReceiptGraphProjection(t *testing.T) {
 		}
 	}
 	for _, s := range view.Symbols {
-		if s.CommitSHA == "" || !strings.HasPrefix(s.AnalyzerVersion, "atlas-ts/2") {
+		if s.CommitSHA == "" || !strings.HasPrefix(s.AnalyzerVersion, "atlas-ts/3") {
 			t.Fatalf("missing provenance: %+v", s)
 		}
 	}

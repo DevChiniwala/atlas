@@ -72,7 +72,13 @@ export default function ConflictEvidence({
           </summary>
           <h5>Before</h5>
           <pre>{JSON.stringify(c.before, null, 2)}</pre>
-          <h5>After</h5>
+          {c.scope_changed === true && (
+            <p className="notice">
+              This file is outside this branch&apos;s selected TypeScript
+              program. Export removal has not been established.
+            </p>
+          )}
+          <h5>{c.scope_changed === true ? "After (not analyzed)" : "After"}</h5>
           <pre>{JSON.stringify(c.after, null, 2)}</pre>
           <h5>Recorded consumers on the other branch</h5>
           {list(c.consumers).map((consumer, j) => {
