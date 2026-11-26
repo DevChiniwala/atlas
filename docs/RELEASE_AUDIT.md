@@ -4,7 +4,9 @@ PR #7 merged as 5e1de07 with identical tested/merged trees; master push CI
 45856268006 also passed Linux/macOS/Windows. The current TypeScript v3 follow-up
 adds root local-config inheritance/file selection/aliases and explicit coverage
 metadata. Native Windows configured Docker demo, Go race/vet and 53 Node tests
-passed locally. New branch CI and package validation are tracked separately;
+passed locally. Clean 2cfbc03 archives passed native Windows flat/configured
+Docker and native WSL static/configured Docker checks. Final branch CI/review
+is tracked in PR #8;
 these changes are not yet declared integrated. See TYPESCRIPT_ANALYZER.md.
 
 Current follow-up: `codex/core-reliability` from master 82c19fe implements private

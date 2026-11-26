@@ -1,0 +1,3440 @@
+{
+  "executed_at": "2026-11-26T19:51:14.329Z",
+  "configuration_mode": "local-tsconfig",
+  "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+  "evidence": [
+    {
+      "fixture": "incompatible",
+      "directory": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr",
+      "classification": "CONTRACT_BREAK",
+      "individual_diagnostics": {
+        "left": 0,
+        "right": 0
+      },
+      "individual_receipts": [
+        {
+          "id": "WUL5CQYDN4OJQUZTTBKTRBH7GJ",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr",
+              "git_common_dir": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr/.git"
+            },
+            "refs": [
+              "refs/heads/main",
+              "refs/heads/agent/a"
+            ],
+            "input_shas": [
+              "2eebdae157c85b72fe370fe93c5b3c36dba0e04d",
+              "aec0d87b22b5f719ebc3fcfa401ba8e5e482ce19"
+            ],
+            "base_sha": "2eebdae157c85b72fe370fe93c5b3c36dba0e04d",
+            "candidate_tree_oid": "4d2c9856cc20b23c7fed8550cc97936cf7e0e8fb",
+            "classification": "NO_DETECTED_CONFLICT",
+            "gate": "NOT_VERIFIED",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/3 typescript/6.0.3",
+              "classification": "NO_DETECTED_CONFLICT",
+              "introduced": [],
+              "changes": [
+                {
+                  "side": "right",
+                  "name": "AuthResponse",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "before": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "userId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "after": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "subjectId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "consumers": []
+                }
+              ],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "candidate": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "subjectId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "left": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "subjectId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                }
+              },
+              "limitations": []
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--project",
+                "tsconfig.json",
+                "--noEmit"
+              ],
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 2890,
+              "log": "",
+              "truncated": false
+            }
+          ],
+          "verdict": "PASS",
+          "reason": "all declared checks passed on the candidate tree",
+          "created_at": "2026-11-26T19:50:06.820743088Z",
+          "receipt_hash": "f21178755c37cec3c23fdc9c9fb0fe3182ef50fc2bfc4d3294b042ebec9d2281",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "8654a693395006844cf2b0715229c158d4da34da24dd036e08f786ddbe3d7f0f"
+        },
+        {
+          "id": "VHOHPXUYJDKXVDNBTMML4QTKMZ",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr",
+              "git_common_dir": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr/.git"
+            },
+            "refs": [
+              "refs/heads/main",
+              "refs/heads/agent/b"
+            ],
+            "input_shas": [
+              "2eebdae157c85b72fe370fe93c5b3c36dba0e04d",
+              "e64e3ae78d51ee41ca7abab0bb1d16c2d0823e13"
+            ],
+            "base_sha": "2eebdae157c85b72fe370fe93c5b3c36dba0e04d",
+            "candidate_tree_oid": "87d68be9a9b2f0d1d2ab86dded32246c1e5d513c",
+            "classification": "NO_DETECTED_CONFLICT",
+            "gate": "NOT_VERIFIED",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/3 typescript/6.0.3",
+              "classification": "NO_DETECTED_CONFLICT",
+              "introduced": [],
+              "changes": [],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "candidate": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "(r: AuthResponse) => string",
+                        "properties": [],
+                        "signatures": [
+                          "(r: AuthResponse): string"
+                        ]
+                      },
+                      "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                    }
+                  ],
+                  "scopes": [
+                    {
+                      "name": "<module>",
+                      "qualified_name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "module"
+                      },
+                      "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "scope"
+                      },
+                      "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                    },
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                    },
+                    {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 33,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 14,
+                        "name": "<module>",
+                        "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                        "declaration_line": 1,
+                        "declaration_column": 1
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 66,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 83,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "userId",
+                        "qualified_name": "userId",
+                        "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 33
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    }
+                  ],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "left": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "(r: AuthResponse) => string",
+                        "properties": [],
+                        "signatures": [
+                          "(r: AuthResponse): string"
+                        ]
+                      },
+                      "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                    }
+                  ],
+                  "scopes": [
+                    {
+                      "name": "<module>",
+                      "qualified_name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "module"
+                      },
+                      "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "scope"
+                      },
+                      "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                    },
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                    },
+                    {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 33,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 14,
+                        "name": "<module>",
+                        "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                        "declaration_line": 1,
+                        "declaration_column": 1
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 66,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 83,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "userId",
+                        "qualified_name": "userId",
+                        "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 33
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    }
+                  ],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                }
+              },
+              "limitations": []
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--project",
+                "tsconfig.json",
+                "--noEmit"
+              ],
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 2771,
+              "log": "",
+              "truncated": false
+            }
+          ],
+          "verdict": "PASS",
+          "reason": "all declared checks passed on the candidate tree",
+          "created_at": "2026-11-26T19:50:17.53140367Z",
+          "receipt_hash": "97d804957ecd80acec1ec4a49a543014d8eaa8f7905c52e2d9a0964e0f554e6a",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "052a43fe9ee475dee9c6898b05c730eb085853459a7789a6a5ec7d7ae60b794d"
+        }
+      ],
+      "tree": "38746d40845b2dabfe6949591ca21502dfdedd1f",
+      "receipt": {
+        "id": "G5XKWFE2BTWYJT55BV7VOHVADM",
+        "report": {
+          "schema_version": "1",
+          "repository": {
+            "root": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr",
+            "git_common_dir": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr/.git"
+          },
+          "refs": [
+            "refs/heads/agent/a",
+            "refs/heads/agent/b"
+          ],
+          "input_shas": [
+            "aec0d87b22b5f719ebc3fcfa401ba8e5e482ce19",
+            "e64e3ae78d51ee41ca7abab0bb1d16c2d0823e13"
+          ],
+          "base_sha": "2eebdae157c85b72fe370fe93c5b3c36dba0e04d",
+          "candidate_tree_oid": "38746d40845b2dabfe6949591ca21502dfdedd1f",
+          "classification": "CONTRACT_BREAK",
+          "gate": "FAIL",
+          "evidence": {
+            "schema_version": "1",
+            "analyzer_version": "atlas-ts/3 typescript/6.0.3",
+            "classification": "CONTRACT_BREAK",
+            "introduced": [
+              {
+                "code": 2339,
+                "path": "src/consumer.ts",
+                "line": 1,
+                "column": 83,
+                "message": "Property 'userId' does not exist on type 'AuthResponse'."
+              }
+            ],
+            "changes": [
+              {
+                "side": "left",
+                "name": "AuthResponse",
+                "path": "src/auth.ts",
+                "line": 1,
+                "before": {
+                  "type": "AuthResponse",
+                  "properties": [
+                    {
+                      "name": "userId",
+                      "type": "string",
+                      "optional": false
+                    }
+                  ],
+                  "signatures": []
+                },
+                "after": {
+                  "type": "AuthResponse",
+                  "properties": [
+                    {
+                      "name": "subjectId",
+                      "type": "string",
+                      "optional": false
+                    }
+                  ],
+                  "signatures": []
+                },
+                "consumers": [
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 14,
+                      "name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "declaration_line": 1,
+                      "declaration_column": 1
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 66,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  }
+                ]
+              }
+            ],
+            "states": {
+              "base": {
+                "diagnostics": [],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "userId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                  }
+                ],
+                "scopes": [],
+                "dependencies": [],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              },
+              "candidate": {
+                "diagnostics": [
+                  {
+                    "code": 2339,
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 83,
+                    "message": "Property 'userId' does not exist on type 'AuthResponse'."
+                  }
+                ],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "subjectId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "(r: AuthResponse) => any",
+                      "properties": [],
+                      "signatures": [
+                        "(r: AuthResponse): any"
+                      ]
+                    },
+                    "signature_hash": "6daea40ea5c5a7f10a3adb0f0e86cb5dbc9f3ccab596b7e21a49253ac372f38f"
+                  }
+                ],
+                "scopes": [
+                  {
+                    "name": "<module>",
+                    "qualified_name": "<module>",
+                    "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "module"
+                    },
+                    "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "scope"
+                    },
+                    "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                  },
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "declaration"
+                    },
+                    "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 14,
+                      "name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "declaration_line": 1,
+                      "declaration_column": 1
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 66,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  }
+                ],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              },
+              "left": {
+                "diagnostics": [],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "subjectId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff"
+                  }
+                ],
+                "scopes": [],
+                "dependencies": [],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              },
+              "right": {
+                "diagnostics": [],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "userId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "(r: AuthResponse) => string",
+                      "properties": [],
+                      "signatures": [
+                        "(r: AuthResponse): string"
+                      ]
+                    },
+                    "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                  }
+                ],
+                "scopes": [
+                  {
+                    "name": "<module>",
+                    "qualified_name": "<module>",
+                    "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "module"
+                    },
+                    "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "scope"
+                    },
+                    "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                  },
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "declaration"
+                    },
+                    "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                  },
+                  {
+                    "name": "userId",
+                    "qualified_name": "userId",
+                    "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 33,
+                    "signature": {
+                      "type": "declaration"
+                    },
+                    "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 14,
+                      "name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "declaration_line": 1,
+                      "declaration_column": 1
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 66,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 83,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 33
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  }
+                ],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              }
+            },
+            "limitations": []
+          }
+        },
+        "target_ref": "refs/heads/atlas/staging",
+        "target_old_sha": "",
+        "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+        "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+        "checks": [
+          {
+            "name": "typecheck",
+            "argv": [
+              "/usr/local/bin/node",
+              "/opt/atlas/node_modules/typescript/bin/tsc",
+              "--project",
+              "tsconfig.json",
+              "--noEmit"
+            ],
+            "status": "FAIL",
+            "exit_code": 2,
+            "duration_ms": 2717,
+            "log": "src/consumer.ts(1,83): error TS2339: Property 'userId' does not exist on type 'AuthResponse'.\n",
+            "truncated": false
+          }
+        ],
+        "verdict": "FAIL",
+        "reason": "required check typecheck did not pass",
+        "created_at": "2026-11-26T19:50:25.504392881Z",
+        "receipt_hash": "2323d259d9821ff3630a50995c1b592f6d2d2cb57aba92742d5a3c9df4f9bdca",
+        "execution_profile": "atlas-linux-tmpfs-v1",
+        "input_manifest_hash": "4818bad04ad026c9837ab66b16d06d9f860a820a7746e9545b51498d12f1e04d"
+      }
+    },
+    {
+      "fixture": "compatible",
+      "directory": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-0FsepK",
+      "classification": "NO_DETECTED_CONFLICT",
+      "individual_diagnostics": {
+        "left": 0,
+        "right": 0
+      },
+      "individual_receipts": [
+        {
+          "id": "7CSLXJCXAHWSZ7X5AD6GME2P4Q",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-0FsepK",
+              "git_common_dir": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-0FsepK/.git"
+            },
+            "refs": [
+              "refs/heads/main",
+              "refs/heads/agent/a"
+            ],
+            "input_shas": [
+              "93ab627e97f989a87b3446d062aa36efd8ba6e35",
+              "75dc13cc36d07f0d95bb16727e8ca3f90ac29c88"
+            ],
+            "base_sha": "93ab627e97f989a87b3446d062aa36efd8ba6e35",
+            "candidate_tree_oid": "eafb4416382082b06fd0647f075f6d9db3d49c80",
+            "classification": "NO_DETECTED_CONFLICT",
+            "gate": "NOT_VERIFIED",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/3 typescript/6.0.3",
+              "classification": "NO_DETECTED_CONFLICT",
+              "introduced": [],
+              "changes": [
+                {
+                  "side": "right",
+                  "name": "AuthResponse",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "before": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "userId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "after": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "subjectId",
+                        "type": "string | undefined",
+                        "optional": true
+                      },
+                      {
+                        "name": "userId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "consumers": []
+                }
+              ],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "candidate": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "subjectId",
+                            "type": "string | undefined",
+                            "optional": true
+                          },
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "915d425a24186b5829fe40e920bb6239ae6ed01a9a6faacdbba1f76b670fe69f"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "left": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "subjectId",
+                            "type": "string | undefined",
+                            "optional": true
+                          },
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "915d425a24186b5829fe40e920bb6239ae6ed01a9a6faacdbba1f76b670fe69f"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                }
+              },
+              "limitations": []
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--project",
+                "tsconfig.json",
+                "--noEmit"
+              ],
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 2711,
+              "log": "",
+              "truncated": false
+            }
+          ],
+          "verdict": "PASS",
+          "reason": "all declared checks passed on the candidate tree",
+          "created_at": "2026-11-26T19:50:37.833050146Z",
+          "receipt_hash": "12230151d696b7e45dec1fa42900e1c81d91a607a14d6a333d165dbc3b585c57",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "383482c724573760a2cf9409d3c6c19bbc3c48e9a71e695d681ee0006514c960"
+        },
+        {
+          "id": "A53DG7CONOK3OLVVYEXGJSOHS7",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-0FsepK",
+              "git_common_dir": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-0FsepK/.git"
+            },
+            "refs": [
+              "refs/heads/main",
+              "refs/heads/agent/b"
+            ],
+            "input_shas": [
+              "93ab627e97f989a87b3446d062aa36efd8ba6e35",
+              "e43a236c1882ee229cfcf315c1ba61af6bf98c4e"
+            ],
+            "base_sha": "93ab627e97f989a87b3446d062aa36efd8ba6e35",
+            "candidate_tree_oid": "87d68be9a9b2f0d1d2ab86dded32246c1e5d513c",
+            "classification": "NO_DETECTED_CONFLICT",
+            "gate": "NOT_VERIFIED",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/3 typescript/6.0.3",
+              "classification": "NO_DETECTED_CONFLICT",
+              "introduced": [],
+              "changes": [],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "candidate": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "(r: AuthResponse) => string",
+                        "properties": [],
+                        "signatures": [
+                          "(r: AuthResponse): string"
+                        ]
+                      },
+                      "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                    }
+                  ],
+                  "scopes": [
+                    {
+                      "name": "<module>",
+                      "qualified_name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "module"
+                      },
+                      "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "scope"
+                      },
+                      "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                    },
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                    },
+                    {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 33,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 14,
+                        "name": "<module>",
+                        "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                        "declaration_line": 1,
+                        "declaration_column": 1
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 66,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 83,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "userId",
+                        "qualified_name": "userId",
+                        "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 33
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    }
+                  ],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "left": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "AuthResponse",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "(r: AuthResponse) => string",
+                        "properties": [],
+                        "signatures": [
+                          "(r: AuthResponse): string"
+                        ]
+                      },
+                      "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                    }
+                  ],
+                  "scopes": [
+                    {
+                      "name": "<module>",
+                      "qualified_name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "module"
+                      },
+                      "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                    },
+                    {
+                      "name": "get",
+                      "qualified_name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 59,
+                      "signature": {
+                        "type": "scope"
+                      },
+                      "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                    },
+                    {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                    },
+                    {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 33,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 14,
+                        "name": "<module>",
+                        "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                        "declaration_line": 1,
+                        "declaration_column": 1
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 66,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "AuthResponse",
+                        "qualified_name": "AuthResponse",
+                        "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "src/consumer.ts",
+                        "line": 1,
+                        "column": 83,
+                        "name": "get",
+                        "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                        "declaration_line": 1,
+                        "declaration_column": 59
+                      },
+                      "to": {
+                        "name": "userId",
+                        "qualified_name": "userId",
+                        "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                        "path": "src/auth.ts",
+                        "line": 1,
+                        "column": 33
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    }
+                  ],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "configs/base.json",
+                        "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                      },
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                      }
+                    ],
+                    "root_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                    "program_files": [
+                      "src/auth.ts",
+                      "src/consumer.ts"
+                    ],
+                    "unselected_typescript_files": [
+                      "other/unselected.ts",
+                      "src/ignored/invalid.ts"
+                    ]
+                  },
+                  "limitations": []
+                }
+              },
+              "limitations": []
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--project",
+                "tsconfig.json",
+                "--noEmit"
+              ],
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 2679,
+              "log": "",
+              "truncated": false
+            }
+          ],
+          "verdict": "PASS",
+          "reason": "all declared checks passed on the candidate tree",
+          "created_at": "2026-11-26T19:50:45.748105026Z",
+          "receipt_hash": "0ca4f97d0b8f1c306c4e607768f424b56cc48ffd7ab502066bb7083d67c917f2",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "052a43fe9ee475dee9c6898b05c730eb085853459a7789a6a5ec7d7ae60b794d"
+        }
+      ],
+      "tree": "5ef48ce95161fe7c829692fba281922d57d81722",
+      "receipt": {
+        "id": "2BP656SLYZL7AZUKREHWR5CHYL",
+        "report": {
+          "schema_version": "1",
+          "repository": {
+            "root": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-0FsepK",
+            "git_common_dir": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-0FsepK/.git"
+          },
+          "refs": [
+            "refs/heads/agent/a",
+            "refs/heads/agent/b"
+          ],
+          "input_shas": [
+            "75dc13cc36d07f0d95bb16727e8ca3f90ac29c88",
+            "e43a236c1882ee229cfcf315c1ba61af6bf98c4e"
+          ],
+          "base_sha": "93ab627e97f989a87b3446d062aa36efd8ba6e35",
+          "candidate_tree_oid": "5ef48ce95161fe7c829692fba281922d57d81722",
+          "classification": "NO_DETECTED_CONFLICT",
+          "gate": "NOT_VERIFIED",
+          "evidence": {
+            "schema_version": "1",
+            "analyzer_version": "atlas-ts/3 typescript/6.0.3",
+            "classification": "NO_DETECTED_CONFLICT",
+            "introduced": [],
+            "changes": [
+              {
+                "side": "left",
+                "name": "AuthResponse",
+                "path": "src/auth.ts",
+                "line": 1,
+                "before": {
+                  "type": "AuthResponse",
+                  "properties": [
+                    {
+                      "name": "userId",
+                      "type": "string",
+                      "optional": false
+                    }
+                  ],
+                  "signatures": []
+                },
+                "after": {
+                  "type": "AuthResponse",
+                  "properties": [
+                    {
+                      "name": "subjectId",
+                      "type": "string | undefined",
+                      "optional": true
+                    },
+                    {
+                      "name": "userId",
+                      "type": "string",
+                      "optional": false
+                    }
+                  ],
+                  "signatures": []
+                },
+                "consumers": [
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 14,
+                      "name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "declaration_line": 1,
+                      "declaration_column": 1
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 66,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  }
+                ]
+              }
+            ],
+            "states": {
+              "base": {
+                "diagnostics": [],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "userId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                  }
+                ],
+                "scopes": [],
+                "dependencies": [],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              },
+              "candidate": {
+                "diagnostics": [],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "subjectId",
+                          "type": "string | undefined",
+                          "optional": true
+                        },
+                        {
+                          "name": "userId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "915d425a24186b5829fe40e920bb6239ae6ed01a9a6faacdbba1f76b670fe69f"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "(r: AuthResponse) => string",
+                      "properties": [],
+                      "signatures": [
+                        "(r: AuthResponse): string"
+                      ]
+                    },
+                    "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                  }
+                ],
+                "scopes": [
+                  {
+                    "name": "<module>",
+                    "qualified_name": "<module>",
+                    "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "module"
+                    },
+                    "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "scope"
+                    },
+                    "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                  },
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "declaration"
+                    },
+                    "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                  },
+                  {
+                    "name": "userId",
+                    "qualified_name": "userId",
+                    "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 33,
+                    "signature": {
+                      "type": "declaration"
+                    },
+                    "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 14,
+                      "name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "declaration_line": 1,
+                      "declaration_column": 1
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 66,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 83,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 33
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  }
+                ],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              },
+              "left": {
+                "diagnostics": [],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "subjectId",
+                          "type": "string | undefined",
+                          "optional": true
+                        },
+                        {
+                          "name": "userId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "915d425a24186b5829fe40e920bb6239ae6ed01a9a6faacdbba1f76b670fe69f"
+                  }
+                ],
+                "scopes": [],
+                "dependencies": [],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              },
+              "right": {
+                "diagnostics": [],
+                "symbols": [
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "AuthResponse",
+                      "properties": [
+                        {
+                          "name": "userId",
+                          "type": "string",
+                          "optional": false
+                        }
+                      ],
+                      "signatures": []
+                    },
+                    "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "(r: AuthResponse) => string",
+                      "properties": [],
+                      "signatures": [
+                        "(r: AuthResponse): string"
+                      ]
+                    },
+                    "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                  }
+                ],
+                "scopes": [
+                  {
+                    "name": "<module>",
+                    "qualified_name": "<module>",
+                    "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "module"
+                    },
+                    "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                  },
+                  {
+                    "name": "get",
+                    "qualified_name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 59,
+                    "signature": {
+                      "type": "scope"
+                    },
+                    "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                  },
+                  {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1,
+                    "signature": {
+                      "type": "declaration"
+                    },
+                    "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                  },
+                  {
+                    "name": "userId",
+                    "qualified_name": "userId",
+                    "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 33,
+                    "signature": {
+                      "type": "declaration"
+                    },
+                    "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 14,
+                      "name": "<module>",
+                      "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                      "declaration_line": 1,
+                      "declaration_column": 1
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 66,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "AuthResponse",
+                      "qualified_name": "AuthResponse",
+                      "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 1
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  },
+                  {
+                    "from": {
+                      "path": "src/consumer.ts",
+                      "line": 1,
+                      "column": 83,
+                      "name": "get",
+                      "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                      "declaration_line": 1,
+                      "declaration_column": 59
+                    },
+                    "to": {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                      "path": "src/auth.ts",
+                      "line": 1,
+                      "column": 33
+                    },
+                    "kind": "reference",
+                    "confidence": "compiler-bound"
+                  }
+                ],
+                "configuration": {
+                  "entrypoint": "tsconfig.json",
+                  "config_files": [
+                    {
+                      "path": "configs/base.json",
+                      "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                    },
+                    {
+                      "path": "tsconfig.json",
+                      "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                    }
+                  ],
+                  "root_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "defaults": "typescript-config",
+                  "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                  "program_files": [
+                    "src/auth.ts",
+                    "src/consumer.ts"
+                  ],
+                  "unselected_typescript_files": [
+                    "other/unselected.ts",
+                    "src/ignored/invalid.ts"
+                  ]
+                },
+                "limitations": []
+              }
+            },
+            "limitations": []
+          }
+        },
+        "target_ref": "refs/heads/atlas/staging",
+        "target_old_sha": "",
+        "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+        "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+        "checks": [
+          {
+            "name": "typecheck",
+            "argv": [
+              "/usr/local/bin/node",
+              "/opt/atlas/node_modules/typescript/bin/tsc",
+              "--project",
+              "tsconfig.json",
+              "--noEmit"
+            ],
+            "status": "PASS",
+            "exit_code": 0,
+            "duration_ms": 2730,
+            "log": "",
+            "truncated": false
+          }
+        ],
+        "verdict": "PASS",
+        "reason": "all declared checks passed on the candidate tree",
+        "created_at": "2026-11-26T19:50:53.43800141Z",
+        "receipt_hash": "511e927d54e7682fcf1cd528d9c7c0ab90f28308a4665aad0c8e98d7bd19ce2a",
+        "execution_profile": "atlas-linux-tmpfs-v1",
+        "input_manifest_hash": "beaebc9f7dc7e42881151a89bc056b0dcc46c2bbbb0ea1cc415ff1ba39365cdb"
+      }
+    }
+  ],
+  "scope_drop": {
+    "classification": "UNKNOWN",
+    "receipt": {
+      "id": "53JFE4BV2M4YE7FRWDU7SCYTFM",
+      "report": {
+        "schema_version": "1",
+        "repository": {
+          "root": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr",
+          "git_common_dir": "/home/devch/oss-campaign/atlas-wsl-check.Ml60m6/tmp/atlas-demo-qOwuhr/.git"
+        },
+        "refs": [
+          "refs/heads/agent/narrow",
+          "refs/heads/agent/b"
+        ],
+        "input_shas": [
+          "ca22119deeed7f888df17028cf560473ee68ea39",
+          "e64e3ae78d51ee41ca7abab0bb1d16c2d0823e13"
+        ],
+        "base_sha": "2eebdae157c85b72fe370fe93c5b3c36dba0e04d",
+        "candidate_tree_oid": "39c2755ceb9528a6d4d57c4d6657d86c36a2f549",
+        "classification": "UNKNOWN",
+        "gate": "NOT_VERIFIED",
+        "evidence": {
+          "schema_version": "1",
+          "analyzer_version": "atlas-ts/3 typescript/6.0.3",
+          "classification": "UNKNOWN",
+          "introduced": [],
+          "changes": [
+            {
+              "side": "left",
+              "name": "AuthResponse",
+              "path": "src/auth.ts",
+              "line": 1,
+              "before": {
+                "type": "AuthResponse",
+                "properties": [
+                  {
+                    "name": "userId",
+                    "type": "string",
+                    "optional": false
+                  }
+                ],
+                "signatures": []
+              },
+              "after": {
+                "type": "AuthResponse",
+                "properties": [
+                  {
+                    "name": "subjectId",
+                    "type": "string",
+                    "optional": false
+                  }
+                ],
+                "signatures": []
+              },
+              "consumers": [
+                {
+                  "from": {
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 14,
+                    "name": "<module>",
+                    "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                    "declaration_line": 1,
+                    "declaration_column": 1
+                  },
+                  "to": {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1
+                  },
+                  "kind": "reference",
+                  "confidence": "compiler-bound"
+                },
+                {
+                  "from": {
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 66,
+                    "name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "declaration_line": 1,
+                    "declaration_column": 59
+                  },
+                  "to": {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1
+                  },
+                  "kind": "reference",
+                  "confidence": "compiler-bound"
+                }
+              ]
+            }
+          ],
+          "states": {
+            "base": {
+              "diagnostics": [],
+              "symbols": [
+                {
+                  "name": "AuthResponse",
+                  "qualified_name": "AuthResponse",
+                  "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "column": 1,
+                  "signature": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "userId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                }
+              ],
+              "scopes": [],
+              "dependencies": [],
+              "configuration": {
+                "entrypoint": "tsconfig.json",
+                "config_files": [
+                  {
+                    "path": "configs/base.json",
+                    "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                  },
+                  {
+                    "path": "tsconfig.json",
+                    "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                  }
+                ],
+                "root_files": [
+                  "src/auth.ts",
+                  "src/consumer.ts"
+                ],
+                "defaults": "typescript-config",
+                "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                "program_files": [
+                  "src/auth.ts",
+                  "src/consumer.ts"
+                ],
+                "unselected_typescript_files": [
+                  "other/unselected.ts",
+                  "src/ignored/invalid.ts"
+                ]
+              },
+              "limitations": []
+            },
+            "candidate": {
+              "diagnostics": [],
+              "symbols": [
+                {
+                  "name": "AuthResponse",
+                  "qualified_name": "AuthResponse",
+                  "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "column": 1,
+                  "signature": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "subjectId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff"
+                }
+              ],
+              "scopes": [],
+              "dependencies": [],
+              "configuration": {
+                "entrypoint": "tsconfig.json",
+                "config_files": [
+                  {
+                    "path": "configs/base.json",
+                    "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                  },
+                  {
+                    "path": "tsconfig.json",
+                    "sha256": "1e790ac7a255508c236d4ce712be6a3c36320c24a654699b5b3151894870ed51"
+                  }
+                ],
+                "root_files": [
+                  "src/auth.ts"
+                ],
+                "defaults": "typescript-config",
+                "fingerprint": "6e5b097b42327dfec23b401b7599d9949570f8d4519a6d34ea9b4a37fb5aca86",
+                "program_files": [
+                  "src/auth.ts"
+                ],
+                "unselected_typescript_files": [
+                  "other/unselected.ts",
+                  "src/consumer.ts",
+                  "src/ignored/invalid.ts"
+                ]
+              },
+              "limitations": []
+            },
+            "left": {
+              "diagnostics": [],
+              "symbols": [
+                {
+                  "name": "AuthResponse",
+                  "qualified_name": "AuthResponse",
+                  "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "column": 1,
+                  "signature": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "subjectId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff"
+                }
+              ],
+              "scopes": [],
+              "dependencies": [],
+              "configuration": {
+                "entrypoint": "tsconfig.json",
+                "config_files": [
+                  {
+                    "path": "configs/base.json",
+                    "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                  },
+                  {
+                    "path": "tsconfig.json",
+                    "sha256": "1e790ac7a255508c236d4ce712be6a3c36320c24a654699b5b3151894870ed51"
+                  }
+                ],
+                "root_files": [
+                  "src/auth.ts"
+                ],
+                "defaults": "typescript-config",
+                "fingerprint": "6e5b097b42327dfec23b401b7599d9949570f8d4519a6d34ea9b4a37fb5aca86",
+                "program_files": [
+                  "src/auth.ts"
+                ],
+                "unselected_typescript_files": [
+                  "other/unselected.ts",
+                  "src/consumer.ts",
+                  "src/ignored/invalid.ts"
+                ]
+              },
+              "limitations": []
+            },
+            "right": {
+              "diagnostics": [],
+              "symbols": [
+                {
+                  "name": "AuthResponse",
+                  "qualified_name": "AuthResponse",
+                  "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "column": 1,
+                  "signature": {
+                    "type": "AuthResponse",
+                    "properties": [
+                      {
+                        "name": "userId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4"
+                },
+                {
+                  "name": "get",
+                  "qualified_name": "get",
+                  "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                  "path": "src/consumer.ts",
+                  "line": 1,
+                  "column": 59,
+                  "signature": {
+                    "type": "(r: AuthResponse) => string",
+                    "properties": [],
+                    "signatures": [
+                      "(r: AuthResponse): string"
+                    ]
+                  },
+                  "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42"
+                }
+              ],
+              "scopes": [
+                {
+                  "name": "<module>",
+                  "qualified_name": "<module>",
+                  "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                  "path": "src/consumer.ts",
+                  "line": 1,
+                  "column": 1,
+                  "signature": {
+                    "type": "module"
+                  },
+                  "signature_hash": "a001aaf0f459700f3147ea97375a041107c3b5ccd4302fb6d7b74d7203e10a49"
+                },
+                {
+                  "name": "get",
+                  "qualified_name": "get",
+                  "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                  "path": "src/consumer.ts",
+                  "line": 1,
+                  "column": 59,
+                  "signature": {
+                    "type": "scope"
+                  },
+                  "signature_hash": "05d432b0d41e41c1e6176748b39f886e166d71d398e20b18816380dddfa54251"
+                },
+                {
+                  "name": "AuthResponse",
+                  "qualified_name": "AuthResponse",
+                  "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "column": 1,
+                  "signature": {
+                    "type": "declaration"
+                  },
+                  "signature_hash": "d0e9f9c6f0e51c263e937d058d14f625c848226e02a21de46619a73830cfc809"
+                },
+                {
+                  "name": "userId",
+                  "qualified_name": "userId",
+                  "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                  "path": "src/auth.ts",
+                  "line": 1,
+                  "column": 33,
+                  "signature": {
+                    "type": "declaration"
+                  },
+                  "signature_hash": "72faab12d9878ed30e43ca619af9f8bf3c9122f35f596787fe7a77bdee2b171f"
+                }
+              ],
+              "dependencies": [
+                {
+                  "from": {
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 14,
+                    "name": "<module>",
+                    "symbol_key": "75c9a9aba9cac97b0779b9453bc54ba40de61d5533990a73e0482d17b7a3927d",
+                    "declaration_line": 1,
+                    "declaration_column": 1
+                  },
+                  "to": {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1
+                  },
+                  "kind": "reference",
+                  "confidence": "compiler-bound"
+                },
+                {
+                  "from": {
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 66,
+                    "name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "declaration_line": 1,
+                    "declaration_column": 59
+                  },
+                  "to": {
+                    "name": "AuthResponse",
+                    "qualified_name": "AuthResponse",
+                    "symbol_key": "b1c00e3dc12402dc60773dfb92d1f471cb53847cb098065cd0157f8d0b6fa5c9",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 1
+                  },
+                  "kind": "reference",
+                  "confidence": "compiler-bound"
+                },
+                {
+                  "from": {
+                    "path": "src/consumer.ts",
+                    "line": 1,
+                    "column": 83,
+                    "name": "get",
+                    "symbol_key": "a65260bc9e3fdc412a3f738d7150699a56f2b2a034e4cba4d2c7f4655624d892",
+                    "declaration_line": 1,
+                    "declaration_column": 59
+                  },
+                  "to": {
+                    "name": "userId",
+                    "qualified_name": "userId",
+                    "symbol_key": "e2230c9c956a59861b33b8b6fc467cdefabc959410c3e4ab9e02a2434b356698",
+                    "path": "src/auth.ts",
+                    "line": 1,
+                    "column": 33
+                  },
+                  "kind": "reference",
+                  "confidence": "compiler-bound"
+                }
+              ],
+              "configuration": {
+                "entrypoint": "tsconfig.json",
+                "config_files": [
+                  {
+                    "path": "configs/base.json",
+                    "sha256": "90661254b426df8ddd0f96de5e9debaaa55d28e05725a82b79c9a7e68ecfb4a1"
+                  },
+                  {
+                    "path": "tsconfig.json",
+                    "sha256": "e725788415b6de32d3f860b83923ee6a2bf7c101056a98cd051d033b493eb696"
+                  }
+                ],
+                "root_files": [
+                  "src/auth.ts",
+                  "src/consumer.ts"
+                ],
+                "defaults": "typescript-config",
+                "fingerprint": "261e240413a186676242f54abefbd4a3237453dedb1f72dca06c6e54a40c7676",
+                "program_files": [
+                  "src/auth.ts",
+                  "src/consumer.ts"
+                ],
+                "unselected_typescript_files": [
+                  "other/unselected.ts",
+                  "src/ignored/invalid.ts"
+                ]
+              },
+              "limitations": []
+            }
+          },
+          "limitations": [
+            "Candidate configuration omits previously analyzed TypeScript source: src/consumer.ts"
+          ]
+        }
+      },
+      "target_ref": "refs/heads/atlas/staging",
+      "target_old_sha": "",
+      "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+      "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+      "checks": [
+        {
+          "name": "typecheck",
+          "argv": [
+            "/usr/local/bin/node",
+            "/opt/atlas/node_modules/typescript/bin/tsc",
+            "--project",
+            "tsconfig.json",
+            "--noEmit"
+          ],
+          "status": "PASS",
+          "exit_code": 0,
+          "duration_ms": 2872,
+          "log": "",
+          "truncated": false
+        }
+      ],
+      "verdict": "NOT_VERIFIED",
+      "reason": "static analysis incomplete",
+      "created_at": "2026-11-26T19:51:05.902342667Z",
+      "receipt_hash": "36df0d36a10d9a92f97791ccc319ad901680e2e9ea12cd90f29471e7105ff16c",
+      "execution_profile": "atlas-linux-tmpfs-v1",
+      "input_manifest_hash": "56321d4ae2b5ea8be9447d14bb048acecfc1abfb5493910e8bfbd1ccbfa3f66a"
+    }
+  }
+}

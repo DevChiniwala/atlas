@@ -265,7 +265,7 @@ func ProjectVerification(tx *sql.Tx, input VerificationInput) error {
 			candidate[s.Path+"\x00"+s.Name] = s
 		}
 		for _, s := range evidence.States["base"].Symbols {
-			if _, ok := candidate[s.Path+"\x00"+s.Name]; !ok && !unselected[s.Path] {
+			if _, ok := candidate[s.Path+"\x00"+s.Name]; !ok && !unselected[s.Path] && input.Report.Classification != "UNKNOWN" {
 				if _, e = tx.Exec("UPDATE decisions SET superseded_by=? WHERE contract_path=? AND contract_name=? AND superseded_by IS NULL", "REMOVED:"+input.Report.Tree, s.Path, s.Name); e != nil {
 					return e
 				}

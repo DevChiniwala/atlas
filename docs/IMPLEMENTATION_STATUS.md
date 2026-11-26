@@ -9,7 +9,11 @@ root/program file lists and config hashes are reported. Focused analyzer suite:
 14 passed, no skips. Full Node suite: 54 passed. Go race/vet and native Windows
 Docker configured demo passed: each branch passes, incompatible combined code
 fails, compatible control passes, stale/failed/repeated landing is refused.
-Packaging/new branch CI remain pending. Master 5e1de07 CI 45856268006 passed all
+Clean 2cfbc03 archives passed native Windows flat/configured Docker fixtures and
+native WSL static/configured Docker checks. Go race: 13 packages, 104 test/subtest
+PASS lines, no skips. Web export/formatting, 12 live browser checks and 9 a11y
+checks passed. [PR #8 checks](https://github.com/DevChiniwala/atlas/pull/8/checks)
+track final branch validation/review. Master 5e1de07 CI 45856268006 passed all
 three hosts independently of the PR checks.
 Project references, external config packages, unavailable types and disabled
 checking stay UNKNOWN. The hosted static preview is unchanged.
@@ -58,7 +62,7 @@ raw timings are descriptive, not real-agent productivity evidence.
 Exact outputs: docs/evidence/core-* and benchmark.json. Older evidence below describes its named
 revision only; it does not certify the current branch.
 
-Remaining: current TypeScript slice packaging/CI, project-reference/installed
+Remaining: PR #8 final CI/review, project-reference/installed
 dependency coverage, live providers/OpenCrawl (authorization/endpoint needed),
 background graph refresh and any signed/public release. Hosted preview remains
 the earlier owner-only static version; no deployment or audience change occurred.
@@ -124,7 +128,7 @@ release, formal WCAG/physical-device certification or field performance claim.
 GitHub master was observed without server branch protection; no setting changed.
 The controlled ATLAS staging gate does not prevent same-user direct Git bypass.
 
-Next milestone: finish the configuration slice's package/CI checks, then tackle
+Next milestone: finish/review PR #8, then tackle
 project references with honest UNKNOWN handling. Owner preview feedback and any public
 audience/custom-domain or live-provider work remain separate requests. Detailed
 criterion map: [RELEASE_AUDIT](RELEASE_AUDIT.md). Earlier records are in

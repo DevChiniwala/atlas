@@ -41,14 +41,19 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
-- Integrated PR #7. TypeScript configuration follow-up is now in progress on the
+- Integrated PR #7. TypeScript configuration follow-up is implemented on the
   new codex branch from merged master. Supports local JSON inheritance, explicit
   file selection, includes/excludes and local path aliases using the pinned TS
   parser and a closed snapshot filesystem. Unsupported references/packages and
   disabled checking remain UNKNOWN. Focused analyzer tests: 14 passed. Full
   Node suite: 54 passed; Go race/vet passed. Real native Windows Docker fixture
   confirms individually green branches, incompatible FAIL, compatible PASS and
-  stale/failed/repeated landing refusal. Packaging/branch CI remain pending.
+  stale/failed/repeated landing refusal. Scope reductions yield UNKNOWN and do
+  not establish contract deletion. The dashboard distinguishes unobserved exports
+  from deletion. Go race suite: 13 packages / 104 test/subtest PASS lines, no skips.
+  Clean 2cfbc03 packages passed native Windows flat/configured Docker fixtures and
+  native WSL static/configured Docker checks. Current CI/review: PR #8.
+  Exact files and validation manifest: docs/evidence/tsconfig-session.json.
 
 - Core reliability follow-up uses isolated `atlas-codex-core`, branch
   `codex/core-reliability` from master 82c19fe. OpenCrawl metadata moved to Git
@@ -153,8 +158,8 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 ## Remaining work and next action
 
 PR #7 and master push CI 45856268006 passed all three hosts and the approved merge
-is complete. Finish the current TypeScript configuration slice's packaging and
-new PR CI, preserving UNKNOWN for missing evidence. Current branch source is
+is complete. Finish/review PR #8 CI, then project-reference/dependency support,
+preserving UNKNOWN for missing evidence. Current branch source is
 separate from integrated master and the unchanged owner-only deployment. The master
 worktree's user changes and Claude's worktree remain untouched.
 
