@@ -1,0 +1,83 @@
+{
+  "executed_at": "2026-11-26T20:44:47.471Z",
+  "rows": [
+    {
+      "fixture": "incompatible",
+      "edge": {
+        "source_sha": "61213cc7d2802fe28c05d59907e77ec77a69ab16",
+        "analyzer_version": "atlas-ts/4 typescript/6.0.3",
+        "id": "08711ac05138b5a7f6b3ddb32cd13ce04b18d7c34dcfc78afbd5556897a759a1",
+        "changeset_id": "b6498a4f8e1e9473d98ebb082a62fee1a6b4355f34b5a1a79c2a5fbfa1b8e419",
+        "from_symbol_id": "e254d7d8500a40753ecf06eacb92208c84201f8098802eff51abeb00f08befa8",
+        "to_symbol_id": "4d24c26a07148a5924ae4b45b6fa9f85f82d5072073b278788734d70dbd11979",
+        "edge_kind": "reference",
+        "confidence": "compiler-bound-declaration; source-name-mapped"
+      },
+      "from": {
+        "commit_sha": "61213cc7d2802fe28c05d59907e77ec77a69ab16",
+        "analyzer_version": "atlas-ts/4 typescript/6.0.3",
+        "id": "e254d7d8500a40753ecf06eacb92208c84201f8098802eff51abeb00f08befa8",
+        "changeset_id": "b6498a4f8e1e9473d98ebb082a62fee1a6b4355f34b5a1a79c2a5fbfa1b8e419",
+        "snapshot": "candidate",
+        "path": "packages/app/src/client.ts",
+        "qualified_name": "get",
+        "kind": "(r: AuthResponse) => any",
+        "signature_hash": "6daea40ea5c5a7f10a3adb0f0e86cb5dbc9f3ccab596b7e21a49253ac372f38f",
+        "source_line": 1,
+        "source_column": 68
+      },
+      "to": {
+        "commit_sha": "61213cc7d2802fe28c05d59907e77ec77a69ab16",
+        "analyzer_version": "atlas-ts/4 typescript/6.0.3",
+        "id": "4d24c26a07148a5924ae4b45b6fa9f85f82d5072073b278788734d70dbd11979",
+        "changeset_id": "b6498a4f8e1e9473d98ebb082a62fee1a6b4355f34b5a1a79c2a5fbfa1b8e419",
+        "snapshot": "candidate",
+        "path": "packages/api/src/auth.ts",
+        "qualified_name": "AuthResponse",
+        "kind": "AuthResponse",
+        "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff",
+        "source_line": 1,
+        "source_column": 1
+      }
+    },
+    {
+      "fixture": "compatible",
+      "edge": {
+        "source_sha": "fa8c7a6c4cc5a75928b5ae49f9edf5b093f2709a",
+        "analyzer_version": "atlas-ts/4 typescript/6.0.3",
+        "id": "0393de5ac86a9ae92baabdd96e5ad6c46c45737dbec569295775985921d04e14",
+        "changeset_id": "08d31f9f77de4174e4c97d92f584aaf5e27a336f62abed9f499d6caebc7d0cb3",
+        "from_symbol_id": "ed359f66406661887205cc8ad5cebf698bc6f5afba95ccac9d3cf30e5c9b2cc3",
+        "to_symbol_id": "01171654dbec318c314c077ca519bb446110a56b770a73af776d2c386341b140",
+        "edge_kind": "reference",
+        "confidence": "compiler-bound-declaration; source-name-mapped"
+      },
+      "from": {
+        "commit_sha": "fa8c7a6c4cc5a75928b5ae49f9edf5b093f2709a",
+        "analyzer_version": "atlas-ts/4 typescript/6.0.3",
+        "id": "ed359f66406661887205cc8ad5cebf698bc6f5afba95ccac9d3cf30e5c9b2cc3",
+        "changeset_id": "08d31f9f77de4174e4c97d92f584aaf5e27a336f62abed9f499d6caebc7d0cb3",
+        "snapshot": "right",
+        "path": "packages/app/src/client.ts",
+        "qualified_name": "get",
+        "kind": "(r: AuthResponse) => string",
+        "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42",
+        "source_line": 1,
+        "source_column": 68
+      },
+      "to": {
+        "commit_sha": "fa8c7a6c4cc5a75928b5ae49f9edf5b093f2709a",
+        "analyzer_version": "atlas-ts/4 typescript/6.0.3",
+        "id": "01171654dbec318c314c077ca519bb446110a56b770a73af776d2c386341b140",
+        "changeset_id": "08d31f9f77de4174e4c97d92f584aaf5e27a336f62abed9f499d6caebc7d0cb3",
+        "snapshot": "right",
+        "path": "packages/api/src/auth.ts",
+        "qualified_name": "AuthResponse",
+        "kind": "AuthResponse",
+        "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4",
+        "source_line": 1,
+        "source_column": 1
+      }
+    }
+  ]
+}

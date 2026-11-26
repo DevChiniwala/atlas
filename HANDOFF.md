@@ -1,11 +1,19 @@
 # ATLAS coordination handoff
 
 Updated 2026-11-27. Current integrated application source: private master
-`5e1de07adaddf27d823646fc8239515e4d01fd52`. Owner-only hosted preview remains
+`16d2585e9a39390ef41d19aebb187350c712e47e`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
+
+PR #8 merged normally after "whats next to be done do it" authorized the
+previously proposed integration/next milestone. Expected head d7394bb, merge
+16d2585; tested and merged trees are both 367035f3df58e29ceef1c2149d51d61ddf6ee7ee.
+PR CI 45888255655 and master push CI 45891019920 passed Linux/macOS/Windows.
+No force/admin bypass or repository security change. Exact integration record:
+docs/evidence/pr8-integration.json. Copilot review was unavailable due to quota;
+the CI result is not represented as an independent human/agent review.
 
 PR #7 merged normally after the user replied "do it" to the proposed merge and
 next TypeScript milestone. Expected head e326908, resulting merge 5e1de07; both
@@ -28,7 +36,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/typescript-project-config`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/typescript-project-references`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -40,6 +48,27 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Integrated PR #8 and implemented analyzer v4's local project-reference slice
+  from merged master. Public solution-builder APIs preserve per-project options
+  and force fresh bounded in-memory declarations. No host project/config reads,
+  disk outputs, cached build trust or generated-code execution. Source edges
+  disclose unique declaration-name mapping and declaration hashes; ambiguity is
+  UNKNOWN. Missing/cyclic/escaping graphs and unsupported output/settings fail
+  closed. Dropped consumer projects cannot establish coverage or deletion.
+- Local validation: 63 Node tests (9 new reference tests), Go race 13 packages /
+  104 test/subtest PASS lines, zero skips/failures, vet, web export/format check,
+  12 live browser checks and 9 a11y checks passed. Real Windows Docker reference
+  fixture: individual PASS, incompatible FAIL, compatible PASS/land and stale/
+  failed/repeated landing denials. Dropping the consumer gives compiler PASS
+  but ATLAS UNKNOWN/NOT_VERIFIED with landing denied. Both fixture ledgers retain
+  original-source edges with source SHA/analyzer provenance. License inventory:
+  237 records, no missing notices. Exact commands/files: references-session.json.
+  Native packages and branch matrix results are tracked on the reference PR and
+  in source-specific records under D:/OpenSource/reviews/atlas-project-references.
+  The mutable atlas-verifier:dev tag pointed to an older image lacking the runner;
+  its attempted demo correctly returned NOT_VERIFIED. Tests used the previously
+  validated immutable 28ba691 image instead; failure evidence is retained locally.
 
 - Integrated PR #7. TypeScript configuration follow-up is implemented on the
   new codex branch from merged master. Supports local JSON inheritance, explicit
@@ -159,9 +188,10 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-PR #7 and master push CI 45856268006 passed all three hosts and the approved merge
-is complete. Finish/review PR #8 CI, then project-reference/dependency support,
-preserving UNKNOWN for missing evidence. Current branch source is
+PR #8 and master push CI 45891019920 passed all three hosts and the approved merge
+is complete. Review the reference branch's matrix/package evidence, then extend
+external dependency/config-package coverage while preserving UNKNOWN for missing
+evidence. Current reference branch source is
 separate from integrated master and the unchanged owner-only deployment. The master
 worktree's user changes and Claude's worktree remain untouched.
 

@@ -68,6 +68,17 @@ API jobs are not durable across server restarts; receipts/events are durable. Au
 
 atlas intent conflicts reports POTENTIAL_SEMANTIC_CONFLICT for distinct agents' latest intents on matching symbol/API scopes or overlapping file directory scopes. It is advisory, includes differing base-SHA warnings, and never overrides the verifier. Analysis is bounded to 500 active intents and 1,000 risks; exceeding a budget returns an error rather than an incomplete clean result.
 
+## TypeScript reference evidence
+
+Analyzer v4 retains the top-level report contract. Referenced solutions add
+`states.*.configuration.projects`, `reference_mode` and `generated_declarations`
+with output/source paths, producing config and SHA256. `program_files` lists
+original Git inputs only. Cross-project edges carry `via` declaration provenance;
+their confidence explicitly distinguishes compiler binding from inferred unique
+declaration-name mapping to source. Missing/ambiguous mappings are UNKNOWN.
+Dropping a still-present previously analyzed project/source remains UNKNOWN even
+if the reduced declared check passes, and cannot authorize landing.
+
 ## Interrupted-operation recovery
 
 `atlas recover` is a dry-run report. Landing writes an intent event before its Git transaction. Recovery reports unresolved attempts whose current target matches the recorded commit; `--apply` records an `integration.reconciled` observation, never updates refs and never claims proof that the interrupted CAS ran. Changed targets remain unresolved.

@@ -2,6 +2,26 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Local project-reference analysis, 2026-11-27
+
+Verified TypeScript 6.0.3's public declarations for `System`, `CompilerHost`,
+`WriteFileCallback`, `resolveProjectReferencePath`, `getOutputFileNames`,
+`createSolutionBuilderHost`, `createSolutionBuilder`, and the builder's emit and
+program-observation callbacks. Preserve `options.configFile` explicitly: the
+parser supplies this SourceFile through a non-enumerable option property.
+No private source-redirect hook or copied compiler implementation is used.
+
+The official [project-reference guide](https://www.typescriptlang.org/docs/handbook/project-references.html)
+documents declaration boundaries, composite projects, directory/custom-config
+references and empty solution roots. The
+[source-redirect option](https://www.typescriptlang.org/tsconfig/disableSourceOfProjectReferenceRedirect.html)
+describes editor behavior; it is not a substitute for fresh build evidence.
+ATLAS instead forces a fresh bounded in-memory solution build with a closed
+System. Parity tests compare real fresh `tsc --build` outputs and diagnostics,
+including per-project options. Ambiguous declaration-name mappings stay UNKNOWN.
+The existing MIT compiler dependency/notices are retained; no new package or
+reference-project source is introduced.
+
 ## Snapshot configuration parsing, 2026-11-27
 
 Verified the installed pinned TypeScript 6.0.3 `lib/typescript.d.ts` declarations

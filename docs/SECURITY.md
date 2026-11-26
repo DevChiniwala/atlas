@@ -14,6 +14,15 @@ Verification is opt-in through an approved policy hash and explicit verify invoc
 
 The approved image must contain `/opt/atlas/runner`. Child stdout/stderr is bounded data, separate from runner control responses. The runner disables dumpability to protect its control descriptors through `/proc`, kills the check process group and refuses surviving processes. Container death, unsupported images and incomplete control responses yield NOT_VERIFIED. Remote Docker contexts are refused; Docker Desktop's local named pipe is supported. Rebuild the image and explicitly approve its new digest when upgrading. Legacy receipts remain readable but require re-verification to land under the new execution profile. This is defense in depth, not hostile multi-tenant isolation. Logs are capped and common credential patterns are redacted; redaction is best effort, not a guarantee for arbitrary secrets emitted by tests.
 
+Reference analysis uses a closed compiler System and bounded in-memory emit
+callback. It never runs project build scripts or emitted JavaScript, writes host
+outputs, or loads host project/config files. Tracked declaration/build-info
+outputs are hidden until regenerated; declaration hashes and source mapping
+provenance remain evidence, not authorization. Cyclic/escaping graphs, output
+collisions/budget exhaustion and ambiguous mappings yield UNKNOWN. See
+TYPESCRIPT_ANALYZER.md for exact limits. The isolated verifier still runs only the
+separately approved argv and preserves its exact-input checks.
+
 OpenCrawl rejects credential/query/fragment URLs before probing and stores only successful connection metadata under Git common-dir. Diagnostics never print that endpoint. Legacy tracked connector configuration is ignored; see OPENCRAWL.md for migration. No histories or model calls are enabled by these changes.
 
 Landing accepts only receipt-bound staging refs under refs/heads/atlas/. Symbolic and checked-out targets are denied. Input refs and the target old OID are checked in one Git ref transaction. Receipts are local tamper-detecting hashes, not authenticated signatures. Same-user unrestricted agents are outside the isolation boundary and can bypass ATLAS using Git directly.

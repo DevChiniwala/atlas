@@ -49,11 +49,17 @@ Review `.atlas/config.json` and the [policy documentation](docs/PROTOCOL.md) bef
 
 The analyzer supports repository-root `tsconfig.json` with local JSON inheritance,
 file selection and local aliases. Its report lists the exact selected program and
-configuration hashes. References and unavailable external configuration/types
+configuration hashes. Local project-reference solutions are freshly compiled in
+memory with per-project options and original-source consumer evidence. Missing
+references, ambiguous source mappings and unavailable external configuration/types
 remain UNKNOWN. See [supported TypeScript scope](docs/TYPESCRIPT_ANALYZER.md).
 After building the verifier image, `node scripts/demo.mjs --project-config` runs
 the inherited-config/alias fixture with the same `ATLAS_TEST_IMAGE` environment
 used above; without an image its execution gate remains NOT_VERIFIED.
+`node scripts/demo.mjs --project-references` exercises transitive referenced
+projects, a real candidate `tsc --build` and rejection after a consumer project
+is dropped from the selected solution. Both modes require an image containing
+the current trusted ATLAS runner, not merely a matching mutable tag name.
 
 ## Temporal graph and coordination
 
@@ -108,6 +114,6 @@ The local API exposes resource-scoped endpoints: `/api/v1/tasks`, `/api/v1/agent
 
 Claude hooks are opt-in (`agents install claude` previews; add `--apply` to install). Codex uses an explicit `agents run codex "prompt"` wrapper and JSONL events, not pre-write enforcement. OpenCrawl provides optional read-only discovery/search; authenticated deployments remain unverified. See [adapters](docs/AGENT_ADAPTERS.md) and [OpenCrawl](docs/OPENCRAWL.md).
 
-Current limits include two local branches, one merge base, no project-reference solution analysis, unavailable external packages/types, advisory single-host leases, and incomplete power-loss/platform validation. Missing evidence returns `UNKNOWN` or `NOT_VERIFIED`. Hooks and local receipt hashes cannot stop a same-user process bypassing ATLAS with Git directly.
+Current limits include two local branches, one merge base, bounded local project-reference analysis (no outFile bundles or ambiguous source mapping), unavailable external packages/types, advisory single-host leases, and incomplete power-loss/platform validation. Missing evidence returns `UNKNOWN` or `NOT_VERIFIED`. Hooks and local receipt hashes cannot stop a same-user process bypassing ATLAS with Git directly.
 
 Original source is Apache-2.0. Dependencies retain their [notices](THIRD_PARTY_NOTICES.md). See [CONTRIBUTING.md](CONTRIBUTING.md).
