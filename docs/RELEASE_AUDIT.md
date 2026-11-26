@@ -1,5 +1,12 @@
 # Release acceptance audit
 
+PR #7 merged as 5e1de07 with identical tested/merged trees; master push CI
+45856268006 also passed Linux/macOS/Windows. The current TypeScript v3 follow-up
+adds root local-config inheritance/file selection/aliases and explicit coverage
+metadata. Native Windows configured Docker demo, Go race/vet and 53 Node tests
+passed locally. New branch CI and package validation are tracked separately;
+these changes are not yet declared integrated. See TYPESCRIPT_ANALYZER.md.
+
 Current follow-up: `codex/core-reliability` from master 82c19fe implements private
 connector state, mode-preserving exact-input execution and shared graph projection.
 Native Windows Docker tests/demo and Go race tests passed; source evidence is in

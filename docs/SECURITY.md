@@ -4,6 +4,12 @@ Assets: source code, repository refs, verification policies, local ledger, logs 
 
 Preflight runs trusted Git and the bundled compiler only. Candidate Git has isolated configuration, disabled hooks, disabled lazy fetches and no configured custom merge drivers. The source checkout and refs are not modified. Symlinks and submodules are unsupported and result in UNKNOWN.
 
+Configuration inheritance and globs read only snapshot paths. The analyzer does
+not follow host configuration files or execute JavaScript configs/plugins.
+Configuration size/count and snapshot path-depth budgets fail closed. Compiler
+trace output is suppressed to preserve the structured JSON channel. A pinned
+internal compiler file-matcher adapter rejects unsupported toolchain versions.
+
 Verification is opt-in through an approved policy hash and explicit verify invocation. A local Linux Docker engine runs nonroot with network disabled, no-new-privileges, dropped capabilities, read-only rootfs, bounded memory/CPU/PIDs, and timeouts. Git blobs stream into a 256 MiB `/work` tmpfs; no host source directory or Git metadata is mounted. Binary bytes and Git 0644/0755 modes are checked against the host-bound manifest before and after checks. `/tmp` is limited to 64 MiB and noexec; total memory/swap is capped at 512 MiB. Tmpfs is not a promise that host swap or VM storage never contains data.
 
 The approved image must contain `/opt/atlas/runner`. Child stdout/stderr is bounded data, separate from runner control responses. The runner disables dumpability to protect its control descriptors through `/proc`, kills the check process group and refuses surviving processes. Container death, unsupported images and incomplete control responses yield NOT_VERIFIED. Remote Docker contexts are refused; Docker Desktop's local named pipe is supported. Rebuild the image and explicitly approve its new digest when upgrading. Legacy receipts remain readable but require re-verification to land under the new execution profile. This is defense in depth, not hostile multi-tenant isolation. Logs are capped and common credential patterns are redacted; redaction is best effort, not a guarantee for arbitrary secrets emitted by tests.

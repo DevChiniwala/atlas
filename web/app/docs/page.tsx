@@ -168,9 +168,9 @@ export default function Docs() {
         <ul>
           <li>Development preview, not a production-ready release.</li>
           <li>
-            The analyzer currently supports bounded TypeScript projects without
-            external dependencies or complex tsconfig selection. Unsupported
-            projects return UNKNOWN.
+            Root TypeScript configurations support local JSON inheritance, file
+            selection and path aliases. Referenced projects and unavailable
+            external configuration or types return UNKNOWN.
           </li>
           <li>
             No detected static conflict is not a passing verification verdict.

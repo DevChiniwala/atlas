@@ -1,0 +1,18 @@
+{
+  "repository": "DevChiniwala/atlas",
+  "pull_request": 7,
+  "authorization": "User replied do it to the proposed PR #7 review/merge and next TypeScript milestone.",
+  "expected_head_sha": "e3269086838923a636f5238cee48a990ef96d8fd",
+  "base_sha": "82c19feffccc6d10a2d9ac02084b126d9bb74a77",
+  "merge_sha": "5e1de07adaddf27d823646fc8239515e4d01fd52",
+  "method": "normal GitHub merge with expected-head precondition; no admin or force bypass",
+  "pr_ci_run": 45851490763,
+  "pr_ci_platforms": ["ubuntu-24.04", "macos-latest", "windows-latest"],
+  "pr_ci_conclusion": "success",
+  "tested_tree_oid": "6656048f12bbac01ac1e94895d24032e72e55fd1",
+  "merged_tree_oid": "6656048f12bbac01ac1e94895d24032e72e55fd1",
+  "tree_equality_command": "git diff --exit-code e3269086838923a636f5238cee48a990ef96d8fd origin/master",
+  "tree_equality_exit_code": 0,
+  "master_ci": {"run_id":45856268006,"event":"push","head_sha":"5e1de07adaddf27d823646fc8239515e4d01fd52","platforms":["ubuntu-24.04","macos-latest","windows-latest"],"conclusion":"success"},
+  "hosted_site": "unchanged owner-only version 1"
+}

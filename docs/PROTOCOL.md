@@ -18,6 +18,12 @@ The digest placeholder must be replaced with a local image ID. Every check is re
 
 Reports carry schema version, repository/common directory, base/input commit OIDs, refs, candidate tree OID, classification, gate and compiler evidence. Receipt records additionally contain immutable image ID, policy hash, check argv/status/exit/log/duration, creation time and receipt hash. Hashes are not signatures.
 
+Analyzer v3 adds `states.*.configuration` within compiler evidence: root config
+entrypoint (or null for ATLAS defaults), loaded config SHA256 hashes/fingerprint,
+selected root files, actual program files and unselected TS files. These are
+deterministic snapshot-relative paths. Existing top-level API fields and verdict
+semantics remain unchanged. See TYPESCRIPT_ANALYZER.md for supported scope.
+
 Current execution additionally binds `execution_profile: atlas-linux-tmpfs-v1`
 and `input_manifest_hash` (canonical SHA256 of tree/profile/sorted path/blob/mode/
 size entries). Legacy receipts omit those fields and remain digest-readable;

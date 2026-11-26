@@ -23,6 +23,7 @@ const requiredFiles = [
   "docs/PROTOCOL.md",
   "docs/AGENT_ADAPTERS.md",
   "docs/OPENCRAWL.md",
+  "docs/TYPESCRIPT_ANALYZER.md",
   "docs/SECURITY.md",
   "scripts/demo.mjs",
   "scripts/verifier.Dockerfile",
@@ -150,6 +151,7 @@ export function packageRelease(root = sourceRoot, { archiveHelper } = {}) {
       throw Error("Native build dependencies must not enter runtime archives");
     for (const needed of [
       "analyzers/typescript/worker.mjs",
+      "analyzers/typescript/project.mjs",
       "docs/licenses/inventory.json",
       "web/out/index.html",
     ])

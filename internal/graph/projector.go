@@ -11,9 +11,12 @@ import (
 )
 
 type analyzerState struct {
-	Symbols      []AnalyzerSymbol     `json:"symbols"`
-	Scopes       []AnalyzerSymbol     `json:"scopes"`
-	Dependencies []AnalyzerDependency `json:"dependencies"`
+	Symbols       []AnalyzerSymbol     `json:"symbols"`
+	Scopes        []AnalyzerSymbol     `json:"scopes"`
+	Dependencies  []AnalyzerDependency `json:"dependencies"`
+	Configuration *struct {
+		Unselected []string `json:"unselected_typescript_files"`
+	} `json:"configuration,omitempty"`
 }
 type analyzerEvidence struct {
 	Version string                   `json:"analyzer_version"`
@@ -252,11 +255,17 @@ func ProjectVerification(tx *sql.Tx, input VerificationInput) error {
 			assessment = "INCOMPATIBLE"
 		}
 		candidate := map[string]AnalyzerSymbol{}
+		unselected := map[string]bool{}
+		if config := evidence.States["candidate"].Configuration; config != nil {
+			for _, path := range config.Unselected {
+				unselected[path] = true
+			}
+		}
 		for _, s := range evidence.States["candidate"].Symbols {
 			candidate[s.Path+"\x00"+s.Name] = s
 		}
 		for _, s := range evidence.States["base"].Symbols {
-			if _, ok := candidate[s.Path+"\x00"+s.Name]; !ok {
+			if _, ok := candidate[s.Path+"\x00"+s.Name]; !ok && !unselected[s.Path] {
 				if _, e = tx.Exec("UPDATE decisions SET superseded_by=? WHERE contract_path=? AND contract_name=? AND superseded_by IS NULL", "REMOVED:"+input.Report.Tree, s.Path, s.Name); e != nil {
 					return e
 				}

@@ -2,6 +2,12 @@
 
 The Go CLI owns Git snapshots, policy authorization, SQLite persistence, coordination and landing. Native Git computes merge candidates in a private bare object database with a read-only alternate pointing to source objects. It does not merge into the active worktree. The trusted Node worker reads virtual source snapshots with the TypeScript Compiler API and returns deterministic compiler/contract evidence; it never executes project plugins.
 
+Analyzer v3 resolves repository-root JSON config inheritance and file selection
+through a closed virtual filesystem. Local aliases use the compiler resolver;
+config hashes and root/program file lists accompany each state. Compiler library
+declarations are the only host reads. References, external config packages and
+other unsupported inputs remain UNKNOWN. See TYPESCRIPT_ANALYZER.md.
+
 Verification streams a binary-safe manifest and Git blobs into a tmpfs in one disposable, pinned Linux Docker container. A trusted Go runner materializes Git executable modes and compares tracked bytes/types/modes before and after approved argv execution. The host receives structured control responses separately from bounded check logs. No Git metadata, host credentials, Docker socket or host directories are mounted. Results bind input OIDs, tree OID, input manifest, execution profile, policy hash and image identity. Landing re-derives those preconditions and uses a Git transaction to verify both input refs and compare-and-swap staging. Local SQLite receives receipt, event and graph projection in one transaction. An event write after the ref transaction is not atomic across Git and SQLite; a durable pre-CAS attempt journal supports explicit reconciliation of observed matching targets. Recovery never infers that an interrupted transaction succeeded merely from a missing event.
 
 The local API projects that ledger and owns bounded asynchronous verification jobs. The Next.js export is static, independently hostable and has no backend upload service. Hosted marketing pages cannot access local code. The local dashboard needs the launch token to read project state or start verification. Agent adapters and optional remote MCP text are untrusted evidence sources; neither controls authorization.

@@ -128,3 +128,27 @@ func TestObservedBranchProjectionAndReplay(t *testing.T) {
 		t.Fatal("stale branch graph treated as current")
 	}
 }
+
+func TestUnselectedContractIsNotReportedRemoved(t *testing.T) {
+	s := openTestStore(t)
+	projectFixture(t, s, "original", "PASS", testEvidence())
+	var evidence map[string]any
+	if e := json.Unmarshal(testEvidence(), &evidence); e != nil {
+		t.Fatal(e)
+	}
+	candidate := evidence["states"].(map[string]any)["candidate"].(map[string]any)
+	symbols := candidate["symbols"].([]any)
+	candidate["symbols"] = symbols[1:]
+	candidate["configuration"] = map[string]any{"unselected_typescript_files": []string{"src/auth.ts"}}
+	b, _ := json.Marshal(evidence)
+	projectFixture(t, s, "narrowed", "NOT_VERIFIED", b)
+	stale, e := (&Service{Store: s}).StaleDecisions()
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, d := range stale {
+		if d.ContractPath == "src/auth.ts" {
+			t.Fatal("unselected contract falsely marked removed")
+		}
+	}
+}

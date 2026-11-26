@@ -1,10 +1,17 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-26. Current integrated application source: private master
-`fa978947edd8f6134f3f0f9bf42c61e4ca306322`. Owner-only hosted preview is deployed.
+Updated 2026-11-27. Current integrated application source: private master
+`5e1de07adaddf27d823646fc8239515e4d01fd52`. Owner-only hosted preview remains
+the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
+
+PR #7 merged normally after the user replied "do it" to the proposed merge and
+next TypeScript milestone. Expected head e326908, resulting merge 5e1de07; both
+trees are 6656048f12bbac01ac1e94895d24032e72e55fd1. PR CI 45851490763 passed
+Linux/macOS/Windows. No force/admin bypass or repository protection change.
+Exact record: docs/evidence/pr7-integration.json. Master push CI is separate.
 
 PRs #3/#4/#5 are merged. The user approved #5 with: "whats next do it i am approving do it". #5 merged normally with expected head
 `ca88c10dbf083c88b1d12d64871ef0a603e115be`, resulting in `fa97894`. Its tree equals
@@ -21,7 +28,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/core-reliability`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/typescript-project-config`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -33,6 +40,15 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Integrated PR #7. TypeScript configuration follow-up is now in progress on the
+  new codex branch from merged master. Supports local JSON inheritance, explicit
+  file selection, includes/excludes and local path aliases using the pinned TS
+  parser and a closed snapshot filesystem. Unsupported references/packages and
+  disabled checking remain UNKNOWN. Focused analyzer tests: 14 passed. Full
+  Node suite: 54 passed; Go race/vet passed. Real native Windows Docker fixture
+  confirms individually green branches, incompatible FAIL, compatible PASS and
+  stale/failed/repeated landing refusal. Packaging/branch CI remain pending.
 
 - Core reliability follow-up uses isolated `atlas-codex-core`, branch
   `codex/core-reliability` from master 82c19fe. OpenCrawl metadata moved to Git
@@ -63,11 +79,12 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   branch validation is tracked in PR #7 checks. Final 274cc82 Windows packages
   also passed real Docker smoke. Exact files/commands/hashes: core-session.json.
 
-- PR #7 is open against private master. Initial macOS CI identified an overly
+- PR #7 is merged into private master. Initial macOS CI identified an overly
   broad privacy-test assertion: legitimate /private/var worktree metadata matched
   the word "private". The test now checks actual prompt/transcript sentinels and
   an explicit metadata allowlist, using a private-named worktree on every OS.
-  This changes the test, not retained production data. A fresh CI run is required.
+  This changed the test, not retained production data. Final three-platform CI
+  passed before the authorized merge.
 
 - Integrated locked V2 website/dashboard: responsive dark/light themes, guides,
   six-scene labeled demo, real local preflight/conflicts/graph/receipts/jobs and
@@ -135,10 +152,10 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-Finish/review [PR #7 CI](https://github.com/DevChiniwala/atlas/pull/7/checks), then
-expand supported TypeScript project/configuration cases while preserving UNKNOWN
-for missing evidence. Current branch source is separate from integrated master
-and the unchanged owner-only deployment. PR #7 is open, not merged. The master
+PR #7 and master push CI 45856268006 passed all three hosts and the approved merge
+is complete. Finish the current TypeScript configuration slice's packaging and
+new PR CI, preserving UNKNOWN for missing evidence. Current branch source is
+separate from integrated master and the unchanged owner-only deployment. The master
 worktree's user changes and Claude's worktree remain untouched.
 
 Review the hosted preview under the owner's account; public audience/custom-domain
