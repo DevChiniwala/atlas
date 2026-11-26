@@ -62,6 +62,12 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   Node 45/45 and all 20 synthetic benchmark fixtures passed. New Linux/macOS
   branch CI remains pending. Raw evidence: docs/evidence/core-*.
 
+- PR #7 is open against private master. Initial macOS CI identified an overly
+  broad privacy-test assertion: legitimate /private/var worktree metadata matched
+  the word "private". The test now checks actual prompt/transcript sentinels and
+  an explicit metadata allowlist, using a private-named worktree on every OS.
+  This changes the test, not retained production data. A fresh CI run is required.
+
 - Integrated locked V2 website/dashboard: responsive dark/light themes, guides,
   six-scene labeled demo, real local preflight/conflicts/graph/receipts/jobs and
   explicit fixture/live states. The Go API remains authoritative locally.
