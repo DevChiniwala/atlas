@@ -54,6 +54,8 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   Clean 2cfbc03 packages passed native Windows flat/configured Docker fixtures and
   native WSL static/configured Docker checks. Current CI/review: PR #8.
   Exact files and validation manifest: docs/evidence/tsconfig-session.json.
+  Final documentation check corrected the audit's stale Node count and port
+  instructions; captured build output has trailing whitespace normalized only.
 
 - Core reliability follow-up uses isolated `atlas-codex-core`, branch
   `codex/core-reliability` from master 82c19fe. OpenCrawl metadata moved to Git
