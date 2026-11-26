@@ -142,6 +142,8 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
       manifest.source_commit = "0".repeat(40);
       put("dist/manifest.json", JSON.stringify(manifest));
     }
+    if (condition === "native-payload")
+      put("web/out/lib-build-only.so.1", "must not distribute");
     if (condition === "missing")
       fs.unlinkSync(path.join(root, "dist", manifest.targets[0].file));
     if (condition === "tampered")
@@ -155,7 +157,11 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     if (condition === "notices")
       fs.rmSync(path.join(root, "docs/licenses"), { recursive: true });
     put("dist/packages/manifest.json", "old success");
-    assert.throws(() => packageRelease(root, { archiveHelper: helper }));
+    assert.throws(
+      () => packageRelease(root, { archiveHelper: helper }),
+      undefined,
+      condition,
+    );
     assert.equal(
       fs.existsSync(path.join(root, "dist/packages/manifest.json")),
       false,
