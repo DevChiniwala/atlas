@@ -15,7 +15,7 @@ Updated 2026-11-26. **Development build; the full Section 20 release contract is
 | Local API | Implemented | Authenticated host/origin restricted API, explicit verify/cancel jobs and read-only branches/policy/receipt lookup; policy command omission and receipt integrity tests |
 | Website / dashboard | Scoped implementation complete | Locked V2 design, six-scene labeled simulation, guide/integration/benchmark routes, real preflight/conflicts/sessions/graph/policy/receipts, job recovery, themes, responsive and accessible controls. CI verified on 9e641c0 |
 | Benchmarks | Limited deterministic corpus | 20 synthetic fixtures in recorded benchmark evidence; measured results and limitations retained. Not a claim about real stochastic multi-agent productivity |
-| Release | Partial | Prior cross-platform binaries/packages and checksums exist; current source gets native CI builds. Complete clean-clone release audit, platform dependency inventories, release artifacts/signing and any publication remain separate gates |
+| Release | Audit in progress | Prior cross-platform binaries/packages and checksums exist; current source gets native CI builds. Complete clean-clone release audit, platform dependency inventories, release artifacts/signing and any publication remain separate gates |
 
 ## Current evidence
 
@@ -35,3 +35,7 @@ The next product milestone is a Section 20 release audit against the final sourc
 Public hosting, signed artifacts, real authenticated provider/OpenCrawl execution, formal accessibility certification and field performance are not claimed. Local hashes provide integrity checks, not identity signatures. The repository stays private and main stays untouched.
 
 Historical implementation logs are preserved in [product status history](handoffs/2026-11-26-product-status-history.md); they do not override this current summary. Website details: [WEBSITE_IMPLEMENTATION_STATUS.md](WEBSITE_IMPLEMENTATION_STATUS.md).
+
+## 2026-11-26 release packaging audit
+
+Fixed malformed Windows archives on Unix, silent missing-target success and omitted dependency notices. Added standard-library ZIP/tar.gz helper, complete target/checksum/source validation, payload locks, native extracted-package smoke and platform CI artifact generation. Local tests pass (11 Go packages, 33 Node tests); Windows extracted production install/doctor/static demo passed. Native CI and clean-source provenance remain required before calling packages release-verified. Current criterion map: [RELEASE_AUDIT.md](RELEASE_AUDIT.md).

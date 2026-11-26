@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "fixture_version": "1",
-  "executed_at": "2026-11-24T16:12:06.540Z",
+  "executed_at": "2026-11-26T04:53:03.663Z",
   "environment": {
     "platform": "win32",
     "arch": "x64",
@@ -15,8 +15,8 @@
     "detected_conflicts": 10,
     "false_positives": 0,
     "unknown": 0,
-    "p50_ms": 4633.073300000004,
-    "p95_ms": 4970.102500000001
+    "p50_ms": 5375.321600000003,
+    "p95_ms": 6479.643100000001
   },
   "rows": [
     {
@@ -30,7 +30,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 5028.9071,
+      "preflight_ms": 5250.2377,
       "base_sha": "c93f870b3abfdfd22db880526b7a10884abd1167",
       "input_shas": [
         "364276e86c001d7dd21bc819ff56f8151e5b1969",
@@ -49,7 +49,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4539.4097,
+      "preflight_ms": 6027.5826,
       "base_sha": "d1c6aa69a3872350b1d74665cdf2813d89a55dc7",
       "input_shas": [
         "77acb9b9d34cbad31a3542b3c4df441ff72ae4a7",
@@ -68,7 +68,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4748.8279999999995,
+      "preflight_ms": 4953.389499999999,
       "base_sha": "a26160437977a5481ef2414a279f91493aa5b0f0",
       "input_shas": [
         "fc8dd94cf0cbfd8710822fbc8b641a0795ce3855",
@@ -87,7 +87,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4673.3277,
+      "preflight_ms": 5284.083999999999,
       "base_sha": "a26160437977a5481ef2414a279f91493aa5b0f0",
       "input_shas": [
         "2a05e83598b63711d4f8920516109c21282c6250",
@@ -106,7 +106,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4727.534899999999,
+      "preflight_ms": 4971.891299999999,
       "base_sha": "dea39943c02669c3b42c742566b5ec09ca9329ba",
       "input_shas": [
         "022e553f03078a1baec9f9293c46ac3f788bfad0",
@@ -125,7 +125,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4970.102500000001,
+      "preflight_ms": 5449.316200000001,
       "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
       "input_shas": [
         "6da7ca029629b136cb2c3e330b2db372fc890ed8",
@@ -144,7 +144,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4633.073300000004,
+      "preflight_ms": 5250.085099999997,
       "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
       "input_shas": [
         "387703a423a0f21a14244ab09e4f4df558fc7692",
@@ -163,7 +163,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4762.227700000003,
+      "preflight_ms": 5596.0242,
       "base_sha": "892f249101d246b68cbd72340bbd2f64a0f7c46d",
       "input_shas": [
         "95083b7b8035e357ef0ed30547f9d0c4f1584ace",
@@ -182,7 +182,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4792.221099999995,
+      "preflight_ms": 5466.208400000003,
       "base_sha": "4c569ec577ff9751572cfc99c06ee6e1804db1f3",
       "input_shas": [
         "e3a98648f7d2db3504cf106bace5d322940c7cdb",
@@ -201,7 +201,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "CONTRACT_BREAK",
-      "preflight_ms": 4765.107800000005,
+      "preflight_ms": 5375.321600000003,
       "base_sha": "a890059b34e3cb6d50d147d181edcba7c47064a9",
       "input_shas": [
         "580b1398a76bbe051078f99e3295e3a5f7da8884",
@@ -220,7 +220,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4929.272499999999,
+      "preflight_ms": 5226.645700000001,
       "base_sha": "a26160437977a5481ef2414a279f91493aa5b0f0",
       "input_shas": [
         "59dde97996004c0e240538c7a0f964f10cb19809",
@@ -239,7 +239,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4372.6679,
+      "preflight_ms": 5496.142299999992,
       "base_sha": "e84442b7683ada500767785c0aeeb3178a7543ec",
       "input_shas": [
         "5b5108f92bf4b95cec6de6b73777d9989de18fbd",
@@ -258,7 +258,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4361.4677999999985,
+      "preflight_ms": 5144.895999999993,
       "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
       "input_shas": [
         "906f29437a40970dabd4ce71b67ac00de1f87394",
@@ -277,7 +277,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4291.712299999999,
+      "preflight_ms": 5134.428700000004,
       "base_sha": "07b570046a539529f9cb1b1ed4ac5cf1a59401de",
       "input_shas": [
         "74894c3e69042ee3243d7ef051958312bcf19142",
@@ -296,7 +296,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4213.596300000005,
+      "preflight_ms": 5478.107600000003,
       "base_sha": "36db163683ed96628a3717a899e6867e31d3a308",
       "input_shas": [
         "0ecaa077f53c7fde9364aa7a740172675d6cf9df",
@@ -315,7 +315,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4299.158100000001,
+      "preflight_ms": 5497.714600000007,
       "base_sha": "b75daf5f91d1c4f3142592cb1232632a86422981",
       "input_shas": [
         "1fcdbe67f3206c9cf5c5452196cc817f1431461b",
@@ -334,7 +334,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4216.982900000003,
+      "preflight_ms": 6498.666599999997,
       "base_sha": "a3bcfae47d57e1fd00e635dc285c85296163edc4",
       "input_shas": [
         "9dcb353771786d76d8bb8182fd1fc56268242aa2",
@@ -353,7 +353,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4248.2081000000035,
+      "preflight_ms": 6479.643100000001,
       "base_sha": "d1c6aa69a3872350b1d74665cdf2813d89a55dc7",
       "input_shas": [
         "86b64d1b245301ba26dd21ce7972bd3bd88ae766",
@@ -372,7 +372,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4261.468599999993,
+      "preflight_ms": 5115.722099999999,
       "base_sha": "0fbb9bd416ca500c6e1f78081d2e9ce88e3b246f",
       "input_shas": [
         "b294f6772af93ef94306b2d010aea7291eeb9e52",
@@ -391,7 +391,7 @@
       "git_clean": true,
       "file_overlap": false,
       "atlas_classification": "NO_DETECTED_CONFLICT",
-      "preflight_ms": 4319.28300000001,
+      "preflight_ms": 4642.452499999999,
       "base_sha": "a3bcfae47d57e1fd00e635dc285c85296163edc4",
       "input_shas": [
         "da790549646a4d61d6a04ab8b0053f4f09120b3d",

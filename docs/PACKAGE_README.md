@@ -1,0 +1,56 @@
+﻿# ATLAS development package
+
+Parallel agents. One verified result.
+
+This package contains the ATLAS executable, the TypeScript/MCP runtime sources,
+a static website/dashboard, policy documentation and third-party notices.
+It is a development build, not a signed release or a hosted service.
+
+## Prerequisites and setup
+
+Use Git with merge-tree --write-tree, Node 22 LTS and pnpm 10.33.2.
+Go is not needed to run this extracted package. Docker is optional for static
+analysis and required for approved verification. Never run repository tests on
+the host as a fallback.
+
+Verify the archive against the accompanying SHA256SUMS before extracting.
+Checksums detect changed bytes; they do not establish a publisher identity.
+Linux/macOS archives are tar.gz with executable permissions preserved; Windows
+archives are ZIP. Extract to a private directory, then run:
+
+    pnpm install --prod --frozen-lockfile --ignore-scripts
+    ./bin/atlas doctor
+    pnpm demo
+
+On Windows use .\bin\atlas.exe instead of ./bin/atlas. The first dependency
+installation requires network access unless the pinned packages are cached.
+After installation, static preflight and the fixture work without model keys
+or network. Keep bin, analyzers, adapters, scripts, pkg and web/out together.
+
+For a project:
+
+    ./bin/atlas --repo /path/to/project init
+    ./bin/atlas --repo /path/to/project preflight agent/a agent/b
+    ./bin/atlas --repo /path/to/project open
+
+The last command prints a private local dashboard URL. Do not share its token.
+The public pages contain labeled simulated data; authenticated dashboard views
+read the local repository ledger. No telemetry or history upload is enabled.
+
+Verification requires an immutable local Docker image and a separately approved
+.atlas/config.json policy. Read docs/PROTOCOL.md before approving execution.
+The bundled scripts/verifier.Dockerfile builds the demonstration image. Missing
+checks produce NOT_VERIFIED. Landing remains a separate explicit staging-ref CLI
+action; a clean textual merge or a historical PASS never authorizes new inputs.
+
+Adapters are opt-in. Read docs/AGENT_ADAPTERS.md and docs/OPENCRAWL.md. No live
+provider/OpenCrawl connection is claimed by this package.
+
+To remove this extracted installation, remove its directory after stopping its
+local server. Repository-local ledgers and any explicitly installed hooks are
+separate: uninstall hooks with the CLI first. Do not delete a project's Git
+common directory. This package changes no global agent configuration.
+
+Original source: Apache-2.0. Required dependency licenses and notices are retained
+in THIRD_PARTY_NOTICES.md and docs/licenses. Private development repository:
+https://github.com/DevChiniwala/atlas (access required).

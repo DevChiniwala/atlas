@@ -4,7 +4,7 @@ ATLAS original source is Apache-2.0. Radar, Foremerge and Agent Semaphore were r
 
 TypeScript 6.0.3 is distributed by Microsoft under Apache-2.0. Its package LICENSE.txt, ThirdPartyNoticeText.txt and copyright headers are retained in installed dependencies and the verifier image.
 
-The Go binary includes modernc.org/sqlite and its transitive dependencies, pinned in go.mod/go.sum. The [notice inventory](docs/licenses/README.md) preserves unchanged notices for 132 installed Go and JavaScript packages, including development/build dependencies. Next subpackages and client-only inherit their identified upstream MIT notices. Regenerate with `node scripts/licenses.mjs`. Other platforms can install different optional dependencies and need separate inventories before distribution; this is not a complete multi-platform release audit.
+The Go binary includes modernc.org/sqlite and its transitive dependencies, pinned in go.mod/go.sum. The [notice inventory](docs/licenses/README.md) preserves unchanged notices for the installed Go toolchain, Go modules and JavaScript packages, including development/build dependencies. Next subpackages and client-only inherit their identified upstream MIT notices. Regenerate with `node scripts/licenses.mjs`. Other platforms can install different optional dependencies and need separate inventories before distribution; this is not a complete multi-platform release audit.
 
 The verifier image uses the official Node image pinned by digest. Node and Debian component notices remain in that image. Git and Docker are external prerequisites, not vendored ATLAS code.
 
@@ -18,3 +18,7 @@ Packages omitting notices in their published archive use the following upstream 
 - @oxc-parser platform bindings: the matching oxc-parser 0.152.0 package MIT license.
 - puppeteer-core and @puppeteer/browsers: https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.18.1/LICENSE (Apache-2.0), preserved as puppeteer-LICENSE.
 - speedline-core 1.4.3: https://github.com/paulirish/speedline/blob/1ad15e067d906d04aa35481c2a40e10db01aca58/license (MIT), preserved as speedline-LICENSE.
+
+## Go runtime in development archives (2026-11-26)
+
+The Go 1.27.1 standard library/runtime is distributed under its BSD-3-Clause license and patent grant. Unchanged LICENSE and PATENTS files are copied from the selected installed Go SDK into docs/licenses/go-standard-library-1.27.1-LICENSE and docs/licenses/go-standard-library-1.27.1-PATENTS and included in development archives. Regenerate the inventory with the exact build toolchain on each host; scripts/licenses.mjs fails if a dependency has no retained notice. ZIP/tar.gz creation uses the Go standard library, with no additional archive dependency.

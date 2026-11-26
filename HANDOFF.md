@@ -1,8 +1,16 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-26. Branch: `codex/dashboard-redesign`; private draft [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`, `9e641c0`. The scoped local milestone is complete and CI-verified; this follow-up records its evidence. This is the authoritative current status; earlier records are archived below.
+Updated 2026-11-26. Website baseline branch: `codex/dashboard-redesign`; private draft [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`, `9e641c0`. The scoped local milestone is complete and CI-verified; this follow-up records its evidence. This is the authoritative current status; earlier records are archived below.
 
-## Current completion
+## Active release audit
+
+Worktree: `D:/OpenSource/repositories/atlas-codex-release`, branch `codex/release-audit`, based on 6a09b3c. The website worktree and its services remain separate. Do not mutate either Claude worktree or the original checkout.
+
+Implemented packaging corrections: real ZIP/tar.gz by target OS, standard-library archive helper with fixed metadata/executable modes and symlink rejection, fail-closed target/hash/source/license validation, private staging/lock, included notices/dashboard/runtime instructions, native extracted-package smoke and three-OS CI wiring. Full local checks pass: 11 Go packages and 33 Node tests. The extracted Windows package passed an offline production install, doctor and static conflict/control demo. Actual extracted-package Docker verification passed (individual PASS, incompatible FAIL, compatible PASS, stale/repeated landing denied). Full checks, 12 web and 9 accessibility smoke checks, and the 20-case benchmark rerun passed. Clean-source/native CI results are the remaining active gates.
+
+Current acceptance map: docs/RELEASE_AUDIT.md. Publishing, signing and protected-branch merge remain explicit separate actions. Optional provider CLIs are installed but authenticated sessions are not verified; no credits or remote history calls were used.
+
+## Website completion
 
 The approved local website/dashboard inspection-and-verification scope is implemented. The Go engine remains authoritative. Final code commit `9e641c064f93c56b7c5222dc72af5dbc0dd09e7f` passed CI on Linux Ubuntu 24.04, macOS and Windows: [run 45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099). Linux includes the fresh Docker fixture, three-browser workflow and accessibility checks. Both push and PR runs passed (45754387539 and 45754395099). Exact step results: docs/evidence/ci-inspection-9e641c0.json.
 

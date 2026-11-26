@@ -864,11 +864,21 @@
     ]
   },
   {
+    "name": "go-standard-library",
+    "version": "1.27.1",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "go-standard-library-1.27.1-LICENSE",
+      "go-standard-library-1.27.1-PATENTS"
+    ]
+  },
+  {
     "name": "golang.org/x/sys",
     "version": "v0.49.0",
     "license": "inspect bundled license",
     "notices": [
-      "golang.org_x_sys-v0.49.0-LICENSE"
+      "golang.org_x_sys-v0.49.0-LICENSE",
+      "golang.org_x_sys-v0.49.0-PATENTS"
     ]
   },
   {
