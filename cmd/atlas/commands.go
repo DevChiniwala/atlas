@@ -8,6 +8,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/agents"
 	"github.com/DevChiniwala/atlas/internal/api"
 	"github.com/DevChiniwala/atlas/internal/conflicts"
+	"github.com/DevChiniwala/atlas/internal/connections"
 	"github.com/DevChiniwala/atlas/internal/coordination"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/graph"
@@ -104,30 +105,24 @@ Verify requires an approved container policy. Provider execution is explicit and
 		}
 		return 0
 	case "doctor":
-		return doctor(ctx)
+		return doctor(ctx, repo)
 	case "connect":
 		if len(pos) != 3 || pos[1] != "opencrawl" {
 			return failure(fmt.Errorf("connect opencrawl ENDPOINT"), 2)
 		}
-		exe, _ := os.Executable()
-		script := filepath.Join(filepath.Dir(exe), "..", "adapters", "opencrawl", "cli.mjs")
-		cmd := exec.CommandContext(ctx, "node", script, pos[2])
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
-		connectErr := cmd.Run()
-		if r, e := gitops.Discover(ctx, repo); e == nil {
-			dir := filepath.Join(r.Root, ".atlas")
-			_ = os.MkdirAll(dir, 0700)
-			status := "verified"
-			if connectErr != nil {
-				status = "unverified"
-			}
-			state := fmt.Sprintf(`{"endpoint":%q,"status":%q,"checked_at":%q}`, pos[2], status, time.Now().UTC().Format(time.RFC3339))
-			_ = os.WriteFile(filepath.Join(dir, "opencrawl.json"), []byte(state), 0600)
+		endpoint, e := connections.Endpoint(pos[2])
+		if e != nil {
+			return failure(e, 2)
 		}
-		if connectErr != nil {
-			return 4
+		r, e := gitops.Discover(ctx, repo)
+		if e != nil {
+			return failure(e, 4)
 		}
+		result, e := connectOpenCrawl(ctx, r, endpoint, probeOpenCrawl)
+		if e != nil {
+			return failure(e, 4)
+		}
+		output(result)
 		return 0
 	}
 	known := map[string]bool{"init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true, "prune": true}
@@ -604,7 +599,75 @@ func coordinate(ctx context.Context, r gitops.Repository, s *ledger.Store, pos [
 	}
 	return failure(fmt.Errorf("task create TITLE | intent publish TASK AGENT SCOPE OPERATION | claim acquire AGENT SCOPE TTL"), 2)
 }
-func doctor(ctx context.Context) int {
+
+// limitedOutput bounds subprocess diagnostics without forwarding remote text.
+type limitedOutput struct {
+	data     []byte
+	overflow bool
+}
+
+func (b *limitedOutput) Write(p []byte) (int, error) {
+	n := len(p)
+	if len(b.data)+n > 1<<20 {
+		b.overflow = true
+		return n, nil
+	}
+	b.data = append(b.data, p...)
+	return n, nil
+}
+func probeOpenCrawl(ctx context.Context, endpoint string) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	exe, e := os.Executable()
+	if e != nil {
+		return nil, e
+	}
+	cmd := exec.CommandContext(ctx, "node", filepath.Join(filepath.Dir(exe), "..", "adapters", "opencrawl", "cli.mjs"), endpoint)
+	cmd.Env = gitops.Env()
+	var out, errout limitedOutput
+	cmd.Stdout = &out
+	cmd.Stderr = &errout
+	if cmd.Run() != nil || out.overflow || errout.overflow {
+		return nil, fmt.Errorf("OpenCrawl discovery failed; connection state unchanged")
+	}
+	return out.data, nil
+}
+func connectOpenCrawl(ctx context.Context, r gitops.Repository, raw string, probe func(context.Context, string) ([]byte, error)) (json.RawMessage, error) {
+	endpoint, e := connections.Endpoint(raw)
+	if e != nil {
+		return nil, e
+	}
+	b, e := probe(ctx, endpoint)
+	if e != nil {
+		return nil, fmt.Errorf("OpenCrawl discovery failed; connection state unchanged")
+	}
+	var response struct {
+		Capabilities []struct {
+			Name string `json:"name"`
+		} `json:"capabilities"`
+		Capture bool `json:"capture_enabled"`
+		Posting bool `json:"board_posting_enabled"`
+	}
+	if len(b) > 1<<20 || json.Unmarshal(b, &response) != nil || response.Capabilities == nil || response.Capture || response.Posting {
+		return nil, fmt.Errorf("invalid OpenCrawl discovery response; connection state unchanged")
+	}
+	if e = connections.Save(r.Common, endpoint); e != nil {
+		return nil, fmt.Errorf("cannot save private connector state: %w", e)
+	}
+	return json.RawMessage(b), nil
+}
+func connectionStatus(ctx context.Context, repo string) string {
+	r, e := gitops.Discover(ctx, repo)
+	if e != nil {
+		return "repository unavailable"
+	}
+	c, e := connections.Read(r.Common)
+	if e != nil {
+		return "not connected (reconnect to migrate legacy configuration)"
+	}
+	return c.Status + " (last discovery " + c.CheckedAt + "; current connectivity not probed)"
+}
+func doctor(ctx context.Context, repo string) int {
 	tools := []map[string]any{}
 	missing := false
 	for _, name := range []string{"git", "node", "docker", "claude", "codex"} {
@@ -635,19 +698,7 @@ func doctor(ctx context.Context) int {
 		}
 		tools = append(tools, item)
 	}
-	opencrawlStatus := "not connected"
-	if r, e := gitops.Discover(ctx, "."); e == nil {
-		if b, e := os.ReadFile(filepath.Join(r.Root, ".atlas", "opencrawl.json")); e == nil {
-			var oc struct {
-				Endpoint  string `json:"endpoint"`
-				Status    string `json:"status"`
-				CheckedAt string `json:"checked_at"`
-			}
-			if json.Unmarshal(b, &oc) == nil && oc.Status != "" {
-				opencrawlStatus = oc.Status + " (" + oc.Endpoint + ", " + oc.CheckedAt + ")"
-			}
-		}
-	}
+	opencrawlStatus := connectionStatus(ctx, repo)
 	providerAuth := "not probed"
 	for _, t := range tools {
 		if (t["name"] == "claude" || t["name"] == "codex") && t["version"] != nil {
@@ -655,11 +706,31 @@ func doctor(ctx context.Context) int {
 			break
 		}
 	}
-	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": conflicts.Worker() != "", "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": providerAuth, "verification": "NOT_VERIFIED"})
+	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": analyzerHealthy(ctx), "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": providerAuth, "verification": "NOT_VERIFIED"})
 	if missing {
 		return 4
 	}
 	return 0
+}
+func analyzerHealthy(ctx context.Context) bool {
+	worker := conflicts.Worker()
+	if worker == "" {
+		return false
+	}
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "node", worker, "--health")
+	cmd.Env = gitops.Env()
+	var out limitedOutput
+	cmd.Stdout = &out
+	if cmd.Run() != nil || out.overflow {
+		return false
+	}
+	var health struct {
+		Protocol string `json:"schema_version"`
+		Version  string `json:"analyzer_version"`
+	}
+	return json.Unmarshal(out.data, &health) == nil && health.Protocol == "1" && strings.HasPrefix(health.Version, "atlas-ts/")
 }
 func populateGraph(s *ledger.Store, receipt verification.Receipt, c *gitops.Candidate, leftRef, rightRef string) {
 	svc := graph.Service{Store: s}

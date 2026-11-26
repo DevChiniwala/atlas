@@ -1,15 +1,5 @@
 import {connect} from './client.mjs';
-import fs from 'node:fs';
-import path from 'node:path';
-
-function loadConfig(repoRoot) {
-  try {
-    const raw = fs.readFileSync(path.join(repoRoot, '.atlas', 'opencrawl.json'), 'utf8');
-    const config = JSON.parse(raw);
-    if (config.status !== 'verified' || !config.endpoint) return null;
-    return config;
-  } catch { return null; }
-}
+import {loadConfig} from './state.mjs';
 
 export async function postRisk(repoRoot, risks) {
   const config = loadConfig(repoRoot);

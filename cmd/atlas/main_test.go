@@ -1,9 +1,66 @@
 package main
 
 import (
+	"context"
+	"errors"
+	"github.com/DevChiniwala/atlas/internal/connections"
+	"github.com/DevChiniwala/atlas/internal/gitops"
+	"os"
 	"os/exec"
+	"path/filepath"
+	"strings"
 	"testing"
 )
+
+func TestConnectionProbeFailurePreservesState(t *testing.T) {
+	r := gitops.Repository{Root: t.TempDir(), Common: t.TempDir()}
+	if e := connections.Save(r.Common, "https://example.com/mcp"); e != nil {
+		t.Fatal(e)
+	}
+	file := filepath.Join(r.Common, "atlas", "connections", "opencrawl.json")
+	before, _ := os.ReadFile(file)
+	called := false
+	probe := func(context.Context, string) ([]byte, error) { called = true; return nil, errors.New("PRIVATE") }
+	if _, e := connectOpenCrawl(context.Background(), r, "https://example.com/?token=PRIVATE", probe); e == nil || called || strings.Contains(e.Error(), "PRIVATE") {
+		t.Fatal("invalid URL reached probe or leaked")
+	}
+	if _, e := connectOpenCrawl(context.Background(), r, "https://example.com/new", probe); e == nil || strings.Contains(e.Error(), "PRIVATE") {
+		t.Fatal("failed probe leaked or passed")
+	}
+	after, _ := os.ReadFile(file)
+	if string(before) != string(after) {
+		t.Fatal("failed probe changed connection")
+	}
+	if _, e := os.Stat(filepath.Join(r.Root, ".atlas")); !os.IsNotExist(e) {
+		t.Fatal("created tracked configuration")
+	}
+	_, e := connectOpenCrawl(context.Background(), r, "https://example.com/new", func(context.Context, string) ([]byte, error) {
+		return []byte(`{"capabilities":[],"capture_enabled":false,"board_posting_enabled":false}`), nil
+	})
+	if e != nil {
+		t.Fatal(e)
+	}
+}
+func TestConnectionStatusUsesRequestedRepo(t *testing.T) {
+	dir := t.TempDir()
+	if e := exec.Command("git", "init", dir).Run(); e != nil {
+		t.Fatal(e)
+	}
+	r, e := gitops.Discover(context.Background(), dir)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = connections.Save(r.Common, "https://example.com/mcp"); e != nil {
+		t.Fatal(e)
+	}
+	got := connectionStatus(context.Background(), dir)
+	if !strings.Contains(got, "verified") || strings.Contains(got, "example.com") {
+		t.Fatalf("unexpected status: %s", got)
+	}
+	if strings.Contains(connectionStatus(context.Background(), t.TempDir()), "verified") {
+		t.Fatal("ignored repository")
+	}
+}
 
 func TestUsage(t *testing.T) {
 	if got := run(nil); got != 2 {

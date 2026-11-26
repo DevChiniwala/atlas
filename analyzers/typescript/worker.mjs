@@ -70,6 +70,7 @@ export function compare(snapshots) {
   return {schema_version:'1',analyzer_version:`atlas-ts/1 typescript/${ts.version}`,classification:limitations.length?'UNKNOWN':introduced.length?'CONTRACT_BREAK':'NO_DETECTED_CONFLICT',introduced,changes,states,limitations};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1])){
-  let data='';for await(const chunk of process.stdin){data+=chunk;if(data.length>128*1024*1024)throw Error('input limit exceeded')}
-  process.stdout.write(JSON.stringify(compare(JSON.parse(data))));
+  if(process.argv[2]==='--health')process.stdout.write(JSON.stringify({schema_version:'1',analyzer_version:`atlas-ts/1 typescript/${ts.version}`}));
+  else {let data='';for await(const chunk of process.stdin){data+=chunk;if(data.length>128*1024*1024)throw Error('input limit exceeded')}
+  process.stdout.write(JSON.stringify(compare(JSON.parse(data))));}
 }

@@ -1,8 +1,13 @@
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 const redact=s=>s.replace(/(bearer\s+|(?:token|password|secret|api[_-]?key)\s*[:=]\s*)[^\s"']+/gi,'$1[REDACTED]');
+export function endpointURL(endpoint){
+ let url;try{if(typeof endpoint!=='string'||!endpoint.length||endpoint.length>4096||endpoint.trim()!==endpoint||/[\0\r\n?#]/.test(endpoint))throw Error();url=new URL(endpoint)}catch{throw Error('Invalid OpenCrawl endpoint; use a credential-free HTTPS URL or explicit loopback HTTP')}
+ if(url.username||url.password||!['https:','http:'].includes(url.protocol)||(url.protocol==='http:'&&!['127.0.0.1','localhost','[::1]'].includes(url.hostname)))throw Error('Invalid OpenCrawl endpoint; use a credential-free HTTPS URL or explicit loopback HTTP');
+ return url;
+}
 export async function connect(endpoint,{token,timeout=5000}={}){
- const url=new URL(endpoint);if(url.username||url.password||!['https:','http:'].includes(url.protocol)||(url.protocol==='http:'&&!['127.0.0.1','localhost','[::1]'].includes(url.hostname)))throw Error('HTTPS required except explicit loopback endpoints');
+ const url=endpointURL(endpoint);
  const boundedFetch=async(input,init)=>{const response=await fetch(input,{...init,redirect:'error',signal:AbortSignal.any([...(init?.signal?[init.signal]:[]),AbortSignal.timeout(timeout)])});if(response.headers.get('content-type')?.includes('text/event-stream'))throw Error('Streaming remote responses are not supported by this bounded connector');let size=0;const chunks=[];if(response.body)for await(const chunk of response.body){size+=chunk.length;if(size>1024*1024)throw Error('MCP response exceeds 1 MiB');chunks.push(chunk)};return new Response(Buffer.concat(chunks),{status:response.status,headers:response.headers})};
  const client=new Client({name:'atlas',version:'0.1.0'},{capabilities:{}});
  const transport=new StreamableHTTPClientTransport(url,{fetch:boundedFetch,requestInit:{headers:token?{Authorization:`Bearer ${token}`}:{},redirect:'error'},reconnectionOptions:{maxRetries:0,initialReconnectionDelay:100,maxReconnectionDelay:100,reconnectionDelayGrowFactor:1}});

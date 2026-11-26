@@ -1,5 +1,10 @@
 # Engineering decisions
 
+Core follow-up: connector metadata belongs under Git common-dir, shared by linked
+worktrees. URL credentials/query/fragment are refused before discovery. Legacy
+working-tree config is ignored rather than copied because it may contain secrets.
+Only successful discovery atomically replaces metadata; diagnostics omit endpoints.
+
 1. Apache-2.0 for original ATLAS code, selected by the owner. Native Git is an executable dependency, not vendored source. No upstream project has been rebranded.
 2. A private bare repository references the source object directory read-only. Git writes candidate objects only there. Source refs are updated only by explicit land. Initial support is two local branches with one merge base.
 3. Static analysis uses the bundled TypeScript 6.0.3 compiler with an in-memory filesystem. It never imports project JavaScript or compiler plugins. External packages and complex tsconfig selection currently produce UNKNOWN.

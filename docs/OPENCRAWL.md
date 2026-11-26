@@ -1,6 +1,8 @@
 # Optional OpenCrawl context
 
-Core preflight/verification does not contact OpenCrawl. `atlas connect opencrawl ENDPOINT` performs an explicit MCP discovery probe. Supply any credential through `ATLAS_OPENCRAWL_TOKEN` in the process environment, not repository files or a command argument. Remote endpoints require HTTPS; explicit loopback HTTP is allowed for local testing. Redirects are refused. This probe does not persist endpoint settings or credentials.
+Core preflight/verification does not contact OpenCrawl. `atlas connect opencrawl ENDPOINT` performs an explicit MCP discovery probe. Supply any credential through `ATLAS_OPENCRAWL_TOKEN` in the process environment, not repository files or a command argument. Remote endpoints require HTTPS; explicit loopback HTTP is allowed for local testing. Credentials in URLs, query strings, fragments and redirects are refused before discovery. Only a successful discovery saves non-secret endpoint metadata in `<git-common-dir>/atlas/connections/opencrawl.json`, shared by linked worktrees. Credentials are never saved. Failed probes preserve the previous connection. `doctor --repo PATH` reports the selected repository's last discovery timestamp without printing its endpoint or probing the network.
+
+Legacy `.atlas/opencrawl.json` files are ignored. Reconnect explicitly to create private state, and remove any old file containing credentials from your repository/history and rotate those credentials. ATLAS does not silently rewrite existing history or delete legacy files. Local metadata is not a secure credential vault; secrets belong in the environment.
 
 The connector uses pinned MCP SDK 1.32.2 and its negotiated protocol versions. Discovery is limited to 16 pages/128 tools with cursor-loop protection. Requests have deadlines and a 1 MiB response cap. Streaming remote responses are currently unsupported.
 

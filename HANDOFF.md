@@ -32,6 +32,13 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+- Core reliability follow-up uses isolated `atlas-codex-core`, branch
+  `codex/core-reliability` from master 82c19fe. OpenCrawl metadata moved to Git
+  common-dir private state. Credential/query URLs fail before network or writes;
+  failed probes preserve state; doctor honors --repo and probes analyzer startup.
+  Focused Go tests passed; OpenCrawl Node tests 19/19 passed with no skips.
+  Native Windows exact-tree execution and shared graph projection remain underway.
+
 - Integrated locked V2 website/dashboard: responsive dark/light themes, guides,
   six-scene labeled demo, real local preflight/conflicts/graph/receipts/jobs and
   explicit fixture/live states. The Go API remains authoritative locally.

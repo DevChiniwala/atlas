@@ -1,5 +1,15 @@
 # Implementation status
 
+## Core reliability follow-up (codex/core-reliability)
+
+In progress, based on master 82c19fe. Connection metadata now lives outside the
+tracked tree; unsafe endpoint URLs are rejected before probing; failed probes
+preserve existing state; doctor honors --repo and tests analyzer startup.
+Focused validation: `go test ./internal/connections ./cmd/atlas` passed;
+`node --test adapters/opencrawl/*.test.mjs`: 19 passed, 0 skipped/failed.
+Exact-tree/mode-preserving verification and shared graph projection are next;
+the older readiness evidence below describes its named revision only.
+
 Updated 2026-11-26. **Development build; the complete Section 20 release contract
 is not declared complete.** Website/dashboard, packaging and readiness PRs #3/#4/#5 are merged into private
 master fa97894. Master CI 45821930506 passed Linux/macOS/Windows. An owner-only
