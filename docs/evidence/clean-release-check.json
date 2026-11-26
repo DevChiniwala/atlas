@@ -1,0 +1,184 @@
+{
+  "tested_at": "2026-11-26T04:58:15.978Z",
+  "source_commit": "da9aa62b0db55055ab1a3d774479f36ea1af7e01",
+  "branch": "codex/release-audit",
+  "checkout": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+  "platform": "win32",
+  "node": "v22.23.4",
+  "passed": true,
+  "results": [
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-release",
+      "exit_code": 0,
+      "stdout": "da9aa62b0db55055ab1a3d774479f36ea1af7e01\n",
+      "stderr": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-release",
+      "exit_code": 0,
+      "stdout": "codex/release-audit\n",
+      "stderr": ""
+    },
+    {
+      "command": "git",
+      "args": [
+        "clone",
+        "--no-hardlinks",
+        "--single-branch",
+        "--branch",
+        "codex/release-audit",
+        "D:\\OpenSource\\repositories\\atlas-codex-release",
+        "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-release",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Cloning into 'D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source'...\ndone.\n"
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "da9aa62b0db55055ab1a3d774479f36ea1af7e01\n",
+      "stderr": ""
+    },
+    {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "pnpm install --frozen-lockfile --ignore-scripts --offline"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "Scope: all 2 workspace projects\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +226\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 226, reused 225, downloaded 0, added 44\nProgress: resolved 226, reused 226, downloaded 0, added 125\nProgress: resolved 226, reused 226, downloaded 0, added 215\nProgress: resolved 226, reused 226, downloaded 0, added 219\nProgress: resolved 226, reused 226, downloaded 0, added 221\nProgress: resolved 226, reused 226, downloaded 0, added 224\nProgress: resolved 226, reused 226, downloaded 0, added 225\nProgress: resolved 226, reused 226, downloaded 0, added 226\nProgress: resolved 226, reused 226, downloaded 0, added 226, done\n\ndependencies:\n+ @modelcontextprotocol/sdk 1.32.2\n+ typescript 6.0.3\n\ndevDependencies:\n+ @axe-core/playwright 4.14.1\n+ @playwright/test 1.58.2\n+ ajv 8.20.0\n+ lighthouse 13.6.0\n+ prettier 3.10.1\n\nDone in 18.1s using pnpm v10.33.2\n",
+      "stderr": ""
+    },
+    {
+      "command": "go",
+      "args": [
+        "test",
+        "./..."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "ok  \tgithub.com/DevChiniwala/atlas/cmd/atlas\t0.584s\nok  \tgithub.com/DevChiniwala/atlas/internal/agents\t2.144s\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t2.419s\nok  \tgithub.com/DevChiniwala/atlas/internal/conflicts\t0.591s\nok  \tgithub.com/DevChiniwala/atlas/internal/coordination\t1.156s\nok  \tgithub.com/DevChiniwala/atlas/internal/gitops\t6.536s\nok  \tgithub.com/DevChiniwala/atlas/internal/graph\t1.325s\nok  \tgithub.com/DevChiniwala/atlas/internal/ledger\t1.064s\nok  \tgithub.com/DevChiniwala/atlas/internal/scratch\t0.705s\nok  \tgithub.com/DevChiniwala/atlas/internal/verification\t6.261s\nok  \tgithub.com/DevChiniwala/atlas/scripts/archive\t0.666s\n",
+      "stderr": ""
+    },
+    {
+      "command": "go",
+      "args": [
+        "vet",
+        "./..."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "go",
+      "args": [
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source\\bin\\atlas.exe",
+      "args": [
+        "doctor"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "{\"agent_adapters\":{\"claude\":{\"observeToolCalls\":true,\"canBlockPreWrite\":false,\"canStreamEvents\":true,\"supportsTaskIntent\":false,\"supportsControlledExec\":false},\"codex\":{\"observeToolCalls\":true,\"canBlockPreWrite\":false,\"canStreamEvents\":true,\"supportsTaskIntent\":false,\"supportsControlledExec\":true}},\"analyzer_available\":true,\"opencrawl\":\"not connected\",\"provider_authentication\":\"cli detected\",\"schema_version\":\"1\",\"tools\":[{\"available\":true,\"name\":\"git\",\"path\":\"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\"},{\"available\":true,\"name\":\"node\",\"path\":\"D:\\\\OpenSource\\\\toolchains\\\\windows\\\\desktop-node22-nov10\\\\node-v22.23.4-win-x64\\\\node.exe\"},{\"available\":true,\"engine_available\":true,\"engine_version\":\"29.3.1\",\"name\":\"docker\",\"path\":\"C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.exe\"},{\"available\":true,\"name\":\"claude\",\"path\":\"C:\\\\Users\\\\devch\\\\AppData\\\\Roaming\\\\npm\\\\claude.cmd\",\"version\":\"2.1.332 (Claude Code)\"},{\"available\":true,\"name\":\"codex\",\"path\":\"C:\\\\Users\\\\devch\\\\AppData\\\\Local\\\\Programs\\\\OpenAI\\\\Codex\\\\bin\\\\codex.exe\",\"version\":\"codex-cli 0.172.0\"}],\"verification\":\"NOT_VERIFIED\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "pnpm test"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "\n> atlas-workspace@ test D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source\n> node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs scripts/scenario.test.mjs scripts/package.test.mjs\n\nTAP version 13\n# Subtest: real stdio server exposes tools including guarded verify and rejects argument injection\nok 1 - real stdio server exposes tools including guarded verify and rejects argument injection\n  ---\n  duration_ms: 791.9836\n  type: 'test'\n  ...\n# Subtest: postRisk returns not-connected when no config\nok 2 - postRisk returns not-connected when no config\n  ---\n  duration_ms: 3.8662\n  type: 'test'\n  ...\n# Subtest: postRisk returns not-connected when status is unverified\nok 3 - postRisk returns not-connected when status is unverified\n  ---\n  duration_ms: 15.9966\n  type: 'test'\n  ...\n# Subtest: postVerification returns not-connected without config\nok 4 - postVerification returns not-connected without config\n  ---\n  duration_ms: 2.6878\n  type: 'test'\n  ...\n# Subtest: enrichTask returns not-connected without config\nok 5 - enrichTask returns not-connected without config\n  ---\n  duration_ms: 1.5832\n  type: 'test'\n  ...\n# Subtest: postRisk with connected server returns authorization gate\nok 6 - postRisk with connected server returns authorization gate\n  ---\n  duration_ms: 121.3819\n  type: 'test'\n  ...\n# Subtest: postVerification with connected server returns authorization gate\nok 7 - postVerification with connected server returns authorization gate\n  ---\n  duration_ms: 46.1027\n  type: 'test'\n  ...\n# Subtest: enrichTask with connected server returns search context\nok 8 - enrichTask with connected server returns search context\n  ---\n  duration_ms: 38.4292\n  type: 'test'\n  ...\n# Subtest: postRisk with no post tool returns reason\nok 9 - postRisk with no post tool returns reason\n  ---\n  duration_ms: 32.5247\n  type: 'test'\n  ...\n# Subtest: attachDecisions returns prior decisions\nok 10 - attachDecisions returns prior decisions\n  ---\n  duration_ms: 4.6601\n  type: 'test'\n  ...\n# Subtest: discovers schema, treats malicious memory as data, redacts secrets\nok 11 - discovers schema, treats malicious memory as data, redacts secrets\n  ---\n  duration_ms: 116.4746\n  type: 'test'\n  ...\n# Subtest: schema variation is refused instead of guessed\nok 12 - schema variation is refused instead of guessed\n  ---\n  duration_ms: 34.6424\n  type: 'test'\n  ...\n# Subtest: auth denial degrades without revealing token\nok 13 - auth denial degrades without revealing token\n  ---\n  duration_ms: 11.6397\n  type: 'test'\n  ...\n# Subtest: insecure remote endpoint rejected\nok 14 - insecure remote endpoint rejected\n  ---\n  duration_ms: 0.5726\n  type: 'test'\n  ...\n# Subtest: rate limit remains non-authoritative\nok 15 - rate limit remains non-authoritative\n  ---\n  duration_ms: 10.4996\n  type: 'test'\n  ...\n# Subtest: repeated discovery cursor is bounded\nok 16 - repeated discovery cursor is bounded\n  ---\n  duration_ms: 24.5454\n  type: 'test'\n  ...\n# Subtest: delayed replies time out\nok 17 - delayed replies time out\n  ---\n  duration_ms: 48.8118\n  type: 'test'\n  ...\n# Subtest: oversized content is rejected before evidence retention\nok 18 - oversized content is rejected before evidence retention\n  ---\n  duration_ms: 31.8528\n  type: 'test'\n  ...\n# Subtest: two individually green branches have a Git-clean cross-file contract break\nok 19 - two individually green branches have a Git-clean cross-file contract break\n  ---\n  duration_ms: 4261.2315\n  type: 'test'\n  ...\n# Subtest: backward compatible addition does not produce a conflict\nok 20 - backward compatible addition does not produce a conflict\n  ---\n  duration_ms: 4024.6437\n  type: 'test'\n  ...\n# Subtest: missing dependency cannot yield a clean result\nok 21 - missing dependency cannot yield a clean result\n  ---\n  duration_ms: 3727.6382\n  type: 'test'\n  ...\n# Subtest: unsupported configuration is explicit\nok 22 - unsupported configuration is explicit\n  ---\n  duration_ms: 4218.3308\n  type: 'test'\n  ...\n# Subtest: actual recorded container receipts satisfy versioned protocol\nok 23 - actual recorded container receipts satisfy versioned protocol\n  ---\n  duration_ms: 4.5361\n  type: 'test'\n  ...\n# Subtest: protocol refuses passing receipts with absent or incomplete checks\nok 24 - protocol refuses passing receipts with absent or incomplete checks\n  ---\n  duration_ms: 1.8404\n  type: 'test'\n  ...\n# Subtest: policy shape rejects mutable images and missing checks\nok 25 - policy shape rejects mutable images and missing checks\n  ---\n  duration_ms: 5.3702\n  type: 'test'\n  ...\n# Subtest: graph entity schemas validate correct shapes and reject invalid ones\nok 26 - graph entity schemas validate correct shapes and reject invalid ones\n  ---\n  duration_ms: 16.3347\n  type: 'test'\n  ...\n# Packaged atlas-0.1.0-test-linux-amd64.tar.gz\n# Packaged atlas-0.1.0-test-linux-arm64.tar.gz\n# Packaged atlas-0.1.0-test-darwin-amd64.tar.gz\n# Packaged atlas-0.1.0-test-darwin-arm64.tar.gz\n# Packaged atlas-0.1.0-test-windows-amd64.zip\n# Subtest: five target-correct archives retain notices and matching checksums\nok 27 - five target-correct archives retain notices and matching checksums\n  ---\n  duration_ms: 931.8521\n  type: 'test'\n  ...\n# Subtest: packaging fails closed for missing binary, checksum tampering, partial manifest and missing notices\nok 28 - packaging fails closed for missing binary, checksum tampering, partial manifest and missing notices\n  ---\n  duration_ms: 1509.0421\n  type: 'test'\n  ...\n# Subtest: unsafe version cannot escape package directory\nok 29 - unsafe version cannot escape package directory\n  ---\n  duration_ms: 204.8865\n  type: 'test'\n  ...\n# Subtest: concurrent packager cannot overwrite active output metadata\nok 30 - concurrent packager cannot overwrite active output metadata\n  ---\n  duration_ms: 210.4676\n  type: 'test'\n  ...\n# Subtest: only a matching passing sample receipt permits eligibility\nok 31 - only a matching passing sample receipt permits eligibility\n  ---\n  duration_ms: 1.4507\n  type: 'test'\n  ...\n# Subtest: repair invalidates previous receipt; replay resets all authorization evidence\nok 32 - repair invalidates previous receipt; replay resets all authorization evidence\n  ---\n  duration_ms: 0.3012\n  type: 'test'\n  ...\n# Subtest: playback stops at the final scene and paused ticks do nothing\nok 33 - playback stops at the final scene and paused ticks do nothing\n  ---\n  duration_ms: 0.7698\n  type: 'test'\n  ...\n1..33\n# tests 33\n# suites 0\n# pass 33\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 16796.1059\n",
+      "stderr": ""
+    },
+    {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "pnpm --filter @atlas/web build"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "\n> @atlas/web@ build D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source\\web\n> next build\n\n▲ Next.js 16.4.6 (Turbopack)\n✓ Running next.config.mjs took 61ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 2.3s\n  Running TypeScript ...\n  Finished TypeScript in 3.2s ...\n  Collecting page data using 15 workers ...\n  Generating static pages using 15 workers (0/14) ...\n  Generating static pages using 15 workers (3/14) \r\n  Generating static pages using 15 workers (6/14) \r\n  Generating static pages using 15 workers (10/14) \r\n✓ Generating static pages using 15 workers (14/14) in 1704ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ○ /benchmarks\n├ ○ /dashboard\n├ ○ /demo\n├ ○ /docs\n├ ○ /docs/cli\n├ ○ /docs/concepts\n├ ○ /docs/getting-started\n├ ○ /docs/integrations\n├ ○ /docs/opencrawl\n├ ○ /docs/security\n└ ○ /integrations\n\n\n○  (Static)  prerendered as static content\n\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/build.mjs"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "Building atlas-linux-amd64...\n  OK (10.9 MB)\nBuilding atlas-linux-arm64...\n  OK (10.4 MB)\nBuilding atlas-darwin-amd64...\n  OK (11.0 MB)\nBuilding atlas-darwin-arm64...\n  OK (10.4 MB)\nBuilding atlas-windows-amd64.exe...\n  OK (11.1 MB)\n\nAll 5 builds succeeded.\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/licenses.mjs"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "{\n  \"packages\": 237,\n  \"missing_notices\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/package.mjs"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "Packaged atlas-0.1.0-dev-linux-amd64.tar.gz\nPackaged atlas-0.1.0-dev-linux-arm64.tar.gz\nPackaged atlas-0.1.0-dev-darwin-amd64.tar.gz\nPackaged atlas-0.1.0-dev-darwin-arm64.tar.gz\nPackaged atlas-0.1.0-dev-windows-amd64.zip\n5 verified packages created with notices and SHA256SUMS.\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/package-smoke.mjs"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-clean-release-VOYOyU\\source",
+      "exit_code": 0,
+      "stdout": "Native package smoke passed: windows/amd64\n",
+      "stderr": ""
+    }
+  ]
+}

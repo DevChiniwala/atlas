@@ -135,6 +135,7 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "notices",
     "empty-inventory",
     "stale-source",
+    "native-payload",
   ]) {
     const { root, manifest, put } = fixture();
     if (condition === "stale-source") {

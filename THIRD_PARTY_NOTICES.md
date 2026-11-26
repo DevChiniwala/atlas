@@ -22,3 +22,7 @@ Packages omitting notices in their published archive use the following upstream 
 ## Go runtime in development archives (2026-11-26)
 
 The Go 1.27.1 standard library/runtime is distributed under its BSD-3-Clause license and patent grant. Unchanged LICENSE and PATENTS files are copied from the selected installed Go SDK into docs/licenses/go-standard-library-1.27.1-LICENSE and docs/licenses/go-standard-library-1.27.1-PATENTS and included in development archives. Regenerate the inventory with the exact build toolchain on each host; scripts/licenses.mjs fails if a dependency has no retained notice. ZIP/tar.gz creation uses the Go standard library, with no additional archive dependency.
+
+## Pinned libvips build dependency notices (2026-11-26)
+
+The published @img/sharp-libvips-darwin-arm64 1.3.4 archive omits license text and declares LGPL-3.0-or-later. Its SHA512 integrity matches pnpm-lock.yaml. We retain the unchanged published README, the v1.3.4 upstream THIRD-PARTY-NOTICES.md, and canonical GNU LGPLv3/GPLv3 texts. This is a version-specific supplement, not a general missing-license exemption; other missing notices still fail the audit. Native Sharp/libvips binaries and node_modules are excluded from ATLAS runtime archives. This does not waive obligations if those native libraries are redistributed separately. Sources and file hashes: docs/evidence/libvips-license-provenance.json.

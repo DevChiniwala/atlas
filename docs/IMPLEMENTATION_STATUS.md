@@ -39,3 +39,5 @@ Historical implementation logs are preserved in [product status history](handoff
 ## 2026-11-26 release packaging audit
 
 Fixed malformed Windows archives on Unix, silent missing-target success and omitted dependency notices. Added standard-library ZIP/tar.gz helper, complete target/checksum/source validation, payload locks, native extracted-package smoke and platform CI artifact generation. Local tests pass (11 Go packages, 33 Node tests); Windows extracted production install/doctor/static demo passed. Native CI and clean-source provenance remain required before calling packages release-verified. Current criterion map: [RELEASE_AUDIT.md](RELEASE_AUDIT.md).
+
+Release follow-up: clean checkout da9aa62 passed with clean source provenance, all 5 targets and extracted Docker verification. macOS CI exposed a libvips notice omission; a pinned-version supplement and three tests preserve correct LGPL/GPL texts and upstream notices. 36 Node tests now pass. All corrected native jobs must pass before claiming packaged release readiness.

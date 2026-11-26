@@ -137,6 +137,14 @@ export function packageRelease(root = sourceRoot, { archiveHelper } = {}) {
       "web/out",
     ])
       common.push(...collect(path.join(root, dir), dir));
+    if (
+      common.some(
+        (f) =>
+          /\.(node|dylib|dll|so(?:\.\d+)*)$/.test(f.rel) ||
+          f.rel.split("/").includes("node_modules"),
+      )
+    )
+      throw Error("Native build dependencies must not enter runtime archives");
     for (const needed of [
       "analyzers/typescript/worker.mjs",
       "docs/licenses/inventory.json",

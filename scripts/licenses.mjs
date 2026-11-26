@@ -1,3 +1,4 @@
+import { supplementLibvips } from "./license-notices.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -22,12 +23,14 @@ function collect(name, version, dir, license) {
     fs.writeFileSync(target, fs.readFileSync(path.join(dir, file)));
     saved.push(out);
   }
-  records.push({
+  const record = {
     name,
     version,
     license: license || "inspect bundled license",
     notices: saved,
-  });
+  };
+  supplementLibvips(record, dir, dest);
+  records.push(record);
 }
 const goRoot = execFileSync(process.env.ATLAS_GO || "go", ["env", "GOROOT"], {
   cwd: root,

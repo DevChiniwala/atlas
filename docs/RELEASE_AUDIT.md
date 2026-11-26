@@ -71,3 +71,5 @@ package smoke/notice inventory in Linux/macOS/Windows CI, review the resulting P
 and separately validate optional authenticated services with configured credentials.
 
 Local packaged Docker verification and all 20 benchmark cases passed. Clean-checkout reproduction: `node scripts/clean-release-check.mjs`; optional `ATLAS_AUDIT_OFFLINE=1` requires cached dependencies. The audit preserves its clone and writes docs/evidence/clean-release-check.json with the exact source SHA and commands.
+
+Clean checkout da9aa62 passed locally (docs/evidence/clean-release-check.json). Initial macOS CI correctly failed on the published libvips 1.3.4 license-text omission. The correction retains the pinned upstream table, package README and GNU LGPLv3/GPLv3 texts, with SRI/file hashes and three regression tests. This does not waive any upstream license obligation; native build binaries are excluded. Updated native CI remains the next gate.
