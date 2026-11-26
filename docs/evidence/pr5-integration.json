@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-11-26T12:51:50.143393+00:00",
+  "repository": "DevChiniwala/atlas",
+  "pr": 5,
+  "authorization": "User: whats next do it i am approving do it; approval for normal merge and next integration work",
+  "tested_head": "ca88c10dbf083c88b1d12d64871ef0a603e115be",
+  "prior_master": "bd463025b0f551cf9d6c11f04f47c8b395aaa1ba",
+  "merge_commit": "fa978947edd8f6134f3f0f9bf42c61e4ca306322",
+  "verified_tree": "b0a1a6fe5eb490199d59fdaa6f16c5b003db6552",
+  "merge_tree_matches_tested_head": true,
+  "method": "Normal GitHub merge with expected head SHA; no administrative bypass",
+  "master_ci": {
+    "run": 45821930506,
+    "conclusion": "success",
+    "url": "https://github.com/DevChiniwala/atlas/actions/runs/45821930506"
+  },
+  "repository_visibility": "private",
+  "observed_master_server_branch_protection": false,
+  "settings_changed": false
+}

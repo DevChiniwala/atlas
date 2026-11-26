@@ -1,113 +1,110 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-26. This is the current coordination record. Prior records are
-preserved in [pre-readiness history](docs/handoffs/2026-11-26-pre-readiness.md).
+Updated 2026-11-26. Current integrated application source: private master
+`fa978947edd8f6134f3f0f9bf42c61e4ca306322`. Owner-only hosted preview is deployed.
+Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
-## Integrated baseline
+## Integrated source and authorization
 
-Private repository: DevChiniwala/atlas. The user explicitly approved normal merges
-of PR #3 then #4 after CI. Both are merged: #3 at `8c4acb4`, #4 at
-`bd463025b0f551cf9d6c11f04f47c8b395aaa1ba`. The master tree matches the tested
-candidate. [Master CI 45763131656](https://github.com/DevChiniwala/atlas/actions/runs/45763131656)
-passed Linux, macOS and Windows, including native extracted packages; Linux also
-ran Docker and browser suites. Exact records: docs/evidence/master-integration.json
-and master-ci-bd46302.json. Master was observed without server branch protection;
-no settings changed, force merge or administrative bypass was used. ATLAS's own
-staging CAS gate is separate from GitHub branch protection.
+PRs #3/#4/#5 are merged. The user approved #5 with: "whats next do it i am approving do it". #5 merged normally with expected head
+`ca88c10dbf083c88b1d12d64871ef0a603e115be`, resulting in `fa97894`. Its tree equals
+the tested head: `b0a1a6fe5eb490199d59fdaa6f16c5b003db6552`. No force/admin bypass.
+The private repository's master was observed without server branch protection;
+no repository security setting changed. ATLAS's staging CAS gate is separate.
 
-## Current batch and ownership
+[Master CI 45821930506](https://github.com/DevChiniwala/atlas/actions/runs/45821930506)
+passed Linux/macOS/Windows on the merged source. Exact integration and step records:
+docs/evidence/pr5-integration.json and master-ci-fa97894.json. This document's
+follow-up records integration/deployment evidence; it changes no application code.
 
-Worktree: `D:/OpenSource/repositories/atlas-codex-readiness`, branch
-`codex/release-readiness`, based on master bd46302. Implementation commit `dfcf275` is pushed in
-[PR #5](https://github.com/DevChiniwala/atlas/pull/5). Current head and CI outcomes
-are authoritative on that PR; baseline CI is separately identified below. Keep all new work/caches on D:.
-Preserve the original checkout's uncommitted CI work, Claude's worktree, and the
-separate UI/release worktrees. This batch requires its own CI/review; baseline CI
-is not evidence for new source. No new merge authorization is inferred from the
-specific approval for #3/#4.
+## Workspaces and ownership
+
+All work/caches stay on D:. The original checkout and Claude's worktree contain
+separate work and must remain untouched. Engine/documentation worktree:
+`D:/OpenSource/repositories/atlas-codex-readiness`, `codex/hosted-preview`.
+The earlier website and release worktrees remain separate. Use codex/* branches.
+
+The hosted static source is a **different repository** at
+`D:/OpenSource/repositories/atlas-site-preview`, local branch
+`codex/atlas-static-preview`. Its `.openai/hosting.json` holds the exact Site ID.
+Use that checkout/ID for Sites updates; do not upload the engine repository through
+the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
-- Locked V2 website/dashboard is integrated: component-based dashboard, interactive
-  keyboard-accessible graph, real branch preflight/evidence/policy/receipt/job
-  inspection, local/fixture distinction, six-scene labeled simulation, guides,
-  responsive layouts and dark/light themes. The Go API remains authoritative.
-- Development packaging is integrated: all five targets required, actual ZIP/tar.gz,
-  checksums/provenance, executable modes, symlink rejection, complete notices,
-  exclusive packaging lock, native extraction and clean-checkout audit tooling.
-- This batch adds validated build-time public origins, per-route canonical/social
-  URLs, static robots/sitemap files and permanent dashboard noindex. Local builds
-  default to noindex/disallow-all and no public canonical. No runtime Next server
-  or API routes were introduced. Public hosting remains unconfigured.
-- The local Go server now denies framing and restricts base/object embedding;
-  regression tests include unauthenticated/error responses. API JSON contracts
-  are unchanged. External hosting headers are not configured by this change.
-- Native Ubuntu-24.04 WSL2 validation used the downloaded master Linux amd64
-  package, checksum-verified native Node and pnpm, a Linux filesystem, nonroot
-  execution and production dependencies without lifecycle scripts. Static
-  conflict/control and NOT_VERIFIED outcomes passed. Additional WSL Docker checks
-  passed individual branches, combined FAIL/PASS and stale/failed landing denial.
-- Static publication checks inspect actual exported HTML/robots/sitemap in both
-  modes. CI tests local mode before packaging and a separate test-origin public
-  build afterwards. Deployment instructions: docs/WEBSITE_DEPLOYMENT.md.
-- CI coverage correction: Linux runs image-enabled verification tests with race
-  detection after building the verifier image, retaining ci-verification-tests.txt.
-  The initial cross-platform run deliberately has no image; its container skips
-  must not be mistaken for execution. Pipeline failure propagation is explicit.
-- CI provenance correction: publication smoke generates tracked evidence, so it
-  now runs after the source fingerprint and packaging. A separate assertion
-  requires clean source at the exact checkout SHA. Earlier d6b86cd archives were
-  correctly marked dirty and were rejected by the independent download check;
-  they are not accepted as clean release evidence.
+- Integrated locked V2 website/dashboard: responsive dark/light themes, guides,
+  six-scene labeled demo, real local preflight/conflicts/graph/receipts/jobs and
+  explicit fixture/live states. The Go API remains authoritative locally.
+- Integrated development packaging: five targets, actual ZIP/tar.gz, source hashes,
+  executable modes, symlink rejection, notices, locks and native package checks.
+- Publication metadata: validated HTTPS origin, eleven public canonical/social
+  routes, static robots/sitemap, dashboard noindex; local builds discourage indexing.
+  Loopback Go responses deny framing without changing API JSON contracts.
+- Linux CI now runs image-enabled verification adversarial tests with race
+  detection after building the immutable image and retains their output. Build
+  provenance is asserted clean/current before generated reports are written.
+  Earlier d6b86cd dirty artifacts were rejected, not accepted as clean evidence.
+- Native WSL static and Docker checks passed on the exact ca88c10 package, whose
+  application tree is the integrated master's tree. Both branches pass individually,
+  incompatible combined code fails, compatible combined code passes, and stale/
+  failed/repeated landing attempts are refused. Static-only mode is NOT_VERIFIED.
+- Created and deployed owner-only Sites **version 1** using the tested static
+  export from fa97894. Uploaded source commit:
+  `196a9913f787e1c032b3125c7b8530960927834e`. The static copy's 87 generated files
+  were hash-checked before notices were added; the archive was checked for Git,
+  environment, Go source, database and executable files. Retained legal texts ship
+  with the frontend. The hosted dashboard uses clearly labeled fixture data.
 
-## Validation for this batch
+## Hosted preview and privacy boundary
 
-Pinned local tools: Go 1.27.1, Node 22.23.4, pnpm 10.33.2. No model calls or global
-provider configuration changes. Exact commands, results, changed-file hashes and
-known harness correction are retained in docs/evidence/readiness-session.json.
+URL: https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site
 
-- `node scripts/check.mjs`: 11 Go packages, vet/build, 40 Node tests and static
-  export/typecheck passed. Docker tests skipped in this initial no-image run;
-  they passed separately with the explicit immutable local image. One
-  Git-version-dependent multiple-merge-base test remains inapplicable locally.
-- `go test -v -count=1 ./internal/verification` with ATLAS_TEST_IMAGE passed real
-  isolation/failure/missing-command/timeout/cancel/redaction/recovery/CAS tests.
-- Fresh `node scripts/demo.mjs` passed Docker individual PASS, incompatible FAIL,
-  compatible PASS and failed/stale/repeated landing rejection.
-- Both-mode `node scripts/publication-smoke.mjs`: 14 checks per mode passed. The
-  test origin is https://atlas.example.invalid, not a deployed hostname. Default
-  local export was rebuilt afterwards.
-- Browser checks and exact results are in readiness-session.json. Existing baseline
-  evidence also includes three engines and axe; do not confuse baseline and batch
-  execution. Both required web/a11y commands passed before pushing this branch: 12 actual
-  Go-server checks and 9 accessibility checks; V2 28 and Chromium workflow 19 also passed.
-- WSL master-package evidence: wsl-smoke.json and wsl-docker-demo.json. This tests
-  master bd46302, not a native WSL build of this batch's source changes.
+Site ID: `appgprj_6b0829817a648191b0ca4966bd0e4e1d`.
+Deployment: `appgdep_6b082a963240819196db26b17fa20a3e`, terminal **succeeded**.
+Saved version ID and archive SHA256: docs/evidence/hosted-preview-deployment.json.
 
-## Local previews
+Audience is owner-only: owner role, one allowed account, zero groups/external
+viewers. An unauthenticated HTTP request returns 401 with an authorization gate
+and no ATLAS hero content. Use the owner's ChatGPT account to view it. GitHub stays
+private. Hosted content is static pages/assets/demo/notices; the Go engine and
+real repository/session state remain local. No connector/plugin binding is enabled.
+Credentials stayed in memory and hidden stdin, never in committed source or logs.
 
-Website development preview: http://localhost:3001. Local engine: loopback 7431,
-private token URL opened by the local helper. Never record that token. Port 3000
-belongs to another app. Validate executable/path before stopping a listener.
-Browser smoke owns 7431 briefly, then restores the previous preview.
+Browser-control host was unavailable for opening the live page. Native deployment
+success and private access are confirmed; authenticated hosted visual QA remains
+unverified. Pre-upload browser checks passed. Public sharing/custom DNS and live
+provider/model calls are separate decisions; neither was enabled by this preview.
+
+## Exact verification evidence
+
+- Master native CI: 11 Go packages/race checks, vet/build, 40 Node tests, default
+  export, clean provenance, five targets, per-host notices/native packages and
+  both metadata modes. Linux adds real Docker FAIL/PASS, image-enabled adversarial
+  tests, 19 workflow checks in each of three engines, V2 28, live-server 12,
+  a11y smoke 9, and axe across 30 states without serious/critical findings.
+- ca88c10 exact-head archives and WSL: readiness-ca88c10-{packages,wsl,wsl-docker}.json.
+- Hosted-origin build: `ATLAS_PUBLIC_ORIGIN=https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site pnpm --filter @atlas/web build`;
+  `node scripts/publication-smoke.mjs` passed 14; `node scripts/website-v2-smoke.mjs`
+  passed 28. Records: hosted-preview-publication.json and hosted-preview-web-smoke.json.
+- `hosted-preview-http.json`: unauthenticated 401. Browser-host limitation recorded.
+- Initial local commands/hashes: readiness-session.json. A Git-version-dependent
+  multiple-merge-base test can be inapplicable; skips are never counted as passes.
+
+The local 3001 development preview and 7431 Go preview remain separate from the
+hosted Site. Never record the Go token. Port 3000 belongs to another app; validate
+process ownership before stopping listeners. Existing persistent previews were
+not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-Review current PR #5 checks and obtain merge authorization. Deployment needs the
-chosen hostname/hosting project and explicit authorization. Minimal live provider
-calls need quota approval; real OpenCrawl needs an endpoint and credential-variable
-name (never a secret in chat). Those questions are pending. Signing/public
-publication is not authorized. No external deployment or authenticated provider/
-OpenCrawl verification is claimed.
+Review the hosted preview under the owner's account; public audience/custom-domain
+changes require the corresponding user request. Optional live Claude/Codex checks
+still need explicit model-quota approval. Real OpenCrawl requires an endpoint and
+credential-variable name. Board writes remain authorization-required previews;
+automatic enrichment/approved posting are not implemented. Capture stays off.
 
-OpenCrawl search/discovery is mock-verified. Board posting currently returns a
-sanitized preview and authorization-required result; there is no implemented
-approved-write path. Capture remains off. Unsupported configurations return
-UNKNOWN/NOT_VERIFIED. Hooks are bypassable; local hashes are not identity
-signatures; SQLite leases are single-host advisory coordination. Linux arm64 and
-macOS amd64 packages are cross-built, not natively executed. Physical-device,
-formal accessibility and field performance certification are not claimed.
-
-Current implementation/acceptance maps: docs/IMPLEMENTATION_STATUS.md and
-RELEASE_AUDIT.md. Keep the development-build designation until remaining required
-release evidence and decisions are resolved. Never promise background work.
+The product remains a development build. No signed release, field performance,
+formal accessibility/physical-device certification or complete arbitrary-language
+analysis is claimed. Linux arm64/macOS amd64 packages are cross-built only. Hooks
+are bypassable; hashes are not signatures; SQLite leases are single-host advisory
+coordination. Current acceptance map: docs/RELEASE_AUDIT.md.

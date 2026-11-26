@@ -1,0 +1,10 @@
+{
+  "project_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d",
+  "live_url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "audience": "owner-only",
+  "source_checkout": "D:/OpenSource/repositories/atlas-site-preview",
+  "source_commit": "196a9913f787e1c032b3125c7b8530960927834e",
+  "atlas_source_commit": "fa978947edd8f6134f3f0f9bf42c61e4ca306322",
+  "archive": "D:/OpenSource/reviews/atlas/atlas-site-preview-v1.tar.gz",
+  "archive_sha256": "395ba3d5e9a985648323a512c947fd03207c4e0f2b430a86f39e56550b073582"
+}

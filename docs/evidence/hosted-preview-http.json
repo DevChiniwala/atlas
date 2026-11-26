@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-26T12:53:07.740Z",
+  "url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "authenticated": false,
+  "status": 401,
+  "redirect_path": null,
+  "atlas_hero_exposed": false,
+  "authorization_gate_visible": true,
+  "content_type": "text/html; charset=utf-8"
+}

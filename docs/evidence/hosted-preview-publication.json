@@ -1,0 +1,38 @@
+{
+  "tested_at": "2026-11-26T12:45:36.494Z",
+  "mode": "public-build-test",
+  "origin": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "deployed": false,
+  "checks": [
+    "/ canonical, social URL/image and crawler policy",
+    "/demo/ canonical, social URL/image and crawler policy",
+    "/docs/ canonical, social URL/image and crawler policy",
+    "/integrations/ canonical, social URL/image and crawler policy",
+    "/benchmarks/ canonical, social URL/image and crawler policy",
+    "/docs/getting-started/ canonical, social URL/image and crawler policy",
+    "/docs/concepts/ canonical, social URL/image and crawler policy",
+    "/docs/cli/ canonical, social URL/image and crawler policy",
+    "/docs/integrations/ canonical, social URL/image and crawler policy",
+    "/docs/opencrawl/ canonical, social URL/image and crawler policy",
+    "/docs/security/ canonical, social URL/image and crawler policy",
+    "dashboard always noindex and without a public canonical",
+    "robots.txt matches the configured publication mode",
+    "sitemap contains exactly the public routes, or no URLs in local mode"
+  ],
+  "hashes": {
+    "index.html": "f9a0d953cfa7e83fa6f28785681cc9828633b393518061af0f3c36982ebd8de9",
+    "demo\\index.html": "8757d72e40fcb68952be9da0b6f785bb1ee500e2c37c21062f755da2216e6145",
+    "docs\\index.html": "afc795cecb54a1641e5a1aec03be70dc0baca304af4fbf1f282b36880f42c62e",
+    "integrations\\index.html": "3f6921ec3a6c6e260cd8635927bc7c07276be6ad3a86a2a2b6f6aa542d09aa7e",
+    "benchmarks\\index.html": "58d2e8b4052290d3863f5fbbe9a4520a8b198f040740053fbb66cbb4193d2fb5",
+    "docs\\getting-started\\index.html": "89d04f0ac9888ee0934d7e1c6227d8019df496a4e5e4007e7976e2a722ab6ae6",
+    "docs\\concepts\\index.html": "d7a5a8f827fe9272a7b8334f0f3e085719e37744476494c70f834676d9e79423",
+    "docs\\cli\\index.html": "c7890834b07c078d83eca75d38f607452d53f53037a393b764e6e8b4b94e1a98",
+    "docs\\integrations\\index.html": "932983e46060afcad12d0913302e5bb25207d0712703c1028709f9a631a1396c",
+    "docs\\opencrawl\\index.html": "9fa3c8efbf60b8977d5960f586504302c1e89d82bf1f9fde9f4d0a47a75d7216",
+    "docs\\security\\index.html": "5f92fe522200de732a825264075a2c27d608d21359f105643f88b7607aa519e8",
+    "dashboard/index.html": "5dacb080ab576fb4ab9c3d949c34ec29b616a6ffc07dd93429e73147336aa61c",
+    "robots.txt": "c1337b2e38d47df381caf77a496d1f7f42f76415916a53d8b1b047aed4d6b7a2",
+    "sitemap.xml": "4845a8137b142f450d7535e5eaf9074238c800ffef5cc79b7e8a40258629865c"
+  }
+}
