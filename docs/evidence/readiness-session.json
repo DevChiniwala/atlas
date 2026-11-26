@@ -5,12 +5,12 @@
   "tested_source_base": "bd463025b0f551cf9d6c11f04f47c8b395aaa1ba",
   "source_dirty_during_local_checks": true,
   "source_files_sha256": {
-    ".github/workflows/ci.yml": "2e94bb5893b25c1ef1fe4c29490595264f96de6fbac6ffc7f4a7cb5d7dd0899a",
-    "HANDOFF.md": "c5986cb5ee8955ac00595a354a7967bcfa979b016eefce9d2990e6a95cfdbbfe",
+    ".github/workflows/ci.yml": "596942e518a2e71b07b8da31b9a8356ebd25f59e445fec4a86f71c18b6bd8996",
+    "HANDOFF.md": "6f46fa60de11806a1948386dc9ab4c8df489ecde2dc8707d5790d6bfd1ef99f4",
     "README.md": "85d24deddf8a27231a75d9f0f89ab8adb42ae82e74f33de30487168b07a591e5",
     "docs/DECISIONS.md": "0b551395c5efae7bf0a564a1b34920ff521e2859422aeeee10ff4d9c409c578a",
-    "docs/IMPLEMENTATION_STATUS.md": "9896f11f722b898a8cba21cf5de9c0623d66a6aead084475b28e9129b6f0f72c",
-    "docs/RELEASE_AUDIT.md": "eb3b6d74d2ec4e2388d13d223b2a4aa2a4e4845170f1a38726af4b9184327d97",
+    "docs/IMPLEMENTATION_STATUS.md": "05bb810a9d9ec5532fe97d42cbebc715a687977ee24d71b883fb850ef6b50691",
+    "docs/RELEASE_AUDIT.md": "98fe6b39a5438c854d0de8b6c469793d62dbe5c37d1297aa3f0a32071ccedf1c",
     "docs/WEBSITE_DEPLOYMENT.md": "d7525afc042a26d6c537d5c3404a7e614d191068ff6686d6d1cd3482567648f4",
     "docs/WEBSITE_IMPLEMENTATION_STATUS.md": "d38bfdba48db919e6e3d3fce35d20573d5e07e66b7caa6780c8945f6bc54f4fb",
     "docs/research/upstreams.md": "a620d509b54b0a2b94f3a1c25e9b1c737db7b6ec3140192c0f25a7ad5158c597",
@@ -37,7 +37,8 @@
     "web/app/robots.ts": "d74bdd00d26c1d8c27bd7e34241a65d9d9b713a81801a2a70d1005a03dda28b7",
     "web/app/sitemap.ts": "7157e39e04ad391f9d7a876f45d7956d417a0c7bfc1b9d34859ed437900767db",
     "web/publication.d.mts": "29e1cc74ebe940f993ff58a64202f8cf21b52fc19c810ae754f2c83a4f36756d",
-    "web/publication.mjs": "10e8ec53b28624abfdbcd76fce036096d217900a0dbc454afe58262cd50bdd8f"
+    "web/publication.mjs": "10e8ec53b28624abfdbcd76fce036096d217900a0dbc454afe58262cd50bdd8f",
+    "scripts/check-build-provenance.mjs": "1839de00ffffc2f85f00cbe2ec2117ef621fc94da37304f7cd3fdd4b437665e9"
   },
   "implemented_or_updated_files": [
     ".github/workflows/ci.yml",
@@ -69,6 +70,7 @@
     "internal/api/security_headers_test.go",
     "internal/api/server.go",
     "package.json",
+    "scripts/check-build-provenance.mjs",
     "scripts/check.mjs",
     "scripts/publication-smoke.mjs",
     "scripts/publication.test.mjs",
@@ -171,6 +173,11 @@
       "evidence": "docs/evidence/dashboard-inspection-chromium.json",
       "sha256": "4c604eafadf8d18c01d12d5d9d72205bdb4266cf7fe6f0d65080891ffd7d80c5",
       "environment": {}
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs dist/ci-d6b86cd-macos/manifest.json",
+      "exit_code": 1,
+      "expected": "nonzero rejection of actual dirty artifact; log outside source at D:/OpenSource/reviews/atlas/readiness-dirty-package-rejection.txt"
     }
   ],
   "wsl": {
@@ -226,5 +233,12 @@
     "reason": "Initial cross-platform tests have no ATLAS_TEST_IMAGE and intentionally skip container tests; the demo alone did not execute those Go adversarial cases",
     "evidence_on_ci": "docs/evidence/ci-verification-tests.txt",
     "verification": "Windows explicit-image local invocation passed; current PR checks verify Linux race execution"
+  },
+  "corrected_provenance_failure": {
+    "source": "d6b86cd macOS CI packages",
+    "result": "Independent download validation rejected source_dirty=true; WSL execution did not proceed",
+    "cause": "Publication smoke wrote tracked report before build fingerprint",
+    "fix": "Move smoke after packaging and require clean/current checkout provenance in CI",
+    "regression": "node scripts/check-build-provenance.mjs dist/ci-d6b86cd-macos/manifest.json rejects the actual dirty artifact; final corrected CI must pass"
   }
 }

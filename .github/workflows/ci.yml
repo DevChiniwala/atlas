@@ -27,11 +27,13 @@ jobs:
       - run: pnpm test
       - run: pnpm format:web:check
       - run: pnpm --filter @atlas/web build
-      - run: node scripts/publication-smoke.mjs
       - run: node scripts/build.mjs
+      - run: node scripts/check-build-provenance.mjs
       - run: node scripts/licenses.mjs
       - run: node scripts/package.mjs
       - run: node scripts/package-smoke.mjs
+      # This writes tracked evidence, so run it after the source fingerprint.
+      - run: node scripts/publication-smoke.mjs
       - if: runner.os == 'Linux'
         run: |
           set -euo pipefail

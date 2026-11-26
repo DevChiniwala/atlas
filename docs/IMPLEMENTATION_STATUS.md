@@ -31,6 +31,9 @@ ownership, exact integration state and next steps.
   multiple-merge-base test is Git-version dependent and locally skipped.
   Linux CI now reruns image-enabled verification with race detection after the
   image build and publishes ci-verification-tests.txt; initial skips are explicit.
+  Build provenance is separately asserted clean/current before packaging;
+  metadata reports are written afterwards. Earlier d6b86cd dirty archives were
+  rejected by the independent package audit, not accepted as clean artifacts.
 - Fresh Windows Docker demo: readiness-docker-demo.json; master Linux package
   executed natively in WSL: wsl-smoke.json and wsl-docker-demo.json. Both real
   Docker demonstrations require individual PASS, incompatible FAIL, compatible

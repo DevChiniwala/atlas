@@ -54,6 +54,11 @@ specific approval for #3/#4.
   detection after building the verifier image, retaining ci-verification-tests.txt.
   The initial cross-platform run deliberately has no image; its container skips
   must not be mistaken for execution. Pipeline failure propagation is explicit.
+- CI provenance correction: publication smoke generates tracked evidence, so it
+  now runs after the source fingerprint and packaging. A separate assertion
+  requires clean source at the exact checkout SHA. Earlier d6b86cd archives were
+  correctly marked dirty and were rejected by the independent download check;
+  they are not accepted as clean release evidence.
 
 ## Validation for this batch
 

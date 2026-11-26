@@ -39,6 +39,11 @@ Linux CI now reruns the verification package with the built immutable image and
 race detection, retaining ci-verification-tests.txt. This closes the earlier gap
 where container-specific Go tests were skipped before the image existed even
 though the separate Docker demonstration ran later.
+The publication smoke initially wrote tracked evidence before the build source
+fingerprint. Independently downloaded d6b86cd packages therefore had source_dirty
+set and were rejected by the audit. Smoke now runs after packaging, and a new
+CI assertion requires clean source at the exact checkout SHA before notices or
+reports are generated. Those earlier dirty artifacts are not release evidence.
 
 readiness-docker-demo.json tests current Windows source. wsl-smoke.json and
 wsl-docker-demo.json test the actual master Linux amd64 package in native WSL2
