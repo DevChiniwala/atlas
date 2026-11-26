@@ -21,7 +21,7 @@ The demo creates disposable repositories. Both branches typecheck separately; on
 
 ## Verify the exact candidate
 
-Docker is optional for static analysis, required for execution. Building the fixture image downloads the pinned base; subsequent verification uses its local immutable image ID, never pulls, and never falls back to host execution.
+Docker is optional for static analysis, required for execution. Building the fixture image downloads pinned Go/Node bases; subsequent verification uses its local immutable image ID, never pulls, and never falls back to host execution. Native Windows uses Docker Desktop's Linux engine; Linux and macOS also require a local Linux container engine. Git blobs stream into container tmpfs, preserving binary bytes and executable modes without a host bind mount. Upgrading requires rebuilding the verifier image and explicitly approving its new policy digest; old receipts remain readable but must be reverified before landing.
 
 ```sh
 docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
@@ -49,7 +49,7 @@ Review `.atlas/config.json` and the [policy documentation](docs/PROTOCOL.md) bef
 
 ## Temporal graph and coordination
 
-After verification, ATLAS automatically populates a temporal change impact graph tracking which agents changed which symbols and how they depend on each other.
+Verification records a temporal graph of committed contracts and dependencies through the same transaction for CLI, API and MCP. Provider metadata associates observed sessions with exact branch heads. The graph represents analyzed snapshots; it does not claim complete agent liveness or cover uncommitted edits. Incomplete checks never produce compatible decisions or passing coverage.
 
 ```sh
 ./bin/atlas --repo /path/to/project graph                      # full graph view

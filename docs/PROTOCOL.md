@@ -18,9 +18,20 @@ The digest placeholder must be replaced with a local image ID. Every check is re
 
 Reports carry schema version, repository/common directory, base/input commit OIDs, refs, candidate tree OID, classification, gate and compiler evidence. Receipt records additionally contain immutable image ID, policy hash, check argv/status/exit/log/duration, creation time and receipt hash. Hashes are not signatures.
 
+Current execution additionally binds `execution_profile: atlas-linux-tmpfs-v1`
+and `input_manifest_hash` (canonical SHA256 of tree/profile/sorted path/blob/mode/
+size entries). Legacy receipts omit those fields and remain digest-readable;
+landing requires current proof and re-derives the manifest. Only regular Git
+100644/100755 files are supported. Symlinks, submodules and ambiguous paths are
+refused. Missing runners/transport failures never become PASS.
+
 ## Local API
 
 `atlas open` binds only `127.0.0.1:7431`. The random token is printed in a URL fragment, removed from the address bar and retained in browser session storage. Except GET `/api/v1/health`, API requests require `Authorization: Bearer TOKEN`. Host and Origin are checked; no cross-origin access is enabled.
+
+`ATLAS_DASHBOARD_PORT` selects a different numeric loopback port; `0` selects an
+unused port and prints its actual URL. The default remains 7431. Smoke tests use
+ephemeral ports so an existing user preview is left running.
 
 - GET `/api/v1/state`: bounded repository/tasks/claims/events/receipts/graph projection.
 - GET `/api/v1/tasks`: task list with id, title, status, created_at.
@@ -55,7 +66,7 @@ atlas intent conflicts reports POTENTIAL_SEMANTIC_CONFLICT for distinct agents' 
 
 `atlas recover` is a dry-run report. Landing writes an intent event before its Git transaction. Recovery reports unresolved attempts whose current target matches the recorded commit; `--apply` records an `integration.reconciled` observation, never updates refs and never claims proof that the interrupted CAS ran. Changed targets remain unresolved.
 
-Verifier containers carry a repository hash and expiry label (check deadline plus 30 seconds). Recovery discovers only matching ATLAS labels, validates full container IDs and re-inspects ownership/expiry. `atlas recover --apply` may remove only those expired containers. Docker unavailability is reported without disabling ref-journal inspection. Scratch directories carry repository ownership and four-hour expiry markers outside mounted source. CLI operations that create scratch candidates have a three-hour deadline; API verification jobs have the same bound. Explicit recovery can remove expired matching directories only after resolving their absolute location as a direct nonsymlink child of the temporary root. Automatic background recovery is not implemented. No automatic crash-cleanup deletion is performed.
+Verifier containers carry a repository hash and expiry label (sum of check deadlines plus bounded transport/cleanup allowance). Recovery discovers only matching ATLAS labels, validates full container IDs and re-inspects ownership/expiry. `atlas recover --apply` may remove only those expired containers. Docker unavailability is reported without disabling ref-journal inspection. Scratch directories carry repository ownership and four-hour expiry markers outside mounted source. CLI operations that create scratch candidates have a three-hour deadline; API verification jobs have the same bound. Explicit recovery can remove expired matching directories only after resolving their absolute location as a direct nonsymlink child of the temporary root. Automatic background recovery is not implemented. No automatic crash-cleanup deletion is performed.
 ## Read-only inspection additions (2026-11-25)
 All routes require the existing bearer token, host/origin checks and GET method.
 - `/api/v1/branches`: `{branches:[{ref,sha}],truncated}`. Sorted local refs, maximum 500; no checkout or ref mutation. Ref names still must satisfy the existing preflight input validation before submission.

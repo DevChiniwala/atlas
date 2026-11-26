@@ -11,3 +11,13 @@ Only normalized metadata is retained: phase, tool name or item type. Raw transcr
 Fake subprocess tests cover normal completion, incomplete streams, malformed JSON, nonzero exit, event deduplication and non-retention of provider text. Settings writes use a local exclusive lock and a fully written temporary file; an abandoned lock is deliberately refused until inspected.
 
 Both adapters report supportsTaskIntent=false: the separate manual intent CLI is not a provider-native capability. Neither adapter claims pre-write blocking.
+
+Normalized events and session projection commit atomically. Session worktree,
+branch and observed commit come from Git, not provider payloads. Set the local
+`ATLAS_TASK_ID` environment variable to an existing task to associate a session;
+unknown task IDs are refused. Replayed events do not duplicate sessions. Claude
+Stop and Codex turn.completed are turn boundaries and do not close a session.
+A controlled Codex subprocess ending closes its observed session as completed or
+failed. Other recorded active sessions mean last-observed activity, not a
+heartbeat-backed connectivity claim. Dependency facts cover only analyzed,
+committed heads, not unsaved/uncommitted edits or arbitrary provider intentions.

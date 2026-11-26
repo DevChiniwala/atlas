@@ -2,11 +2,14 @@ package agents
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -45,7 +48,17 @@ func TestControlledCodexProcess(t *testing.T) {
 			cmd := exec.CommandContext(context.Background(), os.Args[0], "-test.run=^TestCodexStreamHelper$")
 			cmd.Env = append(os.Environ(), "ATLAS_TEST_CODEX_HELPER="+mode)
 			cmd.Stdin = strings.NewReader("private prompt")
-			err = ingestCodex(cmd, t.TempDir(), "fixture-repo", s)
+			root := filepath.Join(t.TempDir(), "private worktree")
+			for _, args := range [][]string{{"init", root}, {"-C", root, "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "--allow-empty", "-m", "base"}} {
+				if e := exec.Command("git", args...).Run(); e != nil {
+					t.Fatal(e)
+				}
+			}
+			repo, e := gitops.Discover(context.Background(), root)
+			if e != nil {
+				t.Fatal(e)
+			}
+			err = ingestCodex(context.Background(), cmd, root, ledger.Hash(repo.Common), s)
 			if (err == nil) != (mode == "success") {
 				t.Fatalf("unexpected result: %v", err)
 			}
@@ -61,8 +74,17 @@ func TestControlledCodexProcess(t *testing.T) {
 					t.Fatal(err)
 				}
 				count++
-				if strings.Contains(payload, "private") || strings.Contains(payload, "do-not-retain") {
+				if strings.Contains(payload, "private transcript") || strings.Contains(payload, "private prompt") || strings.Contains(payload, "do-not-retain") {
 					t.Fatal("retained raw provider content")
+				}
+				var event Event
+				if e := json.Unmarshal([]byte(payload), &event); e != nil {
+					t.Fatal(e)
+				}
+				for key := range event.Payload {
+					if key != "phase" && key != "item_type" {
+						t.Fatalf("unexpected retained metadata field %q", key)
+					}
 				}
 			}
 			if mode == "success" && count != 3 {

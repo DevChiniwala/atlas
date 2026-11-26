@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 var oidPattern = regexp.MustCompile(`^[0-9a-f]{40}([0-9a-f]{24})?$`)
@@ -179,6 +180,28 @@ func (c *Candidate) Close() {
 	}
 }
 func (c *Candidate) Snapshot(ctx context.Context, oid string) (map[string]string, error) {
+	entries, err := c.Entries(ctx, oid)
+	if err != nil {
+		return nil, err
+	}
+	files := map[string]string{}
+	for _, e := range entries {
+		if !utf8.Valid(e.Data) && (strings.HasSuffix(e.Path, ".ts") || strings.HasSuffix(e.Path, ".tsx") || strings.HasSuffix(e.Path, ".mts") || strings.HasSuffix(e.Path, ".cts") || strings.HasSuffix(e.Path, ".json")) {
+			return nil, fmt.Errorf("unsupported non-UTF-8 analysis input: %s", e.Path)
+		}
+		files[e.Path] = string(e.Data)
+	}
+	return files, nil
+}
+
+type Entry struct {
+	Path string
+	OID  string
+	Mode string
+	Data []byte
+}
+
+func (c *Candidate) Entries(ctx context.Context, oid string) ([]Entry, error) {
 	if !IsOID(oid) {
 		return nil, errors.New("invalid snapshot OID")
 	}
@@ -186,7 +209,7 @@ func (c *Candidate) Snapshot(ctx context.Context, oid string) (map[string]string
 	if e != nil {
 		return nil, e
 	}
-	files := map[string]string{}
+	files := []Entry{}
 	total := 0
 	for _, entry := range bytes.Split(b, []byte{0}) {
 		if len(entry) == 0 {
@@ -211,7 +234,7 @@ func (c *Candidate) Snapshot(ctx context.Context, oid string) (map[string]string
 		if total > 32<<20 || len(files) >= 10000 {
 			return nil, errors.New("snapshot exceeds analysis budget")
 		}
-		files[path] = string(v)
+		files = append(files, Entry{path, f[2], f[0], v})
 	}
 	return files, nil
 }

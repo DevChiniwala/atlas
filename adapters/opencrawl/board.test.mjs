@@ -4,18 +4,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
+import {execFileSync} from 'node:child_process';
 import {postRisk, postVerification, enrichTask, attachDecisions} from './board.mjs';
 
 function tmpRepo(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-board-'));
+  execFileSync('git',['init',dir],{stdio:'ignore'});
   t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
   return dir;
 }
 
 function writeConfig(dir, config) {
-  const atlasDir = path.join(dir, '.atlas');
+  const atlasDir = path.join(dir, '.git','atlas','connections');
   fs.mkdirSync(atlasDir, {recursive: true});
-  fs.writeFileSync(path.join(atlasDir, 'opencrawl.json'), JSON.stringify(config));
+  fs.writeFileSync(path.join(atlasDir, 'opencrawl.json'), JSON.stringify({version:1,checked_at:new Date().toISOString(),...config}));
 }
 
 test('postRisk returns not-connected when no config', async t => {

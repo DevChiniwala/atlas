@@ -21,6 +21,14 @@ Packages omitting notices in their published archive use the following upstream 
 
 ## Go runtime in development archives (2026-11-26)
 
+The exact-input verifier also builds an original ATLAS Go runner using the
+official golang:1.27.1-bookworm image, pinned to manifest digest
+sha256:8d48e12ec56735e9358640898b9d9b9fcca110612ed8a5567438c0a1baa24e66.
+The runtime image retains Go LICENSE/PATENTS under /opt/atlas/notices/go and
+ATLAS LICENSE/THIRD_PARTY_NOTICES under /opt/atlas/notices/atlas. Build-stage OS
+components are not copied into the final image. Node/Debian and TypeScript
+retain their existing notices. No Radar/Foremerge/Semaphore code was copied.
+
 The Go 1.27.1 standard library/runtime is distributed under its BSD-3-Clause license and patent grant. Unchanged LICENSE and PATENTS files are copied from the selected installed Go SDK into docs/licenses/go-standard-library-1.27.1-LICENSE and docs/licenses/go-standard-library-1.27.1-PATENTS and included in development archives. Regenerate the inventory with the exact build toolchain on each host; scripts/licenses.mjs fails if a dependency has no retained notice. ZIP/tar.gz creation uses the Go standard library, with no additional archive dependency.
 
 ## Pinned libvips build dependency notices (2026-11-26)

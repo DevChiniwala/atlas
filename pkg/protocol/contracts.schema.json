@@ -37,6 +37,7 @@
         "target_ref":{"type":"string","pattern":"^refs/heads/atlas/"},
         "target_old_sha":{"anyOf":[{"const":""},{"$ref":"#/definitions/oid"}]},
         "policy_hash":{"$ref":"#/definitions/hash"},"executor_image_digest":{"type":"string"},
+        "execution_profile":{"type":"string"},"input_manifest_hash":{"$ref":"#/definitions/hash"},
         "checks":{"type":"array","maxItems":16,"items":{"$ref":"#/definitions/checkResult"}},
         "verdict":{"enum":["PASS","FAIL","NOT_VERIFIED"]},"reason":{"type":"string"},"created_at":{"type":"string","minLength":20},"receipt_hash":{"$ref":"#/definitions/hash"}
       },
@@ -95,7 +96,8 @@
         "kind":{"type":"string","minLength":1},
         "signature_hash":{"type":"string","minLength":1},
         "source_line":{"type":"integer","minimum":0},
-        "source_column":{"type":"integer","minimum":0}
+        "source_column":{"type":"integer","minimum":0},
+        "commit_sha":{"type":"string"},"analyzer_version":{"type":"string"}
       }
     },
     "graph_edge": {
@@ -107,7 +109,8 @@
         "from_symbol_id":{"type":"string","minLength":1},
         "to_symbol_id":{"type":"string","minLength":1},
         "edge_kind":{"enum":["reference","import","extends","implements"]},
-        "confidence":{"type":"string","minLength":1}
+        "confidence":{"type":"string","minLength":1},
+        "source_sha":{"type":"string"},"analyzer_version":{"type":"string"}
       }
     },
     "decision": {

@@ -33,8 +33,18 @@ export function analyze(files) {
     return {code:d.code,path:d.file?normalize(d.file.fileName).replace(root,''):'tsconfig.json',line:loc?loc.line+1:0,column:loc?loc.character+1:0,message:ts.flattenDiagnosticMessageText(d.messageText,'\n')};
   }).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
   if(diagnostics.some(d=>[2307,2688,6053,2318].includes(d.code))) limitations.push('Missing modules, files or type dependencies');
-  const symbols=[],dependencies=[];
+  const symbols=[],dependencies=[],scopes=new Map();
   const location=n=>{const sf=n.getSourceFile(),loc=sf.getLineAndCharacterOfPosition(n.getStart());return {path:normalize(sf.fileName).replace(root,''),line:loc.line+1,column:loc.character+1}};
+  const identity=(decl,fallback)=>{
+    const loc=location(decl),name=decl.name?.getText?.()||fallback||'<module>';
+    const parents=[];for(let p=decl.parent;p&&!ts.isSourceFile(p);p=p.parent)if(p.name&&[ts.SyntaxKind.ClassDeclaration,ts.SyntaxKind.FunctionDeclaration,ts.SyntaxKind.ModuleDeclaration].includes(p.kind))parents.unshift(p.name.getText());
+    const qualified_name=[...parents,name].join('.'),symbol_key=hash([loc.path,qualified_name,loc.line,loc.column]);
+    return {name,qualified_name,symbol_key,...loc};
+  };
+  const sourceScope=n=>{
+    for(let p=n.parent;p&&!ts.isSourceFile(p);p=p.parent)if(p.name&&(ts.isFunctionDeclaration(p)||ts.isMethodDeclaration(p)||ts.isVariableDeclaration(p)||ts.isClassDeclaration(p)||ts.isInterfaceDeclaration(p)||ts.isTypeAliasDeclaration(p)))return identity(p);
+    return identity(n.getSourceFile(),'<module>');
+  };
   for(const sf of program.getSourceFiles()) {
     if(!sf.fileName.startsWith(root))continue;
     const mod=checker.getSymbolAtLocation(sf);
@@ -45,18 +55,23 @@ export function analyze(files) {
       const properties=checker.getPropertiesOfType(type).map(p=>({name:p.name,type:checker.typeToString(checker.getTypeOfSymbolAtLocation(p,p.valueDeclaration||p.declarations?.[0]||decl),undefined,ts.TypeFormatFlags.NoTruncation),optional:!!(p.flags&ts.SymbolFlags.Optional)})).sort((a,b)=>a.name.localeCompare(b.name));
       const signatures=type.getCallSignatures().map(s=>checker.signatureToString(s,undefined,ts.TypeFormatFlags.NoTruncation));
       const signature={type:checker.typeToString(type,undefined,ts.TypeFormatFlags.NoTruncation),properties,signatures};
-      symbols.push({name:exp.name,...location(decl),signature,signature_hash:hash(signature)});
+      symbols.push({...identity(decl),name:exp.name,signature,signature_hash:hash(signature)});
     }
     function visit(n){
       if(ts.isIdentifier(n)){
         let s=checker.getSymbolAtLocation(n);if(s?.flags&ts.SymbolFlags.Alias)s=checker.getAliasedSymbol(s);
-        const d=s?.declarations?.[0];if(d&&d.getSourceFile()!==sf&&d.getSourceFile().fileName.startsWith(root))dependencies.push({from:location(n),to:{name:s.name,...location(d)},kind:'reference',confidence:'compiler-bound'});
+        const d=s?.declarations?.[0];if(d&&d.getSourceFile()!==sf&&d.getSourceFile().fileName.startsWith(root)){
+          const scope=sourceScope(n),target=identity(d,s.name);
+          scopes.set(scope.symbol_key,{...scope,signature:{type:scope.name==='<module>'?'module':'scope'},signature_hash:hash(scope)});
+          scopes.set(target.symbol_key,{...target,signature:{type:'declaration'},signature_hash:hash(target)});
+          dependencies.push({from:{...location(n),name:scope.qualified_name,symbol_key:scope.symbol_key,declaration_line:scope.line,declaration_column:scope.column},to:target,kind:'reference',confidence:'compiler-bound'});
+        }
       }
       ts.forEachChild(n,visit);
     }visit(sf);
   }
   symbols.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
-  return {diagnostics,symbols,dependencies,limitations:[...new Set(limitations)].sort()};
+  return {diagnostics,symbols,scopes:[...scopes.values()].sort((a,b)=>a.symbol_key.localeCompare(b.symbol_key)),dependencies:dependencies.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))),limitations:[...new Set(limitations)].sort()};
 }
 export function compare(snapshots) {
   const states=Object.fromEntries(Object.entries(snapshots).map(([k,v])=>[k,analyze(v)]));
@@ -67,9 +82,10 @@ export function compare(snapshots) {
   if(['base','left','right'].some(k=>states[k].diagnostics.length))limitations.push('Baseline or individual branch has compiler errors; combination attribution is limited');
   const changes=[];
   for(const side of ['left','right'])for(const old of states.base.symbols){const current=states[side].symbols.find(s=>s.name===old.name&&s.path===old.path);if(!current||current.signature_hash!==old.signature_hash)changes.push({side,name:old.name,path:old.path,line:old.line,before:old.signature,after:current?.signature??null,consumers:states[side==='left'?'right':'left'].dependencies.filter(d=>d.to.name===old.name&&d.to.path===old.path)});}
-  return {schema_version:'1',analyzer_version:`atlas-ts/1 typescript/${ts.version}`,classification:limitations.length?'UNKNOWN':introduced.length?'CONTRACT_BREAK':'NO_DETECTED_CONFLICT',introduced,changes,states,limitations};
+  return {schema_version:'1',analyzer_version:`atlas-ts/2 typescript/${ts.version}`,classification:limitations.length?'UNKNOWN':introduced.length?'CONTRACT_BREAK':'NO_DETECTED_CONFLICT',introduced,changes,states,limitations};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1])){
-  let data='';for await(const chunk of process.stdin){data+=chunk;if(data.length>128*1024*1024)throw Error('input limit exceeded')}
-  process.stdout.write(JSON.stringify(compare(JSON.parse(data))));
+  if(process.argv[2]==='--health')process.stdout.write(JSON.stringify({schema_version:'1',analyzer_version:`atlas-ts/2 typescript/${ts.version}`}));
+  else {let data='';for await(const chunk of process.stdin){data+=chunk;if(data.length>128*1024*1024)throw Error('input limit exceeded')}
+  process.stdout.write(JSON.stringify(compare(JSON.parse(data))));}
 }

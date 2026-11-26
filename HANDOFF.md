@@ -21,7 +21,9 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-readiness`, `codex/hosted-preview`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/core-reliability`.
+The prior hosting/evidence checkout remains `atlas-codex-readiness`,
+`codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
 
 The hosted static source is a **different repository** at
@@ -31,6 +33,41 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Core reliability follow-up uses isolated `atlas-codex-core`, branch
+  `codex/core-reliability` from master 82c19fe. OpenCrawl metadata moved to Git
+  common-dir private state. Credential/query URLs fail before network or writes;
+  failed probes preserve state; doctor honors --repo and probes analyzer startup.
+  Focused Go tests passed; OpenCrawl Node tests 19/19 passed with no skips.
+  Follow-up implementation now includes manifest-bound Git bytes/modes in Linux
+  tmpfs with a trusted Go runner. Native Windows Docker tests and full two-agent
+  FAIL/PASS/landing demo passed. Old receipts remain readable but cannot land
+  without current profile/manifest proof; rebuild/reapprove the verifier image.
+- Shared receipt/event/graph transaction now covers CLI, API jobs and MCP.
+  Analyzer v2 emits exact enclosing symbol identities and explicit module scope;
+  migration v4 retains snapshot/analyzer provenance with unknown legacy defaults.
+  Provider metadata projects real Git sessions, with optional existing ATLAS_TASK_ID.
+  Turn completion is not session closure. Missing checks yield UNKNOWN decisions;
+  changed observed contracts retain stale decision lineage; coverage is PASS-only.
+  Graph refresh is verification-driven and represents last-observed commits.
+- Native Windows `go test -race -v -count=1 ./...` passed 13 packages (102
+  test/subtest PASS lines, no skips/failures). The old multiple-base test skip
+  came from a sequential-merge fixture, not Git version; immutable original tips
+  now create actual criss-cross history and exercise the denial. Recovery expiry
+  also includes integrity/transport budgets before a container can be reclaimed.
+  Vet, five cross-builds, web export, live workflow smoke 12 and a11y smoke 9 passed.
+  License audit retained 237 package records with no missing notices. Tests use
+  ephemeral loopback ports and preserve the existing preview. Clean cd24110
+  archives passed native Windows Docker and native WSL static/Docker demos.
+  Node 45/45 and all 20 synthetic benchmark fixtures passed. New Linux/macOS
+  branch validation is tracked in PR #7 checks. Final 274cc82 Windows packages
+  also passed real Docker smoke. Exact files/commands/hashes: core-session.json.
+
+- PR #7 is open against private master. Initial macOS CI identified an overly
+  broad privacy-test assertion: legitimate /private/var worktree metadata matched
+  the word "private". The test now checks actual prompt/transcript sentinels and
+  an explicit metadata allowlist, using a private-named worktree on every OS.
+  This changes the test, not retained production data. A fresh CI run is required.
 
 - Integrated locked V2 website/dashboard: responsive dark/light themes, guides,
   six-scene labeled demo, real local preflight/conflicts/graph/receipts/jobs and
@@ -87,8 +124,9 @@ provider/model calls are separate decisions; neither was enabled by this preview
   `node scripts/publication-smoke.mjs` passed 14; `node scripts/website-v2-smoke.mjs`
   passed 28. Records: hosted-preview-publication.json and hosted-preview-web-smoke.json.
 - `hosted-preview-http.json`: unauthenticated 401. Browser-host limitation recorded.
-- Initial local commands/hashes: readiness-session.json. A Git-version-dependent
-  multiple-merge-base test can be inapplicable; skips are never counted as passes.
+- Initial local commands/hashes: readiness-session.json. Its multiple-base skip
+  came from a sequential-merge fixture, corrected by this branch; the real
+  criss-cross rejection now passes. Historical skips are never counted as passes.
 
 The local 3001 development preview and 7431 Go preview remain separate from the
 hosted Site. Never record the Go token. Port 3000 belongs to another app; validate
@@ -96,6 +134,12 @@ process ownership before stopping listeners. Existing persistent previews were
 not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
+
+Finish/review [PR #7 CI](https://github.com/DevChiniwala/atlas/pull/7/checks), then
+expand supported TypeScript project/configuration cases while preserving UNKNOWN
+for missing evidence. Current branch source is separate from integrated master
+and the unchanged owner-only deployment. PR #7 is open, not merged. The master
+worktree's user changes and Claude's worktree remain untouched.
 
 Review the hosted preview under the owner's account; public audience/custom-domain
 changes require the corresponding user request. Optional live Claude/Codex checks

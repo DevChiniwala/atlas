@@ -6,6 +6,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/sandbox"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -91,15 +92,30 @@ func TestLandingFencesAndCAS(t *testing.T) {
 	}
 	defer c.Close()
 	v := Receipt{ID: "synthetic-test-only", Target: "refs/heads/atlas/staging", PolicyHash: ledger.Hash(p), Image: p.Image, Verdict: "PASS", Checks: []CheckResult{{Name: "test", Argv: p.Checks[0].Argv, Status: "PASS", Exit: 0}}, Report: conflicts.Report{Repository: r, Refs: c.Refs, Heads: c.Heads, Tree: c.Tree, Classification: "NO_DETECTED_CONFLICT"}}
+	entries, e := c.Entries(ctx, c.Tree)
+	if e != nil {
+		t.Fatal(e)
+	}
+	manifest, _, e := inputBundle(entries, c.Tree)
+	if e != nil {
+		t.Fatal(e)
+	}
+	v.ExecutionProfile = sandbox.Profile
+	v.ManifestHash = manifest.Hash()
 	v.Hash = v.Digest()
 	if e = s.Receipt(v.ID, v); e != nil {
 		t.Fatal(e)
 	}
-	for _, kind := range []string{"image", "classification", "argv"} {
+	for _, kind := range []string{"image", "classification", "argv", "legacy", "manifest"} {
 		bad := v
 		bad.ID = "inconsistent-" + kind
 		bad.Checks = append([]CheckResult(nil), v.Checks...)
 		switch kind {
+		case "legacy":
+			bad.ExecutionProfile = ""
+			bad.ManifestHash = ""
+		case "manifest":
+			bad.ManifestHash = strings.Repeat("a", 64)
 		case "image":
 			bad.Image = "sha256:" + strings.Repeat("b", 64)
 		case "classification":

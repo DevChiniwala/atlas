@@ -3,6 +3,7 @@ package graph
 import (
 	"crypto/rand"
 	"database/sql"
+
 	"encoding/json"
 	"errors"
 	"github.com/DevChiniwala/atlas/internal/ledger"
@@ -39,24 +40,28 @@ type Changeset struct {
 }
 
 type Symbol struct {
-	ID            string `json:"id"`
-	ChangesetID   string `json:"changeset_id"`
-	Snapshot      string `json:"snapshot"`
-	Path          string `json:"path"`
-	QualifiedName string `json:"qualified_name"`
-	Kind          string `json:"kind"`
-	SignatureHash string `json:"signature_hash"`
-	SourceLine    int    `json:"source_line,omitempty"`
-	SourceColumn  int    `json:"source_column,omitempty"`
+	CommitSHA       string `json:"commit_sha,omitempty"`
+	AnalyzerVersion string `json:"analyzer_version,omitempty"`
+	ID              string `json:"id"`
+	ChangesetID     string `json:"changeset_id"`
+	Snapshot        string `json:"snapshot"`
+	Path            string `json:"path"`
+	QualifiedName   string `json:"qualified_name"`
+	Kind            string `json:"kind"`
+	SignatureHash   string `json:"signature_hash"`
+	SourceLine      int    `json:"source_line,omitempty"`
+	SourceColumn    int    `json:"source_column,omitempty"`
 }
 
 type Edge struct {
-	ID           string `json:"id"`
-	ChangesetID  string `json:"changeset_id"`
-	FromSymbolID string `json:"from_symbol_id"`
-	ToSymbolID   string `json:"to_symbol_id"`
-	EdgeKind     string `json:"edge_kind"`
-	Confidence   string `json:"confidence"`
+	SourceSHA       string `json:"source_sha,omitempty"`
+	AnalyzerVersion string `json:"analyzer_version,omitempty"`
+	ID              string `json:"id"`
+	ChangesetID     string `json:"changeset_id"`
+	FromSymbolID    string `json:"from_symbol_id"`
+	ToSymbolID      string `json:"to_symbol_id"`
+	EdgeKind        string `json:"edge_kind"`
+	Confidence      string `json:"confidence"`
 }
 
 type Decision struct {
@@ -97,6 +102,8 @@ type CoverageReceipt struct {
 }
 
 type AnalyzerSymbol struct {
+	Key           string         `json:"symbol_key"`
+	QualifiedName string         `json:"qualified_name"`
 	Name          string         `json:"name"`
 	Path          string         `json:"path"`
 	Line          int            `json:"line"`
@@ -107,11 +114,14 @@ type AnalyzerSymbol struct {
 
 type AnalyzerDependency struct {
 	From struct {
+		Key    string `json:"symbol_key"`
+		Name   string `json:"name"`
 		Path   string `json:"path"`
 		Line   int    `json:"line"`
 		Column int    `json:"column"`
 	} `json:"from"`
 	To struct {
+		Key    string `json:"symbol_key"`
 		Name   string `json:"name"`
 		Path   string `json:"path"`
 		Line   int    `json:"line"`
@@ -158,146 +168,17 @@ func (svc *Service) EndSession(id, status string) error {
 }
 
 func (svc *Service) PopulateFromVerification(input PopulateInput) (string, error) {
-	var graph struct {
-		States map[string]struct {
-			Symbols      []json.RawMessage `json:"symbols"`
-			Dependencies []json.RawMessage `json:"dependencies"`
-		} `json:"states"`
-	}
-	if len(input.Evidence) == 0 {
-		return "", errors.New("no evidence to populate")
-	}
-	if e := json.Unmarshal(input.Evidence, &graph); e != nil {
-		return "", e
-	}
-
 	tx, e := svc.Store.DB.Begin()
 	if e != nil {
 		return "", e
 	}
 	defer tx.Rollback()
-
-	changesetID := rand.Text()
-	now := time.Now().UTC().Format(time.RFC3339Nano)
-
-	candidateState := graph.States["candidate"]
-	fingerprint := ledger.Hash(candidateState)
-
-	var existing string
-	err := tx.QueryRow(
-		"SELECT id FROM changesets WHERE session_id=? AND content_fingerprint=?",
-		input.SessionID, fingerprint,
-	).Scan(&existing)
-	if err == nil {
-		return existing, tx.Commit()
-	}
-
-	headSHA := ""
-	if len(input.HeadSHAs) > 0 {
-		headSHA = input.HeadSHAs[0]
-	}
-
-	_, e = tx.Exec(
-		"INSERT INTO changesets(id,session_id,receipt_id,base_sha,head_sha,candidate_sha,analyzer_version,content_fingerprint,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
-		changesetID, input.SessionID, input.ReceiptID, input.BaseSHA, headSHA, input.CandidateSHA, input.AnalyzerVersion, fingerprint, now,
-	)
+	id, e := populateTx(tx, input)
 	if e != nil {
 		return "", e
 	}
-
-	symbolIDs := map[string]string{}
-
-	for snapshotName, state := range graph.States {
-		for _, raw := range state.Symbols {
-			var sym AnalyzerSymbol
-			if e := json.Unmarshal(raw, &sym); e != nil {
-				continue
-			}
-			symID := rand.Text()
-			key := snapshotName + ":" + sym.Path + ":" + sym.Name + ":" + sym.SignatureHash
-			symbolIDs[key] = symID
-
-			kind := "export"
-			if sig, ok := sym.Signature["type"]; ok {
-				if s, ok := sig.(string); ok {
-					kind = s
-				}
-			}
-			_, e = tx.Exec(
-				"INSERT INTO graph_symbols(id,changeset_id,snapshot,path,qualified_name,kind,signature_hash,source_line,source_column) VALUES(?,?,?,?,?,?,?,?,?)",
-				symID, changesetID, snapshotName, sym.Path, sym.Name, kind, sym.SignatureHash, sym.Line, sym.Column,
-			)
-			if e != nil {
-				return "", e
-			}
-		}
-	}
-
-	for snapshotName, state := range graph.States {
-		for _, raw := range state.Dependencies {
-			var dep AnalyzerDependency
-			if e := json.Unmarshal(raw, &dep); e != nil {
-				continue
-			}
-			fromKey := ""
-			toKey := ""
-			for k, id := range symbolIDs {
-				_ = id
-				if matchesSymbolKey(k, snapshotName, dep.From.Path, "") {
-					fromKey = k
-				}
-				if matchesSymbolKey(k, snapshotName, dep.To.Path, dep.To.Name) {
-					toKey = k
-				}
-			}
-			if fromKey == "" || toKey == "" || symbolIDs[fromKey] == "" || symbolIDs[toKey] == "" {
-				continue
-			}
-			edgeID := rand.Text()
-			_, e = tx.Exec(
-				"INSERT INTO graph_edges(id,changeset_id,from_symbol_id,to_symbol_id,edge_kind,confidence) VALUES(?,?,?,?,?,?)",
-				edgeID, changesetID, symbolIDs[fromKey], symbolIDs[toKey], dep.Kind, dep.Confidence,
-			)
-			if e != nil {
-				return "", e
-			}
-		}
-	}
-
-	return changesetID, tx.Commit()
+	return id, tx.Commit()
 }
-
-func matchesSymbolKey(key, snapshot, path, name string) bool {
-	parts := splitKey(key)
-	if len(parts) < 3 {
-		return false
-	}
-	if parts[0] != snapshot || parts[1] != path {
-		return false
-	}
-	if name != "" && parts[2] != name {
-		return false
-	}
-	return true
-}
-
-func splitKey(key string) []string {
-	result := make([]string, 0, 4)
-	start := 0
-	count := 0
-	for i := 0; i < len(key) && count < 3; i++ {
-		if key[i] == ':' {
-			result = append(result, key[start:i])
-			start = i + 1
-			count++
-		}
-	}
-	if start <= len(key) {
-		result = append(result, key[start:])
-	}
-	return result
-}
-
 func (svc *Service) RecordDecision(receiptID, changesetID, contractPath, contractName, signatureHash, assessment, reason string) (string, error) {
 	id := rand.Text()
 	now := time.Now().UTC().Format(time.RFC3339Nano)
@@ -330,7 +211,7 @@ func (svc *Service) AffectedAgents(contractPath, contractName string) ([]Affecte
 		JOIN graph_symbols gs_dep ON gs_dep.id = ge.from_symbol_id
 		JOIN graph_symbols gs_target ON gs_target.id = ge.to_symbol_id
 		WHERE gs_target.path = ? AND gs_target.qualified_name = ?
-		  AND s.status = 'active'
+		  AND s.status = 'active' AND (s.observed_sha='' OR cs.head_sha=s.observed_sha)
 		ORDER BY s.id, gs_dep.qualified_name`,
 		contractPath, contractName,
 	)
@@ -365,10 +246,18 @@ func (svc *Service) AffectedAgents(contractPath, contractName string) ([]Affecte
 }
 
 func (svc *Service) StaleDecisions() ([]StaleDecision, error) {
-	rows, e := svc.Store.DB.Query(`
+	return staleDecisions(svc.Store.DB)
+}
+
+type queryer interface {
+	Query(string, ...any) (*sql.Rows, error)
+}
+
+func staleDecisions(q queryer) ([]StaleDecision, error) {
+	rows, e := q.Query(`
 		SELECT d.id, d.receipt_id, d.contract_path, d.contract_name, d.contract_signature_hash, d.assessment, d.reason
 		FROM decisions d
-		WHERE d.superseded_by IS NOT NULL AND d.superseded_by != ''`)
+		WHERE d.superseded_by IS NOT NULL AND d.superseded_by != '' ORDER BY d.created_at,d.id`)
 	if e != nil {
 		return nil, e
 	}
@@ -390,11 +279,11 @@ func (svc *Service) ReceiptCoverage(symbolPath, symbolName string) ([]CoverageRe
 		SELECT cs.receipt_id, cs.id,
 			(SELECT COUNT(*) FROM graph_symbols gs2 WHERE gs2.changeset_id = cs.id),
 			(SELECT COUNT(*) FROM graph_edges ge2 WHERE ge2.changeset_id = cs.id)
-		FROM changesets cs
+		FROM changesets cs JOIN receipts r ON r.id=cs.receipt_id
 		WHERE cs.id IN (
 			SELECT DISTINCT gs.changeset_id FROM graph_symbols gs
 			WHERE gs.path = ? AND gs.qualified_name = ?
-		) AND cs.receipt_id IS NOT NULL AND cs.receipt_id != ''
+		) AND cs.receipt_id IS NOT NULL AND cs.receipt_id != '' AND json_extract(r.payload,'$.verdict')='PASS'
 		ORDER BY cs.created_at DESC`,
 		symbolPath, symbolName,
 	)
@@ -429,8 +318,13 @@ type GraphView struct {
 
 func (svc *Service) FullGraph() (GraphView, error) {
 	var v GraphView
+	tx, e := svc.Store.DB.Begin()
+	if e != nil {
+		return v, e
+	}
+	defer tx.Rollback()
 
-	rows, e := svc.Store.DB.Query("SELECT id,agent,repo,COALESCE(task_id,''),worktree,branch_ref,base_sha,started_at,COALESCE(ended_at,''),status FROM sessions ORDER BY started_at")
+	rows, e := tx.Query("SELECT id,agent,repo,COALESCE(task_id,''),worktree,branch_ref,base_sha,started_at,COALESCE(ended_at,''),status FROM sessions ORDER BY started_at,id")
 	if e != nil {
 		return v, e
 	}
@@ -446,7 +340,7 @@ func (svc *Service) FullGraph() (GraphView, error) {
 		return v, e
 	}
 
-	rows2, e := svc.Store.DB.Query("SELECT id,session_id,COALESCE(receipt_id,''),base_sha,head_sha,candidate_sha,analyzer_version,content_fingerprint,created_at FROM changesets ORDER BY created_at")
+	rows2, e := tx.Query("SELECT id,session_id,COALESCE(receipt_id,''),base_sha,head_sha,candidate_sha,analyzer_version,content_fingerprint,created_at FROM changesets ORDER BY created_at,id")
 	if e != nil {
 		return v, e
 	}
@@ -462,14 +356,14 @@ func (svc *Service) FullGraph() (GraphView, error) {
 		return v, e
 	}
 
-	rows3, e := svc.Store.DB.Query("SELECT id,changeset_id,snapshot,path,qualified_name,kind,signature_hash,COALESCE(source_line,0),COALESCE(source_column,0) FROM graph_symbols ORDER BY path,qualified_name")
+	rows3, e := tx.Query("SELECT id,changeset_id,snapshot,path,qualified_name,kind,signature_hash,COALESCE(source_line,0),COALESCE(source_column,0),commit_sha,analyzer_version FROM graph_symbols ORDER BY path,qualified_name,id")
 	if e != nil {
 		return v, e
 	}
 	defer rows3.Close()
 	for rows3.Next() {
 		var sym Symbol
-		if e := rows3.Scan(&sym.ID, &sym.ChangesetID, &sym.Snapshot, &sym.Path, &sym.QualifiedName, &sym.Kind, &sym.SignatureHash, &sym.SourceLine, &sym.SourceColumn); e != nil {
+		if e := rows3.Scan(&sym.ID, &sym.ChangesetID, &sym.Snapshot, &sym.Path, &sym.QualifiedName, &sym.Kind, &sym.SignatureHash, &sym.SourceLine, &sym.SourceColumn, &sym.CommitSHA, &sym.AnalyzerVersion); e != nil {
 			return v, e
 		}
 		v.Symbols = append(v.Symbols, sym)
@@ -478,14 +372,14 @@ func (svc *Service) FullGraph() (GraphView, error) {
 		return v, e
 	}
 
-	rows4, e := svc.Store.DB.Query("SELECT id,changeset_id,from_symbol_id,to_symbol_id,edge_kind,confidence FROM graph_edges")
+	rows4, e := tx.Query("SELECT id,changeset_id,from_symbol_id,to_symbol_id,edge_kind,confidence,source_sha,analyzer_version FROM graph_edges ORDER BY id")
 	if e != nil {
 		return v, e
 	}
 	defer rows4.Close()
 	for rows4.Next() {
 		var edge Edge
-		if e := rows4.Scan(&edge.ID, &edge.ChangesetID, &edge.FromSymbolID, &edge.ToSymbolID, &edge.EdgeKind, &edge.Confidence); e != nil {
+		if e := rows4.Scan(&edge.ID, &edge.ChangesetID, &edge.FromSymbolID, &edge.ToSymbolID, &edge.EdgeKind, &edge.Confidence, &edge.SourceSHA, &edge.AnalyzerVersion); e != nil {
 			return v, e
 		}
 		v.Edges = append(v.Edges, edge)
@@ -494,7 +388,7 @@ func (svc *Service) FullGraph() (GraphView, error) {
 		return v, e
 	}
 
-	rows5, e := svc.Store.DB.Query("SELECT id,receipt_id,changeset_id,contract_path,contract_name,contract_signature_hash,assessment,reason,created_at,COALESCE(superseded_by,'') FROM decisions ORDER BY created_at")
+	rows5, e := tx.Query("SELECT id,receipt_id,changeset_id,contract_path,contract_name,contract_signature_hash,assessment,reason,created_at,COALESCE(superseded_by,'') FROM decisions ORDER BY created_at,id")
 	if e != nil {
 		return v, e
 	}
@@ -510,6 +404,9 @@ func (svc *Service) FullGraph() (GraphView, error) {
 		return v, e
 	}
 
-	v.Stale, e = svc.StaleDecisions()
-	return v, e
+	v.Stale, e = staleDecisions(tx)
+	if e != nil {
+		return v, e
+	}
+	return v, tx.Commit()
 }

@@ -1,4 +1,14 @@
 **
+!go.mod
+!go.sum
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!cmd/
+!cmd/atlas-runner/
+!cmd/atlas-runner/**
+!internal/
+!internal/sandbox/
+!internal/sandbox/**
 !node_modules/
 !node_modules/.pnpm/
 !node_modules/.pnpm/typescript@6.0.3/
