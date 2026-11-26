@@ -32,7 +32,7 @@ Updated 2026-11-26. **Development build; the full Section 20 release contract is
 
 The next product milestone is a Section 20 release audit against the final source checkout: verify every documented installation/packaging command and supported native platform, review required adversarial coverage and licenses, build current distributable artifacts, and record each acceptance result. Real provider/OpenCrawl validation needs configured credentials; offline core and mocks remain usable without them. Any paid calls, public deployment, protected branch merge or signing identity require appropriate explicit authorization.
 
-Public hosting, signed artifacts, real authenticated provider/OpenCrawl execution, formal accessibility certification and field performance are not claimed. Local hashes provide integrity checks, not identity signatures. The repository stays private and main stays untouched.
+Public hosting, signed artifacts, real authenticated provider/OpenCrawl execution, formal accessibility certification and field performance are not claimed. Local hashes provide integrity checks, not identity signatures. The repository stays private. The user authorized normal GitHub merges of PR #3/#4 after current checks; PR #3 merged as 8c4acb4. No protection bypass or public deployment.
 
 Historical implementation logs are preserved in [product status history](handoffs/2026-11-26-product-status-history.md); they do not override this current summary. Website details: [WEBSITE_IMPLEMENTATION_STATUS.md](WEBSITE_IMPLEMENTATION_STATUS.md).
 
@@ -45,3 +45,5 @@ Release follow-up: clean checkout da9aa62 passed with clean source provenance, a
 ## Verified native package checkpoint, 2026-11-26
 
 Final code d9a2a05 passed Linux/macOS/Windows CI, including native extracted packages, per-host notices and all five cross-build targets. Linux also ran real packaged Docker and browser/a11y tests. Clean-source local reproduction passed at d9a2a05 (source_dirty=false), 11 Go packages and 36 Node tests. Ready for review in PR #4, stacked on #3. Development archives and SHA256SUMS are in dist/packages; exact source/package/native CI evidence is under docs/evidence. Unsigned/unpublished, with optional real providers/OpenCrawl, WSL and remaining native architectures explicitly unverified. Review/merge and public signing/deployment require authorization.
+
+Integration authorization: the user approved merging PR #3 then #4 after CI. PR #3 merged as 8c4acb4; PR #4 is retargeted to master with identical candidate tree after updating its base. The PR records its final tested head and merge SHA. This does not authorize paid model calls, public deployment or signing.

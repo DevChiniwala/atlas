@@ -59,7 +59,7 @@ Set ATLAS_PACKAGE_OFFLINE=1 to require cache-only installation in the smoke test
 Set ATLAS_PACKAGE_TEST_IMAGE to an approved immutable local Docker image ID for
 container verification. SHA256SUMS provides integrity, not publisher identity.
 Artifacts are development packages; release signing keys, public deployment and
-protected-branch merge have not been authorized. No signing identity is invented.
+public deployment have not been authorized. No signing identity is invented.
 
 If packaging crashes, an exclusive dist/packages/.packaging.lock may remain.
 Inspect the owning process before removing that one lock manually; there is no
@@ -77,4 +77,4 @@ Clean checkout da9aa62 passed locally (docs/evidence/clean-release-check.json). 
 
 Code d9a2a05 is verified locally and in CI. Native extracted execution passed on Linux amd64, macOS arm64 and Windows amd64; other targets are cross-build evidence only. Per-host reports are summarized in docs/evidence/native-package-ci-summary.json, and complete workflow results in release-ci-d9a2a05.json. The clean-checkout report and clean build/package manifests record exact source IDs, commands and hashes. GitHub PR CI tested merge commit 3213d0d for head d9a2a05; local clean packages bind directly to d9a2a05. Do not conflate those commit IDs.
 
-Remaining: human review/merge authorization, optional live provider/OpenCrawl credentials and model-quota approval, signing/publication choices, and WSL/remaining architecture native execution. No signed/public release or broad production certification is claimed.
+User authorized normal tested GitHub merges of #3/#4; integration state is recorded on those PRs. Remaining: optional live provider/OpenCrawl credentials and model-quota approval, signing/publication choices, and WSL/remaining architecture native execution. No signed/public release or broad production certification is claimed.
