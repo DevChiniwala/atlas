@@ -28,8 +28,10 @@ The real demo has individual PASS, incompatible FAIL and compatible PASS, plus
 failed/stale/repeated landing refusal. Web export passed; live browser checks
 12/12 and accessibility smoke 9/9 passed. Five binaries cross-built; 237 dependency
 records have retained notices, none missing. Clean-source cd24110 archives passed
-native Windows Docker and native WSL static/Docker demos. Branch CI remains
-pending; cross-builds do not prove native execution on other hosts. The follow-up
+native Windows Docker and native WSL static/Docker demos; final 274cc82 Windows
+archives also passed. [PR #7 checks](https://github.com/DevChiniwala/atlas/pull/7/checks)
+track current Linux/macOS/Windows validation. Cross-builds do not prove native
+execution on other hosts. The follow-up
 also extends container recovery expiry to include bounded integrity/transport time.
 Node tests: 45 passed, no skips/failures. The 20 deterministic synthetic benchmark
 fixtures still classify all 10 labeled conflicts and 10 controls as expected;
@@ -37,7 +39,7 @@ raw timings are descriptive, not real-agent productivity evidence.
 Exact outputs: docs/evidence/core-* and benchmark.json. Older evidence below describes its named
 revision only; it does not certify the current branch.
 
-Remaining: native Linux/macOS branch CI, broader TypeScript
+Remaining: finish/review PR #7 CI, broader TypeScript
 project/config coverage, live providers/OpenCrawl (authorization/endpoint needed),
 background graph refresh and any signed/public release. Hosted preview remains
 the earlier owner-only static version; no deployment or audience change occurred.
@@ -71,7 +73,8 @@ and exact source/deployment identifiers.
 - `node scripts/check.mjs`: 11 Go packages, vet/build, 40 Node tests and Next static
   export/typecheck passed. Initial Docker skips were followed by explicit-image
   verification package tests passing (readiness-verification-tests.txt). One
-  multiple-merge-base test is Git-version dependent and locally skipped.
+  multiple-merge-base fixture was skipped there; this branch corrects its
+  sequential-merge construction and passes the actual criss-cross denial.
   Linux CI now reruns image-enabled verification with race detection after the
   image build and publishes ci-verification-tests.txt; initial skips are explicit.
   Build provenance is separately asserted clean/current before packaging;
@@ -102,8 +105,9 @@ release, formal WCAG/physical-device certification or field performance claim.
 GitHub master was observed without server branch protection; no setting changed.
 The controlled ATLAS staging gate does not prevent same-user direct Git bypass.
 
-Next milestone: owner review of the private hosted preview, then any requested
-public audience/custom-domain change and explicitly approved provider checks. Detailed
+Next milestone: finish PR #7 CI/review, then expand supported TypeScript project
+configurations with honest UNKNOWN handling. Owner preview feedback and any public
+audience/custom-domain or live-provider work remain separate requests. Detailed
 criterion map: [RELEASE_AUDIT](RELEASE_AUDIT.md). Earlier records are in
 [history](handoffs/2026-11-26-pre-readiness.md).
 

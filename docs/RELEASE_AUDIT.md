@@ -4,7 +4,8 @@ Current follow-up: `codex/core-reliability` from master 82c19fe implements priva
 connector state, mode-preserving exact-input execution and shared graph projection.
 Native Windows Docker tests/demo and Go race tests passed; source evidence is in
 core-*. Clean cd24110 archives passed native Windows Docker and native WSL
-static/Docker demos. Native Linux/macOS branch CI is pending. Older
+static/Docker demos; final 274cc82 Windows archives also passed. Current branch CI
+is visible in [PR #7 checks](https://github.com/DevChiniwala/atlas/pull/7/checks). Older
 CI below certifies only the source it names. The new execution profile rejects
 legacy receipts for landing, while keeping them readable. A full Section 20
 release candidate is still not declared ready. Live providers/OpenCrawl, broader
@@ -42,8 +43,9 @@ integration and hosting evidence without changing application code. Prior detail
 `node scripts/check.mjs` records Go tests/vet/build, forty Node tests and static
 build/typecheck in checks.json. The initial no-image run skipped Docker tests;
 `go test -v -count=1 ./internal/verification` with explicit ATLAS_TEST_IMAGE then
-passed them (readiness-verification-tests.txt). One multiple-merge-base test is
-Git-version dependent and locally inapplicable. No skip is reported as a pass.
+passed them (readiness-verification-tests.txt). That run skipped a multiple-base
+fixture later found to use sequential merges. This branch corrects it to create
+actual criss-cross history; the rejection now passes. No skip is reported as a pass.
 Linux CI now reruns the verification package with the built immutable image and
 race detection, retaining ci-verification-tests.txt. This closes the earlier gap
 where container-specific Go tests were skipped before the image existed even

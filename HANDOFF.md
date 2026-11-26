@@ -60,7 +60,8 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   ephemeral loopback ports and preserve the existing preview. Clean cd24110
   archives passed native Windows Docker and native WSL static/Docker demos.
   Node 45/45 and all 20 synthetic benchmark fixtures passed. New Linux/macOS
-  branch CI remains pending. Raw evidence: docs/evidence/core-*.
+  branch validation is tracked in PR #7 checks. Final 274cc82 Windows packages
+  also passed real Docker smoke. Exact files/commands/hashes: core-session.json.
 
 - PR #7 is open against private master. Initial macOS CI identified an overly
   broad privacy-test assertion: legitimate /private/var worktree metadata matched
@@ -123,8 +124,9 @@ provider/model calls are separate decisions; neither was enabled by this preview
   `node scripts/publication-smoke.mjs` passed 14; `node scripts/website-v2-smoke.mjs`
   passed 28. Records: hosted-preview-publication.json and hosted-preview-web-smoke.json.
 - `hosted-preview-http.json`: unauthenticated 401. Browser-host limitation recorded.
-- Initial local commands/hashes: readiness-session.json. A Git-version-dependent
-  multiple-merge-base test can be inapplicable; skips are never counted as passes.
+- Initial local commands/hashes: readiness-session.json. Its multiple-base skip
+  came from a sequential-merge fixture, corrected by this branch; the real
+  criss-cross rejection now passes. Historical skips are never counted as passes.
 
 The local 3001 development preview and 7431 Go preview remain separate from the
 hosted Site. Never record the Go token. Port 3000 belongs to another app; validate
@@ -132,6 +134,12 @@ process ownership before stopping listeners. Existing persistent previews were
 not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
+
+Finish/review [PR #7 CI](https://github.com/DevChiniwala/atlas/pull/7/checks), then
+expand supported TypeScript project/configuration cases while preserving UNKNOWN
+for missing evidence. Current branch source is separate from integrated master
+and the unchanged owner-only deployment. PR #7 is open, not merged. The master
+worktree's user changes and Claude's worktree remain untouched.
 
 Review the hosted preview under the owner's account; public audience/custom-domain
 changes require the corresponding user request. Optional live Claude/Codex checks

@@ -1,0 +1,288 @@
+{
+  "captured_at": "2026-11-26T15:38:28.796Z",
+  "implementation_commits": [
+    "04857f7",
+    "cd24110148eafa010b0333fcd821a6af48fc6546",
+    "274cc8250a818d133048ff598ff028e19c36e849"
+  ],
+  "test_fix_commit": "aab8945bfdd3220517499e3db50dba6d065d7d23",
+  "branch": "codex/core-reliability",
+  "base_commit": "82c19feffccc6d10a2d9ac02084b126d9bb74a77",
+  "pull_request": "https://github.com/DevChiniwala/atlas/pull/7",
+  "native_windows_go": {
+    "command": "go test -race -v -count=1 -timeout 180s ./...",
+    "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+    "packages": 13,
+    "pass_lines": 102,
+    "skip_lines": [],
+    "failure_lines": []
+  },
+  "commands": [
+    {
+      "command": "go vet ./...",
+      "exit_code": 0
+    },
+    {
+      "command": "go test -race -v -count=1 ./internal/verification",
+      "exit_code": 0,
+      "evidence": "core-final-verification-windows.txt"
+    },
+    {
+      "command": "go test -race -v -count=1 ./internal/agents",
+      "exit_code": 0,
+      "note": "After macOS privacy assertion correction; private-named worktree on every OS"
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "passed": 45,
+      "skipped": 0
+    },
+    {
+      "command": "pnpm bench",
+      "exit_code": 0,
+      "fixtures": 20,
+      "note": "Synthetic classifications only; no real-agent productivity claim"
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "checks": 12
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "checks": 9
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "records": 237,
+      "missing": 0
+    },
+    {
+      "command": "node scripts/build.mjs",
+      "exit_code": 0,
+      "source_commit": "274cc8250a818d133048ff598ff028e19c36e849",
+      "source_dirty": false,
+      "targets": 5
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs",
+      "exit_code": 0,
+      "source_commit": "274cc8250a818d133048ff598ff028e19c36e849",
+      "source_dirty": false,
+      "targets": 5
+    },
+    {
+      "command": "node scripts/package.mjs",
+      "exit_code": 0,
+      "source_commit": "274cc8250a818d133048ff598ff028e19c36e849",
+      "source_dirty": false,
+      "targets": 5
+    },
+    {
+      "command": "ATLAS_PACKAGE_OFFLINE=1 ATLAS_PACKAGE_TEST_IMAGE=<local image ID> node scripts/package-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "package-smoke-windows-amd64.json"
+    },
+    {
+      "command": "wsl --user devch --exec bash scripts/wsl-smoke.sh <checksum-verified archives>",
+      "exit_code": 0,
+      "evidence": "core-wsl-package.json",
+      "source_commit": "cd24110148eafa010b0333fcd821a6af48fc6546",
+      "executable": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-24.04",
+        "--user",
+        "devch",
+        "--exec",
+        "bash",
+        "/mnt/d/OpenSource/repositories/atlas-codex-core/scripts/wsl-smoke.sh",
+        "/mnt/d/OpenSource/repositories/atlas-codex-core/dist/packages/atlas-0.1.0-dev-linux-amd64.tar.gz",
+        "c1936b603192a797b778bde3861b04813621d8f504060dcff6cf2991d52b3e63",
+        "/mnt/d/OpenSource/toolchains/wsl-validation-node22/node-v22.23.4-linux-x64.tar.xz",
+        "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce",
+        "/mnt/d/OpenSource/toolchains/wsl-validation-pnpm/pnpm-10.33.2.tgz",
+        "7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610",
+        "/mnt/d/OpenSource/repositories/atlas-codex-core/docs/evidence/core-wsl-package.json"
+      ]
+    },
+    {
+      "command": "wsl --user devch --exec env ATLAS_TEST_IMAGE=<local image ID> node scripts/demo.mjs",
+      "exit_code": 0,
+      "evidence": "core-wsl-docker-demo.json",
+      "source_commit": "cd24110148eafa010b0333fcd821a6af48fc6546",
+      "executable": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu-24.04",
+        "--user",
+        "devch",
+        "--exec",
+        "env",
+        "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+        "PATH=/home/devch/oss-campaign/atlas-wsl-check.w9piuk/tools/node-v22.23.4-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "TMPDIR=/home/devch/oss-campaign/atlas-wsl-check.w9piuk/tmp",
+        "XDG_CACHE_HOME=/home/devch/oss-campaign/atlas-wsl-check.w9piuk/cache",
+        "XDG_STATE_HOME=/home/devch/oss-campaign/atlas-wsl-check.w9piuk/state",
+        "ATLAS_EVIDENCE_FILE=/mnt/d/OpenSource/repositories/atlas-codex-core/docs/evidence/core-wsl-docker-demo.json",
+        "/home/devch/oss-campaign/atlas-wsl-check.w9piuk/tools/node-v22.23.4-linux-x64/bin/node",
+        "/home/devch/oss-campaign/atlas-wsl-check.w9piuk/atlas/scripts/demo.mjs"
+      ]
+    }
+  ],
+  "implemented_files": [
+    ".dockerignore",
+    "HANDOFF.md",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "adapters/opencrawl/board.mjs",
+    "adapters/opencrawl/board.test.mjs",
+    "adapters/opencrawl/cli.mjs",
+    "adapters/opencrawl/client.mjs",
+    "adapters/opencrawl/client.test.mjs",
+    "adapters/opencrawl/state.mjs",
+    "adapters/opencrawl/state.test.mjs",
+    "analyzers/typescript/worker.mjs",
+    "analyzers/typescript/worker.test.mjs",
+    "cmd/atlas-runner/main_linux.go",
+    "cmd/atlas/commands.go",
+    "cmd/atlas/main_test.go",
+    "docs/AGENT_ADAPTERS.md",
+    "docs/ARCHITECTURE.md",
+    "docs/DECISIONS.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/OPENCRAWL.md",
+    "docs/PACKAGE_README.md",
+    "docs/PROTOCOL.md",
+    "docs/RELEASE_AUDIT.md",
+    "docs/SECURITY.md",
+    "docs/research/upstreams.md",
+    "internal/agents/agents.go",
+    "internal/agents/exec.go",
+    "internal/agents/exec_test.go",
+    "internal/agents/record.go",
+    "internal/agents/record_test.go",
+    "internal/api/graph_projection_test.go",
+    "internal/api/port_test.go",
+    "internal/api/server.go",
+    "internal/connections/opencrawl.go",
+    "internal/connections/opencrawl_test.go",
+    "internal/gitops/git.go",
+    "internal/gitops/git_test.go",
+    "internal/graph/graph.go",
+    "internal/graph/graph_test.go",
+    "internal/graph/projector.go",
+    "internal/graph/projector_test.go",
+    "internal/ledger/ledger.go",
+    "internal/ledger/ledger_test.go",
+    "internal/sandbox/protocol.go",
+    "internal/sandbox/protocol_test.go",
+    "internal/sandbox/tree.go",
+    "internal/sandbox/tree_unix_test.go",
+    "internal/verification/container.go",
+    "internal/verification/container_test.go",
+    "internal/verification/exact_input_test.go",
+    "internal/verification/verification.go",
+    "internal/verification/verification_test.go",
+    "pkg/protocol/contracts.schema.json",
+    "pkg/protocol/schema.test.mjs",
+    "scripts/a11y-smoke.mjs",
+    "scripts/package.mjs",
+    "scripts/package.test.mjs",
+    "scripts/verifier.Dockerfile",
+    "scripts/web-smoke.mjs"
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/evidence/core-build-targets.txt",
+      "sha256": "c6cd92eb4e2a30939ea330652ab485bf52b5f6f7fc379f606dd939c8e2be89b4"
+    },
+    {
+      "path": "docs/evidence/core-container-windows.txt",
+      "sha256": "59d49fd28fc643f9e9e3dd8ab03945419ac3a6f178b735859dc676a958ebde67"
+    },
+    {
+      "path": "docs/evidence/core-demo-windows.json",
+      "sha256": "3987d16043bbde2b30d7a8abc9421cc486e552b37cfe38cb29f2cbb94f586cab"
+    },
+    {
+      "path": "docs/evidence/core-final-verification-windows.txt",
+      "sha256": "fe856215e2b5d67f73238c034fdd652638b0ade274b39a29a7d3471680f96e74"
+    },
+    {
+      "path": "docs/evidence/core-final.json",
+      "sha256": "ad570ebc4140e8b8582517dc4532d307bd5bba3b45756c4056eb98b45ae60c90"
+    },
+    {
+      "path": "docs/evidence/core-go-static-windows.txt",
+      "sha256": "cd9531b58d5d9b37e0127fd49f3a34e72d999b73e66929d0affde428665aa275"
+    },
+    {
+      "path": "docs/evidence/core-go-tests-windows.txt",
+      "sha256": "5aaa400a6894d831ec556d358da88200906a68ba1f86b95fd07c81e7e7693625"
+    },
+    {
+      "path": "docs/evidence/core-go-vet.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/core-image-build.txt",
+      "sha256": "73a52fae069baf9197adeda26512686481fc4e4b32aa3767ac1093783409c448"
+    },
+    {
+      "path": "docs/evidence/core-license-audit.txt",
+      "sha256": "3de19a1f106f9a183cda8165a97616152d8ed39b467ef8eca3e81fb1d2bbbe84"
+    },
+    {
+      "path": "docs/evidence/core-node-tests.txt",
+      "sha256": "2ae6711e7ff47b1991451e3741cc0826544415837fa82268f168c6793c5a1ec7"
+    },
+    {
+      "path": "docs/evidence/core-web-build.txt",
+      "sha256": "6243d3ede7987010942af839ef33bae307a9ea2c81ba53fe231586a657544968"
+    },
+    {
+      "path": "docs/evidence/core-wsl-docker-demo.json",
+      "sha256": "0b887c91abd3ce7d5a9f5a2470548629b6aba28515ac51fc9a508a09088faa80"
+    },
+    {
+      "path": "docs/evidence/core-wsl-package.json",
+      "sha256": "d8251c58a3f414f6755a2148a4c2120faf58c6546ffd3c020f19004261cb4f0c"
+    }
+  ],
+  "limits": [
+    "Native macOS/Linux branch CI must finish; live PR checks are authoritative",
+    "Live Claude/Codex/OpenCrawl not exercised; no model calls or remote histories",
+    "Graph is verification-driven, last-observed committed data",
+    "Broader TypeScript configuration/dependency support is incomplete",
+    "Hosted owner-only preview unchanged; no signing/public release"
+  ],
+  "git_status_at_capture": "M docs/evidence/package-smoke-windows-amd64.json",
+  "ci_initial_failure": {
+    "run_id": 45850236450,
+    "job_id": 140014385432,
+    "head_sha": "274cc8250a818d133048ff598ff028e19c36e849",
+    "platform": "macOS arm64",
+    "step": "go test -race ./...",
+    "failure": "TestControlledCodexProcess: retained raw provider content",
+    "cause": "Assertion matched private in legitimate /private/var worktree metadata",
+    "fix": "aab8945: check transcript/prompt sentinels and metadata allowlist; exercise private-named worktree on every OS",
+    "url": "https://github.com/DevChiniwala/atlas/actions/runs/45850236450"
+  },
+  "ci_followup": {
+    "run_id": 45850805706,
+    "url": "https://github.com/DevChiniwala/atlas/actions/runs/45850805706",
+    "status_at_capture": "in_progress"
+  }
+}
