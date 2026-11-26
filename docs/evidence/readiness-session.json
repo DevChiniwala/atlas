@@ -216,5 +216,9 @@
       "New batch CI/review and separate merge approval"
     ]
   },
-  "git_status_at_recording": "Uncommitted tested batch based on bd46302; exact changed paths above. Commit and PR identifiers are recorded after creation in HANDOFF/PR."
+  "git_status_at_recording": "Uncommitted tested batch based on bd46302; exact changed paths above. Commit and PR identifiers are recorded after creation in HANDOFF/PR.",
+  "pushed_implementation_commit": "dfcf27585e5a718900679cd90f57bb66d4f3b9a9",
+  "pull_request": "https://github.com/DevChiniwala/atlas/pull/5",
+  "ci_at_this_record": "Pending for this source; baseline master is separately recorded",
+  "evidence_encoding": "PowerShell UTF-16 verification output converted losslessly to UTF-8 for readable review"
 }

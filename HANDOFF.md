@@ -18,7 +18,8 @@ staging CAS gate is separate from GitHub branch protection.
 ## Current batch and ownership
 
 Worktree: `D:/OpenSource/repositories/atlas-codex-readiness`, branch
-`codex/release-readiness`, based on master bd46302. Keep all new work/caches on D:.
+`codex/release-readiness`, based on master bd46302. Implementation commit `dfcf275` is pushed in
+[PR #5](https://github.com/DevChiniwala/atlas/pull/5). Its CI is pending. Keep all new work/caches on D:.
 Preserve the original checkout's uncommitted CI work, Claude's worktree, and the
 separate UI/release worktrees. This batch requires its own CI/review; baseline CI
 is not evidence for new source. No new merge authorization is inferred from the
@@ -68,7 +69,8 @@ known harness correction are retained in docs/evidence/readiness-session.json.
   local export was rebuilt afterwards.
 - Browser checks and exact results are in readiness-session.json. Existing baseline
   evidence also includes three engines and axe; do not confuse baseline and batch
-  execution. Required web/a11y smoke must pass before pushing this branch.
+  execution. Both required web/a11y commands passed before pushing this branch: 12 actual
+  Go-server checks and 9 accessibility checks; V2 28 and Chromium workflow 19 also passed.
 - WSL master-package evidence: wsl-smoke.json and wsl-docker-demo.json. This tests
   master bd46302, not a native WSL build of this batch's source changes.
 

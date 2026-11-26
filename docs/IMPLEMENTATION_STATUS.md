@@ -3,7 +3,8 @@
 Updated 2026-11-26. **Development build; the complete Section 20 release contract
 is not declared complete.** Website/dashboard and packaging PRs #3/#4 are merged
 into private master at bd46302. Master CI 45763131656 passed all three platforms.
-Current unmerged work: codex/release-readiness. [HANDOFF](../HANDOFF.md) records
+Current unmerged work: codex/release-readiness, implementation dfcf275,
+[PR #5](https://github.com/DevChiniwala/atlas/pull/5) (CI pending). [HANDOFF](../HANDOFF.md) records
 ownership, exact integration state and next steps.
 
 | Area | State | Implemented and limits |
