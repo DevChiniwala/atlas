@@ -1,6 +1,7 @@
 ﻿"use client";
 import { useEffect, useState } from "react";
 import ReceiptCard from "./ReceiptCard";
+import { receiptValid } from "../validation";
 import type { Receipt } from "../types";
 export default function ReceiptLookup({ token }: { token: string }) {
   const [id, setID] = useState(""),
@@ -40,21 +41,7 @@ export default function ReceiptLookup({ token }: { token: string }) {
         );
         if (!r.ok) throw Error(`Receipt returned ${r.status}`);
         const value = await r.json();
-        if (
-          value?.id !== requested ||
-          typeof value.verdict !== "string" ||
-          typeof value.reason !== "string" ||
-          typeof value.report?.candidate_tree_oid !== "string" ||
-          typeof value.report?.classification !== "string" ||
-          !Array.isArray(value.checks) ||
-          !value.checks.every(
-            (c: Record<string, unknown>) =>
-              c &&
-              typeof c.name === "string" &&
-              typeof c.status === "string" &&
-              typeof c.log === "string",
-          )
-        )
+        if (!receiptValid(value) || value.id !== requested)
           throw Error("Invalid receipt response");
         if (!controller.signal.aborted) setReceipt(value);
       } catch (e) {

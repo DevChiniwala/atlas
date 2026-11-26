@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import ReceiptCard from "./ReceiptCard";
-import type { Receipt } from "../types";
-type Job = { id: string; state: string; receipt?: Receipt; error?: string };
+import { jobValid, type VerificationJob as Job } from "../validation";
+
 export default function VerificationTab({
   token,
   repository,
@@ -39,12 +39,16 @@ export default function VerificationTab({
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     const poll = async () => {
+      let delay = 1500;
       try {
         const response = await fetch(
           `/api/v1/jobs/${encodeURIComponent(job.id)}`,
           {
             headers: { Authorization: `Bearer ${token}` },
-            signal: controller.signal,
+            signal: AbortSignal.any([
+              controller.signal,
+              AbortSignal.timeout(10000),
+            ]),
           },
         );
         if (response.status === 404) {
@@ -53,9 +57,16 @@ export default function VerificationTab({
             "Job no longer exists; the server may have restarted. Check receipts before submitting again",
           );
         }
+        if (response.status === 429) {
+          const seconds = Number(response.headers.get("Retry-After"));
+          delay =
+            Number.isFinite(seconds) && seconds > 0
+              ? Math.max(1500, Math.min(60, seconds) * 1000)
+              : 60000;
+        }
         if (!response.ok) throw Error(`Job status returned ${response.status}`);
         const next = await response.json();
-        if (typeof next.id !== "string" || typeof next.state !== "string")
+        if (!jobValid(next) || next.id !== job.id)
           throw Error("Invalid job response");
         setJob(next);
         setPollError("");
@@ -65,7 +76,7 @@ export default function VerificationTab({
             e instanceof Error ? e.message : "Job status unavailable",
           );
       }
-      if (!controller.signal.aborted) timer = setTimeout(poll, 1500);
+      if (!controller.signal.aborted) timer = setTimeout(poll, delay);
     };
     timer = setTimeout(poll, 1500);
     return () => {
@@ -98,8 +109,7 @@ export default function VerificationTab({
         );
       if (!cancel) {
         const next = await response.json();
-        if (typeof next.id !== "string" || typeof next.state !== "string")
-          throw Error("Invalid verification response");
+        if (!jobValid(next)) throw Error("Invalid verification response");
         setJob(next);
       }
     } catch (e) {

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { GraphView, State } from "./types";
+import { receiptValid } from "./validation";
 import { fixture, fixtureGraph } from "./fixtures";
 function useProjection<T>(
   path: string,
@@ -19,11 +20,22 @@ function useProjection<T>(
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     const refresh = async () => {
+      let delay = interval;
       try {
         const response = await fetch(path, {
           headers: { Authorization: `Bearer ${token}` },
-          signal: controller.signal,
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(10000),
+          ]),
         });
+        if (response.status === 429) {
+          const seconds = Number(response.headers.get("Retry-After"));
+          delay =
+            Number.isFinite(seconds) && seconds > 0
+              ? Math.max(interval, Math.min(60, seconds) * 1000)
+              : 60000;
+        }
         if (!response.ok) throw Error(`Local API returned ${response.status}`);
         const value = await response.json();
         if (!valid(value))
@@ -38,7 +50,7 @@ function useProjection<T>(
         if (!controller.signal.aborted)
           setError(e instanceof Error ? e.message : "Local API unavailable");
       }
-      if (!controller.signal.aborted) timer = setTimeout(refresh, interval);
+      if (!controller.signal.aborted) timer = setTimeout(refresh, delay);
     };
     refresh();
     return () => {
@@ -85,23 +97,7 @@ const stateValid = (value: unknown): boolean => {
         typeof e.recorded_at === "string",
     ) &&
     Array.isArray(s.receipts) &&
-    s.receipts.every(
-      (r) =>
-        r &&
-        typeof r.id === "string" &&
-        typeof r.verdict === "string" &&
-        typeof r.reason === "string" &&
-        typeof r.report?.candidate_tree_oid === "string" &&
-        typeof r.report?.classification === "string" &&
-        Array.isArray(r.checks) &&
-        r.checks.every(
-          (c) =>
-            c &&
-            typeof c.name === "string" &&
-            typeof c.status === "string" &&
-            typeof c.log === "string",
-        ),
-    )
+    s.receipts.every(receiptValid)
   );
 };
 const graphFields: Record<string, string[]> = {

@@ -1,6 +1,6 @@
 # Implementation status
 
-Updated 2026-11-25. **Development build; Section 20 is not fully satisfied.** Evidence is local, not a claim that remote CI or a public release passed.
+Updated 2026-11-26. **Development build; Section 20 is not fully satisfied.** The scoped local V2 website/dashboard is implemented. Commit 0b0fc79 passed Linux/macOS/Windows CI ([run 45753464758](https://github.com/DevChiniwala/atlas/actions/runs/45753464758)); final response-validation hardening awaits its own CI result. See HANDOFF.md for current evidence and release boundaries. Dated entries below preserve history and do not override this status.
 
 | Area | State | Implemented / remaining |
 |---|---|---|
@@ -94,3 +94,7 @@ Receipt deep links, nested graph/receipt rendering validation, structured confli
 2026-11-26 final local result: fresh Docker demo passed (incompatible FAIL; compatible PASS; individual branches PASS; stale branch/policy and repeated landing denied). Evidence: docs/evidence/inspection-release-demo.json. Dashboard workflow: 15 checks per browser across Chromium, Firefox and WebKit, including expired authentication and blocked storage. Implementation checkpoint a3b1b49 is committed and pushed; remote CI remains pending.
 
 Delivery: a3b1b49 pushed to codex/dashboard-redesign / private draft PR #3. Follow-up graph-query failure test passed on all three browsers (15 checks each). The scoped local dashboard workflow is implemented and locally verified. Remote CI must pass before release readiness; no main merge or deployment performed.
+
+## 2026-11-26 final dashboard hardening
+
+Shared receipt/job validation rejects malformed evidence before rendering and disallows PASS with absent/failed checks. Read polling uses timeouts and honors Retry-After. Refreshing branches clears reports whose recorded refs changed. Live form controls use theme tokens. Site API documentation covers branches, policy and durable receipts. Final local dashboard suite: 19 checks per Chromium/Firefox/WebKit engine, with mobile screenshots and error-path coverage. Previous CI 0b0fc79 passed all three operating systems; the final code commit requires its own remote check. Current completion and remaining broader release work are consolidated in HANDOFF.md.

@@ -9,7 +9,9 @@ export default function InspectionTab({ token }: { token: string }) {
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [report, setReport] = useState<Record<string, unknown>>(),
-    [truncated, setTruncated] = useState(false);
+    [truncated, setTruncated] = useState(false),
+    [revision, setRevision] = useState(0),
+    [notice, setNotice] = useState("");
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/v1/branches", {
@@ -34,11 +36,32 @@ export default function InspectionTab({ token }: { token: string }) {
         if (!controller.signal.aborted) setError(e.message);
       });
     return () => controller.abort();
-  }, [token]);
+  }, [token, revision]);
+  useEffect(() => {
+    if (
+      !report ||
+      !Array.isArray(report.refs) ||
+      !Array.isArray(report.input_shas)
+    )
+      return;
+    const heads = new Map(branches.map((b) => [b.ref, b.sha]));
+    if (
+      report.refs.some(
+        (ref, i) =>
+          heads.get(String(ref)) !== (report.input_shas as unknown[])[i],
+      )
+    ) {
+      setReport(undefined);
+      setNotice(
+        "Branch heads changed. Run preflight again for the current commits.",
+      );
+    }
+  }, [branches, report]);
   async function inspect() {
     setBusy(true);
     setError("");
     setReport(undefined);
+    setNotice("");
     try {
       const r = await fetch("/api/v1/preflight", {
         method: "POST",
@@ -75,6 +98,14 @@ export default function InspectionTab({ token }: { token: string }) {
           {error}
         </p>
       )}
+      <button
+        className="theme"
+        disabled={busy}
+        onClick={() => setRevision((n) => n + 1)}
+      >
+        Refresh branches
+      </button>
+      {notice && <p role="status">{notice}</p>}
       {truncated && (
         <p>
           Only the first 500 local branches are listed. Use the CLI for other

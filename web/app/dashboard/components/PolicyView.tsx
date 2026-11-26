@@ -21,7 +21,18 @@ export default function PolicyView({ token }: { token: string }) {
         const p = await r.json();
         if (
           !["valid", "invalid", "missing"].includes(p.status) ||
-          typeof p.approved !== "boolean"
+          typeof p.approved !== "boolean" ||
+          (p.status === "valid" &&
+            (typeof p.policy_hash !== "string" ||
+              typeof p.image !== "string" ||
+              !Array.isArray(p.checks) ||
+              !p.checks.every(
+                (c: Record<string, unknown>) =>
+                  c &&
+                  Number.isInteger(c.index) &&
+                  Number.isInteger(c.timeout_seconds) &&
+                  Number.isInteger(c.argument_count),
+              )))
         )
           throw Error("Invalid policy response");
         setPolicy(p);

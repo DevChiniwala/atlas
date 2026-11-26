@@ -1,6 +1,6 @@
 {
   "base_commit": "c243f762e1c297d3f8529e602aa4fb83c3701e19",
-  "state": "implementation committed and pushed as a3b1b49; follow-up coverage commit pending",
+  "state": "0b0fc79 passed remote CI; final local hardening ready for commit",
   "commands_passed": [
     "go test -count=1 -v ./internal/api",
     "go test ./...",
@@ -57,7 +57,7 @@
   "results": {
     "go_packages": 10,
     "node_tests": 29,
-    "mocked_api_browser_checks": 45,
+    "mocked_api_browser_checks": 57,
     "website_checks": 28,
     "live_server_checks": 12,
     "accessibility_smoke_checks": 9,
@@ -70,9 +70,33 @@
     ]
   },
   "limitations": [
-    "remote CI pending",
+    "final hardening CI pending",
     "authenticated providers/OpenCrawl unverified"
   ],
   "latest_validation": "2026-11-26",
-  "fresh_docker_evidence": "docs/evidence/inspection-release-demo.json"
+  "fresh_docker_evidence": "docs/evidence/inspection-release-demo.json",
+  "base_ci": "docs/evidence/ci-inspection-0b0fc79.json",
+  "files_changed_in_hardening": [
+    "HANDOFF.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/WEBSITE_IMPLEMENTATION_STATUS.md",
+    "docs/evidence/a11y-smoke.json",
+    "docs/evidence/dashboard-inspection-chromium.json",
+    "docs/evidence/dashboard-inspection-firefox.json",
+    "docs/evidence/dashboard-inspection-webkit.json",
+    "docs/evidence/dashboard-live.png",
+    "docs/evidence/dashboard-v2-graph.png",
+    "docs/evidence/web-smoke.json",
+    "docs/evidence/website-axe.json",
+    "docs/evidence/website-v2-light.png",
+    "docs/evidence/website-v2-smoke.json",
+    "scripts/dashboard-inspection-smoke.mjs",
+    "web/app/dashboard/components/InspectionTab.tsx",
+    "web/app/dashboard/components/PolicyView.tsx",
+    "web/app/dashboard/components/ReceiptLookup.tsx",
+    "web/app/dashboard/components/VerificationTab.tsx",
+    "web/app/dashboard/useLocalLedger.ts",
+    "web/app/docs/page.tsx",
+    "web/app/style.css"
+  ]
 }

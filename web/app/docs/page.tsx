@@ -119,6 +119,18 @@ export default function Docs() {
               "GET /api/v1/graph/coverage?path=X&name=Y",
               "Receipt coverage for the named symbol.",
             ],
+            [
+              "GET /api/v1/branches",
+              "Sorted local branch refs and commit IDs; bounded to 500, with an explicit truncation flag.",
+            ],
+            [
+              "GET /api/v1/policy",
+              "Current validity, policy hash, image and local approval. Commands and names are withheld.",
+            ],
+            [
+              "GET /api/v1/receipts/ID",
+              "Durable receipt lookup with digest checking. Historical evidence does not grant current landing authorization.",
+            ],
             ["GET /api/v1/tasks", "Registered tasks."],
             ["GET /api/v1/agents", "Recorded agent claims and sessions."],
             ["GET /api/v1/changesets", "Immutable change references."],
