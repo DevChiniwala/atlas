@@ -1,4 +1,5 @@
 "use client";
+import GraphEvidence from "./GraphEvidence";
 import { useState } from "react";
 import type { GraphView } from "../types";
 import "./graph.css";
@@ -7,9 +8,11 @@ import "./graph.css";
 export default function GraphTab({
   graph,
   fixture,
+  token,
 }: {
   graph: GraphView;
   fixture: boolean;
+  token?: string;
 }) {
   const [selected, setSelected] = useState("");
   const [query, setQuery] = useState("");
@@ -320,6 +323,14 @@ export default function GraphTab({
           ) : active ? (
             <>
               <h3>{active.qualified_name}</h3>
+              {token && (
+                <GraphEvidence
+                  key={active.id}
+                  token={token}
+                  path={active.path}
+                  name={active.qualified_name}
+                />
+              )}
               <dl>
                 <dt>Source</dt>
                 <dd>

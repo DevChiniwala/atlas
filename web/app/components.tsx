@@ -18,18 +18,32 @@ export function Logo() {
 export function Theme() {
   const [light, setLight] = useState(false);
   useEffect(() => {
-    const l = localStorage.getItem("atlas-theme") === "light";
-    setLight(l);
-    document.documentElement.dataset.theme = l ? "light" : "dark";
+    try {
+      const saved = localStorage.getItem("atlas-theme");
+      if (saved === "light" || saved === "dark")
+        document.documentElement.dataset.theme = saved;
+    } catch {}
+    const sync = () =>
+      setLight(document.documentElement.dataset.theme === "light");
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
   }, []);
   return (
     <button
       className="theme"
       aria-label="Toggle light and dark theme"
       onClick={() => {
-        setLight(!light);
-        document.documentElement.dataset.theme = !light ? "light" : "dark";
-        localStorage.setItem("atlas-theme", !light ? "light" : "dark");
+        const next =
+          document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem("atlas-theme", next);
+        } catch {}
       }}
     >
       {light ? "◐ Dark" : "◑ Light"}

@@ -1,7 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-type Job = { id: string; state: string };
-export default function VerificationTab({ token }: { token: string }) {
+import ReceiptCard from "./ReceiptCard";
+import type { Receipt } from "../types";
+type Job = { id: string; state: string; receipt?: Receipt; error?: string };
+export default function VerificationTab({
+  token,
+  repository,
+}: {
+  token: string;
+  repository: string;
+}) {
   const [left, setLeft] = useState("agent/a"),
     [right, setRight] = useState("agent/b");
   const [approved, setApproved] = useState(false),
@@ -10,7 +18,22 @@ export default function VerificationTab({ token }: { token: string }) {
     [error, setError] = useState(""),
     [pollError, setPollError] = useState("");
   const lock = useRef(false);
+  const storageKey = `atlas-job:${repository}`;
   const running = job?.state === "running";
+  useEffect(() => {
+    try {
+      const id = sessionStorage.getItem(storageKey);
+      if (id && /^[A-Za-z0-9_-]{1,128}$/.test(id))
+        setJob({ id, state: "running" });
+    } catch {}
+  }, [storageKey]);
+  useEffect(() => {
+    if (!job) return;
+    try {
+      if (job.state === "running") sessionStorage.setItem(storageKey, job.id);
+      else sessionStorage.removeItem(storageKey);
+    } catch {}
+  }, [job, storageKey]);
   useEffect(() => {
     if (!running || !job) return;
     const controller = new AbortController();
@@ -24,6 +47,12 @@ export default function VerificationTab({ token }: { token: string }) {
             signal: controller.signal,
           },
         );
+        if (response.status === 404) {
+          setJob({ ...job, state: "unavailable" });
+          throw Error(
+            "Job no longer exists; the server may have restarted. Check receipts before submitting again",
+          );
+        }
         if (!response.ok) throw Error(`Job status returned ${response.status}`);
         const next = await response.json();
         if (typeof next.id !== "string" || typeof next.state !== "string")
@@ -141,6 +170,13 @@ export default function VerificationTab({ token }: { token: string }) {
           </p>
         )}
       </div>
+      {job?.error && <p role="alert">{job.error}</p>}
+      {job?.receipt && <ReceiptCard receipt={job.receipt} />}
+      {job?.state === "completed" && !job.receipt && (
+        <p>
+          No receipt was returned. Completion alone does not establish PASS.
+        </p>
+      )}
     </div>
   );
 }

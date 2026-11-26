@@ -1,0 +1,47 @@
+import {chromium, firefox, webkit} from '@playwright/test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {staticPreview} from './static-preview.mjs';
+const browserName=process.env.ATLAS_BROWSER || 'chromium';
+const engine={chromium,firefox,webkit}[browserName];if(!engine)throw Error('Unsupported browser');
+const preview=await staticPreview();const browser=await engine.launch({...(browserName!=='chromium'||process.env.ATLAS_BROWSER_CHANNEL==='bundled'?{}:{channel:process.env.ATLAS_BROWSER_CHANNEL||'chrome'}),headless:true});
+const checks=[];
+try {
+ const page=await browser.newPage();page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const receipt={id:'durable',verdict:'FAIL',reason:'Combined contract fails',report:{classification:'CONTRACT_BREAK',candidate_tree_oid:'abc'},checks:[]};
+ let submissions=0; let jobMissing=false; let authDenied=false;
+ await page.route('**/api/v1/**',async route=>{const path=new URL(route.request().url()).pathname;let body={};let status=200;
+ if(path.endsWith('/state'))body={mode:'live',repository:{root:'/fixture/repository'},tasks:[],claims:[],events:[],receipts:[],graph:[]};
+ else if(path.endsWith('/graph'))body={sessions:[],changesets:[],symbols:[],edges:[],decisions:[],stale_decisions:[]};
+ else if(path.endsWith('/branches'))body={branches:[{ref:'refs/heads/agent/a',sha:'aaa'},{ref:'refs/heads/agent/b',sha:'bbb'}],truncated:false};
+ else if(path.endsWith('/preflight'))body={classification:'CONTRACT_BREAK',gate:'FAIL',input_shas:['aaa','bbb'],candidate_tree_oid:'ccc',evidence:{introduced:[{path:'consumer.ts',line:4,column:2,code:2339,message:'Property userId does not exist on AuthResponse'}],changes:[{name:'AuthResponse',path:'auth.ts',line:1,side:'left',before:{userId:'string'},after:{subjectId:'string'},consumers:[{from:{path:'consumer.ts',line:4,column:2}}]}],limitations:[]}};
+ else if(path.endsWith('/policy'))body={status:'valid',approved:false,policy_hash:'policy-fixture',image:'sha256:fixture',checks:[]};
+ else if(path.endsWith('/receipts/durable'))body=receipt;
+ else if(path.endsWith('/verify')){submissions++;body={id:'job1',state:'running'};}
+ else if(path.endsWith('/jobs/job1')){body={id:'job1',state:'running'};if(jobMissing)status=404;}
+ else status=404;
+ if(authDenied)status=401;
+ await route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+ });
+ await page.goto(preview.url+'/dashboard/?keep=yes#token=fixture-only');
+ await page.getByText('/fixture/repository',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Conflicts'}).click();await page.getByRole('heading',{name:'Inspect combined changes'}).waitFor();
+ await page.locator('select').nth(0).selectOption('refs/heads/agent/a');await page.locator('select').nth(1).selectOption('refs/heads/agent/b');
+ await page.getByRole('button',{name:'Run preflight'}).click();await page.getByRole('heading',{name:'CONTRACT_BREAK',exact:true}).waitFor();checks.push('real preflight contract rendered from mocked API');
+ await page.getByText('Property userId does not exist on AuthResponse',{exact:true}).waitFor();await page.getByText('AuthResponse / auth.ts:1 / left',{exact:true}).click();await page.getByText('consumer.ts:4:2',{exact:true}).waitFor();checks.push('structured diagnostics and cross-branch consumers rendered');
+ await page.getByRole('button',{name:'Runs',exact:false}).click();await page.getByRole('button',{name:'Conflicts'}).click();await page.getByRole('heading',{name:'CONTRACT_BREAK',exact:true}).waitFor();checks.push('conflict investigation survives tab navigation');
+ await page.locator('select').nth(0).selectOption('');assert.equal(await page.getByRole('heading',{name:'CONTRACT_BREAK',exact:true}).count(),0);checks.push('selection change invalidates report');
+ await page.getByRole('button',{name:'Settings'}).click();await page.getByText('Policy hash:').waitFor();checks.push('actual policy projection rendered');
+ await page.getByRole('button',{name:'Verification',exact:false}).first().click();await page.getByLabel('Receipt ID',{exact:true}).fill('durable');await page.getByRole('button',{name:'Load receipt'}).click();await page.getByText('Combined contract fails',{exact:true}).waitFor();checks.push('durable receipt lookup');
+ const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Download receipt JSON'}).click();const download=await downloadEvent;assert.deepEqual(JSON.parse(fs.readFileSync(await download.path(),'utf8')),receipt);checks.push('exported receipt matches fetched evidence');
+ await page.reload();await page.getByText('Combined contract fails',{exact:true}).waitFor();checks.push('receipt deep link restores selection and loads durable evidence');
+ await page.getByLabel('I approve executing the configured checks.').check();await page.getByRole('button',{name:'Verify candidate'}).click();await page.getByText('Job running').waitFor();
+ await page.getByRole('button',{name:'Runs',exact:false}).click();await page.getByRole('button',{name:'Verification',exact:false}).first().click();await page.getByText('Job running').waitFor();
+ await page.reload();await page.getByRole('button',{name:'Verification',exact:false}).first().click();await page.getByText('Job running').waitFor();assert.equal(submissions,1);checks.push('job survives tab switch and reload without resubmission');
+ jobMissing=true;await page.getByText('Job unavailable').waitFor();assert.equal(submissions,1);checks.push('server restart stops job recovery without resubmission');
+ authDenied=true;await page.getByRole('button',{name:'Retry connection'}).click();await page.getByText('Local API returned 401',{exact:false}).first().waitFor();assert.equal(await page.getByText('LAB / DETERMINISTIC FIXTURE',{exact:true}).count(),0);checks.push('expired authorization shows error without fixture fallback');
+ await page.getByRole('button',{name:'Disconnect local API'}).click();await page.getByText('LAB / DETERMINISTIC FIXTURE',{exact:true}).waitFor();assert.equal(await page.getByText('/fixture/repository',{exact:true}).count(),0);checks.push('disconnect removes live projection before fixture mode');
+ assert.ok(page.url().includes('keep=yes'));assert.ok(!page.url().includes('#token'));checks.push('token fragment removed while preserving query');await page.addInitScript(()=>{Storage.prototype.getItem=()=>{throw new Error('storage denied')};Storage.prototype.setItem=()=>{throw new Error('storage denied')};});
+ await page.goto(preview.url+'/');await page.getByRole('heading',{name:'Run parallel coding agents without breaking main.'}).waitFor();await page.getByRole('button',{name:'Toggle light and dark theme'}).first().click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');checks.push('theme works with blocked browser storage');assert.deepEqual(errors,[]);
+ fs.writeFileSync(`docs/evidence/dashboard-inspection-${browserName}.json`,JSON.stringify({kind:'mocked API browser integration',browser:browserName,checks,errors},null,2));console.log(`${checks.length} dashboard inspection checks passed`);
+} finally {await browser.close();await preview.close();}

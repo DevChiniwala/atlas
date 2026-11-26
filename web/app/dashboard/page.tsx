@@ -1,5 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import InspectionTab from "./components/InspectionTab";
+import PolicyView from "./components/PolicyView";
+import ReceiptLookup from "./components/ReceiptLookup";
 import OverviewTab from "./components/OverviewTab";
 import RunsTab from "./components/RunsTab";
 import SettingsTab from "./components/SettingsTab";
@@ -9,8 +12,18 @@ import VerificationTab from "./components/VerificationTab";
 import { useLocalLedger } from "./useLocalLedger";
 export default function Dashboard() {
   const [tab, setTab] = useState("Overview"),
-    [selected, setSelected] = useState(0);
-  const { token, initialized, state: ledger, graph } = useLocalLedger();
+    [selected, setSelected] = useState("");
+  const {
+    token,
+    disconnect,
+    initialized,
+    state: ledger,
+    graph,
+  } = useLocalLedger();
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("receipt"))
+      setTab("Verification");
+  }, []);
   const state = ledger.data,
     live = !!token,
     loading = !initialized || (live && !ledger.ready);
@@ -24,6 +37,25 @@ export default function Dashboard() {
           <span>{live ? "Polling every 5 seconds" : "Simulated display"}</span>
         </div>
         <h1>{tab}</h1>
+        {live && (
+          <div className="notice">
+            <span>
+              Last ledger refresh: {ledger.refreshed || "not yet loaded"}
+            </span>
+            <button
+              className="theme"
+              onClick={() => {
+                ledger.retry();
+                graph.retry();
+              }}
+            >
+              Retry connection
+            </button>
+            <button className="theme" onClick={disconnect}>
+              Disconnect local API
+            </button>
+          </div>
+        )}
         {ledger.error && (
           <p role="alert" className="notice bad">
             {ledger.error}. Previously loaded data may be stale. Use the token
@@ -45,17 +77,43 @@ export default function Dashboard() {
                 <code>atlas open</code> to inspect your ledger.
               </div>
             )}
-            {["Overview", "Verification", "Conflicts"].includes(tab) && (
+            {["Overview", "Verification"].includes(tab) && (
               <OverviewTab
                 state={state}
                 selected={selected}
                 setSelected={setSelected}
               />
             )}
-            {tab === "Verification" && live && (
-              <VerificationTab token={token} />
+            {live && (
+              <div hidden={tab !== "Verification"}>
+                <VerificationTab
+                  token={token}
+                  repository={state.repository.root}
+                />
+                <ReceiptLookup token={token} />
+              </div>
             )}
-            {tab === "Runs" && <RunsTab state={state} />}
+            {live && (
+              <div hidden={tab !== "Conflicts"}>
+                <InspectionTab token={token} />
+              </div>
+            )}
+            {tab === "Conflicts" && !live && (
+              <OverviewTab
+                state={{
+                  ...state,
+                  receipts: state.receipts.filter((r) => r.verdict === "FAIL"),
+                }}
+                selected={selected}
+                setSelected={setSelected}
+              />
+            )}
+            {tab === "Runs" && (
+              <RunsTab
+                state={state}
+                graph={graph.ready || !live ? graph.data : undefined}
+              />
+            )}
             {tab === "Graph" && (
               <>
                 {graph.error && (
@@ -70,11 +128,16 @@ export default function Dashboard() {
                       : "Loading local graph..."}
                   </p>
                 ) : (
-                  <GraphTab graph={graph.data} fixture={!live} />
+                  <GraphTab graph={graph.data} fixture={!live} token={token} />
                 )}
               </>
             )}
-            {tab === "Settings" && <SettingsTab state={state} />}
+            {tab === "Settings" && (
+              <>
+                <SettingsTab state={state} />
+                {live && <PolicyView token={token} />}
+              </>
+            )}
           </>
         )}
       </main>

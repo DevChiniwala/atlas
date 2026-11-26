@@ -1,3 +1,4 @@
+"use client";
 import type { Receipt } from "../types";
 export default function ReceiptCard({ receipt }: { receipt?: Receipt }) {
   return (
@@ -11,6 +12,29 @@ export default function ReceiptCard({ receipt }: { receipt?: Receipt }) {
             {receipt.verdict}
           </span>
           <p>{receipt.reason}</p>
+          <p className="wrap">
+            Receipt: <code>{receipt.id}</code>
+          </p>
+          <details>
+            <summary>Complete receipt metadata and evidence</summary>
+            <pre>{JSON.stringify(receipt, null, 2)}</pre>
+          </details>
+          <button
+            onClick={() => {
+              const url = URL.createObjectURL(
+                new Blob([JSON.stringify(receipt, null, 2)], {
+                  type: "application/json",
+                }),
+              );
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "atlas-receipt.json";
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }}
+          >
+            Download receipt JSON
+          </button>
           <p className="eyebrow">CANDIDATE TREE</p>
           <code className="wrap">{receipt.report.candidate_tree_oid}</code>
           {receipt.checks.map((c) => (

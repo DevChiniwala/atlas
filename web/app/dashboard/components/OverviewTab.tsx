@@ -6,10 +6,11 @@ export default function OverviewTab({
   setSelected,
 }: {
   state: State;
-  selected: number;
-  setSelected: (index: number) => void;
+  selected: string;
+  setSelected: (id: string) => void;
 }) {
-  const receipt = state.receipts[selected] || state.receipts[0];
+  const receipt =
+    state.receipts.find((r) => r.id === selected) || state.receipts[0];
   return (
     <>
       <div className="stats">
@@ -33,12 +34,12 @@ export default function OverviewTab({
       <div className="run-layout">
         <div className="panel">
           <h2>Integration results</h2>
-          {state.receipts.map((r, i) => (
+          {state.receipts.map((r) => (
             <button
               className="receipt-row"
               key={r.id}
-              onClick={() => setSelected(i)}
-              aria-pressed={selected === i}
+              onClick={() => setSelected(r.id)}
+              aria-pressed={receipt?.id === r.id}
             >
               <span>
                 <b>{r.report.classification}</b>

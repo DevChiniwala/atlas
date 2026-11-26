@@ -1,200 +1,111 @@
-# ATLAS Agent Coordination — Claude & Codex
+# ATLAS coordination handoff
 
-This file is the shared coordination surface between Claude and Codex working on the ATLAS project. Each agent updates their section after completing work. Read the other agent's section before starting to avoid conflicts and duplicate effort.
+Updated: 2026-11-25. Current implementation baseline: `c243f76` on `codex/dashboard-redesign`, private PR #3. This document supersedes the historical scaffold descriptions.
 
-**Repository**: https://github.com/DevChiniwala/atlas (private)
-**Tag**: `v0.1.0-dev` (pre-release, all local tests passing)
-**Stack**: Go 1.27.1 CLI + SQLite ledger | Node 22 analyzers/adapters | Next.js 16 static export dashboard | Playwright for smoke tests
+## Current state
 
----
+The V2 website, six-scene simulated demo, static guide routes, interactive graph, and basic live verification dashboard are implemented. The full inspection-and-verification workflow is **in progress**, not complete. The Go engine remains authoritative. Public hosting, authenticated provider/OpenCrawl validation and production readiness are not claimed.
 
-## What Claude has completed
+Working directory: `D:/OpenSource/repositories/atlas-codex-ui`. Preserve the original checkout and Claude's separate worktree. Use D: for all caches and new work. Never mutate another agent's uncommitted work.
 
-### Core infrastructure (Go)
-- **CLI** — 20+ subcommands: `init`, `doctor`, `status`, `preflight`, `verify`, `land`, `inspect`, `graph`, `prune`, `recover`, `intent`, `task`, `open`, etc. JSON output, exit codes 0-4.
-- **Git integration** — Immutable merge-tree snapshots in temp worktrees. No working-copy mutation. Adversarial tests for Unicode paths, injection attempts, cancelled contexts, submodule rejection, multiple merge bases.
-- **SQLite ledger** — WAL mode, numbered migrations (v3: graph tables), idempotent events, immutable receipts, policy approvals, snapshot facts, retention/prune with `--older-than`.
-- **Verification engine** — Docker containers: pinned image, nonroot, network-isolated, capability-dropped, bounded output, 10-min timeout. Receipts bind to tree/OID/policy/check.
-- **Coordination** — Tasks, versioned intents, advisory leases, epochs, clock rollback fencing, lease-bound authorization.
-- **Temporal Change Impact Graph** — Sessions, changesets, typed symbols/edges/decisions in SQLite. `AffectedAgents`, `StaleDecisions`, `ReceiptCoverage` queries. Decision supersede on signature change.
-- **REST API** — Bearer-token auth, 14 endpoints:
-  - `GET /api/v1/health` (unauthenticated)
-  - `GET /api/v1/state` — full ledger state
-  - `GET /api/v1/graph` — full graph view
-  - `GET /api/v1/graph/affected`, `/stale`, `/coverage`
-  - `GET /api/v1/tasks`, `/agents`, `/changesets`, `/decisions`
-  - `POST /api/v1/verify` — submit verification job
-  - `GET /api/v1/jobs/:id` — job status
-  - `POST /api/v1/jobs/:id/cancel` — cancel running job
-- **Landing** — Staging transactional CAS, stale refusal, journal reconciliation, expired-container recovery.
-- **MCP server** — SDK stdio with `status`, `preflight`, `verify` tools.
+## Verified baseline
 
-### Adapters & analyzers (Node)
-- **TypeScript analyzer** — Compiler symbols, references, contract changes, candidate diagnostics.
-- **OpenCrawl adapter** — Runtime MCP discovery, bounded TLS transport, untrusted search, board module (`postRisk`, `postVerification`, `enrichTask`, `attachDecisions`). Board posting gated behind explicit authorization.
-- **Protocol schemas** — 6 graph entity JSON schemas with validation tests.
+- 10 Go packages passed; one existing multiple-merge-base test skipped on the local Git version.
+- 29 Node tests, 28 V2 browser checks, 12 live web checks and 9 accessibility smoke checks passed.
+- Axe: 30 page/theme/tab states without serious/critical violations.
+- Real Docker demo: incompatible candidate FAIL, compatible PASS; branches pass individually.
+- Static export, typecheck, formatting and license inventory passed.
+- CI passed Linux Ubuntu 24.04, macOS and Windows: https://github.com/DevChiniwala/atlas/actions/runs/45600228164 .
+- Lighthouse results are single local observations, not field performance or accessibility certification.
 
-### Build & packaging
-- **Cross-platform build** (`scripts/build.mjs`) — 5 targets (linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, windows/amd64) with SHA256 checksums.
-- **Standalone packaging** (`scripts/package.mjs`) — 5 archives (61 files each) with `SHA256SUMS`.
-- **Evidence suite** — `scripts/check.mjs` (supports `ATLAS_GO` env var), `scripts/linux-race.mjs`, `scripts/web-smoke.mjs`, `scripts/a11y-smoke.mjs`.
+Exact evidence lives in docs/evidence. Never reuse these counts as proof of later changes.
 
-### Web / dashboard (current state — scaffolded, needs design work)
-- **Landing page** (`web/app/page.tsx`) — Hero, demo toggle (With/Without ATLAS), How-it-works steps, architecture section, closing CTA. Dark/light theme toggle. SVG logo.
-- **Dashboard** (`web/app/dashboard/page.tsx`) — 6 tabs: Overview, Runs, Conflicts, Graph, Verification, Settings. Fixture data for demo. Live ledger polling when token is provided. Verification job submission and cancellation via API.
-- **Layout** (`web/app/layout.tsx`) — `<html lang="en">`, skip-to-content link, metadata/OG tags.
-- **Components** (`web/app/components.tsx`) — `Logo`, `Theme` toggle, `Header` nav, `Demo` terminal.
-- **Styles** (`web/app/style.css`) — Full dark/light theme, responsive layout, dashboard grid, terminal component.
-- **Static export** — `next.config.mjs` has `output: 'export'`, builds to `web/out/`.
+## Active implementation contract
 
-### Test coverage
-- **Go**: 10 packages, all passing, race-detector clean on Linux.
-- **Node**: 26 tests (TypeScript analyzer, OpenCrawl adapter, MCP, protocol schemas).
-- **Web smoke**: 12 Playwright checks (desktop, mobile, themes, ledger, verify, cancel, skip link, auth).
-- **Accessibility**: 9 checks (h1, alt, skip-link, lang, button names, focus, contrast, theme toggle).
+Scope: complete local inspection and verification. Keep landing, policy approval, adapter installation and task/claim mutations as explicit CLI actions. Preserve existing API responses and static export. Add only authenticated read-only APIs for branches, current policy and receipt lookup.
 
-### Docs
-- `docs/IMPLEMENTATION_STATUS.md` — Full status table with evidence.
-- `docs/ARCHITECTURE.md` — System architecture, temporal graph data flow, OpenCrawl.
-- `docs/PROTOCOL.md` — CLI commands, API routes, MCP tools, graph entities.
-- `README.md` — Project overview, build instructions, graph commands, API endpoints.
-
----
-
-## What Codex should do next
-
-### Priority 1: Dashboard UI/UX redesign
-
-The dashboard at `web/app/dashboard/page.tsx` is **functional but needs design work**. Dev has the designs and user flow ready. Codex should:
-
-1. **Receive the design files from Dev** (Figma/images/user flow) and implement the visual design.
-2. **Restructure the dashboard layout** — The current single-file `dashboard/page.tsx` (450+ lines) should be split into proper components:
-   - `web/app/dashboard/components/Sidebar.tsx`
-   - `web/app/dashboard/components/OverviewTab.tsx`
-   - `web/app/dashboard/components/GraphTab.tsx`
-   - `web/app/dashboard/components/RunsTab.tsx`
-   - `web/app/dashboard/components/VerificationTab.tsx`
-   - `web/app/dashboard/components/SettingsTab.tsx`
-   - `web/app/dashboard/components/ReceiptCard.tsx`
-   - `web/app/dashboard/components/GraphVisualization.tsx`
-3. **Improve the graph visualization** — Currently text-based tables. Should be a proper interactive graph (d3, react-flow, or similar) showing:
-   - Agent sessions as nodes
-   - Symbol dependencies as edges
-   - Stale decisions highlighted
-   - Click-to-inspect detail panels
-4. **Polish the landing page** (`web/app/page.tsx`) — Apply the design system from the provided designs.
-5. **Add responsive polish** — The current responsive handling is basic media queries. Needs proper mobile navigation, collapsible sidebar, touch-friendly interactions.
-6. **Add loading/error states** — Skeleton loaders, empty states with illustrations, error boundaries.
-7. **Add animations/transitions** — Page transitions, tab switches, data refresh indicators.
-
-### Priority 2: Landing page and marketing site
-
-The landing page at `web/app/page.tsx` has content but needs the production design applied:
-
-1. Hero section with the actual visual design
-2. Proper illustration/animation for the "Two green branches != one working result" concept
-3. The demo terminal with refined styling
-4. How-it-works section with proper iconography
-5. Footer with actual links
-
-### Priority 3: Docs page
-
-`web/app/docs/page.tsx` exists but needs:
-1. Getting-started guide with copy-pasteable commands
-2. API reference (data is in `docs/PROTOCOL.md`)
-3. Configuration reference
-4. Proper navigation/sidebar
-
-### Key constraints for Codex
-
-- **Static export only** — `next.config.mjs` has `output: 'export'`. No server-side rendering. No API routes in Next.js (the Go server handles the API).
-- **Existing dependencies** — `next@16.4.6`, `react@19.2.3`, `typescript@6.0.3`. Add new deps only if needed (e.g., a graph visualization library).
-- **Dark/light theme** — Must maintain both. CSS custom properties are in `web/app/style.css` under `:root` and `[data-theme="light"]`.
-- **Accessibility** — 9 a11y smoke tests must keep passing. Skip-link, lang attr, alt attrs, button accessible names, focus styles all tested.
-- **API shape** — The dashboard fetches from the Go API. Types are defined at the top of `dashboard/page.tsx`. Don't change the API contract; the Go server is authoritative.
-- **Fixture data** — The `fixture` and `fixtureGraph` constants in `dashboard/page.tsx` provide demo data when no live API is connected. Keep this working.
-- **No telemetry** — `NEXT_TELEMETRY_DISABLED=1` is set in scripts. Don't add analytics.
-
-### Available API endpoints for the dashboard
-
-| Endpoint | Method | Auth | Returns |
+| Priority | Work | Owner | Acceptance |
 |---|---|---|---|
-| `/api/v1/health` | GET | No | `{"ok": true}` |
-| `/api/v1/state` | GET | Bearer | Full ledger: tasks, claims, events, receipts, graph |
-| `/api/v1/graph` | GET | Bearer | Sessions, changesets, symbols, edges, decisions, stale |
-| `/api/v1/graph/affected` | GET | Bearer | Agents affected by changes |
-| `/api/v1/graph/stale` | GET | Bearer | Stale decisions |
-| `/api/v1/graph/coverage` | GET | Bearer | Receipt coverage |
-| `/api/v1/tasks` | GET | Bearer | Task list |
-| `/api/v1/agents` | GET | Bearer | Agent claims and sessions |
-| `/api/v1/changesets` | GET | Bearer | Changeset list |
-| `/api/v1/decisions` | GET | Bearer | Decision list |
-| `/api/v1/verify` | POST | Bearer | Submit verification job |
-| `/api/v1/jobs/:id` | GET | Bearer | Job status |
-| `/api/v1/jobs/:id/cancel` | POST | Bearer | Cancel running job |
+| 1 | Branch, policy and receipt GET APIs | Backend implementer, isolated worktree | Authentication, malformed inputs, redaction, digest integrity and no ref mutations tested |
+| 2 | Branch selection and real preflight view | Codex | Git-clean contract break exposes exact commits and diagnostics without executing checks |
+| 3 | Distinct conflicts, runs and graph investigation | Codex | Recorded relationships, affected sessions and receipt coverage are inspectable; no invented edges |
+| 4 | Complete receipt detail and stable selection | Codex | Select by ID, inspect/export exact evidence, open older receipts directly |
+| 5 | Persistent verification jobs and connection handling | Codex | Tab/reload survival, no duplicate submission, honest restart/auth/cancellation errors |
+| 6 | Read-only settings and site controls | Codex | Actual policy status, CLI guidance, synchronized themes, copy fallback, valid links |
+| 7 | Expanded tests and PR delivery | Integrator | Real Docker workflow, Chromium/Firefox/WebKit, responsive/a11y checks, CI evidence |
 
-### How to test
+Backend work must use a separate worktree if Claude and Codex are active concurrently. If Claude is unavailable, Codex completes backend work sequentially; do not block waiting for another agent. The integrator owns this handoff and protocol documentation updates.
 
-```bash
-# Dev server
-cd web && pnpm dev
+## API truth
 
-# Production build (static export)
-cd web && npx next build
+GET /api/v1/health returns `{"status":"ok","version":"1"}`. All other API routes require the existing bearer token and host/origin validation. Existing preflight, verification, job cancellation, graph, tasks, agents, changesets and decisions routes are documented in docs/PROTOCOL.md.
 
-# Web smoke tests (needs build first + Playwright)
+Inspection additions: GET /api/v1/branches, GET /api/v1/policy, GET /api/v1/receipts/:id. Backend handlers and live dashboard wiring are implemented. API regression tests and Chromium workflow checks pass; broader cross-browser validation remains pending. No arbitrary repository paths or execution are accepted by these routes. A receipt PASS is historical check evidence, not current landing authorization.
+
+## Running and testing
+
+Use Node 22, pinned pnpm and Go 1.27.1. From the repository root:
+
+```text
+pnpm --filter @atlas/web dev --port 3001
+pnpm --filter @atlas/web build
+go test ./...
+go vet ./...
+pnpm test
+pnpm format:web:check
+node scripts/website-v2-smoke.mjs
 node scripts/web-smoke.mjs
-
-# Accessibility smoke
 node scripts/a11y-smoke.mjs
-
-# Type check
-cd web && pnpm typecheck
+node scripts/website-audit.mjs
 ```
 
----
+Port 3001 is the development/fixture site. The static export served by `atlas --repo PATH open` on loopback port 7431 supports the live API. Use its private token URL; never commit tokens. Do not use stale PIDs to stop processes. Port 3000 belongs to another application.
 
-## Codex completed work
+Docker tests require an explicit immutable ATLAS_TEST_IMAGE. Browser tests require fresh fixture evidence; ATLAS_DEMO_EVIDENCE selects the input evidence file. CI is pinned to Ubuntu 24.04 because Playwright 1.58.2 does not support the newer ubuntu-latest image.
 
-_Codex: Update this section after completing work. Include what was changed, what files were added/modified, and what tests were run._
+## Boundaries and history
 
-| Date | Work done | Files | Tests |
-|---|---|---|---|
-| 2026-11-25 | Implemented first locked-V2 website batch: responsive dark/cream landing, supplied merge-mark concept, mobile menu, six-scene interactive sample, docs API/policy references, modular dashboard and keyboard-operable SVG graph with recorded session/contract relationships. Fixed live graph failure displaying fixture data. Full kit remains partial; see website tracker. | web/app/page.tsx, components.tsx, style.css, marketing.css; experience/HeroPreview.tsx; demo/page.tsx; docs/page.tsx; dashboard/page.tsx, types.ts, fixtures.ts, components/{Sidebar,OverviewTab,RunsTab,SettingsTab,GraphTab}.tsx, components/graph.css; scripts/{web-smoke,a11y-smoke,website-v2-smoke}.mjs; docs/design/ATLAS_FINAL_WEBSITE_KIT; docs/WEBSITE_IMPLEMENTATION_STATUS.md; docs/evidence/* | Static export/typecheck PASS; Go 10 packages PASS; Node 26 tests PASS; real Docker negative/positive demo PASS; existing web 12 and a11y 9 PASS; new V2 browser 23 checks PASS. No Go/API contract changes. |
+No main merge, public deployment, paid model calls, secret uploads or global configuration edits. Preserve fixture/live separation and return UNKNOWN/NOT_VERIFIED when evidence is absent. Update this document after each slice with exact tests and remaining work.
 
----
+Historical Claude/Codex completion records are preserved in [the archived handoff](docs/handoffs/2026-11-25-website-history.md). The current website tracker is docs/WEBSITE_IMPLEMENTATION_STATUS.md; product-wide status is docs/IMPLEMENTATION_STATUS.md.
 
-## Claude completed work log
-
-| Date | Work done | Commit | Tests |
-|---|---|---|---|
-| 2026-11-25 | Temporal graph, protocol schemas, lease-bound auth, ledger retention, adversarial tests, build tooling, a11y smoke | PR #1 merged | 10 Go, 16 Node, 12 web smoke |
-| 2026-11-25 | Resource-scoped API, OpenCrawl board module, preflight enrichment, standalone packaging, adversarial gitops tests, build checksums, doctor probe | PR #2 merged | 10 Go, 26 Node, 12 web smoke, 9 a11y |
-| 2026-11-25 | Evidence refresh, check.mjs ATLAS_GO fix, linux race, tag v0.1.0-dev | `8e1c34d` | 10 Go (race clean), 26 Node, 12 web, 9 a11y |
-
----
-
-## Coordination rules
-
-1. **Branch naming**: Claude uses `claude/*`, Codex uses `codex/*`.
-2. **Don't touch each other's uncommitted work**. Check `git status` before starting.
-3. **Update this file** after completing any batch of work.
-4. **Run the full test suite** before pushing: Go tests, Node tests, web smoke, a11y smoke.
-5. **No secrets, no telemetry, no remote calls without explicit user approval.**
-6. **Static export** — the web build must produce `web/out/` with no server dependency.
-
-### Codex local preview checkpoint
-Started loopback-only Next preview on port 3001; Chrome verified homepage, demo, docs and fixture dashboard (HTTP 200). Process 3528 is retained for user review. Next generated web/AGENTS.md and updated web/next-env.d.ts during startup; these runtime changes are uncommitted. Remaining V2 plan is not complete.
+## Codex completed work � inspection API slice, 2026-11-25
+Implemented authenticated GET branches/policy/receipts lookup in internal/api/inspection.go, integrated after method enforcement in server.go. Added inspection_test.go for authentication, malformed/missing receipt IDs and digest rejection. Consolidated this handoff and archived previous history. `go test ./internal/api` passed. Dashboard integration, branch/policy-specific tests and expanded browser matrix are still pending; do not treat this backend slice as full workflow completion.
+`go test ./...` passed all 10 packages (some cached); `go vet ./...` and `git diff --check` passed. Output: docs/evidence/inspection-go-tests.txt. Changes remain uncommitted on codex/dashboard-redesign at c243f762e1c297d3f8529e602aa4fb83c3701e19. Next: branch/policy tests, then live preflight and receipt UI.
 
 
-### Codex completed local-preview plan (2026-11-25)
+## Codex completed work - live inspection dashboard, 2026-11-25
 
-- Scenario reducer, sample receipt/tree invariants, six distinct panels, workflow tabs and transcript; tests in scripts/scenario.test.mjs.
-- Extracted dashboard VerificationTab, ReceiptCard and useLocalLedger; persistent cancellation failures, guarded submissions, projection loading and graph table alternative.
-- Added six docs subroutes, integrations and benchmarks pages; reference content matches repository commands and known limitations. Formatted web/app with pinned Prettier.
-- Added pinned axe and Lighthouse tooling, retained transitive notices (236 packages, none missing locally), refreshed screenshots and exact evidence. No backend/API contract changes.
-- Local validation: Go 10 packages (one existing Git-version-dependent skip); Node 29/29; V2 browser 28; existing browser 12 and a11y 9; axe 30 states with zero serious/critical violations; static build/typecheck; formatter; Docker incompatible FAIL/compatible PASS. Lighthouse mobile/desktop categories all 100 in a single local observation each; not field metrics.
-- CI now runs bundled Chromium suites and axe after generating fresh Linux Docker fixtures. No public deployment or main merge. Public release/provider verification and other browser/device platforms are not claimed complete.
-- Exact implemented paths and evidence: docs/WEBSITE_IMPLEMENTATION_STATUS.md plus the Git diff for this branch.
+Implemented in the current uncommitted batch:
+- Conflicts: local branch enumeration, explicit static preflight, immutable commit/report display; changing either selection invalidates the displayed report. Unsupported branch spelling is disabled, not silently rewritten.
+- Settings: observed policy validity, immutable image, original policy hash and approval; command content withheld.
+- Verification: durable receipt lookup, full JSON evidence/export, ID-based receipt selection, repository-scoped job ID persistence, tab/reload recovery without resubmission, explicit missing-job state and completed receipt/error display. Historical PASS does not authorize landing.
+- Runs: recorded sessions and their changeset commits/receipt IDs. Graph: selected-symbol affected sessions and coverage queries. Both reflect bounded recorded data.
+- Theme controls synchronize through the document theme and tolerate unavailable storage. Token removal preserves URL query parameters.
+- Added inspection API tests and scripts/dashboard-inspection-smoke.mjs; added the new browser suite to existing Linux CI (CI has not yet run on this batch).
 
-CI follow-up: pinned Linux to ubuntu-24.04 after ubuntu-latest moved to unsupported Ubuntu 26.04 for Playwright 1.58.2. Initial remote browser installation failed; assertions were not weakened. See website tracker for exact evidence.
+Validation on this batch: static export/typecheck passed; API tests passed uncached; 8 mocked-API browser checks, 28 V2 checks, 12 real local-server smoke checks and 9 accessibility smoke checks passed. Evidence files in docs/evidence include inspection-api-tests.txt and dashboard-inspection-browser.json. Mocked browser responses are explicitly labeled and do not replace the live-server tests.
+
+Current remaining release work (updated 2026-11-26):
+1. Complete targeted graph-query failure tests. Expired-authentication and unavailable-storage checks now pass in all three engines. The main dashboard workflow now passes Chromium, Firefox and WebKit.
+2. Finish review of current source/evidence changes, commit/push the checkpoint and inspect remote CI before claiming release readiness.
+3. Public deployment and authenticated provider/OpenCrawl validation remain outside the verified local scope.
+
+Completed since the previous batch: receipt URL deep links, nested graph/receipt rendering validation, structured diagnostics/contracts/consumer presentation, and preservation of conflict investigation across tab navigation. Fresh Docker validation status is recorded below when it finishes.
+
+No external credentials block the remaining local work. Production provider/OpenCrawl validation remains separately unverified. Original and Claude worktrees remain untouched.
+
+Follow-up: retry/disconnect and last-refresh controls implemented; disconnect removes the live projection before showing fixture data. Nested ledger rows are validated. Browser checks now include missing-job/server-restart recovery and disconnect (8 checks total). All 10 Go packages and all 29 Node tests passed.
+
+Final batch validation: all listed checks passed, including axe across 30 states with zero serious/critical findings. Exact command and changed-file manifest: docs/evidence/inspection-session.json. Changes remain uncommitted at c243f762e1c297d3f8529e602aa4fb83c3701e19; no push or new CI run claimed.
+
+
+## Codex completed work - cross-browser inspection, 2026-11-26
+- ReceiptLookup now loads `?receipt=ID` automatically, validates nested rendered fields and aborts stale/unmounted requests. Dashboard opens Verification for those links; receipt lookups update the URL without exposing bearer tokens.
+- ConflictEvidence renders immutable commits, compiler diagnostics with locations, changed contracts, consumer references and analyzer limitations. Raw JSON remains available. Conflicts stays mounted while navigating tabs.
+- Graph projection validates the nested fields used by the UI before accepting a response.
+- Cross-browser script now supports Chromium/Firefox/WebKit; 14 checks passed in EACH engine, including receipt export content equality, receipt deep links, conflict consumers, tab persistence, reload recovery and missing-job handling. CI includes all three engines.
+- Static export/typecheck, 28 website checks, 12 live-server smoke checks, 9 accessibility smoke checks and axe across 30 states passed on this source. `pnpm format:web:check` and `git diff --check` passed.
+- New evidence: docs/evidence/dashboard-inspection-chromium.json, dashboard-inspection-firefox.json, dashboard-inspection-webkit.json. This is local evidence; remote CI is not claimed.
+
+2026-11-26 final local result: fresh Docker demo passed (incompatible FAIL; compatible PASS; individual branches PASS; stale branch/policy and repeated landing denied). Evidence: docs/evidence/inspection-release-demo.json. Dashboard workflow: 14 checks per browser across Chromium, Firefox and WebKit, including expired authentication and blocked storage. Checkpoint is ready for commit; remote CI remains pending.

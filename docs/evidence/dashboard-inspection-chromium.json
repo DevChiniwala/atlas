@@ -1,0 +1,21 @@
+{
+  "kind": "mocked API browser integration",
+  "browser": "chromium",
+  "checks": [
+    "real preflight contract rendered from mocked API",
+    "structured diagnostics and cross-branch consumers rendered",
+    "conflict investigation survives tab navigation",
+    "selection change invalidates report",
+    "actual policy projection rendered",
+    "durable receipt lookup",
+    "exported receipt matches fetched evidence",
+    "receipt deep link restores selection and loads durable evidence",
+    "job survives tab switch and reload without resubmission",
+    "server restart stops job recovery without resubmission",
+    "expired authorization shows error without fixture fallback",
+    "disconnect removes live projection before fixture mode",
+    "token fragment removed while preserving query",
+    "theme works with blocked browser storage"
+  ],
+  "errors": []
+}

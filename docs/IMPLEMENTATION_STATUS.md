@@ -72,3 +72,23 @@ The earlier blanket statement that all locally implementable work is complete do
 The planned local website milestone is implemented: scenario reducer and receipt matching, six panels, workflow stages, extracted live dashboard controls/polling, graph table alternative, six static guide routes plus integrations and benchmarks, expanded CI browser checks and measured accessibility/performance audits. Details and limitations are in WEBSITE_IMPLEMENTATION_STATUS.md. No Go API/schema change, public deployment, main merge, or authenticated model/OpenCrawl validation is claimed.
 
 Evidence: 10 Go packages passed (one existing multiple-merge-base test skipped on this Git version); 29 Node tests; 28 V2 browser checks; 12 existing web and 9 a11y smoke checks; 30 axe states without serious/critical violations; real Docker demo; static export/typecheck/formatting; local Lighthouse reports. The product-wide release contract is still broader than this website milestone.
+
+### 2026-11-25: read-only inspection API slice
+Implemented branches, policy projection and durable receipt lookup; existing API responses unchanged. Focused `go test ./internal/api` passed. Receipt authentication, malformed ID, missing record and integrity rejection tested. Branch enumeration and policy projection need additional focused tests. Frontend wiring and complete live workflow remain partial. No deployment or new release claimed.
+Follow-up validation: go test ./... passed all 10 packages (some cached), go vet ./... passed; output preserved in docs/evidence/inspection-go-tests.txt. No frontend files changed or browser checks rerun in this slice.
+
+
+## Live inspection dashboard batch (2026-11-25)
+Implemented authenticated branches/policy/durable receipt APIs and connected dashboard preflight, policy status, receipt lookup/export, stable receipt selection, recorded sessions and graph evidence queries. Verification jobs survive tab switches/reloads using repository-scoped IDs; missing jobs do not auto-resubmit. Theme controls now synchronize and tolerate unavailable storage.
+Passed: API tests uncached, Next static build/typecheck, 8 mocked-API workflow checks, 28 V2 browser checks, 12 local-server smoke checks, 9 accessibility smoke checks. Evidence: docs/evidence/inspection-api-tests.txt and dashboard-inspection-browser.json plus existing smoke JSON reports.
+Still partial: remaining nested graph/receipt response validation, receipt deep links, richer conflict rendering and Firefox/WebKit matrix. No public deployment or complete release readiness claimed. See HANDOFF.md for the next ordered tasks.
+
+Follow-up: retry/disconnect and last-refresh controls implemented; disconnect removes the live projection before showing fixture data. Nested ledger rows are validated. Browser checks now include missing-job/server-restart recovery and disconnect (8 checks total). All 10 Go packages and all 29 Node tests passed.
+
+Final batch validation: all listed checks passed, including axe across 30 states with zero serious/critical findings. Exact command and changed-file manifest: docs/evidence/inspection-session.json. Changes remain uncommitted at c243f762e1c297d3f8529e602aa4fb83c3701e19; no push or new CI run claimed.
+
+
+## 2026-11-26 cross-browser inspection completion
+Receipt deep links, nested graph/receipt rendering validation, structured conflict diagnostics/contracts/consumers, and retained conflict investigation are implemented. `pnpm --filter @atlas/web build` passed; dashboard-inspection-smoke passed 14 checks each with ATLAS_BROWSER=chromium, firefox and webkit. Website V2 28 checks, live-server 12 checks, accessibility smoke 9 checks and axe 30 states passed. Evidence: dashboard-inspection-{chromium,firefox,webkit}.json. Remote CI/release readiness and additional failure-path coverage remain unverified; see current HANDOFF.md.
+
+2026-11-26 final local result: fresh Docker demo passed (incompatible FAIL; compatible PASS; individual branches PASS; stale branch/policy and repeated landing denied). Evidence: docs/evidence/inspection-release-demo.json. Dashboard workflow: 14 checks per browser across Chromium, Firefox and WebKit, including expired authentication and blocked storage. Checkpoint is ready for commit; remote CI remains pending.
