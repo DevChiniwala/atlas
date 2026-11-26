@@ -1,0 +1,14 @@
+{
+  "kind": "mocked API browser integration",
+  "checks": [
+    "real preflight contract rendered from mocked API",
+    "selection change invalidates report",
+    "actual policy projection rendered",
+    "durable receipt lookup",
+    "job survives tab switch and reload without resubmission",
+    "server restart stops job recovery without resubmission",
+    "disconnect removes live projection before fixture mode",
+    "token fragment removed while preserving query"
+  ],
+  "errors": []
+}

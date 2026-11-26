@@ -1,61 +1,37 @@
 # Implementation status
 
-Updated 2026-11-25. **Development build; Section 20 is not fully satisfied.** Evidence is local, not a claim that remote CI or a public release passed.
+Updated 2026-11-26. **Development build; the full Section 20 release contract is not declared complete.** The approved local V2 website/dashboard milestone is implemented and locally verified. Final code 9e641c0 passed Linux/macOS/Windows CI ([45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099)). Current coordination: [HANDOFF.md](../HANDOFF.md).
 
-| Area | State | Implemented / remaining |
+| Area | State | Implemented and remaining |
 |---|---|---|
-| CLI / Git | Implemented | init, doctor (provider version probe), status, isolated merge-tree, immutable snapshots, JSON exits, inspect (branch graph view), graph (affected/stale/coverage queries), prune (retention policy with --older-than); cross-platform build (`scripts/build.mjs` with SHA256 checksums); standalone packaging (`scripts/package.mjs`: 5-platform archives with SHA256SUMS) |
-| TypeScript | Restricted slice implemented | Compiler symbols, references, contract changes and candidate diagnostics; external packages and complex configurations yield UNKNOWN |
-| Ledger | Implemented | SQLite WAL, numbered migrations (v3: graph tables), idempotent events, immutable receipts, policy approvals, snapshot facts; retention policy (Prune: deletes old non-critical events, orphan facts) with unit test |
-| Verification / landing | Implemented | Explicit approval, pinned image, bounded nonroot offline container, receipts bound to tree/OIDs/policy, stale refusal, staging transactional CAS; landing journal reconciliation and repository-scoped expired-container recovery; explicit expired scratch cleanup; adversarial tests (Unicode paths, injection attempts, flag dangles, prune args, cancelled context during snapshot, submodule rejection, multiple merge base rejection) |
-| Coordination | Implemented | Tasks, versioned intents, advisory leases, epochs, clock rollback fencing; deterministic advisory intent-conflict query; lease-bound authorization (active non-expired claim blocks other agents' intents) with unit test |
-| Agent adapters | Partial | Claude metadata hooks and reversible local settings merge; Codex explicit JSONL wrapper; fake subprocess lifecycle/privacy/duplicate tests pass; authenticated providers unverified |
-| ATLAS MCP | Implemented | Real SDK stdio status/preflight/verify tools; verify requires pre-approved policy, not read-only annotated, 10-minute timeout; argument injection rejected; 16/16 MCP tests pass |
-| OpenCrawl | Partial | Runtime discovery, conservative schema mapping, bounded TLS transport, untrusted redacted search, mocks; doctor reports verified/unverified/not-connected status from persisted connection state; board posting module (`board.mjs`: postRisk, postVerification, enrichTask, attachDecisions) with 5 mock tests; preflight enriched with stale decisions from graph; board posting gated behind explicit authorization; real deployment verification remains |
-| Temporal graph | Implemented | Sessions, changesets, typed symbols/edges/decisions in SQLite graph tables; PopulateFromVerification extracts analyzer evidence into graph; AffectedAgents, StaleDecisions, ReceiptCoverage queries; decision supersede on signature change; idempotent population; CLI `graph affected/stale/coverage` and `inspect --branch`; API endpoints `/api/v1/graph`, `/api/v1/graph/affected`, `/api/v1/graph/stale`, `/api/v1/graph/coverage`; resource-scoped API: `/api/v1/tasks`, `/api/v1/agents`, `/api/v1/changesets`, `/api/v1/decisions`; 12 unit tests covering migration safety, population, all 3 queries, staleness, compatible evolution, disconnected agents, missing evidence, idempotency, and full graph view |
-| Web / dashboard | Partial | Static Next export, themes, responsive labeled demo, real ledger, authenticated asynchronous verify/cancel API; accessibility smoke test (`scripts/a11y-smoke.mjs`: h1, alt attrs, skip-link, lang, button names, focus styles, theme toggle); full browser/platform matrix remain |
-| Benchmark | Synthetic slice implemented | 20 deterministic cross-file cases, raw sources/OIDs/timings; no general real-agent performance claim |
-| Release | Partial | Pinned dependencies, installed Windows dependency notices, CI workflow, cross-platform build with SHA256 checksums (5 targets), standalone packaging archives (5 × 61 files with SHA256SUMS), `ATLAS_GO` env var support; fresh evidence: checks.json (10 Go packages + 26 Node tests + Next build), linux-race.json (race detector clean), web-smoke.json (12 checks), a11y-smoke.json (9 checks); no remote CI execution, macOS/WSL native validation, signed artifacts or published release |
+| CLI / Git | Implemented local slice | Immutable commit snapshots, merge-tree simulation, worktree discovery, inspect/graph/recover/prune commands, stable JSON/exits; no implicit main mutation or push |
+| TypeScript | Restricted analyzer implemented | Compiler-bound symbols, references, contract changes and candidate diagnostics. Unsupported configuration/dependencies yield UNKNOWN; arbitrary-language semantic safety is not claimed |
+| Ledger / coordination | Implemented single-host slice | SQLite WAL/migrations, idempotent events, receipts, policy approval, tasks/intents, advisory lease epochs/fencing. No distributed locking claim |
+| Verification / landing | Implemented local slice | Explicit approved pinned-image policy, bounded nonroot offline Docker checks on combined tree, immutable receipts, failed/stale receipt refusal, staging CAS and interrupted-operation recovery |
+| Agent adapters | Implemented with external limits | Reversible local Claude settings/hooks and Codex JSONL process wrapper; offline subprocess/privacy/settings tests. Real authenticated providers remain unverified; hooks are bypassable |
+| ATLAS MCP | Implemented | SDK stdio status/preflight/approved verify, bounded operation and input validation; real local protocol tests |
+| OpenCrawl | Mock-verified optional connector | Runtime discovery, bounded TLS transport, schema mapping and redacted untrusted evidence; optional board operations require authorization. Authenticated deployment unverified and not required for offline use |
+| Temporal graph | Implemented recorded-data slice | Sessions, changesets, symbols, dependencies, decisions/supersession, affected/stale/coverage queries and relational projections. No completeness guarantee or distributed consensus claim |
+| Local API | Implemented | Authenticated host/origin restricted API, explicit verify/cancel jobs and read-only branches/policy/receipt lookup; policy command omission and receipt integrity tests |
+| Website / dashboard | Scoped implementation complete | Locked V2 design, six-scene labeled simulation, guide/integration/benchmark routes, real preflight/conflicts/sessions/graph/policy/receipts, job recovery, themes, responsive and accessible controls. CI verified on 9e641c0 |
+| Benchmarks | Limited deterministic corpus | 20 synthetic fixtures in recorded benchmark evidence; measured results and limitations retained. Not a claim about real stochastic multi-agent productivity |
+| Release | Partial | Prior cross-platform binaries/packages and checksums exist; current source gets native CI builds. Complete clean-clone release audit, platform dependency inventories, release artifacts/signing and any publication remain separate gates |
 
-## Evidence and reproduction
+## Current evidence
 
-- `docs/evidence/benchmark.json`: 20 cases; 10 expected breaks detected, 10 compatible controls, zero unknowns in this limited corpus. One timing sample per case. Run `pnpm bench`.
-- `docs/evidence/offline-demo.json`: actual Docker checks, separately green inputs, incompatible combination FAIL and compatible combination PASS. Exact image/tree/commit/policy/check records. Run `scripts/demo.mjs` with `ATLAS_TEST_IMAGE` as documented in README.
-- `docs/evidence/web-smoke.json` and PNGs: real headless Chrome desktop/mobile, themes, toggle, ledger, keyboard skip link, authentication. Run `node scripts/web-smoke.mjs` after the container demo and web build.
-- Go tests cover Git conflicts/dirty preservation, ledger idempotency, claim fencing, provider privacy/settings, API authorization, receipt tampering/staleness and concurrent landing CAS. Some landing unit tests use **synthetic receipts solely for preconditions**, not as execution evidence.
-- Node tests cover compiler positive/negative/unknown cases, real stdio MCP, and mocked OpenCrawl schema/auth/rate/timeout/size/injection cases.
-- `node scripts/check.mjs` captures exact local commands/results in `docs/evidence/checks.json`. Workflow definitions are not remote CI evidence.
+- `go test ./...`: 10 packages pass; `go vet ./...` passes. API tests pass uncached (`inspection-api-tests.txt`). Remote native CI also runs Go race tests.
+- `pnpm test`: 29 Node tests cover analyzer negative/positive/unknown outcomes, real stdio MCP, mocked OpenCrawl adversarial replies, protocol invariants and the demo state machine.
+- Static export/typecheck and formatting pass. The final dashboard suite has 19 checks per Chromium/Firefox/WebKit engine (`dashboard-inspection-{engine}.json`); mock replies are explicitly labeled.
+- V2 browser suite: 28 checks. Actual Go-server web smoke: 12 checks. Accessibility smoke: 9 checks. Axe: 30 states, no serious/critical findings. These are not formal accessibility or physical-device certification.
+- `inspection-release-demo.json`: fresh real Docker runs with each branch PASS, incompatible combined FAIL, compatible combined PASS, and failed/stale/repeated landing refusal. Image/tree/commit/policy/check evidence is retained.
+- `ci-inspection-9e641c0.json`: passed CI snapshot for final code [45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099), including Linux Docker/browser/a11y steps and native core/build tests on macOS/Windows.
+- `inspection-session.json`: exact tested commands and source manifest. Source changes after a recorded commit require their own validation.
+- Earlier clean-clone, benchmark, dependency notices and packaging evidence remain in docs/evidence. Historical logs establish only the source and environment they name.
 
-## Remaining release work
+## Remaining release gates
 
-Protocol schemas include 6 graph entity definitions with validation tests. Resource-scoped API routes close the spec gap. OpenCrawl board module is wired but gated behind authorization. Remaining: real OpenCrawl deployment verification, multi-platform release packaging, and the Section 20 audit. Do not mark all acceptance criteria satisfied.
+The next product milestone is a Section 20 release audit against the final source checkout: verify every documented installation/packaging command and supported native platform, review required adversarial coverage and licenses, build current distributable artifacts, and record each acceptance result. Real provider/OpenCrawl validation needs configured credentials; offline core and mocks remain usable without them. Any paid calls, public deployment, protected branch merge or signing identity require appropriate explicit authorization.
 
-No credentials are required for continued local development. Real provider/OpenCrawl tests need a configured service and explicit authorization for any paid operation. Publishing/pushing/deployment has not been authorized.
+Public hosting, signed artifacts, real authenticated provider/OpenCrawl execution, formal accessibility certification and field performance are not claimed. Local hashes provide integrity checks, not identity signatures. The repository stays private and main stays untouched.
 
-## Latest verification checkpoint
-
-- Local source checkpoint: `799c53e5a03dbda2aa72c14a2d73a16d3ae4528f`. A fresh clone at `D:\OpenSource\repositories\atlas-clean-799c53e` installed dependencies with `pnpm install --offline --frozen-lockfile --ignore-scripts` (zero downloads), then passed Go tests/vet/build, 13 Node tests, Next build, doctor and the offline demo. Exact outputs: `docs/evidence/clean-clone-checks.json`. Subsequent coordination/API hardening is tested separately and is not covered by that earlier clone hash.
-- `docs/evidence/container-tests.txt`: real nonroot/network-disabled/read-only-root checks, failing command, missing executable, timeout, cancellation, bounded/redacted logs, and missing Docker refusal passed. Command: `go test -v -count=1 ./internal/verification -run 'TestContainerDenialsAndIsolation|TestMissingDockerNeverFallsBackToHost'` with explicit `ATLAS_TEST_IMAGE`.
-- `docs/evidence/linux-race-tests.txt`: `docker run --rm --mount type=bind,src=<checkout>,dst=/src,readonly --workdir /src golang:1.27.1 go test -race -count=1 ./...` passed. This is Linux-in-Docker unit/race evidence, not native macOS/WSL release validation.
-- Browser smoke now includes explicit verification job submission and cancellation (12 checks, zero page errors).
-- Regression tests exposed and fixed an `io.Copy` fast-path bypass of output limits and concurrent Windows Git-object publication. These failures are not being counted as passing evidence; the stored container log is the passing rerun.
-Recovery tests now exercise dry-run versus apply, mismatched targets, idempotency, real expired-container removal, and cross-repository exclusion. Recovery does not mutate refs or claim an interrupted Git transaction succeeded.
-
-Protocol v1 now includes tested policy/report/receipt JSON schemas. Full entity/event/graph schemas remain incomplete. Recovery approval is logged before cleanup, and recovery only records observations or removes explicitly owned expired containers.
-
-Owned scratch recovery now validates canonical temporary-root containment, matching repository markers, expiry, and nonsymlink paths. Symlink and outside-root denial tests are included. This is explicit recovery, not a background reaper or a same-user privilege boundary.
-
-## 2026-11-25 session evidence
-
-- `docs/evidence/checks.json`: Go tests/vet/build (10 packages), 26 Node tests (all passing, no skips) and production Next build passed. `ATLAS_GO` env var now supported for custom Go path.
-- `docs/evidence/core-final.json`: final `go test -v -count=1 ./...` passed all ten Go packages, including real container isolation/recovery, Windows scratch symlink-denial tests, adversarial gitops (cancelled context, submodule rejection, multiple merge base detection), and prune retention; no skips.
-- `docs/evidence/agent-final.json`: subsequent capability correction passed the agent package; native intent capability is false for both providers. Binary rebuilt successfully.
-- `docs/evidence/linux-race.json`: reproducible Linux race runner passed all 10 packages with `-race` flag in Docker (`golang:1.27.1`). Run `node scripts/linux-race.mjs`.
-- `docs/evidence/web-smoke.json`: 12 real Chrome checks passed with no page errors (desktop, mobile, themes, ledger, verify, cancel, skip link, auth).
-- `docs/evidence/a11y-smoke.json`: 9 accessibility checks passed (h1, alt attrs, skip-link, lang, button names, focus styles, dashboard buttons, contrast, theme toggle).
-- `atlas recover` and `atlas recover --apply` were exercised against the generated compatible fixture: empty pending attempts/resources, no refs modified, explicit approval/outcome journaled.
-- Cross-platform build: 5 binaries (linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, windows/amd64) with SHA256 checksums in `dist/manifest.json`.
-- Standalone packaging: 5 archives (61 files each) with `SHA256SUMS` in `dist/packages/`.
-- Dependency inventory remains 132 installed packages with preserved notices and no missing notice entries; cross-platform release inventories remain required.
-
-PR #1 (temporal graph + protocol schemas + coordination) and PR #2 (resource-scoped API + OpenCrawl board + adversarial tests + packaging) are both merged to master. All locally-implementable features are complete. Remaining release work: real OpenCrawl deployment verification, macOS/WSL native validation, code signing, and authorized remote CI/publication. None of those is being claimed complete.
+Historical implementation logs are preserved in [product status history](handoffs/2026-11-26-product-status-history.md); they do not override this current summary. Website details: [WEBSITE_IMPLEMENTATION_STATUS.md](WEBSITE_IMPLEMENTATION_STATUS.md).

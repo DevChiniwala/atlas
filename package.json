@@ -1,18 +1,24 @@
 {
-    "name":  "atlas-workspace",
-    "private":  true,
-    "packageManager":  "pnpm@10.33.2",
-    "scripts":  {
-                    "test":  "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs",
-                    "demo":  "node scripts/demo.mjs",
-                    "bench":  "node benchmarks/run.mjs"
-                },
-    "dependencies":  {
-                         "@modelcontextprotocol/sdk":  "1.32.2",
-                         "typescript":  "6.0.3"
-                     },
-    "devDependencies":  {
-                            "@playwright/test":  "1.58.2",
-                            "ajv":  "8.20.0"
-                        }
+  "name": "atlas-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "test": "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs scripts/scenario.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "bench": "node benchmarks/run.mjs",
+    "test:web": "node scripts/website-v2-smoke.mjs",
+    "format:web": "prettier --write \"web/app/**/*.{ts,tsx,css}\"",
+    "format:web:check": "prettier --check \"web/app/**/*.{ts,tsx,css}\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.58.2",
+    "ajv": "8.20.0",
+    "lighthouse": "13.6.0",
+    "prettier": "3.10.1"
+  }
 }

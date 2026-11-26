@@ -75,6 +75,9 @@ func (s *Server) Handler() http.Handler {
 				http.Error(w, "method not allowed", 405)
 				return
 			}
+			if s.inspectionHandler(w, r) {
+				return
+			}
 			if r.URL.Path == "/api/v1/graph" {
 				svc := graph.Service{Store: s.Store}
 				view, e := svc.FullGraph()

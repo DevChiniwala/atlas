@@ -1,184 +1,58 @@
-# ATLAS Agent Coordination — Claude & Codex
+# ATLAS coordination handoff
 
-This file is the shared coordination surface between Claude and Codex working on the ATLAS project. Each agent updates their section after completing work. Read the other agent's section before starting to avoid conflicts and duplicate effort.
+Updated 2026-11-26. Branch: `codex/dashboard-redesign`; private draft [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`, `9e641c0`. The scoped local milestone is complete and CI-verified; this follow-up records its evidence. This is the authoritative current status; earlier records are archived below.
 
-**Repository**: https://github.com/DevChiniwala/atlas (private)
-**Tag**: `v0.1.0-dev` (pre-release, all local tests passing)
-**Stack**: Go 1.27.1 CLI + SQLite ledger | Node 22 analyzers/adapters | Next.js 16 static export dashboard | Playwright for smoke tests
+## Current completion
 
----
+The approved local website/dashboard inspection-and-verification scope is implemented. The Go engine remains authoritative. Final code commit `9e641c064f93c56b7c5222dc72af5dbc0dd09e7f` passed CI on Linux Ubuntu 24.04, macOS and Windows: [run 45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099). Linux includes the fresh Docker fixture, three-browser workflow and accessibility checks. Both push and PR runs passed (45754387539 and 45754395099). Exact step results: docs/evidence/ci-inspection-9e641c0.json.
 
-## What Claude has completed
-
-### Core infrastructure (Go)
-- **CLI** — 20+ subcommands: `init`, `doctor`, `status`, `preflight`, `verify`, `land`, `inspect`, `graph`, `prune`, `recover`, `intent`, `task`, `open`, etc. JSON output, exit codes 0-4.
-- **Git integration** — Immutable merge-tree snapshots in temp worktrees. No working-copy mutation. Adversarial tests for Unicode paths, injection attempts, cancelled contexts, submodule rejection, multiple merge bases.
-- **SQLite ledger** — WAL mode, numbered migrations (v3: graph tables), idempotent events, immutable receipts, policy approvals, snapshot facts, retention/prune with `--older-than`.
-- **Verification engine** — Docker containers: pinned image, nonroot, network-isolated, capability-dropped, bounded output, 10-min timeout. Receipts bind to tree/OID/policy/check.
-- **Coordination** — Tasks, versioned intents, advisory leases, epochs, clock rollback fencing, lease-bound authorization.
-- **Temporal Change Impact Graph** — Sessions, changesets, typed symbols/edges/decisions in SQLite. `AffectedAgents`, `StaleDecisions`, `ReceiptCoverage` queries. Decision supersede on signature change.
-- **REST API** — Bearer-token auth, 14 endpoints:
-  - `GET /api/v1/health` (unauthenticated)
-  - `GET /api/v1/state` — full ledger state
-  - `GET /api/v1/graph` — full graph view
-  - `GET /api/v1/graph/affected`, `/stale`, `/coverage`
-  - `GET /api/v1/tasks`, `/agents`, `/changesets`, `/decisions`
-  - `POST /api/v1/verify` — submit verification job
-  - `GET /api/v1/jobs/:id` — job status
-  - `POST /api/v1/jobs/:id/cancel` — cancel running job
-- **Landing** — Staging transactional CAS, stale refusal, journal reconciliation, expired-container recovery.
-- **MCP server** — SDK stdio with `status`, `preflight`, `verify` tools.
-
-### Adapters & analyzers (Node)
-- **TypeScript analyzer** — Compiler symbols, references, contract changes, candidate diagnostics.
-- **OpenCrawl adapter** — Runtime MCP discovery, bounded TLS transport, untrusted search, board module (`postRisk`, `postVerification`, `enrichTask`, `attachDecisions`). Board posting gated behind explicit authorization.
-- **Protocol schemas** — 6 graph entity JSON schemas with validation tests.
-
-### Build & packaging
-- **Cross-platform build** (`scripts/build.mjs`) — 5 targets (linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, windows/amd64) with SHA256 checksums.
-- **Standalone packaging** (`scripts/package.mjs`) — 5 archives (61 files each) with `SHA256SUMS`.
-- **Evidence suite** — `scripts/check.mjs` (supports `ATLAS_GO` env var), `scripts/linux-race.mjs`, `scripts/web-smoke.mjs`, `scripts/a11y-smoke.mjs`.
-
-### Web / dashboard (current state — scaffolded, needs design work)
-- **Landing page** (`web/app/page.tsx`) — Hero, demo toggle (With/Without ATLAS), How-it-works steps, architecture section, closing CTA. Dark/light theme toggle. SVG logo.
-- **Dashboard** (`web/app/dashboard/page.tsx`) — 6 tabs: Overview, Runs, Conflicts, Graph, Verification, Settings. Fixture data for demo. Live ledger polling when token is provided. Verification job submission and cancellation via API.
-- **Layout** (`web/app/layout.tsx`) — `<html lang="en">`, skip-to-content link, metadata/OG tags.
-- **Components** (`web/app/components.tsx`) — `Logo`, `Theme` toggle, `Header` nav, `Demo` terminal.
-- **Styles** (`web/app/style.css`) — Full dark/light theme, responsive layout, dashboard grid, terminal component.
-- **Static export** — `next.config.mjs` has `output: 'export'`, builds to `web/out/`.
-
-### Test coverage
-- **Go**: 10 packages, all passing, race-detector clean on Linux.
-- **Node**: 26 tests (TypeScript analyzer, OpenCrawl adapter, MCP, protocol schemas).
-- **Web smoke**: 12 Playwright checks (desktop, mobile, themes, ledger, verify, cancel, skip link, auth).
-- **Accessibility**: 9 checks (h1, alt, skip-link, lang, button names, focus, contrast, theme toggle).
-
-### Docs
-- `docs/IMPLEMENTATION_STATUS.md` — Full status table with evidence.
-- `docs/ARCHITECTURE.md` — System architecture, temporal graph data flow, OpenCrawl.
-- `docs/PROTOCOL.md` — CLI commands, API routes, MCP tools, graph entities.
-- `README.md` — Project overview, build instructions, graph commands, API endpoints.
-
----
-
-## What Codex should do next
-
-### Priority 1: Dashboard UI/UX redesign
-
-The dashboard at `web/app/dashboard/page.tsx` is **functional but needs design work**. Dev has the designs and user flow ready. Codex should:
-
-1. **Receive the design files from Dev** (Figma/images/user flow) and implement the visual design.
-2. **Restructure the dashboard layout** — The current single-file `dashboard/page.tsx` (450+ lines) should be split into proper components:
-   - `web/app/dashboard/components/Sidebar.tsx`
-   - `web/app/dashboard/components/OverviewTab.tsx`
-   - `web/app/dashboard/components/GraphTab.tsx`
-   - `web/app/dashboard/components/RunsTab.tsx`
-   - `web/app/dashboard/components/VerificationTab.tsx`
-   - `web/app/dashboard/components/SettingsTab.tsx`
-   - `web/app/dashboard/components/ReceiptCard.tsx`
-   - `web/app/dashboard/components/GraphVisualization.tsx`
-3. **Improve the graph visualization** — Currently text-based tables. Should be a proper interactive graph (d3, react-flow, or similar) showing:
-   - Agent sessions as nodes
-   - Symbol dependencies as edges
-   - Stale decisions highlighted
-   - Click-to-inspect detail panels
-4. **Polish the landing page** (`web/app/page.tsx`) — Apply the design system from the provided designs.
-5. **Add responsive polish** — The current responsive handling is basic media queries. Needs proper mobile navigation, collapsible sidebar, touch-friendly interactions.
-6. **Add loading/error states** — Skeleton loaders, empty states with illustrations, error boundaries.
-7. **Add animations/transitions** — Page transitions, tab switches, data refresh indicators.
-
-### Priority 2: Landing page and marketing site
-
-The landing page at `web/app/page.tsx` has content but needs the production design applied:
-
-1. Hero section with the actual visual design
-2. Proper illustration/animation for the "Two green branches != one working result" concept
-3. The demo terminal with refined styling
-4. How-it-works section with proper iconography
-5. Footer with actual links
-
-### Priority 3: Docs page
-
-`web/app/docs/page.tsx` exists but needs:
-1. Getting-started guide with copy-pasteable commands
-2. API reference (data is in `docs/PROTOCOL.md`)
-3. Configuration reference
-4. Proper navigation/sidebar
-
-### Key constraints for Codex
-
-- **Static export only** — `next.config.mjs` has `output: 'export'`. No server-side rendering. No API routes in Next.js (the Go server handles the API).
-- **Existing dependencies** — `next@16.4.6`, `react@19.2.3`, `typescript@6.0.3`. Add new deps only if needed (e.g., a graph visualization library).
-- **Dark/light theme** — Must maintain both. CSS custom properties are in `web/app/style.css` under `:root` and `[data-theme="light"]`.
-- **Accessibility** — 9 a11y smoke tests must keep passing. Skip-link, lang attr, alt attrs, button accessible names, focus styles all tested.
-- **API shape** — The dashboard fetches from the Go API. Types are defined at the top of `dashboard/page.tsx`. Don't change the API contract; the Go server is authoritative.
-- **Fixture data** — The `fixture` and `fixtureGraph` constants in `dashboard/page.tsx` provide demo data when no live API is connected. Keep this working.
-- **No telemetry** — `NEXT_TELEMETRY_DISABLED=1` is set in scripts. Don't add analytics.
-
-### Available API endpoints for the dashboard
-
-| Endpoint | Method | Auth | Returns |
-|---|---|---|---|
-| `/api/v1/health` | GET | No | `{"ok": true}` |
-| `/api/v1/state` | GET | Bearer | Full ledger: tasks, claims, events, receipts, graph |
-| `/api/v1/graph` | GET | Bearer | Sessions, changesets, symbols, edges, decisions, stale |
-| `/api/v1/graph/affected` | GET | Bearer | Agents affected by changes |
-| `/api/v1/graph/stale` | GET | Bearer | Stale decisions |
-| `/api/v1/graph/coverage` | GET | Bearer | Receipt coverage |
-| `/api/v1/tasks` | GET | Bearer | Task list |
-| `/api/v1/agents` | GET | Bearer | Agent claims and sessions |
-| `/api/v1/changesets` | GET | Bearer | Changeset list |
-| `/api/v1/decisions` | GET | Bearer | Decision list |
-| `/api/v1/verify` | POST | Bearer | Submit verification job |
-| `/api/v1/jobs/:id` | GET | Bearer | Job status |
-| `/api/v1/jobs/:id/cancel` | POST | Bearer | Cancel running job |
-
-### How to test
-
-```bash
-# Dev server
-cd web && pnpm dev
-
-# Production build (static export)
-cd web && npx next build
-
-# Web smoke tests (needs build first + Playwright)
-node scripts/web-smoke.mjs
-
-# Accessibility smoke
-node scripts/a11y-smoke.mjs
-
-# Type check
-cd web && pnpm typecheck
-```
-
----
+Working directory: `D:/OpenSource/repositories/atlas-codex-ui`. Keep new work/caches on D:. Preserve the original checkout and Claude's separate worktree. Use codex/* branches; concurrent agents must have separate worktrees and nonoverlapping ownership.
 
 ## Codex completed work
 
-_Codex: Update this section after completing work. Include what was changed, what files were added/modified, and what tests were run._
+- Locked V2 landing design, six-scene clearly simulated demo, static guide routes, integrations and benchmark methodology. Dark/light themes and responsive navigation work without paid credentials.
+- Dashboard components split by responsibility. Overview selects receipts by ID; Runs shows recorded sessions/changesets/events. Conflicts has real branch selectors, explicit static preflight, immutable input/tree evidence, diagnostics with source locations, changed contracts and cross-branch consumers. Investigation survives tab navigation; selection changes or a branch refresh detecting changed heads invalidate the report.
+- Interactive SVG graph has recorded dependency/provenance edges, keyboard inspection, filters, zoom and a table alternative. Selected symbols query affected sessions and receipt coverage; errors remain visible.
+- Verification retains running jobs across tabs/reloads using repository-scoped IDs, never automatically resubmits, distinguishes completion from PASS, and displays final receipts/errors. Missing jobs explain possible server restart. Receipt lookup/export and `?receipt=ID` links work beyond the recent-history list.
+- Settings reads actual policy validity/hash/image/approval with names and commands withheld. Landing, policy approval, adapter installation and task/claim mutations remain explicit CLI actions.
+- Authenticated GET `/api/v1/branches`, `/api/v1/policy`, `/api/v1/receipts/:id` preserve existing responses. Tests cover authorization, malformed/missing/corrupt receipts, policy change invalidation, credential omission and nonmutation of Git refs.
+- Connection retry/disconnect and last refresh are visible. Token fragments are removed without losing query parameters. Theme controls synchronize and tolerate unavailable storage. Nested ledger/graph/receipt/job responses are validated; incomplete PASS evidence is rejected; polling honors Retry-After and bounds stalled reads.
 
-| Date | Work done | Files | Tests |
-|---|---|---|---|
-| | | | |
+## Validation and evidence
 
----
+Commands are from the repository root with pinned Node 22.23.4, pnpm 10.33.2 and Go 1.27.1. `NEXT_TELEMETRY_DISABLED=1` is used for builds. No global provider config changed.
 
-## Claude completed work log
+| Check | Observed result / evidence |
+|---|---|
+| `go test ./...`, `go vet ./...` | 10 packages pass; exact output in docs/evidence/inspection-go-tests.txt; remote CI also runs race tests |
+| `go test -count=1 -v ./internal/api` | passes; inspection-api-tests.txt |
+| `pnpm test` | 29 pass; analyzer/MCP/OpenCrawl/protocol/scenario tests |
+| `pnpm --filter @atlas/web build` | static export and TypeScript pass |
+| `node scripts/dashboard-inspection-smoke.mjs` with ATLAS_BROWSER=chromium/firefox/webkit | 19 checks per engine in final local hardening suite; JSON in dashboard-inspection-{engine}.json; API replies are explicitly mocked |
+| `node scripts/website-v2-smoke.mjs` | 28 checks; viewport/theme/demo/navigation/error checks |
+| `node scripts/web-smoke.mjs` | 12 checks against the actual Go server |
+| `node scripts/a11y-smoke.mjs` | 9 checks |
+| `node scripts/website-audit.mjs` | axe: 30 states, no serious/critical violations; not formal WCAG certification |
+| `pnpm format:web:check`, `git diff --check` | pass |
+| Fresh Docker `node scripts/demo.mjs` | inspection-release-demo.json: branches PASS individually, incompatible FAIL, compatible PASS; stale branch/policy and repeated land denied |
 
-| Date | Work done | Commit | Tests |
-|---|---|---|---|
-| 2026-11-25 | Temporal graph, protocol schemas, lease-bound auth, ledger retention, adversarial tests, build tooling, a11y smoke | PR #1 merged | 10 Go, 16 Node, 12 web smoke |
-| 2026-11-25 | Resource-scoped API, OpenCrawl board module, preflight enrichment, standalone packaging, adversarial gitops tests, build checksums, doctor probe | PR #2 merged | 10 Go, 26 Node, 12 web smoke, 9 a11y |
-| 2026-11-25 | Evidence refresh, check.mjs ATLAS_GO fix, linux race, tag v0.1.0-dev | `8e1c34d` | 10 Go (race clean), 26 Node, 12 web, 9 a11y |
+Docker requires explicit immutable ATLAS_TEST_IMAGE. ATLAS_EVIDENCE_FILE selects demo output. ATLAS_DEMO_EVIDENCE selects the live browser fixture. Never substitute mocked receipts for real execution evidence. One existing multiple-merge-base test is Git-version dependent; CI/logs distinguish skips from passes. Lighthouse reports are single local observations, not field metrics. Reticle MCP tools are unavailable; no Reticle verification verdict is claimed.
 
----
+## Running locally
 
-## Coordination rules
+- `pnpm --filter @atlas/web dev --port 3001` serves development/fixture pages.
+- `atlas --repo PATH open` serves the static export and live API on loopback port 7431. Use its private token URL. Never persist tokens in source, evidence or handoff.
+- Existing port 3000 belongs to another app. Validate the actual executable before stopping a listener; never reuse old recorded PIDs.
+- CI uses Ubuntu 24.04 and pinned Playwright. Linux installs all three engines; macOS/Windows run core tests and static build. Workflow evidence artifacts contain exact outputs.
 
-1. **Branch naming**: Claude uses `claude/*`, Codex uses `codex/*`.
-2. **Don't touch each other's uncommitted work**. Check `git status` before starting.
-3. **Update this file** after completing any batch of work.
-4. **Run the full test suite** before pushing: Go tests, Node tests, web smoke, a11y smoke.
-5. **No secrets, no telemetry, no remote calls without explicit user approval.**
-6. **Static export** — the web build must produce `web/out/` with no server dependency.
+## Remaining release boundary and next action
+
+Final hardening CI passed. PR #3 has the final implementation and exact validation results. No feature implementation remains for this scoped local dashboard milestone. Review and merge authorization is the next boundary. The next product milestone is the broader Section 20 release audit: authenticate optional providers/OpenCrawl only with the user's configured credentials, verify clean-clone packaging on supported native platforms, and obtain any needed signing/deployment authorization.
+
+The full ATLAS release is still a development build. Public deployment, main merge, physical-device validation, formal accessibility certification, field performance, signed releases and real authenticated OpenCrawl/provider validation are not claimed. Missing credentials do not block the offline dashboard.
+
+## History
+
+Earlier coordination records are preserved in [original website history](docs/handoffs/2026-11-25-website-history.md), [inspection history](docs/handoffs/2026-11-26-inspection-history.md), and [website tracker history](docs/handoffs/2026-11-26-website-status-history.md), and [product status history](docs/handoffs/2026-11-26-product-status-history.md). Current trackers: docs/IMPLEMENTATION_STATUS.md and docs/WEBSITE_IMPLEMENTATION_STATUS.md. Do not read historical claims as current completion status.
+
+Final delivery record: 9e641c0 is pushed and CI-verified; the following documentation/evidence commit changes no application, test or workflow behavior. No main merge or deployment performed.

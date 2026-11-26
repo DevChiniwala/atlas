@@ -1,0 +1,26 @@
+{
+  "kind": "mocked API browser integration",
+  "browser": "firefox",
+  "checks": [
+    "real preflight contract rendered from mocked API",
+    "structured diagnostics and cross-branch consumers rendered",
+    "live conflict evidence fits mobile viewport",
+    "conflict investigation survives tab navigation",
+    "selection change invalidates report",
+    "ref refresh invalidates stale commit evidence",
+    "graph query failure is visible without invented coverage",
+    "actual policy projection rendered",
+    "durable receipt lookup",
+    "exported receipt matches fetched evidence",
+    "receipt deep link restores selection and loads durable evidence",
+    "job survives tab switch and reload without resubmission",
+    "malformed passing job receipt cannot produce a verified display",
+    "rate-limited job polling honors Retry-After",
+    "server restart stops job recovery without resubmission",
+    "expired authorization shows error without fixture fallback",
+    "disconnect removes live projection before fixture mode",
+    "token fragment removed while preserving query",
+    "theme works with blocked browser storage"
+  ],
+  "errors": []
+}

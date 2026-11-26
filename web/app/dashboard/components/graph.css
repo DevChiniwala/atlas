@@ -1,0 +1,79 @@
+.graph-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.graph-toolbar label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 180px;
+}
+.graph-toolbar input {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+}
+.graph-toolbar button {
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+}
+.graph-toolbar output {
+  padding-bottom: 12px;
+}
+.graph-scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--good);
+  background: var(--bg);
+  max-height: 650px;
+}
+.contract-node {
+  cursor: pointer;
+  outline: none;
+}
+.contract-node rect {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.contract-node text {
+  fill: var(--text);
+  font-size: 14px;
+  pointer-events: none;
+}
+.contract-node .node-path {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.contract-node[aria-pressed="true"] rect,
+.contract-node:focus-visible rect {
+  stroke: var(--good);
+  stroke-width: 3;
+}
+.contract-node.stale-node rect {
+  stroke: var(--bad);
+}
+.graph-toolbar button:disabled {
+  opacity: 0.5;
+}
+
+.graph-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .graph-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

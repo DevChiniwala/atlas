@@ -6,7 +6,7 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-24.04, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       NEXT_TELEMETRY_DISABLED: '1'
@@ -24,6 +24,7 @@ jobs:
       - run: go vet ./...
       - run: go build -o bin/atlas${{ runner.os == 'Windows' && '.exe' || '' }} ./cmd/atlas
       - run: pnpm test
+      - run: pnpm format:web:check
       - run: pnpm --filter @atlas/web build
       - if: runner.os == 'Linux'
         run: |
@@ -31,6 +32,20 @@ jobs:
           export ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-demo.json
           pnpm demo
+      - if: runner.os == 'Linux'
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - if: runner.os == 'Linux'
+        env:
+          ATLAS_BROWSER_CHANNEL: bundled
+          ATLAS_DEMO_EVIDENCE: docs/evidence/ci-demo.json
+        run: |
+          node scripts/dashboard-inspection-smoke.mjs
+          ATLAS_BROWSER=firefox node scripts/dashboard-inspection-smoke.mjs
+          ATLAS_BROWSER=webkit node scripts/dashboard-inspection-smoke.mjs
+          node scripts/website-v2-smoke.mjs
+          node scripts/web-smoke.mjs
+          node scripts/a11y-smoke.mjs
+          node scripts/website-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

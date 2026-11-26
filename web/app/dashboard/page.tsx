@@ -1,37 +1,146 @@
-'use client';
-import {useEffect,useState} from 'react';import {Logo,Theme} from '../components';
-type Receipt={id:string;verdict:string;reason:string;created_at?:string;report:{candidate_tree_oid:string;classification:string};checks:{name:string;status:string;log:string}[]};
-type State={mode:string;repository:{root:string};tasks:{id:string;title:string;status:string}[];claims:{scope:string;agent:string;epoch:number;state:string}[];events:{sequence:number;type:string;recorded_at:string}[];receipts:Receipt[];graph:unknown[]};
-type GSession={id:string;agent:string;branch_ref:string;status:string;started_at:string;ended_at?:string};
-type GChangeset={id:string;session_id:string;receipt_id?:string;base_sha:string;head_sha:string;candidate_sha:string;created_at:string};
-type GSymbol={id:string;changeset_id:string;snapshot:string;path:string;qualified_name:string;kind:string;signature_hash:string;source_line?:number};
-type GEdge={id:string;from_symbol_id:string;to_symbol_id:string;edge_kind:string;confidence:string};
-type GDecision={id:string;receipt_id:string;contract_path:string;contract_name:string;assessment:string;reason:string;superseded_by?:string};
-type GStale={decision_id:string;contract_path:string;contract_name:string;old_signature_hash:string;assessment:string};
-type GraphView={sessions:GSession[]|null;changesets:GChangeset[]|null;symbols:GSymbol[]|null;edges:GEdge[]|null;decisions:GDecision[]|null;stale_decisions:GStale[]|null};
-const fixture:State={mode:'fixture',repository:{root:'examples/auth-contract — simulated display'},tasks:[],claims:[],events:[],graph:[],receipts:[{id:'fixture-incompatible',verdict:'FAIL',reason:'Combined contract typecheck failed',report:{candidate_tree_oid:'Fixture illustration — run pnpm demo for exact OIDs',classification:'CONTRACT_BREAK'},checks:[{name:'typecheck',status:'FAIL',log:"consumer.ts: Property 'userId' does not exist on type 'AuthResponse'."}]},{id:'fixture-compatible',verdict:'PASS',reason:'Backward-compatible API retains userId',report:{candidate_tree_oid:'Fixture illustration — run pnpm demo for exact OIDs',classification:'NO_DETECTED_CONFLICT'},checks:[{name:'typecheck',status:'PASS',log:'Illustrative successful check; see local receipts for actual output.'}]}]};
-const fixtureGraph:GraphView={sessions:[{id:'fix-s1',agent:'claude',branch_ref:'refs/heads/agent/auth',status:'completed',started_at:'2026-01-01T00:00:00Z',ended_at:'2026-01-01T00:05:00Z'},{id:'fix-s2',agent:'codex',branch_ref:'refs/heads/agent/client',status:'active',started_at:'2026-01-01T00:01:00Z'}],changesets:[{id:'fix-cs1',session_id:'fix-s1',receipt_id:'fixture-incompatible',base_sha:'aaa111',head_sha:'bbb222',candidate_sha:'ddd444',created_at:'2026-01-01T00:03:00Z'}],symbols:[{id:'fix-sym1',changeset_id:'fix-cs1',snapshot:'left',path:'src/auth.ts',qualified_name:'AuthResponse',kind:'interface',signature_hash:'def456',source_line:5},{id:'fix-sym2',changeset_id:'fix-cs1',snapshot:'right',path:'src/consumer.ts',qualified_name:'LoginPage',kind:'function',signature_hash:'ghi789',source_line:1}],edges:[{id:'fix-e1',from_symbol_id:'fix-sym2',to_symbol_id:'fix-sym1',edge_kind:'reference',confidence:'compiler-bound'}],decisions:[{id:'fix-d1',receipt_id:'fixture-incompatible',contract_path:'src/auth.ts',contract_name:'AuthResponse',assessment:'INCOMPATIBLE',reason:'userId renamed to subjectId',superseded_by:''}],stale_decisions:[]};
-export default function Dashboard(){const [state,setState]=useState<State>(fixture),[tab,setTab]=useState('Overview'),[error,setError]=useState(''),[selected,setSelected]=useState(0),[token,setToken]=useState(''),[left,setLeft]=useState('agent/a'),[right,setRight]=useState('agent/b'),[approved,setApproved]=useState(false),[job,setJob]=useState<{id:string;state:string}>(),[graphView,setGraphView]=useState<GraphView>(fixtureGraph);
- async function verify(){try{const response=await fetch('/api/v1/verify',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({left,right,approved})});if(!response.ok)throw Error(await response.text());setJob(await response.json());setError('')}catch(e){setError(e instanceof Error?e.message:'Verification request failed')}}
- useEffect(()=>{if(!job||job.state!=='running')return;const id=setInterval(async()=>{try{const r=await fetch(`/api/v1/jobs/${job.id}`,{headers:{Authorization:`Bearer ${token}`}});if(r.ok)setJob(await r.json())}catch{setError('Job status unavailable')}},1500);return()=>clearInterval(id)},[job,token]);
- useEffect(()=>{const t=new URLSearchParams(location.hash.slice(1)).get('token')||sessionStorage.getItem('atlas-token')||'';if(t){sessionStorage.setItem('atlas-token',t);history.replaceState(null,'',location.pathname);setToken(t)}},[]);
- useEffect(()=>{if(!token)return;let active=true;const refresh=async()=>{try{const r=await fetch('/api/v1/state',{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error(`Local API returned ${r.status}`);const data=await r.json();if(active){setState(data);setError('')}}catch(e){if(active)setError(e instanceof Error?e.message:'Local API unavailable')}};refresh();const id=setInterval(refresh,5000);return()=>{active=false;clearInterval(id)}},[token]);
- useEffect(()=>{if(!token)return;let active=true;const refresh=async()=>{try{const r=await fetch('/api/v1/graph',{headers:{Authorization:`Bearer ${token}`}});if(r.ok){const data=await r.json();if(active)setGraphView(data)}}catch{}};refresh();const id=setInterval(refresh,8000);return()=>{active=false;clearInterval(id)}},[token]);
- const receipt=state.receipts[selected]||state.receipts[0];
- return <div className="dashboard"><aside><Logo/><span className="eyebrow">INTEGRATION CONTROL</span><nav aria-label="Dashboard sections">{['Overview','Runs','Conflicts','Graph','Verification','Settings'].map((t,i)=><button key={t} aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}><span>0{i+1}</span>{t}</button>)}</nav><div className="aside-bottom"><a href="/docs/">Documentation ↗</a><Theme/></div></aside><main id="main"><div className="dash-top"><span>{state.mode==='live'?'LOCAL LEDGER':'LAB / DETERMINISTIC FIXTURE'}</span><span className="dot"/> <span>{state.mode==='live'?'Polling every 5 seconds':'Simulated display'}</span></div><h1>{tab}</h1><p className="muted">{state.repository.root}</p>{error&&<div role="alert" className="notice bad">{error}. Displayed data may be stale. Use the token URL printed by <code>atlas open</code>.</div>}{state.mode==='fixture'&&<div className="notice">Fixture mode. These examples explain the workflow; they are not live agent activity. Run <code>atlas open</code> to inspect your ledger.</div>}
- {['Overview','Verification','Conflicts'].includes(tab)&&<><div className="stats"><div><span>Receipts loaded</span><strong>{state.receipts.length}</strong></div><div><span>Failed checks</span><strong>{state.receipts.filter(r=>r.verdict==='FAIL').length}</strong></div><div><span>Active claims</span><strong>{state.claims.filter(c=>c.state==='active').length}</strong></div></div><div className="run-layout"><div className="panel"><h2>Integration results</h2>{state.receipts.map((r,i)=><button className="receipt-row" key={r.id} onClick={()=>setSelected(i)} aria-pressed={selected===i}><span><b>{r.report.classification}</b><small>{r.id.slice(0,24)}</small></span><span className={r.verdict==='PASS'?'good':'bad'}>{r.verdict}</span></button>)}{!state.receipts.length&&<p>No verification receipts yet. Run <code>atlas verify</code>.</p>}</div><div className="panel"><h2>Verification evidence</h2>{receipt?<><span className={`badge ${receipt.verdict==='PASS'?'good':'bad'}`}>{receipt.verdict}</span><p>{receipt.reason}</p><p className="eyebrow">CANDIDATE TREE</p><code className="wrap">{receipt.report.candidate_tree_oid}</code>{receipt.checks.map(c=><div key={c.name}><h3>{c.name} / {c.status}</h3><pre>{c.log||'No stdout/stderr captured.'}</pre></div>)}<p className="fine">Landing is a separate explicit CLI action. A receipt cannot authorize a changed input, target, or policy.</p></>:<p>Select a verification run.</p>}</div></div></>}
- {tab==='Verification'&&state.mode==='live'&&<div className="panel"><h2>Run approved policy</h2><p>Checks execute in a restricted local container. Review and approve the policy with the CLI first.</p><div className="verify-form"><label>Left branch<input value={left} onChange={e=>setLeft(e.target.value)}/></label><label>Right branch<input value={right} onChange={e=>setRight(e.target.value)}/></label><label><input type="checkbox" checked={approved} onChange={e=>setApproved(e.target.checked)}/> I approve executing the configured checks.</label><button className="primary" disabled={!approved||job?.state==='running'} onClick={verify}>Verify candidate</button>{job&&<p role="status">Job {job.state} {job.state==='running'&&<button className="theme" onClick={()=>fetch(`/api/v1/jobs/${job.id}/cancel`,{method:'POST',headers:{Authorization:`Bearer ${token}`}})}>Cancel</button>}</p>}</div></div>}
- {tab==='Runs'&&<div className="panel"><h2>Event ledger</h2>{state.events.length?state.events.map(e=><div className="event" key={e.sequence}><code>#{e.sequence}</code><b>{e.type}</b><time>{e.recorded_at}</time></div>):<p>No events in this view. Fixture mode does not invent agent sessions.</p>}</div>}
- {tab==='Graph'&&<>{(()=>{const g=graphView;const sessions=g.sessions||[];const changesets=g.changesets||[];const symbols=g.symbols||[];const edges=g.edges||[];const decisions=g.decisions||[];const stale=g.stale_decisions||[];const symById=Object.fromEntries(symbols.map(s=>[s.id,s]));const hasData=sessions.length>0||symbols.length>0;const staleIds=new Set(stale.map(s=>s.decision_id));
-return <><div className="stats"><div><span>Agent sessions</span><strong>{sessions.length}</strong></div><div><span>Contract symbols</span><strong>{symbols.length}</strong></div><div><span>Dependencies</span><strong>{edges.length}</strong></div><div><span>Stale decisions</span><strong className={stale.length?'bad':''}>{stale.length}</strong></div></div>
-{stale.length>0&&<div role="alert" className="notice bad">Stale decisions detected. {stale.length} decision{stale.length>1?'s':''} reference{stale.length===1?'s':''} changed contract signatures. Re-verify affected branches.</div>}
-<div className="run-layout"><div className="panel"><h2>Agent sessions</h2>{sessions.length?sessions.map(s=><div key={s.id} className="event"><span className={`badge ${s.status==='active'?'good':'muted'}`}>{s.status}</span><b>{s.agent}</b><code>{s.branch_ref.replace('refs/heads/','')}</code><time>{s.started_at.slice(0,19).replace('T',' ')}</time></div>):<p>No agent sessions recorded. Run <code>atlas verify</code> to populate.</p>}</div>
-<div className="panel"><h2>Verification decisions</h2>{decisions.length?decisions.map(d=><div key={d.id} className="event"><span className={`badge ${d.assessment==='COMPATIBLE'?'good':'bad'}`}>{d.assessment}</span><b>{d.contract_name}</b><code className="muted">{d.contract_path}</code>{(staleIds.has(d.id)||d.superseded_by)&&<span className="bad">STALE</span>}</div>):<p>No decisions yet.</p>}</div></div>
-<div className="panel"><h2>Contract dependency graph</h2>{hasData?<>{(()=>{const paths=new Map<string,GSymbol[]>();symbols.forEach(s=>{const list=paths.get(s.path)||[];list.push(s);paths.set(s.path,list)});return <div className="graph-grid">{Array.from(paths.entries()).map(([path,syms])=><div key={path} className="graph-file"><p className="eyebrow">{path}</p>{syms.map(s=><div key={s.id} className="graph-symbol"><b>{s.qualified_name}</b><small>{s.kind} · {s.snapshot} · L{s.source_line||'?'}</small><code className="fine">{s.signature_hash.slice(0,12)}</code></div>)}</div>)}</div>})()}
-{edges.length>0&&<><h3>Dependencies ({edges.length})</h3>{edges.map(e=>{const from=symById[e.from_symbol_id];const to=symById[e.to_symbol_id];return <div key={e.id} className="graph-edge"><code>{from?`${from.path}:${from.qualified_name}`:'?'}</code><span className="good">→</span><code>{to?`${to.path}:${to.qualified_name}`:'?'}</code><small>{e.edge_kind} · {e.confidence}</small></div>})}</>}
-{changesets.length>0&&<><h3>Changesets ({changesets.length})</h3>{changesets.map(cs=><div key={cs.id} className="event"><code>{cs.id.slice(0,16)}</code><small>base:{cs.base_sha.slice(0,8)} → head:{cs.head_sha.slice(0,8)} → candidate:{cs.candidate_sha.slice(0,8)}</small>{cs.receipt_id&&<code className="muted">receipt:{cs.receipt_id.slice(0,16)}</code>}<time>{cs.created_at.slice(0,19).replace('T',' ')}</time></div>)}</>}
-</>:<p>No graph data yet. Run <code>atlas verify</code> with TypeScript branches to populate the temporal graph.</p>}</div>
-{state.mode==='fixture'&&<p className="fine">Fixture data illustrating the temporal change impact graph. Connect to a live ledger with <code>atlas open</code> for real data.</p>}
-</>})()}</>}
- {tab==='Settings'&&<div className="panel"><h2>Execution and privacy</h2><dl><dt>Session capture</dt><dd>Disabled by default</dd><dt>Remote enrichment</dt><dd>Optional standalone connector; no automatic calls</dd><dt>Verification approval</dt><dd>Local CLI policy approval required</dd><dt>Dashboard access</dt><dd>Loopback, bearer token; verification requires explicit approval</dd><dt>Claims</dt><dd>Local advisory leases; not distributed locks</dd></dl><h3>Tasks</h3>{state.tasks.length?state.tasks.map(t=><p key={t.id}>{t.title} · {t.status}</p>):<p>No registered tasks.</p>}</div>}
- </main></div>}
+"use client";
+import { useEffect, useState } from "react";
+import InspectionTab from "./components/InspectionTab";
+import PolicyView from "./components/PolicyView";
+import ReceiptLookup from "./components/ReceiptLookup";
+import OverviewTab from "./components/OverviewTab";
+import RunsTab from "./components/RunsTab";
+import SettingsTab from "./components/SettingsTab";
+import Sidebar from "./components/Sidebar";
+import GraphTab from "./components/GraphTab";
+import VerificationTab from "./components/VerificationTab";
+import { useLocalLedger } from "./useLocalLedger";
+export default function Dashboard() {
+  const [tab, setTab] = useState("Overview"),
+    [selected, setSelected] = useState("");
+  const {
+    token,
+    disconnect,
+    initialized,
+    state: ledger,
+    graph,
+  } = useLocalLedger();
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("receipt"))
+      setTab("Verification");
+  }, []);
+  const state = ledger.data,
+    live = !!token,
+    loading = !initialized || (live && !ledger.ready);
+  return (
+    <div className="dashboard">
+      <Sidebar tab={tab} setTab={setTab} />
+      <main id="main">
+        <div className="dash-top">
+          <span>{live ? "LOCAL LEDGER" : "LAB / DETERMINISTIC FIXTURE"}</span>
+          <span className="dot" />
+          <span>{live ? "Polling every 5 seconds" : "Simulated display"}</span>
+        </div>
+        <h1>{tab}</h1>
+        {live && (
+          <div className="notice">
+            <span>
+              Last ledger refresh: {ledger.refreshed || "not yet loaded"}
+            </span>
+            <button
+              className="theme"
+              onClick={() => {
+                ledger.retry();
+                graph.retry();
+              }}
+            >
+              Retry connection
+            </button>
+            <button className="theme" onClick={disconnect}>
+              Disconnect local API
+            </button>
+          </div>
+        )}
+        {ledger.error && (
+          <p role="alert" className="notice bad">
+            {ledger.error}. Previously loaded data may be stale. Use the token
+            URL printed by atlas open.
+          </p>
+        )}
+        {loading ? (
+          <p role="status">
+            {ledger.error
+              ? "No live ledger loaded."
+              : "Loading local ledger..."}
+          </p>
+        ) : (
+          <>
+            <p className="muted">{state.repository.root}</p>
+            {!live && (
+              <div className="notice">
+                Fixture mode. These examples are not live agent activity. Run{" "}
+                <code>atlas open</code> to inspect your ledger.
+              </div>
+            )}
+            {["Overview", "Verification"].includes(tab) && (
+              <OverviewTab
+                state={state}
+                selected={selected}
+                setSelected={setSelected}
+              />
+            )}
+            {live && (
+              <div hidden={tab !== "Verification"}>
+                <VerificationTab
+                  token={token}
+                  repository={state.repository.root}
+                />
+                <ReceiptLookup token={token} />
+              </div>
+            )}
+            {live && (
+              <div hidden={tab !== "Conflicts"}>
+                <InspectionTab token={token} />
+              </div>
+            )}
+            {tab === "Conflicts" && !live && (
+              <OverviewTab
+                state={{
+                  ...state,
+                  receipts: state.receipts.filter((r) => r.verdict === "FAIL"),
+                }}
+                selected={selected}
+                setSelected={setSelected}
+              />
+            )}
+            {tab === "Runs" && (
+              <RunsTab
+                state={state}
+                graph={graph.ready || !live ? graph.data : undefined}
+              />
+            )}
+            {tab === "Graph" && (
+              <>
+                {graph.error && (
+                  <p role="alert" className="notice bad">
+                    {graph.error}. Previously loaded graph data may be stale.
+                  </p>
+                )}
+                {live && !graph.ready ? (
+                  <p role="status">
+                    {graph.error
+                      ? "No live graph loaded."
+                      : "Loading local graph..."}
+                  </p>
+                ) : (
+                  <GraphTab graph={graph.data} fixture={!live} token={token} />
+                )}
+              </>
+            )}
+            {tab === "Settings" && (
+              <>
+                <SettingsTab state={state} />
+                {live && <PolicyView token={token} />}
+              </>
+            )}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
