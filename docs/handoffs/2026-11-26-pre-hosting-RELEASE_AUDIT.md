@@ -1,0 +1,100 @@
+# Release acceptance audit
+
+Updated 2026-11-26. Private master bd46302 includes approved PR #3/#4 and passed
+[Linux/macOS/Windows CI 45763131656](https://github.com/DevChiniwala/atlas/actions/runs/45763131656).
+This is verified development-package evidence, not a signed/public release. The
+current codex/release-readiness batch has separate local evidence and needs its
+own CI/review. Prior detailed audit history is preserved in
+[pre-readiness history](handoffs/2026-11-26-pre-readiness.md).
+
+| Section 20 criterion | Evidence / status |
+|---|---|
+| Clone and build documented commands | Clean source audit d9a2a05 passed; integrated master CI passed on three OSes; exact checks and source manifests retained |
+| Doctor accurate | Native extracted packages report actual tools/analyzer and OpenCrawl not connected; installed provider CLI is not authentication evidence |
+| Offline preflight without keys | Master extracted packages and native WSL static fixture pass without providers; initial dependency install is separate |
+| Git-clean semantic conflict explained | AuthResponse rename / old consumer yields CONTRACT_BREAK with compiler locations; real combined Docker gate FAIL |
+| Compatible candidate checks pass | Real Docker individual branches PASS, compatible combined PASS on master/native package and current Windows source |
+| Textual conflict cannot auto-land | Candidate-isolation/landing tests; UI has no implicit landing action |
+| Required checks on exact combined tree | Receipt/image/tree/policy binding tests and actual Docker demos; static-only WSL deliberately returns NOT_VERIFIED |
+| Branch/target/policy changes invalidate receipt | TestLandingFencesAndCAS plus real stale-branch/policy/repeated-land rejection and receipt-integrity tests |
+| Staging expected-old OID CAS | Git transaction implementation and concurrent/stale landing tests |
+| No implicit protected-main edits/push | TestProtectedAndSymbolicTargets; user-approved #3/#4 merges only. GitHub master observed without server protection; ATLAS does not configure it |
+| Agent install/uninstall preserves config | Offline settings lock/merge/dry-run/uninstall and subprocess/privacy tests; live provider runs unverified, quota approval pending |
+| OpenCrawl mock and honest real status | Adversarial offline MCP discovery/search mocks pass. Real endpoint unverified. Board writes are authorization-required previews, not implemented writes |
+| No sensitive capture/transmission by default | Privacy/idempotency tests and explicit opt-in connector; no live provider/OpenCrawl calls in this batch |
+| Website/dashboard mobile/desktop truthful data | Current 28 V2, 19 Chromium workflow, 12 actual Go-server and 9 a11y checks pass; baseline three-engine/30-state axe evidence retained |
+| Core/adversarial CI evidence | Master native CI passed; current batch requires new CI. Local 11 Go packages, 40 Node tests, real container failure/isolation/timeout/recovery/CAS tests pass |
+| Reproducible benchmarks | Twenty deterministic synthetic cases with raw timings/source/OIDs/environment; not real-agent productivity evidence |
+| Licenses/notices | Per-host inventories/package notices verified in master CI; local 237-component inventory and pinned libvips notice supplement; no new dependency in this batch |
+| README/status/handoff accurate | Current records consolidate merged state, new batch provenance, WSL evidence and unresolved external gates; exact file/command manifest in readiness-session.json |
+
+## Current source and native evidence
+
+`node scripts/check.mjs` records Go tests/vet/build, forty Node tests and static
+build/typecheck in checks.json. The initial no-image run skipped Docker tests;
+`go test -v -count=1 ./internal/verification` with explicit ATLAS_TEST_IMAGE then
+passed them (readiness-verification-tests.txt). One multiple-merge-base test is
+Git-version dependent and locally inapplicable. No skip is reported as a pass.
+Linux CI now reruns the verification package with the built immutable image and
+race detection, retaining ci-verification-tests.txt. This closes the earlier gap
+where container-specific Go tests were skipped before the image existed even
+though the separate Docker demonstration ran later.
+The publication smoke initially wrote tracked evidence before the build source
+fingerprint. Independently downloaded d6b86cd packages therefore had source_dirty
+set and were rejected by the audit. Smoke now runs after packaging, and a new
+CI assertion requires clean source at the exact checkout SHA before notices or
+reports are generated. Those earlier dirty artifacts are not release evidence.
+
+readiness-docker-demo.json tests current Windows source. wsl-smoke.json and
+wsl-docker-demo.json test the actual master Linux amd64 package in native WSL2
+Ubuntu-24.04 with Node 22.23.4 on a Linux filesystem. Archive/tool hashes are
+retained; native package production installation disables lifecycle scripts.
+The initial install used the registry, so the installation itself is not claimed
+to be offline. Tests run after dependencies are installed require no model keys.
+
+Native runtime coverage: Linux amd64, macOS arm64, Windows amd64 and WSL2 Linux
+amd64. Linux arm64/macOS amd64 are cross-built only. Native WSL master-package
+results do not prove a native WSL build of this batch's changed source.
+
+publication-local.json/publication-public.json validate fourteen groups of checks
+against actual exported HTML/robots/sitemap. Public uses a reserved test hostname,
+not a deployed site. Local default export is restored afterwards. New local
+embedding headers are regression-tested on normal/unauthorized/error responses.
+
+## Reproduction and boundaries
+
+Use pinned Go 1.27.1, Node 22.23.4 and pnpm 10.33.2. Normal source checks:
+
+    node scripts/check.mjs
+    node scripts/publication-smoke.mjs
+    pnpm format:web:check
+    node scripts/website-v2-smoke.mjs
+    node scripts/dashboard-inspection-smoke.mjs
+    node scripts/web-smoke.mjs
+    node scripts/a11y-smoke.mjs
+
+Browser live-server scripts require a fresh Docker demo and ATLAS_DEMO_EVIDENCE
+pointing at its evidence, plus free loopback port 7431. Exact environment/commands
+are in readiness-session.json. Public build instructions: WEBSITE_DEPLOYMENT.md.
+The WSL script takes explicit checksum-verified archive/tool paths and writes its
+static result to a supplied report; the separate Docker invocation is recorded.
+
+Development package commands remain:
+
+    pnpm --filter @atlas/web build
+    node scripts/build.mjs
+    node scripts/licenses.mjs
+    node scripts/package.mjs
+    node scripts/package-smoke.mjs
+
+Leave ATLAS_PUBLIC_ORIGIN unset when creating local development packages. The
+five downloaded master archives match SHA256SUMS and bind to clean master bd46302.
+Checksums/receipt hashes are integrity mechanisms, not publisher signatures.
+
+Remaining gates: current batch CI/review; deployment target/domain and approval;
+minimal live provider quota approval; actual OpenCrawl endpoint/auth configuration;
+signing/publication decisions and additional native architecture validation.
+The local product works without optional external services. No public deployment,
+signed release, formal accessibility/physical-device certification or field
+performance claim. Automatic OpenCrawl enrichment and board writes remain future
+work. No production-readiness declaration is made.

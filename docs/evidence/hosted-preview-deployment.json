@@ -1,0 +1,31 @@
+{
+  "project_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d",
+  "version_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d~appgver_3bb8574f15748191a8bf634ca224fa5f",
+  "deployment_id": "appgdep_6b082a963240819196db26b17fa20a3e",
+  "status": "succeeded",
+  "source_commit": "196a9913f787e1c032b3125c7b8530960927834e",
+  "atlas_source_commit": "fa978947edd8f6134f3f0f9bf42c61e4ca306322",
+  "expected_url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "audience": "owner-only",
+  "source_checkout": "D:/OpenSource/repositories/atlas-site-preview",
+  "archive": "D:/OpenSource/reviews/atlas/atlas-site-preview-v1.tar.gz",
+  "archive_sha256": "395ba3d5e9a985648323a512c947fd03207c4e0f2b430a86f39e56550b073582",
+  "scope": "static website, labeled demo and legal notices only; no local engine, state, transcripts or credentials",
+  "checks": {
+    "publication": 14,
+    "website_smoke": 28
+  },
+  "live_url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "publication_stage": "ready",
+  "browser_handoff": "Unavailable: browser access host is unavailable; native deployment success confirmed, pre-upload browser QA passed",
+  "archive_scope_check": {
+    "regular_files": 344,
+    "no_git_env_go_database_or_executable_files": true,
+    "hosting_manifest": {
+      "project_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d",
+      "static": {
+        "directory": "dist"
+      }
+    }
+  }
+}

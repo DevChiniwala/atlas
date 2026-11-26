@@ -1,0 +1,40 @@
+{
+  "source_commit": "ca88c10dbf083c88b1d12d64871ef0a603e115be",
+  "source_dirty": false,
+  "source_ci_run": 45793745247,
+  "host": "macOS",
+  "checksums_verified": true,
+  "native_execution_claim": "Only darwin/arm64 executed by this CI host; WSL checks recorded separately",
+  "packages": [
+    {
+      "target": "linux/amd64",
+      "archive": "atlas-0.1.0-dev-linux-amd64.tar.gz",
+      "sha256": "5c0e20ba86ac17f4608cc1442e176b44aaadbe4ac80d5895e5ded62b2dd20414",
+      "size_bytes": 5614114
+    },
+    {
+      "target": "linux/arm64",
+      "archive": "atlas-0.1.0-dev-linux-arm64.tar.gz",
+      "sha256": "014e245822cbf0d4001a76e75af737389822be753c952dd36fc8ff9cab5f91b7",
+      "size_bytes": 5179680
+    },
+    {
+      "target": "darwin/amd64",
+      "archive": "atlas-0.1.0-dev-darwin-amd64.tar.gz",
+      "sha256": "581e9207003549d8ed16810bbcefd8febb18a210e477e21b33f652c1d8ac88cc",
+      "size_bytes": 5596566
+    },
+    {
+      "target": "darwin/arm64",
+      "archive": "atlas-0.1.0-dev-darwin-arm64.tar.gz",
+      "sha256": "6614aedeac48c9d6e5ed50d518a7cfa657fed20e4b6b3c65107023c9f554cfac",
+      "size_bytes": 5266538
+    },
+    {
+      "target": "windows/amd64",
+      "archive": "atlas-0.1.0-dev-windows-amd64.zip",
+      "sha256": "571b9ad235f768742416123c3d39f337f8fbaa79272e4f048cca00060f77833d",
+      "size_bytes": 6047732
+    }
+  ]
+}

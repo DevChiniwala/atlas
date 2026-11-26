@@ -1,11 +1,12 @@
 # Implementation status
 
 Updated 2026-11-26. **Development build; the complete Section 20 release contract
-is not declared complete.** Website/dashboard and packaging PRs #3/#4 are merged
-into private master at bd46302. Master CI 45763131656 passed all three platforms.
-Current unmerged work: codex/release-readiness, implementation dfcf275,
-[PR #5](https://github.com/DevChiniwala/atlas/pull/5) (current head/checks on the PR). [HANDOFF](../HANDOFF.md) records
-ownership, exact integration state and next steps.
+is not declared complete.** Website/dashboard, packaging and readiness PRs #3/#4/#5 are merged into private
+master fa97894. Master CI 45821930506 passed Linux/macOS/Windows. An owner-only
+[hosted preview](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) is
+successfully deployed as version 1. Current follow-up branch codex/hosted-preview
+records integration/deployment evidence only. [HANDOFF](../HANDOFF.md) has ownership
+and exact source/deployment identifiers.
 
 | Area | State | Implemented and limits |
 |---|---|---|
@@ -18,10 +19,10 @@ ownership, exact integration state and next steps.
 | OpenCrawl | Read-only mock-verified | Runtime discovery, TLS/bounds/schema mapping/redacted untrusted evidence. Real endpoint unverified; board writes return authorization-required preview and are not implemented |
 | Temporal graph | Recorded-data slice | Sessions/changesets/symbols/dependencies/decisions, affected/stale/coverage queries; no completeness guarantee |
 | Local API | Implemented | Local auth/host/origin controls, verify/cancel jobs, branches/policy/receipt lookup. This batch adds embedding restrictions without JSON contract changes |
-| Website / dashboard | Local scope implemented | Locked V2, guides, labeled simulation, real preflight/graph/receipt/job displays, themes/accessibility. This batch adds tested publication metadata; no public host configured |
+| Website / dashboard | Local scope implemented | Locked V2, guides, labeled simulation, real preflight/graph/receipt/job displays, themes/accessibility. Publication metadata tested; owner-only hosted static preview deployed. Hosted authenticated visual QA remains unverified |
 | Benchmarks | Limited deterministic corpus | 20 synthetic cases with raw outputs; no real-agent productivity claim |
 | Packaging | Verified development packages | Master native Linux amd64/macOS arm64/Windows amd64; five checksum-verified targets. WSL2 native master-package static and Docker smoke passed; remaining architectures cross-built only |
-| Release / external work | Partial / awaiting inputs | New batch CI/review, hosting authorization/project/domain, live providers/OpenCrawl, signing/publication and further native architecture evidence remain separate gates |
+| Release / external work | Partial / awaiting inputs | Core master CI and private preview deployment passed; public audience/custom domain, live providers/OpenCrawl, signing and further native architectures remain separate decisions/gates |
 
 ## Current batch evidence
 
@@ -49,15 +50,32 @@ ownership, exact integration state and next steps.
 
 ## Pending / unverified
 
-The user has been asked for hosting/domain/deployment authorization, minimal
-provider-call quota approval and the actual OpenCrawl endpoint/auth variable name.
+The user approved the merge/next integration work. Owner-only Sites version 1 is
+deployed; native status and unauthenticated 401 are confirmed. Public sharing and
+custom-domain changes remain separate requests. Provider quota approval and the
+actual OpenCrawl endpoint/auth variable name remain pending.
 Continue local work independently; do not treat silence as approval. Real board
 writes and automatic context enrichment are not complete. No signed/public
 release, formal WCAG/physical-device certification or field performance claim.
 GitHub master was observed without server branch protection; no setting changed.
 The controlled ATLAS staging gate does not prevent same-user direct Git bypass.
 
-Next milestone: pass current branch CI and review, then perform the explicitly
-authorized deployment/provider checks when the required inputs arrive. Detailed
+Next milestone: owner review of the private hosted preview, then any requested
+public audience/custom-domain change and explicitly approved provider checks. Detailed
 criterion map: [RELEASE_AUDIT](RELEASE_AUDIT.md). Earlier records are in
 [history](handoffs/2026-11-26-pre-readiness.md).
+
+
+## Integration and hosted preview evidence
+
+- pr5-integration.json and master-ci-fa97894.json: normal expected-head merge and
+  passing native master CI. Integrated tree equals the prior tested ca88c10 tree.
+- readiness-ca88c10-{packages,wsl,wsl-docker}.json: clean five-target archive hashes
+  and exact-head native WSL static/Docker outcomes.
+- hosted-preview-deployment.json: Sites version 1 succeeded; static-only source
+  commit 196a991 and archive provenance. One owner account, no groups/external viewers.
+- Hosted-origin export/typecheck, metadata 14 and V2 browser 28 passed before upload.
+  hosted-preview-http.json confirms unauthenticated 401; authenticated visual
+  validation could not run because the browser-control host is unavailable.
+- The Go engine/state/transcripts are local. No model calls, real OpenCrawl access
+  or global agent configuration changes. No signing/public release is claimed.
