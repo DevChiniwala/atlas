@@ -1,14 +1,20 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-26. Website baseline branch: `codex/dashboard-redesign`; private draft [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`, `9e641c0`. The scoped local milestone is complete and CI-verified; this follow-up records its evidence. This is the authoritative current status; earlier records are archived below.
+Updated 2026-11-26. Website baseline branch: `codex/dashboard-redesign`; [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`, `9e641c0`. The scoped local milestone is complete and CI-verified; this follow-up records its evidence. This is the authoritative current status; earlier records are archived below.
 
-## Active release audit
+## Release audit completion
 
-Worktree: `D:/OpenSource/repositories/atlas-codex-release`, branch `codex/release-audit`, based on 6a09b3c. The website worktree and its services remain separate. Do not mutate either Claude worktree or the original checkout.
+Worktree: `D:/OpenSource/repositories/atlas-codex-release`, branch `codex/release-audit`, stacked [PR #4](https://github.com/DevChiniwala/atlas/pull/4) on #3. Keep the website worktree/services separate and preserve Claude/original checkouts.
 
-Implemented packaging corrections: real ZIP/tar.gz by target OS, standard-library archive helper with fixed metadata/executable modes and symlink rejection, fail-closed target/hash/source/license validation, private staging/lock, included notices/dashboard/runtime instructions, native extracted-package smoke and three-OS CI wiring. Full local checks pass: 11 Go packages and 36 Node tests. The extracted Windows package passed an offline production install, doctor and static conflict/control demo. Actual extracted-package Docker verification passed (individual PASS, incompatible FAIL, compatible PASS, stale/repeated landing denied). Full checks, 12 web and 9 accessibility smoke checks, and the 20-case benchmark rerun passed. Clean-source/native CI results are the remaining active gates.
+Final code d9a2a05 passed both remote runs on Linux/macOS/Windows: [45759269504](https://github.com/DevChiniwala/atlas/actions/runs/45759269504) and 45759262798. Each host built all five targets, generated its notice inventory, created target-correct archives and ran its native extracted package. Native runtime evidence covers Linux amd64, macOS arm64 and Windows amd64; Linux arm64/macOS amd64 are cross-built, not natively executed. Linux additionally passed packaged Docker and all browser/a11y suites.
 
-Current acceptance map: docs/RELEASE_AUDIT.md. Publishing, signing and protected-branch merge remain explicit separate actions. Optional provider CLIs are installed but authenticated sessions are not verified; no credits or remote history calls were used.
+Clean-checkout audit d9a2a05 passed with source_dirty=false and cache-only dependency installation. It ran 11 Go packages, 36 Node tests, vet/build/doctor, static web build, all five target builds, notice collection, packaging and extracted-package Docker checks. Exact output: docs/evidence/clean-release-check.json. Clean-source build/package manifests and SHA256 checksums are retained; the five local archives are copied to this worktree's dist/packages/. They are unsigned development packages, not a public release.
+
+Implemented packaging corrections: Go standard-library ZIP/tar.gz with fixed metadata, executable modes and symlink rejection; mandatory five-target/hash/source/dashboard/notice validation; exclusive output lock and private staging; runtime setup instructions and retained Go/third-party notices. Tests distinguish synthetic archive payloads from actual binary execution. The initial macOS license failure was corrected with a pinned libvips 1.3.4 notice supplement, preserving the declared LGPL/GPL terms and upstream table; native build libraries are excluded. A malformed regression fixture was corrected and the complete 36-test Node suite passed before the final code push.
+
+Evidence: docs/evidence/release-ci-d9a2a05.json, native-package-ci-summary.json, release-build-clean.json, release-packages-clean.json, package-smoke-windows-amd64.json and libvips-license-provenance.json. Section 20 map: docs/RELEASE_AUDIT.md. Benchmark rerun: 20 designed cases, 10 breaks caught and 10 compatible controls; raw times are non-isolated observations with concurrency disclosed.
+
+The next human boundary is review/authorization to merge #3 and #4 into master. This audit did not merge protected branches, sign/publish releases, deploy publicly, spend model quota or call a real OpenCrawl workspace. Provider CLIs are installed; authenticated live adapter execution and a real OpenCrawl endpoint remain unverified. Private repository and offline defaults are preserved.
 
 ## Website completion
 
@@ -55,7 +61,7 @@ Docker requires explicit immutable ATLAS_TEST_IMAGE. ATLAS_EVIDENCE_FILE selects
 
 ## Remaining release boundary and next action
 
-Final hardening CI passed. PR #3 has the final implementation and exact validation results. No feature implementation remains for this scoped local dashboard milestone. Review and merge authorization is the next boundary. The next product milestone is the broader Section 20 release audit: authenticate optional providers/OpenCrawl only with the user's configured credentials, verify clean-clone packaging on supported native platforms, and obtain any needed signing/deployment authorization.
+Final hardening CI passed. PR #3 has the final implementation and exact validation results. No feature implementation remains for this scoped local dashboard milestone. Review and merge authorization is the next boundary. The release audit above covers local/native packages. Further external validation requires authorization to authenticate optional providers/OpenCrawl only with the user's configured credentials, verify clean-clone packaging on supported native platforms, and obtain any needed signing/deployment authorization.
 
 The full ATLAS release is still a development build. Public deployment, main merge, physical-device validation, formal accessibility certification, field performance, signed releases and real authenticated OpenCrawl/provider validation are not claimed. Missing credentials do not block the offline dashboard.
 

@@ -2,12 +2,11 @@
 
 Updated 2026-11-26. This audit maps Section 20 of the master specification to
 recorded evidence. It does not declare a signed or publicly published release.
-The website source baseline 6a09b3c passed Linux/macOS/Windows CI; the current
-release-packaging changes require their own clean-checkout/native CI results.
+The website source baseline 6a09b3c passed Linux/macOS/Windows CI; final code d9a2a05 passed clean-checkout and Linux/macOS/Windows native CI ([45759269504](https://github.com/DevChiniwala/atlas/actions/runs/45759269504)).
 
 | Section 20 criterion | Evidence / current result |
 |---|---|
-| Clone and build documented commands | Baseline fresh-checkout CI passed on three OSes. Release branch clean-checkout validation is the active gate |
+| Clone and build documented commands | Baseline fresh-checkout CI passed on three OSes. Release branch clean checkout d9a2a05 passed with source_dirty=false |
 | Doctor reports tools/adapters/optional OpenCrawl accurately | Extracted Windows package doctor identifies tools and analyzer and reports OpenCrawl not connected; CLI presence is not authentication evidence |
 | Preflight works offline without keys | Extracted package installs pinned production dependencies offline from cache and runs both fixture cases without providers |
 | Git-clean semantic conflict has actionable evidence | Real demo and analyzer tests: contract rename plus old consumer yields CONTRACT_BREAK with locations; dashboard renders changed contracts and consumers |
@@ -21,7 +20,7 @@ release-packaging changes require their own clean-checkout/native CI results.
 | Optional OpenCrawl mock works; real status honest | Offline MCP mocks cover discovery/schema variation, auth, rate limits, delay, oversized/malicious text; real deployment remains unverified |
 | No sensitive history capture/transmission by default | Provider privacy/idempotency tests and explicit optional connector authorization; no model calls during this audit |
 | Website/dashboard mobile and desktop with truthful data | Baseline three-engine workflow, responsive/theme, live-server and accessibility evidence; demo replies labeled; 30 axe states without serious/critical findings |
-| Core integration/adversarial checks pass in CI | Baseline CI passed; new archive/helper and packaging failure tests pass locally; release branch CI still required. Full power-loss/physical-device validation is not claimed |
+| Core integration/adversarial checks pass in CI | Baseline CI passed; new archive/helper and packaging failure tests pass locally; final release branch CI passed on Linux/macOS/Windows. Full power-loss/physical-device validation is not claimed |
 | Benchmarks reproducible with raw data | pnpm bench generates 20 deterministic synthetic cases with source/OIDs/timings/environment; no real-agent productivity claims |
 | Licenses/notices preserved | Local inventory: 237 components (including Go LICENSE/PATENTS), zero missing notice files. Package now includes docs/licenses and rejects incomplete inventories. CI regenerates inventory on each host |
 | README/status/handoff reflect implementation | Source/package instructions distinguish production dependency installation, static-only NOT_VERIFIED and actual Docker runs; current release scope recorded in HANDOFF.md |
@@ -72,4 +71,10 @@ and separately validate optional authenticated services with configured credenti
 
 Local packaged Docker verification and all 20 benchmark cases passed. Clean-checkout reproduction: `node scripts/clean-release-check.mjs`; optional `ATLAS_AUDIT_OFFLINE=1` requires cached dependencies. The audit preserves its clone and writes docs/evidence/clean-release-check.json with the exact source SHA and commands.
 
-Clean checkout da9aa62 passed locally (docs/evidence/clean-release-check.json). Initial macOS CI correctly failed on the published libvips 1.3.4 license-text omission. The correction retains the pinned upstream table, package README and GNU LGPLv3/GPLv3 texts, with SRI/file hashes and three regression tests. This does not waive any upstream license obligation; native build binaries are excluded. Updated native CI remains the next gate.
+Clean checkout da9aa62 passed locally (docs/evidence/clean-release-check.json). Initial macOS CI correctly failed on the published libvips 1.3.4 license-text omission. The correction retains the pinned upstream table, package README and GNU LGPLv3/GPLv3 texts, with SRI/file hashes and three regression tests. This does not waive any upstream license obligation; native build binaries are excluded. Updated native CI passed on all three operating systems.
+
+## Verified development-package checkpoint
+
+Code d9a2a05 is verified locally and in CI. Native extracted execution passed on Linux amd64, macOS arm64 and Windows amd64; other targets are cross-build evidence only. Per-host reports are summarized in docs/evidence/native-package-ci-summary.json, and complete workflow results in release-ci-d9a2a05.json. The clean-checkout report and clean build/package manifests record exact source IDs, commands and hashes. GitHub PR CI tested merge commit 3213d0d for head d9a2a05; local clean packages bind directly to d9a2a05. Do not conflate those commit IDs.
+
+Remaining: human review/merge authorization, optional live provider/OpenCrawl credentials and model-quota approval, signing/publication choices, and WSL/remaining architecture native execution. No signed/public release or broad production certification is claimed.

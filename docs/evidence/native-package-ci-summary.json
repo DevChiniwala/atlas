@@ -1,0 +1,55 @@
+{
+  "workflow_run": 45759269504,
+  "head_sha": "d9a2a05ce200c5df80bcdd85e8bbf5da3e770b73",
+  "native_reports": [
+    {
+      "platform": "linux",
+      "arch": "x64",
+      "source_commit": "3213d0dccd28631f61de164a4863b2df4e1aeb6c",
+      "source_dirty": false,
+      "package": "atlas-0.1.0-dev-linux-amd64.tar.gz",
+      "sha256": "a91f26d94704752715cb431831519f6533ab67f075024ee3d57661c8d56c98e8",
+      "checks": [
+        "archive checksum",
+        "native extraction",
+        "dashboard and notices retained",
+        "production dependency installation",
+        "native doctor",
+        "Docker candidate FAIL/PASS with individual PASS and stale landing rejection"
+      ]
+    },
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "source_commit": "3213d0dccd28631f61de164a4863b2df4e1aeb6c",
+      "source_dirty": false,
+      "package": "atlas-0.1.0-dev-darwin-arm64.tar.gz",
+      "sha256": "f021b3b6bf5457a51b61e596cf7ae980b71e3b9586b9493fb15ff9f64972c6ef",
+      "checks": [
+        "archive checksum",
+        "native extraction",
+        "dashboard and notices retained",
+        "production dependency installation",
+        "native doctor",
+        "offline static demo conflict/control with NOT_VERIFIED"
+      ]
+    },
+    {
+      "platform": "win32",
+      "arch": "x64",
+      "source_commit": "3213d0dccd28631f61de164a4863b2df4e1aeb6c",
+      "source_dirty": false,
+      "package": "atlas-0.1.0-dev-windows-amd64.zip",
+      "sha256": "bdea61a85a9966c579ace2311cbf6996c5d8dbf6f96a998245e4121cbd9844ca",
+      "checks": [
+        "archive checksum",
+        "native extraction",
+        "dashboard and notices retained",
+        "production dependency installation",
+        "native doctor",
+        "offline static demo conflict/control with NOT_VERIFIED"
+      ]
+    }
+  ],
+  "artifact_review_root": "D:\\OpenSource\\reviews\\atlas\\release-d9a2a05-native"
+}

@@ -1,0 +1,81 @@
+{
+  "tested_code_commit": "d9a2a05ce200c5df80bcdd85e8bbf5da3e770b73",
+  "ci_runs": [
+    45759269504,
+    45759262798
+  ],
+  "clean_source": true,
+  "go_packages": 11,
+  "node_tests": 36,
+  "benchmark_fixtures": 20,
+  "native_runtime_targets": [
+    "linux/amd64",
+    "darwin/arm64",
+    "windows/amd64"
+  ],
+  "cross_build_targets": [
+    "linux/amd64",
+    "linux/arm64",
+    "darwin/amd64",
+    "darwin/arm64",
+    "windows/amd64"
+  ],
+  "commands": [
+    "node scripts/check.mjs",
+    "node --test scripts/package.test.mjs scripts/licenses.test.mjs",
+    "pnpm test",
+    "pnpm bench",
+    "node scripts/web-smoke.mjs",
+    "node scripts/a11y-smoke.mjs",
+    "pnpm format:web:check",
+    "ATLAS_AUDIT_OFFLINE=1 ATLAS_PACKAGE_TEST_IMAGE=<approved immutable image> node scripts/clean-release-check.mjs"
+  ],
+  "files_implemented": [
+    ".github/workflows/ci.yml",
+    "HANDOFF.md",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/PACKAGE_README.md",
+    "docs/RELEASE_AUDIT.md",
+    "docs/evidence/a11y-smoke.json",
+    "docs/evidence/benchmark.json",
+    "docs/evidence/checks.json",
+    "docs/evidence/clean-release-check.json",
+    "docs/evidence/dashboard-live.png",
+    "docs/evidence/libvips-license-provenance.json",
+    "docs/evidence/libvips-license-replay.json",
+    "docs/evidence/package-smoke-windows-amd64.json",
+    "docs/evidence/web-smoke.json",
+    "docs/licenses/GNU-GPL-3.0.txt",
+    "docs/licenses/GNU-LGPL-3.0.txt",
+    "docs/licenses/README.md",
+    "docs/licenses/go-standard-library-1.27.1-LICENSE",
+    "docs/licenses/go-standard-library-1.27.1-PATENTS",
+    "docs/licenses/golang.org_x_sys-v0.49.0-PATENTS",
+    "docs/licenses/img_sharp-libvips-darwin-arm64-1.3.4-README.md",
+    "docs/licenses/inventory.json",
+    "docs/licenses/sharp-libvips-1.3.4-THIRD-PARTY-NOTICES.md",
+    "docs/research/upstreams.md",
+    "package.json",
+    "scripts/archive/main.go",
+    "scripts/archive/main_test.go",
+    "scripts/build.mjs",
+    "scripts/check.mjs",
+    "scripts/clean-release-check.mjs",
+    "scripts/license-notices.mjs",
+    "scripts/licenses.mjs",
+    "scripts/licenses.test.mjs",
+    "scripts/package-smoke.mjs",
+    "scripts/package.mjs",
+    "scripts/package.test.mjs"
+  ],
+  "artifacts": "dist/packages/",
+  "unsigned": true,
+  "publicly_deployed": false,
+  "remaining_external": [
+    "merge approval",
+    "live provider/OpenCrawl configuration and quota approval",
+    "signing/publication authorization"
+  ]
+}

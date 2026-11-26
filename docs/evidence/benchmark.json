@@ -399,5 +399,6 @@
       ],
       "candidate_tree_oid": "760da34ac6deea480c0c69d86287dd49f701020a"
     }
-  ]
+  ],
+  "measurement_context": "Release audit run alongside other local verification work; no timing-isolation control. Classification assertions are deterministic; timing samples are descriptive only."
 }

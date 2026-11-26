@@ -65,7 +65,7 @@ Coordination claims are advisory and lease-bound: an agent holding an active cla
 ## Cross-platform build
 
 ```sh
-node scripts/build.mjs                           # builds linux/darwin/windows amd64+arm64
+node scripts/build.mjs                           # Linux/macOS amd64+arm64; Windows amd64
 ATLAS_GO=/path/to/go node scripts/build.mjs      # explicit Go path
 ```
 
