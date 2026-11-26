@@ -87,7 +87,7 @@ Implemented in the current uncommitted batch:
 Validation on this batch: static export/typecheck passed; API tests passed uncached; 8 mocked-API browser checks, 28 V2 checks, 12 real local-server smoke checks and 9 accessibility smoke checks passed. Evidence files in docs/evidence include inspection-api-tests.txt and dashboard-inspection-browser.json. Mocked browser responses are explicitly labeled and do not replace the live-server tests.
 
 Current remaining release work (updated 2026-11-26):
-1. Complete targeted graph-query failure tests. Expired-authentication and unavailable-storage checks now pass in all three engines. The main dashboard workflow now passes Chromium, Firefox and WebKit.
+1. Targeted graph-query failure, expired-authentication and unavailable-storage checks now pass in all three engines. The main dashboard workflow now passes Chromium, Firefox and WebKit.
 2. Finish review of current source/evidence changes, commit/push the checkpoint and inspect remote CI before claiming release readiness.
 3. Public deployment and authenticated provider/OpenCrawl validation remain outside the verified local scope.
 
@@ -104,8 +104,10 @@ Final batch validation: all listed checks passed, including axe across 30 states
 - ReceiptLookup now loads `?receipt=ID` automatically, validates nested rendered fields and aborts stale/unmounted requests. Dashboard opens Verification for those links; receipt lookups update the URL without exposing bearer tokens.
 - ConflictEvidence renders immutable commits, compiler diagnostics with locations, changed contracts, consumer references and analyzer limitations. Raw JSON remains available. Conflicts stays mounted while navigating tabs.
 - Graph projection validates the nested fields used by the UI before accepting a response.
-- Cross-browser script now supports Chromium/Firefox/WebKit; 14 checks passed in EACH engine, including receipt export content equality, receipt deep links, conflict consumers, tab persistence, reload recovery and missing-job handling. CI includes all three engines.
+- Cross-browser script now supports Chromium/Firefox/WebKit; 15 checks passed in EACH engine, including receipt export content equality, receipt deep links, conflict consumers, tab persistence, reload recovery and missing-job handling. CI includes all three engines.
 - Static export/typecheck, 28 website checks, 12 live-server smoke checks, 9 accessibility smoke checks and axe across 30 states passed on this source. `pnpm format:web:check` and `git diff --check` passed.
 - New evidence: docs/evidence/dashboard-inspection-chromium.json, dashboard-inspection-firefox.json, dashboard-inspection-webkit.json. This is local evidence; remote CI is not claimed.
 
-2026-11-26 final local result: fresh Docker demo passed (incompatible FAIL; compatible PASS; individual branches PASS; stale branch/policy and repeated landing denied). Evidence: docs/evidence/inspection-release-demo.json. Dashboard workflow: 14 checks per browser across Chromium, Firefox and WebKit, including expired authentication and blocked storage. Checkpoint is ready for commit; remote CI remains pending.
+2026-11-26 final local result: fresh Docker demo passed (incompatible FAIL; compatible PASS; individual branches PASS; stale branch/policy and repeated landing denied). Evidence: docs/evidence/inspection-release-demo.json. Dashboard workflow: 15 checks per browser across Chromium, Firefox and WebKit, including expired authentication and blocked storage. Implementation checkpoint a3b1b49 is committed and pushed; remote CI remains pending.
+
+Delivery: a3b1b49 pushed to codex/dashboard-redesign / private draft PR #3. Follow-up graph-query failure test passed on all three browsers (15 checks each). The scoped local dashboard workflow is implemented and locally verified. Remote CI must pass before release readiness; no main merge or deployment performed.

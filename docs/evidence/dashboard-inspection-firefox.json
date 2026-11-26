@@ -6,6 +6,7 @@
     "structured diagnostics and cross-branch consumers rendered",
     "conflict investigation survives tab navigation",
     "selection change invalidates report",
+    "graph query failure is visible without invented coverage",
     "actual policy projection rendered",
     "durable receipt lookup",
     "exported receipt matches fetched evidence",

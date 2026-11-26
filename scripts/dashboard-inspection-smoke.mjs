@@ -12,7 +12,8 @@ try {
  let submissions=0; let jobMissing=false; let authDenied=false;
  await page.route('**/api/v1/**',async route=>{const path=new URL(route.request().url()).pathname;let body={};let status=200;
  if(path.endsWith('/state'))body={mode:'live',repository:{root:'/fixture/repository'},tasks:[],claims:[],events:[],receipts:[],graph:[]};
- else if(path.endsWith('/graph'))body={sessions:[],changesets:[],symbols:[],edges:[],decisions:[],stale_decisions:[]};
+ else if(path.endsWith('/graph'))body={sessions:[],changesets:[],symbols:[{id:'symbol1',changeset_id:'change1',snapshot:'left',path:'auth.ts',qualified_name:'AuthResponse',kind:'interface',signature_hash:'signature'}],edges:[],decisions:[],stale_decisions:[]};
+ else if(path.includes('/graph/'))status=503;
  else if(path.endsWith('/branches'))body={branches:[{ref:'refs/heads/agent/a',sha:'aaa'},{ref:'refs/heads/agent/b',sha:'bbb'}],truncated:false};
  else if(path.endsWith('/preflight'))body={classification:'CONTRACT_BREAK',gate:'FAIL',input_shas:['aaa','bbb'],candidate_tree_oid:'ccc',evidence:{introduced:[{path:'consumer.ts',line:4,column:2,code:2339,message:'Property userId does not exist on AuthResponse'}],changes:[{name:'AuthResponse',path:'auth.ts',line:1,side:'left',before:{userId:'string'},after:{subjectId:'string'},consumers:[{from:{path:'consumer.ts',line:4,column:2}}]}],limitations:[]}};
  else if(path.endsWith('/policy'))body={status:'valid',approved:false,policy_hash:'policy-fixture',image:'sha256:fixture',checks:[]};
@@ -31,6 +32,7 @@ try {
  await page.getByText('Property userId does not exist on AuthResponse',{exact:true}).waitFor();await page.getByText('AuthResponse / auth.ts:1 / left',{exact:true}).click();await page.getByText('consumer.ts:4:2',{exact:true}).waitFor();checks.push('structured diagnostics and cross-branch consumers rendered');
  await page.getByRole('button',{name:'Runs',exact:false}).click();await page.getByRole('button',{name:'Conflicts'}).click();await page.getByRole('heading',{name:'CONTRACT_BREAK',exact:true}).waitFor();checks.push('conflict investigation survives tab navigation');
  await page.locator('select').nth(0).selectOption('');assert.equal(await page.getByRole('heading',{name:'CONTRACT_BREAK',exact:true}).count(),0);checks.push('selection change invalidates report');
+ await page.getByRole('button',{name:'Graph',exact:false}).click();await page.getByRole('button',{name:'Inspect AuthResponse in auth.ts',exact:true}).click();await page.getByText('Affected sessions and verification coverage',{exact:true}).click();await page.getByText('Graph evidence returned 503',{exact:true}).waitFor();checks.push('graph query failure is visible without invented coverage');
  await page.getByRole('button',{name:'Settings'}).click();await page.getByText('Policy hash:').waitFor();checks.push('actual policy projection rendered');
  await page.getByRole('button',{name:'Verification',exact:false}).first().click();await page.getByLabel('Receipt ID',{exact:true}).fill('durable');await page.getByRole('button',{name:'Load receipt'}).click();await page.getByText('Combined contract fails',{exact:true}).waitFor();checks.push('durable receipt lookup');
  const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'Download receipt JSON'}).click();const download=await downloadEvent;assert.deepEqual(JSON.parse(fs.readFileSync(await download.path(),'utf8')),receipt);checks.push('exported receipt matches fetched evidence');

@@ -1,6 +1,6 @@
 {
   "base_commit": "c243f762e1c297d3f8529e602aa4fb83c3701e19",
-  "state": "tested checkpoint prepared for commit",
+  "state": "implementation committed and pushed as a3b1b49; follow-up coverage commit pending",
   "commands_passed": [
     "go test -count=1 -v ./internal/api",
     "go test ./...",
@@ -57,7 +57,7 @@
   "results": {
     "go_packages": 10,
     "node_tests": 29,
-    "mocked_api_browser_checks": 42,
+    "mocked_api_browser_checks": 45,
     "website_checks": 28,
     "live_server_checks": 12,
     "accessibility_smoke_checks": 9,
@@ -71,7 +71,6 @@
   },
   "limitations": [
     "remote CI pending",
-    "targeted graph-query failure test pending",
     "authenticated providers/OpenCrawl unverified"
   ],
   "latest_validation": "2026-11-26",
