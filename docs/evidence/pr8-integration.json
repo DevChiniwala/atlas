@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "authorization": "whats next to be done do it",
+  "pull_request": "https://github.com/DevChiniwala/atlas/pull/8",
+  "expected_head_sha": "d7394bb32289ed7ac04ac59837f05c151d50052d",
+  "base_sha": "5e1de07adaddf27d823646fc8239515e4d01fd52",
+  "merge_sha": "16d2585e9a39390ef41d19aebb187350c712e47e",
+  "tested_tree_oid": "367035f3df58e29ceef1c2149d51d61ddf6ee7ee",
+  "merged_tree_oid": "367035f3df58e29ceef1c2149d51d61ddf6ee7ee",
+  "trees_identical": true,
+  "merge_method": "merge",
+  "admin_or_force_bypass": false,
+  "pr_ci_run": 45888255655,
+  "master_ci_run": 45891019920,
+  "master_ci_jobs": [
+    {
+      "id": 140153414473,
+      "name": "test (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 140153414944,
+      "name": "test (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 140153415161,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "independent_review": "Copilot review unavailable due to quota; no independent review approval is claimed."
+}

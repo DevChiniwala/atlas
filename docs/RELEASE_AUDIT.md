@@ -1,5 +1,17 @@
 # Release acceptance audit
 
+Current integration: PR #8 merged as 16d2585; PR CI 45888255655 and master push
+CI 45891019920 passed Linux/macOS/Windows. The project-reference branch adds
+analyzer v4's bounded in-memory solution build, fresh declaration provenance and
+original-source edge mapping. Local Go race/vet, 63 Node tests, real Docker
+reference fixtures, web export, 12 browser and 9 a11y checks passed. Detailed
+commands/files: references-session.json; source-specific package/matrix records
+are linked from the branch PR. Referenced-project scope reduction remains
+NOT_VERIFIED even with compiler PASS. Unsupported references/mappings/dependencies
+remain UNKNOWN. No full Section 20 readiness or independent review is claimed.
+
+The following source-specific records retain earlier integration/package history.
+
 PR #7 merged as 5e1de07 with identical tested/merged trees; master push CI
 45856268006 also passed Linux/macOS/Windows. The current TypeScript v3 follow-up
 adds root local-config inheritance/file selection/aliases and explicit coverage
@@ -7,7 +19,7 @@ metadata. Native Windows configured Docker demo, Go race/vet and 54 Node tests
 passed locally. Clean 2cfbc03 archives passed native Windows flat/configured
 Docker and native WSL static/configured Docker checks. Final branch CI/review
 is tracked in PR #8;
-these changes are not yet declared integrated. See TYPESCRIPT_ANALYZER.md.
+those v3 changes are now integrated by PR #8. See TYPESCRIPT_ANALYZER.md for v4 scope.
 
 Current follow-up: `codex/core-reliability` from master 82c19fe implements private
 connector state, mode-preserving exact-input execution and shared graph projection.

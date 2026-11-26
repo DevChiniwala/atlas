@@ -100,11 +100,15 @@ export function snapshotFS(files, limitations) {
   };
 }
 
-export function loadProject(fs, limitations) {
+export function loadProject(
+  fs,
+  limitations,
+  entrypoint = ROOT + "/tsconfig.json",
+  loaded = new Map(),
+) {
   if (ts.version !== "6.0.3" || typeof ts.matchFiles !== "function")
     limitations.push("Unsupported compiler file-matcher version");
-  const loaded = new Map(),
-    unrecoverable = [];
+  const unrecoverable = [];
   const readConfig = (p) => {
     const name = fs.canonical(p),
       text = fs.readFile(p);
@@ -135,7 +139,11 @@ export function loadProject(fs, limitations) {
     }
     return text;
   };
-  const configured = fs.fileExists(ROOT + "/tsconfig.json");
+  const configured = fs.fileExists(entrypoint);
+  if (!configured && entrypoint !== ROOT + "/tsconfig.json")
+    limitations.push(
+      `Missing referenced configuration: ${entrypoint.slice(ROOT.length + 1)}`,
+    );
   const host = {
     ...fs,
     readFile: readConfig,
@@ -144,11 +152,7 @@ export function loadProject(fs, limitations) {
     onUnRecoverableConfigFileDiagnostic: (d) => unrecoverable.push(d),
   };
   const parsed = configured
-    ? ts.getParsedCommandLineOfConfigFile(
-        ROOT + "/tsconfig.json",
-        undefined,
-        host,
-      )
+    ? ts.getParsedCommandLineOfConfigFile(entrypoint, undefined, host)
     : ts.parseJsonConfigFileContent({}, host, ROOT);
   const errors = [...unrecoverable, ...(parsed?.errors || [])];
   if (errors.length) limitations.push("TypeScript configuration has errors");
@@ -164,10 +168,6 @@ export function loadProject(fs, limitations) {
     ...(parsed?.options || {}),
     noEmit: true,
   };
-  if (parsed?.projectReferences?.length)
-    limitations.push(
-      "Project references require solution analysis and are not supported",
-    );
   if (options.plugins?.length)
     limitations.push("Compiler plugins are not executed");
   if (options.types?.length || options.typeRoots?.length)
@@ -186,7 +186,10 @@ export function loadProject(fs, limitations) {
       limitations.push("Configuration selects paths outside the Git snapshot");
   options.types = [];
   const names = [...(parsed?.fileNames || [])].sort();
-  if (!names.some((n) => /\.(tsx?|mts|cts)$/.test(n)))
+  if (
+    !names.some((n) => /\.(tsx?|mts|cts)$/.test(n)) &&
+    !parsed?.projectReferences?.length
+  )
     limitations.push("No TypeScript source files selected");
   for (const name of names)
     if (!fs.canonical(name))
@@ -196,7 +199,7 @@ export function loadProject(fs, limitations) {
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([p, sha256]) => ({ path: relative(p), sha256 }));
   const metadata = {
-    entrypoint: configured ? "tsconfig.json" : null,
+    entrypoint: configured ? relative(entrypoint) : null,
     config_files: configFiles,
     root_files: names.map(relative),
     defaults: configured ? "typescript-config" : "atlas-strict-es2022-nodenext",
@@ -205,6 +208,86 @@ export function loadProject(fs, limitations) {
     options,
     names,
     errors,
+    parsed: {
+      ...parsed,
+      options: {
+        ...options,
+        configFile: parsed?.options.configFile,
+        noEmit: parsed?.options.noEmit ?? false,
+      },
+    },
+    metadata: { ...metadata, fingerprint: digest(JSON.stringify(metadata)) },
+  };
+}
+
+// Parse and bound the complete local reference graph before invoking a compiler.
+// The shared configuration budget includes both inheritance and references.
+export function loadSolution(fs, limitations) {
+  const loaded = new Map(),
+    projects = new Map(),
+    order = [],
+    active = new Set();
+  const root = ROOT + "/tsconfig.json";
+  const visit = (entrypoint) => {
+    if (active.has(entrypoint)) {
+      limitations.push(
+        `Cyclic project reference: ${entrypoint.slice(ROOT.length + 1)}`,
+      );
+      return;
+    }
+    if (projects.has(entrypoint)) return;
+    if (projects.size >= 32) {
+      limitations.push("Project references exceed 32 projects");
+      return;
+    }
+    const project = loadProject(fs, limitations, entrypoint, loaded);
+    projects.set(entrypoint, project);
+    active.add(entrypoint);
+    for (const ref of project.parsed.projectReferences || []) {
+      const target = fs.canonical(ts.resolveProjectReferencePath(ref));
+      if (!target)
+        limitations.push("Project reference escapes the Git snapshot");
+      else visit(target);
+    }
+    active.delete(entrypoint);
+    order.push(entrypoint);
+  };
+  visit(root);
+  const project = projects.get(root);
+  if (!project.parsed.projectReferences?.length)
+    return { ...project, projects, order, referenced: false };
+  for (const p of projects.values()) {
+    if (p.options.outFile)
+      limitations.push("Bundled outFile project references are not supported");
+    if (p.names.length && p.parsed.options.noEmit)
+      limitations.push(
+        "Project reference analysis requires declaration emit enabled",
+      );
+  }
+  const relative = (p) => p.slice(ROOT.length + 1);
+  const metadata = {
+    ...project.metadata,
+    config_files: [...loaded]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([p, sha256]) => ({ path: relative(p), sha256 })),
+    root_files: [...new Set([...projects.values()].flatMap((p) => p.names))]
+      .sort()
+      .map(relative),
+    projects: order.map((p) => ({
+      config: relative(p),
+      root_files: projects.get(p).names.map(relative),
+      references: (projects.get(p).parsed.projectReferences || [])
+        .map((r) => relative(ts.resolveProjectReferencePath(r)))
+        .sort(),
+    })),
+    reference_mode: "fresh-in-memory-declarations",
+  };
+  delete metadata.fingerprint;
+  return {
+    ...project,
+    projects,
+    order,
+    referenced: true,
     metadata: { ...metadata, fingerprint: digest(JSON.stringify(metadata)) },
   };
 }

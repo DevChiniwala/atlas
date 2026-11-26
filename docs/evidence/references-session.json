@@ -1,0 +1,238 @@
+{
+  "schema_version": "1",
+  "captured_at": "2026-11-26 20:49:25 UTC",
+  "branch": "codex/typescript-project-references",
+  "base_commit": "16d2585e9a39390ef41d19aebb187350c712e47e",
+  "working_changes_recorded": true,
+  "source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "c033a9c973f846f03ff2ab4bf5e6ea054b8c8a17fc1a7ded9917388699dd8c5a"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "7afb9c9a5ece86103e378896b3c210c965e10ef2d405e9d762d064a4cab6fe9f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "61f01504beabcd63df7f4bb85a62af08ac79c2395eca7c69bd73ed4a20a2fa1c"
+    },
+    {
+      "path": "analyzers/typescript/project.mjs",
+      "sha256": "8808ffcfc7d37aae2f23e6323263cdcfaad2410dac90311246576f5fe705ee9c"
+    },
+    {
+      "path": "analyzers/typescript/references.test.mjs",
+      "sha256": "ccb07766c123acdfce2164c9d851cb54a27cd0989cbb5b2f72bc5285b2833966"
+    },
+    {
+      "path": "analyzers/typescript/solution.mjs",
+      "sha256": "bb0e133e2cf39d0f7b52244d082c9b73f0d7d6c1c7cd53b4cec30eb5981fb8f6"
+    },
+    {
+      "path": "analyzers/typescript/worker.mjs",
+      "sha256": "c7bd44b3b482f9342c77fe8ca026859820ac068fcf802b966b2543edb1c12d97"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "7d8a129955ae82641baa278d4e6286ab4522885c6fd641f8df90d7cb0ef25281"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "60edcb6819b22d2e50e78f30d32758baa90bfbb1c04a802db1c09c600faa7a56"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "26130cba57333963720f828290bcad7529df30d1a6ed7953b11ef5806b8a3b74"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "9e0da88e3db348d343cff4d4e5d2219eb5691e3cc1146cb5c5844202cf032938"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "f40bf723f3e8c2dd790ffdac27085484d995ab64d13a4b73548d2581181de5a8"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "40fa9ab84e6e931a677e70811a4b119fac31999580b6af74bf796629892ca9b6"
+    },
+    {
+      "path": "docs/TYPESCRIPT_ANALYZER.md",
+      "sha256": "8f75413b01e029a6780a4279a80761e4257855fcee6248c6f78c77e239ba1919"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "894ef05f000298b6507965887916d817b84162e48984625e8c035986bf97ceae"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "b6ef800167d720930482d2a4c03e20b42f3a909ecad1cc636a3e7aad6dbb52cc"
+    },
+    {
+      "path": "docs/evidence/pr8-integration.json",
+      "sha256": "4c1dd979693f2b36daca7db042a199b3c64feca4ed9ae3e7f191301b7dbc45c5"
+    },
+    {
+      "path": "docs/evidence/references-demo-windows.json",
+      "sha256": "be1dd464b73dd6750512ebe095bd9ab6f985863133f3f9da7f5a834988bc06ef"
+    },
+    {
+      "path": "docs/evidence/references-go-tests.txt",
+      "sha256": "a4a31d3076e63a3b220104591cf7f453447c5da2505bb1157c16ec458cd4d632"
+    },
+    {
+      "path": "docs/evidence/references-graph.json",
+      "sha256": "8b40ef0a94ec243dd3625cfc34cc2a2aa1086d506e9e126e3a586900818fc3ed"
+    },
+    {
+      "path": "docs/evidence/references-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/references-node-tests.txt",
+      "sha256": "2c01262960090951228274e42fd2f062a9ad3c341319c36e1ea563161bb020ed"
+    },
+    {
+      "path": "docs/evidence/references-web-build.txt",
+      "sha256": "eb10014059105a92cd72b38a394c8d82a4cf2cd0648e923843186f3536f4799e"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "260982142b56381341fa9884a6b9de6409fde0c5fe964e9b88af9124c783137c"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "b839600672ef1536f1c267cf3c0a769b8d133b68bdd70e6f1be31f7591145255"
+    },
+    {
+      "path": "internal/api/graph_projection_test.go",
+      "sha256": "22cb42a7215aa107f1c9c88ad61170f44bc1c91809ca49f2b82ba00c57ffd05d"
+    },
+    {
+      "path": "scripts/demo.mjs",
+      "sha256": "b219f78712ed7e8939917c8adb13cb1bd3b7f6c13b085fd87d02dd3e70efa615"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "2ec29082ce6a8cc75a7668ca5e9cc5a7def2d9aa615b652fd2757f56c179148a"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "9fd02437af0dce896a4474b25b9382eeedab89ddfb883173459238e9b6570461"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "dc5282ef3780745eca0014e4d41bc63cc1ab2868e95704a6a7684a95fe562346"
+    },
+    {
+      "path": "web/app/docs/page.tsx",
+      "sha256": "b1ff3af43fedcc58b24187d671e2842797ff712fe0dbbd5856360e081e32c421"
+    }
+  ],
+  "analyzer_version": "atlas-ts/4 typescript/6.0.3",
+  "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+  "go": {
+    "command": "go test -race -v -count=1 -timeout 180s ./...",
+    "packages": 13,
+    "pass_lines": 104,
+    "skips": 0,
+    "failures": 0
+  },
+  "commands": [
+    {
+      "command": "node --test analyzers/typescript/references.test.mjs",
+      "exit_code": 0,
+      "passed": 9
+    },
+    {
+      "command": "node --test --test-name-pattern='per-project options' analyzers/typescript/references.test.mjs",
+      "exit_code": 0,
+      "passed": 1,
+      "notes": "Final native parity variant uses spaces/Unicode and a custom config filename."
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "passed": 63
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "exit_code": 0
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=<pinned ID> ATLAS_EVIDENCE_FILE=docs/evidence/references-demo-windows.json node scripts/demo.mjs --project-references",
+      "exit_code": 0
+    },
+    {
+      "command": "atlas --repo <each generated fixture> graph",
+      "exit_code": 0,
+      "evidence": "references-graph.json",
+      "notes": "Checked original source identities, inferred mapping confidence, source SHA and analyzer provenance in both real ledgers. The demo now asserts this too."
+    },
+    {
+      "command": "pnpm format:web",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=docs/evidence/references-demo-windows.json node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "checks": 12
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "checks": 9
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "records": 237,
+      "missing_notices": 0
+    }
+  ],
+  "docker": {
+    "individual": "PASS",
+    "incompatible": "FAIL",
+    "compatible": "PASS",
+    "compatible_landing": "PASS",
+    "failed_stale_policy_changed_repeated_landing": "denied",
+    "dropped_project": {
+      "classification": "UNKNOWN",
+      "required_check": "PASS",
+      "gate": "NOT_VERIFIED",
+      "landing": "denied"
+    }
+  },
+  "environment": {
+    "go": "1.27.1",
+    "node": "22.23.4",
+    "pnpm": "10.33.2",
+    "git": "2.53.0.windows.2",
+    "docker_server": "29.3.1"
+  },
+  "notes": [
+    "Text evidence has BOM/line endings/trailing whitespace normalized for source control; process exit results are recorded above.",
+    "The dev tag resolved to 5fcf0b..., lacking an executable /opt/atlas/runner. That attempted demo returned NOT_VERIFIED before checks. Its output and the successful pinned-image output are retained under D:/OpenSource/reviews/atlas-project-references.",
+    "Native package and branch-matrix results are retained source-specifically in that review directory and on the branch PR; cross-builds alone are not native evidence.",
+    "No live provider/OpenCrawl calls, public sharing, hosted deployment, global agent configuration changes, or signed release in this batch."
+  ],
+  "limits": [
+    "32 local projects; 64 configs of 64 KiB; fresh declarations bounded to 4096 files / 1 MiB each / 8 MiB total",
+    "Ambiguous declaration-name mapping, outFile bundles, missing/escaping/cyclic graphs, output collisions and disabled declaration emit remain UNKNOWN",
+    "Unavailable external configuration packages/types and unsupported syntax/builds remain UNKNOWN",
+    "Full Section 20 readiness and independent review are not claimed"
+  ]
+}

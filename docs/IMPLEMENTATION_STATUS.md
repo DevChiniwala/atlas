@@ -1,6 +1,30 @@
 # Implementation status
 
-## TypeScript project configuration follow-up
+## Project-reference follow-up (codex/typescript-project-references)
+
+PR #8 merged as 16d2585 with identical tested/merged trees. PR CI 45888255655 and
+master push CI 45891019920 passed all three hosts. The new analyzer v4 slice uses
+the public solution builder on closed snapshot storage, with fresh in-memory
+declarations and per-project options. It handles local transitive directory/JSON
+references and empty solution roots. Original-source edges disclose declaration
+hashes and inferred unique name-lineage mapping; ambiguity remains UNKNOWN.
+Limits include 32 projects, 64 configs, bounded declaration output, unavailable
+external types/config packages, outFile bundles and disabled/unsupported checking.
+
+Local tests passed: 63 Node tests including 9 new reference tests; Go race across
+13 packages (104 test/subtest PASS lines, zero skips/failures), vet, web export,
+formatting, 12 live browser checks and 9 accessibility checks. The real Docker
+reference fixture proves individual PASS, incompatible FAIL, compatible PASS,
+stale/failed/repeated landing rejection and persisted source-mapped graph edges.
+A dropped consumer project has a passing reduced compiler check but remains
+UNKNOWN/NOT_VERIFIED and cannot land. Native compiler parity tests compare fresh
+tsc --build output/diagnostics and differing per-project options. License audit:
+237 records, no missing notices. Exact local commands/files: references-session.json
+and references-* evidence. Native package/matrix results are source-specific and
+tracked on the branch PR and under D:/OpenSource/reviews/atlas-project-references.
+The hosted static preview is unchanged; this remains a development build.
+
+## Integrated TypeScript project configuration (v3, PR #8)
 
 PR #7 merged as 5e1de07 after green three-platform CI. New work is isolated on
 codex/typescript-project-config. Local JSON extends (including arrays), files,
@@ -62,8 +86,8 @@ raw timings are descriptive, not real-agent productivity evidence.
 Exact outputs: docs/evidence/core-* and benchmark.json. Older evidence below describes its named
 revision only; it does not certify the current branch.
 
-Remaining: PR #8 final CI/review, project-reference/installed
-dependency coverage, live providers/OpenCrawl (authorization/endpoint needed),
+Remaining: reference branch review and installed dependency/config-package
+coverage, live providers/OpenCrawl (authorization/endpoint needed),
 background graph refresh and any signed/public release. Hosted preview remains
 the earlier owner-only static version; no deployment or audience change occurred.
 
@@ -128,8 +152,8 @@ release, formal WCAG/physical-device certification or field performance claim.
 GitHub master was observed without server branch protection; no setting changed.
 The controlled ATLAS staging gate does not prevent same-user direct Git bypass.
 
-Next milestone: finish/review PR #8, then tackle
-project references with honest UNKNOWN handling. Owner preview feedback and any public
+Next milestone: review the reference branch's validation, then tackle installed
+dependency/config-package coverage with honest UNKNOWN handling. Owner preview feedback and any public
 audience/custom-domain or live-provider work remain separate requests. Detailed
 criterion map: [RELEASE_AUDIT](RELEASE_AUDIT.md). Earlier records are in
 [history](handoffs/2026-11-26-pre-readiness.md).

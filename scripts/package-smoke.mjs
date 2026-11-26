@@ -75,10 +75,31 @@ try {
   );
   const doctor = JSON.parse(run(executable, ["doctor"], temp));
   const demo = JSON.parse(run(process.execPath, ["scripts/demo.mjs"], temp));
-  const configuredDemo = JSON.parse(run(process.execPath, ["scripts/demo.mjs", "--project-config"], temp));
-  assert.deepEqual(configuredDemo.evidence.map(e=>e.classification),["CONTRACT_BREAK","NO_DETECTED_CONFLICT"]);
-  assert.deepEqual(configuredDemo.evidence.map(e=>e.receipt.verdict),image?["FAIL","PASS"]:["NOT_VERIFIED","NOT_VERIFIED"]);
-  assert.equal(configuredDemo.scope_drop.classification,"UNKNOWN");assert.equal(configuredDemo.scope_drop.receipt.verdict,"NOT_VERIFIED");
+  const configuredDemo = JSON.parse(
+    run(process.execPath, ["scripts/demo.mjs", "--project-config"], temp),
+  );
+  assert.deepEqual(
+    configuredDemo.evidence.map((e) => e.classification),
+    ["CONTRACT_BREAK", "NO_DETECTED_CONFLICT"],
+  );
+  assert.deepEqual(
+    configuredDemo.evidence.map((e) => e.receipt.verdict),
+    image ? ["FAIL", "PASS"] : ["NOT_VERIFIED", "NOT_VERIFIED"],
+  );
+  assert.equal(configuredDemo.scope_drop.classification, "UNKNOWN");
+  assert.equal(configuredDemo.scope_drop.receipt.verdict, "NOT_VERIFIED");
+  const referencedDemo = JSON.parse(
+    run(process.execPath, ["scripts/demo.mjs", "--project-references"], temp),
+  );
+  assert.deepEqual(
+    referencedDemo.evidence.map((e) => e.classification),
+    ["CONTRACT_BREAK", "NO_DETECTED_CONFLICT"],
+  );
+  assert.deepEqual(
+    referencedDemo.evidence.map((e) => e.receipt.verdict),
+    image ? ["FAIL", "PASS"] : ["NOT_VERIFIED", "NOT_VERIFIED"],
+  );
+  assert.equal(referencedDemo.scope_drop.receipt.verdict, "NOT_VERIFIED");
   assert.deepEqual(
     demo.evidence.map((e) => e.classification),
     ["CONTRACT_BREAK", "NO_DETECTED_CONFLICT"],
@@ -109,6 +130,7 @@ try {
       "production dependency installation",
       "native doctor",
       "packaged local-config inheritance, alias and file-selection fixture",
+      "packaged project-reference build and original-source consumer evidence",
       "narrowed configuration cannot authorize unverified integration",
       image
         ? "Docker candidate FAIL/PASS with individual PASS and stale landing rejection"
