@@ -15,7 +15,7 @@ Updated 2026-11-26. **Development build; the full Section 20 release contract is
 | Local API | Implemented | Authenticated host/origin restricted API, explicit verify/cancel jobs and read-only branches/policy/receipt lookup; policy command omission and receipt integrity tests |
 | Website / dashboard | Scoped implementation complete | Locked V2 design, six-scene labeled simulation, guide/integration/benchmark routes, real preflight/conflicts/sessions/graph/policy/receipts, job recovery, themes, responsive and accessible controls. CI verified on 9e641c0 |
 | Benchmarks | Limited deterministic corpus | 20 synthetic fixtures in recorded benchmark evidence; measured results and limitations retained. Not a claim about real stochastic multi-agent productivity |
-| Release | Partial | Prior cross-platform binaries/packages and checksums exist; current source gets native CI builds. Complete clean-clone release audit, platform dependency inventories, release artifacts/signing and any publication remain separate gates |
+| Release | Development packages verified | Prior cross-platform binaries/packages and checksums exist; current source gets native CI builds. Complete clean-clone release audit, platform dependency inventories, release artifacts/signing and any publication remain separate gates |
 
 ## Current evidence
 
@@ -32,6 +32,18 @@ Updated 2026-11-26. **Development build; the full Section 20 release contract is
 
 The next product milestone is a Section 20 release audit against the final source checkout: verify every documented installation/packaging command and supported native platform, review required adversarial coverage and licenses, build current distributable artifacts, and record each acceptance result. Real provider/OpenCrawl validation needs configured credentials; offline core and mocks remain usable without them. Any paid calls, public deployment, protected branch merge or signing identity require appropriate explicit authorization.
 
-Public hosting, signed artifacts, real authenticated provider/OpenCrawl execution, formal accessibility certification and field performance are not claimed. Local hashes provide integrity checks, not identity signatures. The repository stays private and main stays untouched.
+Public hosting, signed artifacts, real authenticated provider/OpenCrawl execution, formal accessibility certification and field performance are not claimed. Local hashes provide integrity checks, not identity signatures. The repository stays private. The user authorized normal GitHub merges of PR #3/#4 after current checks; PR #3 merged as 8c4acb4. No protection bypass or public deployment.
 
 Historical implementation logs are preserved in [product status history](handoffs/2026-11-26-product-status-history.md); they do not override this current summary. Website details: [WEBSITE_IMPLEMENTATION_STATUS.md](WEBSITE_IMPLEMENTATION_STATUS.md).
+
+## 2026-11-26 release packaging audit
+
+Fixed malformed Windows archives on Unix, silent missing-target success and omitted dependency notices. Added standard-library ZIP/tar.gz helper, complete target/checksum/source validation, payload locks, native extracted-package smoke and platform CI artifact generation. Local tests pass (11 Go packages, 33 Node tests); Windows extracted production install/doctor/static demo passed. Native CI and clean-source provenance remain required before calling packages release-verified. Current criterion map: [RELEASE_AUDIT.md](RELEASE_AUDIT.md).
+
+Release follow-up: clean checkout da9aa62 passed with clean source provenance, all 5 targets and extracted Docker verification. macOS CI exposed a libvips notice omission; a pinned-version supplement and three tests preserve correct LGPL/GPL texts and upstream notices. 36 Node tests now pass. All corrected native jobs must pass before claiming packaged release readiness.
+
+## Verified native package checkpoint, 2026-11-26
+
+Final code d9a2a05 passed Linux/macOS/Windows CI, including native extracted packages, per-host notices and all five cross-build targets. Linux also ran real packaged Docker and browser/a11y tests. Clean-source local reproduction passed at d9a2a05 (source_dirty=false), 11 Go packages and 36 Node tests. Ready for review in PR #4, stacked on #3. Development archives and SHA256SUMS are in dist/packages; exact source/package/native CI evidence is under docs/evidence. Unsigned/unpublished, with optional real providers/OpenCrawl, WSL and remaining native architectures explicitly unverified. Review/merge and public signing/deployment require authorization.
+
+Integration authorization: the user approved merging PR #3 then #4 after CI. PR #3 merged as 8c4acb4; PR #4 is retargeted to master with identical candidate tree after updating its base. The PR records its final tested head and merge SHA. This does not authorize paid model calls, public deployment or signing.

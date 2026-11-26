@@ -24,3 +24,9 @@ Dependencies are pinned by go.sum and pnpm-lock.yaml. Registry metadata was chec
 ## Website quality tooling, 2026-11-25
 
 Verified npm package metadata and installed documentation: @axe-core/playwright 4.14.1 (MPL-2.0), lighthouse 13.6.0 (Apache-2.0), prettier 3.10.1 (MIT). Axe uses `new AxeBuilder({page}).withTags(...).analyze()` per its bundled README. Lighthouse uses its documented Node CLI against a local static server; reports remain local. Prettier is scoped to web/app, not backend or user-supplied design documents. Primary references: https://github.com/dequelabs/axe-core-npm, https://github.com/GoogleChrome/lighthouse, https://prettier.io/docs/cli. No telemetry or paid provider integration added.
+
+## 2026-11-26 release notice audit: sharp-libvips 1.3.4
+
+macOS CI detected missing notice text in the pinned @img/sharp-libvips-darwin-arm64 npm tarball. Downloaded with npm pack --ignore-scripts; SHA512 matched the lockfile. The package contains six files including README/package.json/versions.json and the native dylib, but no LICENSE. The tagged metadata declares LGPL-3.0-or-later; the repository's Apache-2.0 LICENSE applies to packaging scripts and must not be substituted for the shared libraries.
+
+Primary sources: https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/npm/darwin-arm64/package.json and https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/THIRD-PARTY-NOTICES.md . Canonical supplementary texts: https://www.gnu.org/licenses/lgpl-3.0.txt and https://www.gnu.org/licenses/gpl-3.0.txt . Retain the published package README plus those unchanged texts for this pinned version only. Runtime archives exclude native build dependencies; redistribution of libvips itself requires its own complete compliance review. Exact hashes are in docs/evidence/libvips-license-provenance.json.

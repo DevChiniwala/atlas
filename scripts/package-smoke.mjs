@@ -1,0 +1,120 @@
+﻿import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+const root = path.resolve(import.meta.dirname, "..");
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(root, "dist/packages/manifest.json"), "utf8"),
+);
+const platform = { win32: "windows", darwin: "darwin", linux: "linux" }[
+  process.platform
+];
+const arch = { x64: "amd64", arm64: "arm64" }[process.arch];
+const pkg = manifest.packages.find((p) => p.target === `${platform}/${arch}`);
+assert.ok(pkg, "native target package missing");
+const archive = path.join(root, "dist/packages", pkg.archive);
+assert.equal(
+  createHash("sha256").update(fs.readFileSync(archive)).digest("hex"),
+  pkg.sha256,
+);
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-extracted-package-"));
+const commands = [];
+const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
+delete env.ATLAS_ANALYZER;
+delete env.ATLAS_TEST_IMAGE;
+delete env.ATLAS_EVIDENCE_FILE;
+const image = process.env.ATLAS_PACKAGE_TEST_IMAGE;
+if (image) {
+  assert.match(image, /^sha256:[a-f0-9]{64}$/);
+  env.ATLAS_TEST_IMAGE = image;
+}
+function run(command, args, cwd, timeout = 180000) {
+  const result = spawnSync(command, args, {
+    cwd,
+    env,
+    encoding: "utf8",
+    windowsHide: true,
+    timeout,
+    maxBuffer: 8 * 1024 * 1024,
+  });
+  commands.push({
+    command,
+    args,
+    exit_code: result.status,
+    stdout: result.stdout,
+    stderr: result.stderr,
+    error: result.error?.message,
+  });
+  assert.equal(
+    result.status,
+    0,
+    `${command} failed: ${result.stderr || result.error?.message}`,
+  );
+  return result.stdout;
+}
+try {
+  run("tar", ["-xf", archive, "-C", temp], root);
+  assert.ok(fs.existsSync(path.join(temp, "docs/licenses/inventory.json")));
+  assert.ok(fs.existsSync(path.join(temp, "web/out/dashboard/index.html")));
+  const install = [
+    "install",
+    "--prod",
+    "--frozen-lockfile",
+    "--ignore-scripts",
+  ];
+  if (process.env.ATLAS_PACKAGE_OFFLINE === "1") install.push("--offline");
+  if (process.platform === "win32")
+    run("cmd.exe", ["/d", "/s", "/c", "pnpm " + install.join(" ")], temp);
+  else run("pnpm", install, temp);
+  const executable = path.join(
+    temp,
+    "bin",
+    process.platform === "win32" ? "atlas.exe" : "atlas",
+  );
+  const doctor = JSON.parse(run(executable, ["doctor"], temp));
+  const demo = JSON.parse(run(process.execPath, ["scripts/demo.mjs"], temp));
+  assert.deepEqual(
+    demo.evidence.map((e) => e.classification),
+    ["CONTRACT_BREAK", "NO_DETECTED_CONFLICT"],
+  );
+  if (image)
+    assert.deepEqual(
+      demo.evidence.map((e) => e.receipt.verdict),
+      ["FAIL", "PASS"],
+    );
+  else
+    assert.ok(
+      demo.evidence.every((e) => e.receipt.verdict === "NOT_VERIFIED"),
+      "static package test must not pretend container execution",
+    );
+  const result = {
+    tested_at: new Date().toISOString(),
+    source_commit: manifest.source_commit,
+    source_dirty: manifest.source_dirty,
+    platform: process.platform,
+    arch: process.arch,
+    package: pkg.archive,
+    sha256: pkg.sha256,
+    doctor,
+    checks: [
+      "archive checksum",
+      "native extraction",
+      "dashboard and notices retained",
+      "production dependency installation",
+      "native doctor",
+      image
+        ? "Docker candidate FAIL/PASS with individual PASS and stale landing rejection"
+        : "offline static demo conflict/control with NOT_VERIFIED",
+    ],
+    commands,
+  };
+  fs.writeFileSync(
+    path.join(root, `docs/evidence/package-smoke-${platform}-${arch}.json`),
+    JSON.stringify(result, null, 2),
+  );
+  console.log(`Native package smoke passed: ${pkg.target}`);
+} finally {
+  fs.rmSync(temp, { recursive: true, force: true });
+}

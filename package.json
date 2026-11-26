@@ -3,12 +3,14 @@
   "private": true,
   "packageManager": "pnpm@10.33.2",
   "scripts": {
-    "test": "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs scripts/scenario.test.mjs",
+    "test": "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs scripts/scenario.test.mjs scripts/package.test.mjs scripts/licenses.test.mjs",
     "demo": "node scripts/demo.mjs",
     "bench": "node benchmarks/run.mjs",
     "test:web": "node scripts/website-v2-smoke.mjs",
     "format:web": "prettier --write \"web/app/**/*.{ts,tsx,css}\"",
-    "format:web:check": "prettier --check \"web/app/**/*.{ts,tsx,css}\""
+    "format:web:check": "prettier --check \"web/app/**/*.{ts,tsx,css}\"",
+    "package": "node scripts/package.mjs",
+    "test:package": "node scripts/package-smoke.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

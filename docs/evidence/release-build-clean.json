@@ -1,0 +1,43 @@
+{
+  "source_commit": "d9a2a05ce200c5df80bcdd85e8bbf5da3e770b73",
+  "source_dirty": false,
+  "built_at": "2026-11-26T05:07:42.941Z",
+  "version": "0.1.0-dev",
+  "targets": [
+    {
+      "target": "linux/amd64",
+      "file": "atlas-linux-amd64",
+      "ok": true,
+      "error": null,
+      "sha256": "aa7a90621457b6befa8f95c8b603eeabd16928af22cb611ea70485d1aa9d61d8"
+    },
+    {
+      "target": "linux/arm64",
+      "file": "atlas-linux-arm64",
+      "ok": true,
+      "error": null,
+      "sha256": "88353acbc22715052c39dc6c7ac29579bbdc07dbf6c98c91d2f001e8f36bd415"
+    },
+    {
+      "target": "darwin/amd64",
+      "file": "atlas-darwin-amd64",
+      "ok": true,
+      "error": null,
+      "sha256": "b4ba4a08b2bf0f059fd9ab858b15fc4990abc21d6968a27fb417d03927da080b"
+    },
+    {
+      "target": "darwin/arm64",
+      "file": "atlas-darwin-arm64",
+      "ok": true,
+      "error": null,
+      "sha256": "0776a5fa21cbfd569e7e631e49656362b4f45d81e07c84e67aef81bd6ef5fee1"
+    },
+    {
+      "target": "windows/amd64",
+      "file": "atlas-windows-amd64.exe",
+      "ok": true,
+      "error": null,
+      "sha256": "49382d0b34b4a7398cdb6c8eeab31f01cb417959902d17f11e799032df3ddb1a"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ ATLAS detects incompatible TypeScript changes across Git branches and verifies t
 
 ## Build and try it locally
 
-Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.1, Node 22.23.4, pnpm 10.33.2. Install dependencies once; preflight and the fixture then work offline without providers or API keys. No public repository URL has been published yet; start in a checkout of this source.
+Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.1, Node 22.23.4, pnpm 10.33.2. Install dependencies once; preflight and the fixture then work offline without providers or API keys. The development repository is private; obtain access to DevChiniwala/atlas, then start in a checkout of this source.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -15,7 +15,7 @@ go build -o bin/atlas ./cmd/atlas
 pnpm demo
 ```
 
-On Windows, build `bin/atlas.exe` and invoke `.\bin\atlas.exe`. The demo chooses the platform executable automatically. Keep the binary in `bin/`: it finds the trusted analyzer and adapters relative to that location. A standalone installer is not yet provided.
+On Windows, build `bin/atlas.exe` and invoke `.\bin\atlas.exe`. The demo chooses the platform executable automatically. Keep the binary in `bin/`: it finds the trusted analyzer and adapters relative to that location. Development archives can be built as described below; Node and the pinned production dependencies remain required.
 
 The demo creates disposable repositories. Both branches typecheck separately; one renames `AuthResponse.userId` while the other introduces a reference to the old field. Git merges cleanly. ATLAS reports `CONTRACT_BREAK` with compiler locations. A compatible control reports `NO_DETECTED_CONFLICT`. Without an approved verifier image, the gate remains `NOT_VERIFIED`.
 
@@ -65,11 +65,20 @@ Coordination claims are advisory and lease-bound: an agent holding an active cla
 ## Cross-platform build
 
 ```sh
-node scripts/build.mjs                           # builds linux/darwin/windows amd64+arm64
+node scripts/build.mjs                           # Linux/macOS amd64+arm64; Windows amd64
 ATLAS_GO=/path/to/go node scripts/build.mjs      # explicit Go path
 ```
 
-Binaries are output to `dist/` with a `manifest.json`. Set `ATLAS_VERSION` to override the version string.
+Binaries are output to `dist/` with checksums, source commit and dirty-state metadata in `manifest.json`. Set `ATLAS_VERSION` to override the version string. Build the static dashboard before creating packages:
+
+```sh
+pnpm --filter @atlas/web build
+node scripts/licenses.mjs
+node scripts/package.mjs
+node scripts/package-smoke.mjs
+```
+
+All five verified binaries, the built dashboard and a complete notice inventory are required. Linux/macOS receive `.tar.gz` with executable permissions; Windows receives ZIP, independently of the build host. `dist/packages/` contains archives, SHA256SUMS and a payload manifest. The smoke test extracts and runs the native target only; cross-compilation is not native execution evidence. Extracted packages install dependencies with `pnpm install --prod --frozen-lockfile --ignore-scripts`. See [package instructions](docs/PACKAGE_README.md). Checksums are integrity checks, not publisher signatures. No signed/public release is claimed.
 
 ## Test and explore
 

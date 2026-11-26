@@ -1,114 +1,266 @@
-import {createWriteStream} from 'node:fs';
-import fs from 'node:fs';
-import path from 'node:path';
-import {execSync} from 'node:child_process';
-import {createGzip} from 'node:zlib';
-import {pipeline} from 'node:stream/promises';
-import {Readable} from 'node:stream';
+﻿import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(import.meta.dirname, '..');
-const distDir = path.join(root, 'dist');
-const pkgDir = path.join(distDir, 'packages');
-fs.mkdirSync(pkgDir, {recursive: true});
-
-const runtimeDirs = ['analyzers', 'adapters', 'scripts', 'pkg'];
-const runtimeFiles = ['package.json', 'pnpm-lock.yaml', 'THIRD_PARTY_NOTICES.md', 'LICENSE'];
-
-const webOut = path.join(root, 'web', 'out');
-const hasWebBuild = fs.existsSync(path.join(webOut, 'index.html'));
-
-const manifest = JSON.parse(fs.readFileSync(path.join(distDir, 'manifest.json'), 'utf8'));
-const version = manifest.version || '0.1.0-dev';
-
-function collectFiles(dir, base) {
-  const entries = [];
-  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-    const full = path.join(dir, entry.name);
-    const rel = path.posix.join(base, entry.name);
-    if (entry.name === 'node_modules' || entry.name === '.git') continue;
-    if (entry.isDirectory()) {
-      entries.push(...collectFiles(full, rel));
-    } else if (entry.isFile()) {
-      entries.push({abs: full, rel});
+const sourceRoot = path.resolve(import.meta.dirname, "..");
+const targets = new Map([
+  ["linux/amd64", "atlas-linux-amd64"],
+  ["linux/arm64", "atlas-linux-arm64"],
+  ["darwin/amd64", "atlas-darwin-amd64"],
+  ["darwin/arm64", "atlas-darwin-arm64"],
+  ["windows/amd64", "atlas-windows-amd64.exe"],
+]);
+const digest = (file) =>
+  createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+const requiredFiles = [
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "THIRD_PARTY_NOTICES.md",
+  "LICENSE",
+  "docs/PROTOCOL.md",
+  "docs/AGENT_ADAPTERS.md",
+  "docs/OPENCRAWL.md",
+  "docs/SECURITY.md",
+  "scripts/demo.mjs",
+  "scripts/verifier.Dockerfile",
+];
+function regular(file) {
+  if (!fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink())
+    throw Error(`Expected regular file: ${file}`);
+}
+function collect(dir, base) {
+  const result = [];
+  if (fs.lstatSync(dir).isSymbolicLink())
+    throw Error(`Symlinked package directory: ${dir}`);
+  for (const e of fs
+    .readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))) {
+    if (
+      e.name === "node_modules" ||
+      e.name === ".git" ||
+      e.name.endsWith(".test.mjs")
+    )
+      continue;
+    const full = path.join(dir, e.name),
+      rel = path.posix.join(base, e.name);
+    if (e.isSymbolicLink()) throw Error(`Symlinked package payload: ${full}`);
+    if (e.isDirectory()) result.push(...collect(full, rel));
+    else {
+      regular(full);
+      result.push({ abs: full, rel });
     }
   }
-  return entries;
+  return result;
+}
+function run(command, args, cwd) {
+  const r = spawnSync(command, args, {
+    cwd,
+    encoding: "utf8",
+    windowsHide: true,
+    timeout: 180000,
+  });
+  if (r.status !== 0)
+    throw Error(r.error?.message || r.stderr || `Failed: ${command}`);
 }
 
-const results = [];
-
-for (const target of manifest.targets) {
-  if (!target.ok) continue;
-  const binaryName = target.file;
-  const binaryPath = path.join(distDir, binaryName);
-  if (!fs.existsSync(binaryPath)) continue;
-
-  const [, goos, goarch] = binaryName.match(/atlas-(\w+)-(\w+)/) || [];
-  const archiveName = `atlas-${version}-${goos}-${goarch}`;
-  const isWindows = goos === 'windows';
-  const ext = process.platform === 'win32' ? '.zip' : (isWindows ? '.zip' : '.tar.gz');
-  const archiveFile = archiveName + ext;
-  const archivePath = path.join(pkgDir, archiveFile);
-
-  const files = [];
-
-  files.push({abs: binaryPath, rel: `bin/${binaryName.replace(`atlas-${goos}-${goarch}`, 'atlas')}`});
-
-  for (const dir of runtimeDirs) {
-    const full = path.join(root, dir);
-    if (fs.existsSync(full)) {
-      files.push(...collectFiles(full, dir));
-    }
-  }
-  for (const f of runtimeFiles) {
-    const full = path.join(root, f);
-    if (fs.existsSync(full)) files.push({abs: full, rel: f});
-  }
-  if (hasWebBuild) {
-    files.push(...collectFiles(webOut, 'web/out'));
-  }
-
-  console.log(`Packaging ${archiveFile} (${files.length} files)...`);
-
-  const tmpDir = path.join(distDir, `_stage_${archiveName}`);
-  fs.mkdirSync(tmpDir, {recursive: true});
-  for (const f of files) {
-    const dest = path.join(tmpDir, f.rel);
-    fs.mkdirSync(path.dirname(dest), {recursive: true});
-    fs.copyFileSync(f.abs, dest);
-  }
+export function packageRelease(root = sourceRoot, { archiveHelper } = {}) {
+  root = fs.realpathSync(root);
+  const dist = path.join(root, "dist");
+  fs.mkdirSync(dist, { recursive: true });
+  if (fs.lstatSync(dist).isSymbolicLink())
+    throw Error("Symlinked dist is forbidden");
+  const out = path.join(dist, "packages");
+  fs.mkdirSync(out, { recursive: true });
+  if (fs.lstatSync(out).isSymbolicLink())
+    throw Error("Symlinked packages directory is forbidden");
+  const lockPath = path.join(out, ".packaging.lock");
+  const lock = fs.openSync(lockPath, "wx", 0o600);
   try {
-    if (process.platform === 'win32') {
-      execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${tmpDir.replace(/'/g, "''")}\\*' -DestinationPath '${archivePath.replace(/'/g, "''")}' -Force"`, {windowsHide: true, timeout: 120000});
-    } else {
-      execSync(`tar -czf '${archivePath.replace(/'/g, "'\\''")}' -C '${tmpDir.replace(/'/g, "'\\''")}' .`, {windowsHide: true, timeout: 120000});
+    // Invalidate old success metadata before inspecting inputs. A failed attempt
+    // must not leave a previous successful manifest that appears current.
+    for (const file of ["manifest.json", "SHA256SUMS"])
+      fs.rmSync(path.join(out, file), { force: true });
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(dist, "manifest.json"), "utf8"),
+    );
+    if (!/^[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}$/.test(manifest.version))
+      throw Error("Invalid release version");
+    const revision = spawnSync("git", ["rev-parse", "HEAD"], {
+      cwd: root,
+      encoding: "utf8",
+      windowsHide: true,
+    });
+    if (
+      revision.status !== 0 ||
+      manifest.source_commit !== revision.stdout.trim() ||
+      typeof manifest.source_dirty !== "boolean"
+    )
+      throw Error(
+        "Build source revision does not match this checkout; rebuild binaries",
+      );
+    if (
+      !Array.isArray(manifest.targets) ||
+      manifest.targets.length !== targets.size
+    )
+      throw Error("All five build targets are required");
+    const seen = new Set();
+    for (const target of manifest.targets) {
+      if (
+        !target.ok ||
+        targets.get(target.target) !== target.file ||
+        seen.has(target.target)
+      )
+        throw Error("Missing, duplicate or invalid build target");
+      seen.add(target.target);
+      const file = path.join(dist, target.file);
+      regular(file);
+      if (
+        !/^[a-f0-9]{64}$/.test(target.sha256) ||
+        digest(file) !== target.sha256
+      )
+        throw Error(`Binary checksum mismatch: ${target.target}`);
     }
-    const stat = fs.statSync(archivePath);
-    console.log(`  OK (${(stat.size / 1024 / 1024).toFixed(1)} MB)`);
-    results.push({archive: archiveFile, target: target.target, ok: true, files: files.length});
-  } catch (e) {
-    console.error(`  FAILED: ${e.message}`);
-    results.push({archive: archiveFile, target: target.target, ok: false, error: e.message});
+    const common = [];
+    for (const rel of requiredFiles) {
+      const abs = path.join(root, rel);
+      regular(abs);
+      common.push({ abs, rel });
+    }
+    for (const dir of [
+      "analyzers",
+      "adapters",
+      "pkg",
+      "docs/licenses",
+      "web/out",
+    ])
+      common.push(...collect(path.join(root, dir), dir));
+    if (
+      common.some(
+        (f) =>
+          /\.(node|dylib|dll|so(?:\.\d+)*)$/.test(f.rel) ||
+          f.rel.split("/").includes("node_modules"),
+      )
+    )
+      throw Error("Native build dependencies must not enter runtime archives");
+    for (const needed of [
+      "analyzers/typescript/worker.mjs",
+      "docs/licenses/inventory.json",
+      "web/out/index.html",
+    ])
+      if (!common.some((f) => f.rel === needed))
+        throw Error(`Missing runtime payload: ${needed}`);
+    const inventory = JSON.parse(
+      fs.readFileSync(path.join(root, "docs/licenses/inventory.json"), "utf8"),
+    );
+    const names = new Set(common.map((f) => f.rel));
+    if (
+      !Array.isArray(inventory) ||
+      !inventory.length ||
+      inventory.some(
+        (r) =>
+          !Array.isArray(r.notices) ||
+          !r.notices.length ||
+          r.notices.some(
+            (n) =>
+              typeof n !== "string" ||
+              path.basename(n) !== n ||
+              !names.has("docs/licenses/" + n),
+          ),
+      )
+    )
+      throw Error("Incomplete dependency notice inventory");
+    const instructions = path.join(sourceRoot, "docs/PACKAGE_README.md");
+    regular(instructions);
+    common.push({ abs: instructions, rel: "README.md" });
+    const helperDir = fs.mkdtempSync(path.join(dist, ".archive-helper-"));
+    const results = [];
+    try {
+      if (!archiveHelper) {
+        archiveHelper = path.join(
+          helperDir,
+          process.platform === "win32" ? "archive.exe" : "archive",
+        );
+        run(
+          process.env.ATLAS_GO || "go",
+          ["build", "-trimpath", "-o", archiveHelper, "./scripts/archive"],
+          sourceRoot,
+        );
+      }
+      for (const target of manifest.targets) {
+        const windows = target.target.startsWith("windows/"),
+          format = windows ? "zip" : "tar.gz";
+        const archive = `atlas-${manifest.version}-${target.target.replace("/", "-")}.${format}`,
+          destination = path.join(out, archive);
+        const stage = fs.mkdtempSync(path.join(dist, ".package-stage-"));
+        const files = [
+          ...common,
+          {
+            abs: path.join(dist, target.file),
+            rel: windows ? "bin/atlas.exe" : "bin/atlas",
+          },
+        ];
+        try {
+          for (const file of files) {
+            const dest = path.join(stage, file.rel);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            fs.copyFileSync(file.abs, dest);
+          }
+          fs.rmSync(destination, { force: true });
+          run(
+            archiveHelper,
+            ["--source", stage, "--output", destination, "--format", format],
+            sourceRoot,
+          );
+          results.push({
+            target: target.target,
+            archive,
+            format,
+            sha256: digest(destination),
+            size_bytes: fs.statSync(destination).size,
+            files: files.map((f) => f.rel).sort(),
+            ok: true,
+          });
+          console.log(`Packaged ${archive}`);
+        } finally {
+          fs.rmSync(stage, { recursive: true, force: true });
+        }
+      }
+    } finally {
+      fs.rmSync(helperDir, { recursive: true, force: true });
+    }
+    const checksums = results.map((r) => `${r.sha256}  ${r.archive}`);
+    const result = {
+      schema_version: "1",
+      version: manifest.version,
+      source_commit: manifest.source_commit ?? null,
+      source_dirty: manifest.source_dirty ?? null,
+      packages: results,
+    };
+    fs.writeFileSync(path.join(out, "SHA256SUMS"), checksums.join("\n") + "\n");
+    fs.writeFileSync(
+      path.join(out, "manifest.json"),
+      JSON.stringify(result, null, 2) + "\n",
+    );
+    return result;
   } finally {
-    fs.rmSync(tmpDir, {recursive: true, force: true});
+    fs.closeSync(lock);
+    fs.rmSync(lockPath, { force: true });
   }
 }
-
-import {createHash} from 'node:crypto';
-const checksums = [];
-for (const r of results) {
-  if (!r.ok) continue;
-  const archivePath = path.join(pkgDir, r.archive);
-  const hash = createHash('sha256');
-  hash.update(fs.readFileSync(archivePath));
-  const digest = hash.digest('hex');
-  checksums.push(`${digest}  ${r.archive}`);
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  try {
+    const result = packageRelease();
+    console.log(
+      `${result.packages.length} verified packages created with notices and SHA256SUMS.`,
+    );
+  } catch (e) {
+    console.error(`Packaging failed: ${e.message}`);
+    process.exitCode = 1;
+  }
 }
-fs.writeFileSync(path.join(pkgDir, 'SHA256SUMS'), checksums.join('\n') + '\n');
-
-const pkgManifest = {packaged_at: new Date().toISOString(), version, packages: results, checksums};
-fs.writeFileSync(path.join(pkgDir, 'manifest.json'), JSON.stringify(pkgManifest, null, 2));
-
-const failed = results.some(r => !r.ok);
-console.log(failed ? '\nSome packages failed.' : `\n${results.length} packages created with SHA256SUMS.`);
-process.exitCode = failed ? 1 : 0;
