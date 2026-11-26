@@ -1,6 +1,6 @@
 # Website implementation status
 
-Updated 2026-11-26. The approved local website/dashboard milestone is implemented. Final response-validation hardening is locally verified and awaits CI on its own commit. [HANDOFF.md](../HANDOFF.md) is the current coordination document.
+Updated 2026-11-26. The approved local website/dashboard milestone is implemented. Final response-validation hardening (9e641c0) passed Linux, macOS and Windows CI. [HANDOFF.md](../HANDOFF.md) is the current coordination document.
 
 ## Design and implementation
 
@@ -12,7 +12,7 @@ The simulated demo has six panels, chapters, keyboard/playback controls, copy fa
 
 ## Evidence
 
-- CI for implementation 0b0fc79 passed Linux, macOS and Windows: [45753464758](https://github.com/DevChiniwala/atlas/actions/runs/45753464758). Linux includes Docker and browser/a11y checks.
+- CI for final code 9e641c0 passed Linux, macOS and Windows: [45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099). Linux includes Docker and browser/a11y checks.
 - Final local hardening: 19 checks each in Chromium, Firefox and WebKit. Evidence: docs/evidence/dashboard-inspection-{engine}.json; mock API data is labeled.
 - 28 V2 browser checks; 12 actual Go-server web checks; 9 accessibility smoke checks; axe across 30 page/theme/tab states with zero serious/critical violations.
 - Static build/typecheck, formatting, 29 Node tests and 10 Go packages pass. Fresh Docker fixture has individual PASS, combined incompatible FAIL and compatible PASS, with stale receipt/landing rejection.
@@ -22,4 +22,4 @@ This is local/CI evidence, not physical-device or formal accessibility certifica
 
 ## Next action and limits
 
-Verify CI for the final hardening commit and update draft PR #3. Then perform the broader product release audit separately. Real authenticated provider/OpenCrawl validation, signed releases, physical-device testing, public domain/hosting and field Core Web Vitals remain unverified. Historical tracker entries are archived in docs/handoffs/2026-11-26-website-status-history.md.
+The local milestone is complete. Review PR #3 and obtain merge authorization; then perform the broader product release audit separately. Real authenticated provider/OpenCrawl validation, signed releases, physical-device testing, public domain/hosting and field Core Web Vitals remain unverified. Historical tracker entries are archived in docs/handoffs/2026-11-26-website-status-history.md.

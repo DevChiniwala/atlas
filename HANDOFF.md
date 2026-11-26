@@ -1,10 +1,10 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-26. Branch: `codex/dashboard-redesign`; private draft [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`; final response-validation and documentation checkpoint is in progress. This is the authoritative current status; earlier records are archived below.
+Updated 2026-11-26. Branch: `codex/dashboard-redesign`; private draft [PR #3](https://github.com/DevChiniwala/atlas/pull/3). Implementation commits: `a3b1b49`, `0b0fc79`, `9e641c0`. The scoped local milestone is complete and CI-verified; this follow-up records its evidence. This is the authoritative current status; earlier records are archived below.
 
 ## Current completion
 
-The approved local website/dashboard inspection-and-verification scope is implemented. The Go engine remains authoritative. Commit `0b0fc7906894a33e03e1bfa261e8b6c09c38670f` passed CI on Linux Ubuntu 24.04, macOS and Windows: [run 45753464758](https://github.com/DevChiniwala/atlas/actions/runs/45753464758). Linux includes the fresh Docker fixture, three-browser workflow and accessibility checks. Final local hardening changes still require CI on their exact commit before they inherit that result.
+The approved local website/dashboard inspection-and-verification scope is implemented. The Go engine remains authoritative. Final code commit `9e641c064f93c56b7c5222dc72af5dbc0dd09e7f` passed CI on Linux Ubuntu 24.04, macOS and Windows: [run 45754395099](https://github.com/DevChiniwala/atlas/actions/runs/45754395099). Linux includes the fresh Docker fixture, three-browser workflow and accessibility checks. Both push and PR runs passed (45754387539 and 45754395099). Exact step results: docs/evidence/ci-inspection-9e641c0.json.
 
 Working directory: `D:/OpenSource/repositories/atlas-codex-ui`. Keep new work/caches on D:. Preserve the original checkout and Claude's separate worktree. Use codex/* branches; concurrent agents must have separate worktrees and nonoverlapping ownership.
 
@@ -47,10 +47,12 @@ Docker requires explicit immutable ATLAS_TEST_IMAGE. ATLAS_EVIDENCE_FILE selects
 
 ## Remaining release boundary and next action
 
-Finish CI for the final hardening commit, update PR #3 with its exact results, and leave the branch clean. No further feature implementation is required for this scoped local dashboard milestone once those checks pass. The next product milestone is the broader Section 20 release audit: authenticate optional providers/OpenCrawl only with the user's configured credentials, verify clean-clone packaging on supported native platforms, and obtain any needed signing/deployment authorization.
+Final hardening CI passed. PR #3 has the final implementation and exact validation results. No feature implementation remains for this scoped local dashboard milestone. Review and merge authorization is the next boundary. The next product milestone is the broader Section 20 release audit: authenticate optional providers/OpenCrawl only with the user's configured credentials, verify clean-clone packaging on supported native platforms, and obtain any needed signing/deployment authorization.
 
 The full ATLAS release is still a development build. Public deployment, main merge, physical-device validation, formal accessibility certification, field performance, signed releases and real authenticated OpenCrawl/provider validation are not claimed. Missing credentials do not block the offline dashboard.
 
 ## History
 
-Earlier coordination records are preserved in [original website history](docs/handoffs/2026-11-25-website-history.md), [inspection history](docs/handoffs/2026-11-26-inspection-history.md), and [website tracker history](docs/handoffs/2026-11-26-website-status-history.md). Current trackers: docs/IMPLEMENTATION_STATUS.md and docs/WEBSITE_IMPLEMENTATION_STATUS.md. Do not read historical claims as current completion status.
+Earlier coordination records are preserved in [original website history](docs/handoffs/2026-11-25-website-history.md), [inspection history](docs/handoffs/2026-11-26-inspection-history.md), and [website tracker history](docs/handoffs/2026-11-26-website-status-history.md), and [product status history](docs/handoffs/2026-11-26-product-status-history.md). Current trackers: docs/IMPLEMENTATION_STATUS.md and docs/WEBSITE_IMPLEMENTATION_STATUS.md. Do not read historical claims as current completion status.
+
+Final delivery record: 9e641c0 is pushed and CI-verified; the following documentation/evidence commit changes no application, test or workflow behavior. No main merge or deployment performed.
