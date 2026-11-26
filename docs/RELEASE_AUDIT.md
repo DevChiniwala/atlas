@@ -1,5 +1,14 @@
 # Release acceptance audit
 
+Current follow-up: `codex/core-reliability` from master 82c19fe implements private
+connector state, mode-preserving exact-input execution and shared graph projection.
+Native Windows Docker tests/demo and Go race tests passed; source evidence is in
+core-*. Native Linux/macOS CI/package validation for this branch is pending. Older
+CI below certifies only the source it names. The new execution profile rejects
+legacy receipts for landing, while keeping them readable. A full Section 20
+release candidate is still not declared ready. Live providers/OpenCrawl, broader
+TypeScript configs, public release/signing and hosted visual QA remain separate.
+
 Updated 2026-11-26. Private master fa97894 includes approved PR #3/#4/#5 and passed
 [Linux/macOS/Windows CI 45821930506](https://github.com/DevChiniwala/atlas/actions/runs/45821930506).
 This is verified development-package evidence, not a signed/public release. Owner-only hosted preview version 1 is deployed. The current follow-up records

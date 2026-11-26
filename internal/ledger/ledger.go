@@ -38,7 +38,7 @@ func Open(common string) (*Store, error) {
 	if e = db.QueryRow("PRAGMA user_version").Scan(&version); e != nil {
 		return fail(e)
 	}
-	if version > 3 {
+	if version > 4 {
 		return fail(errors.New("ledger schema is newer than this binary"))
 	}
 	if version == 0 {
@@ -151,6 +151,26 @@ PRAGMA user_version=3;`)
 			return fail(e)
 		}
 	}
+	if version < 4 {
+		tx, e := db.Begin()
+		if e != nil {
+			return fail(e)
+		}
+		_, e = tx.Exec(`ALTER TABLE sessions ADD COLUMN observed_sha TEXT NOT NULL DEFAULT '';
+ALTER TABLE graph_symbols ADD COLUMN commit_sha TEXT NOT NULL DEFAULT '';
+ALTER TABLE graph_symbols ADD COLUMN analyzer_version TEXT NOT NULL DEFAULT '';
+ALTER TABLE graph_edges ADD COLUMN source_sha TEXT NOT NULL DEFAULT '';
+ALTER TABLE graph_edges ADD COLUMN analyzer_version TEXT NOT NULL DEFAULT '';
+CREATE TABLE graph_projections(receipt_id TEXT PRIMARY KEY REFERENCES receipts(id),projected_at TEXT NOT NULL);
+PRAGMA user_version=4;`)
+		if e != nil {
+			tx.Rollback()
+			return fail(e)
+		}
+		if e = tx.Commit(); e != nil {
+			return fail(e)
+		}
+	}
 	return s, nil
 }
 func (s *Store) Close() { s.DB.Close() }
@@ -174,6 +194,12 @@ func (s *Store) Approved(hash string) bool {
 	return s.DB.QueryRow("SELECT 1 FROM approvals WHERE policy_hash=?", hash).Scan(&n) == nil
 }
 func (s *Store) Receipt(id string, v any) error {
+	return s.ReceiptWith(id, v, nil)
+}
+
+// ReceiptWith atomically records the receipt, event and derived projections.
+// The callback must use this transaction, never open another Store transaction.
+func (s *Store) ReceiptWith(id string, v any, project func(*sql.Tx) error) error {
 	b, e := json.Marshal(v)
 	if e != nil {
 		return e
@@ -188,6 +214,11 @@ func (s *Store) Receipt(id string, v any) error {
 	}
 	if _, e = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?)", id, "verification.completed", string(b), time.Now().UTC().Format(time.RFC3339Nano)); e != nil {
 		return e
+	}
+	if project != nil {
+		if e = project(tx); e != nil {
+			return e
+		}
 	}
 	return tx.Commit()
 }

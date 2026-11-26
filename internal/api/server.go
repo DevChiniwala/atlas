@@ -11,7 +11,9 @@ import (
 	"github.com/DevChiniwala/atlas/internal/ledger"
 	"net"
 	"net/http"
+	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -243,7 +245,11 @@ func (s *Server) Handler() http.Handler {
 	})
 }
 func Serve(ctx context.Context, r gitops.Repository, s *ledger.Store, web string) error {
-	listener, e := net.Listen("tcp", "127.0.0.1:7431")
+	address, e := dashboardAddress(os.Getenv("ATLAS_DASHBOARD_PORT"))
+	if e != nil {
+		return e
+	}
+	listener, e := net.Listen("tcp", address)
 	if e != nil {
 		return e
 	}
@@ -261,4 +267,19 @@ func Serve(ctx context.Context, r gitops.Repository, s *ledger.Store, web string
 		return nil
 	}
 	return e
+}
+func dashboardAddress(raw string) (string, error) {
+	if raw == "" {
+		raw = "7431"
+	}
+	for _, r := range raw {
+		if r < '0' || r > '9' {
+			return "", fmt.Errorf("ATLAS_DASHBOARD_PORT requires a port number (0 selects an unused port)")
+		}
+	}
+	port, e := strconv.Atoi(raw)
+	if e != nil || port < 0 || port > 65535 {
+		return "", fmt.Errorf("ATLAS_DASHBOARD_PORT is outside 0..65535")
+	}
+	return net.JoinHostPort("127.0.0.1", strconv.Itoa(port)), nil
 }

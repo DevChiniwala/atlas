@@ -89,3 +89,38 @@ func TestPrune(t *testing.T) {
 		t.Fatalf("expected 1 surviving fact, got %d", count)
 	}
 }
+
+func TestV3MigrationKeepsHistoryAndUnknownProvenance(t *testing.T) {
+	dir := t.TempDir()
+	s, e := Open(dir)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Receipt("old", map[string]string{"verdict": "NOT_VERIFIED"}); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.DB.Exec(`DROP TABLE graph_projections;
+ ALTER TABLE sessions DROP COLUMN observed_sha;
+ ALTER TABLE graph_symbols DROP COLUMN commit_sha;
+ ALTER TABLE graph_symbols DROP COLUMN analyzer_version;
+ ALTER TABLE graph_edges DROP COLUMN source_sha;
+ ALTER TABLE graph_edges DROP COLUMN analyzer_version;
+ PRAGMA user_version=3;`); e != nil {
+		t.Fatal(e)
+	}
+	s.Close()
+	s, e = Open(dir)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer s.Close()
+	var old map[string]string
+	if e = s.ReadReceipt("old", &old); e != nil || old["verdict"] != "NOT_VERIFIED" {
+		t.Fatal("history lost", e)
+	}
+	var version int
+	s.DB.QueryRow("PRAGMA user_version").Scan(&version)
+	if version != 4 {
+		t.Fatal(version)
+	}
+}

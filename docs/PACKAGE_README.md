@@ -39,7 +39,10 @@ read the local repository ledger. No telemetry or history upload is enabled.
 
 Verification requires an immutable local Docker image and a separately approved
 .atlas/config.json policy. Read docs/PROTOCOL.md before approving execution.
-The bundled scripts/verifier.Dockerfile builds the demonstration image. Missing
+The bundled scripts/verifier.Dockerfile builds the demonstration image using the
+included cmd/atlas-runner and internal/sandbox Go sources. Git bytes/modes stream
+into a Linux tmpfs instead of a host bind mount. Rebuild and approve the new
+image/policy after upgrading; legacy receipts need fresh execution to land. Missing
 checks produce NOT_VERIFIED. Landing remains a separate explicit staging-ref CLI
 action; a clean textual merge or a historical PASS never authorizes new inputs.
 

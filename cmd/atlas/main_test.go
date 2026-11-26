@@ -21,6 +21,10 @@ func TestConnectionProbeFailurePreservesState(t *testing.T) {
 	before, _ := os.ReadFile(file)
 	called := false
 	probe := func(context.Context, string) ([]byte, error) { called = true; return nil, errors.New("PRIVATE") }
+	t.Setenv("ATLAS_OPENCRAWL_TOKEN", "opaque-private-token")
+	if _, e := connectOpenCrawl(context.Background(), r, "https://example.com/opaque-private-token", probe); e == nil || called || strings.Contains(e.Error(), "opaque-private-token") {
+		t.Fatal("credential path reached probe or leaked")
+	}
 	if _, e := connectOpenCrawl(context.Background(), r, "https://example.com/?token=PRIVATE", probe); e == nil || called || strings.Contains(e.Error(), "PRIVATE") {
 		t.Fatal("invalid URL reached probe or leaked")
 	}

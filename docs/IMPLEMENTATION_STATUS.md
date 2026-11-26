@@ -2,19 +2,47 @@
 
 ## Core reliability follow-up (codex/core-reliability)
 
-In progress, based on master 82c19fe. Connection metadata now lives outside the
-tracked tree; unsafe endpoint URLs are rejected before probing; failed probes
-preserve existing state; doctor honors --repo and tests analyzer startup.
-Focused validation: `go test ./internal/connections ./cmd/atlas` passed;
-`node --test adapters/opencrawl/*.test.mjs`: 19 passed, 0 skipped/failed.
-Exact-tree/mode-preserving verification and shared graph projection are next;
-the older readiness evidence below describes its named revision only.
+Implemented locally, based on master 82c19fe:
+
+- Private OpenCrawl metadata, credential/query URL rejection before probing,
+  failed-probe preservation, --repo-aware diagnostics and analyzer startup probe.
+- Exact Git blob/mode manifest, Linux tmpfs transport, trusted Go runner,
+  bounded control/log channels, no host source mounts or remote Docker contexts.
+  Receipts bind execution profile/manifest; legacy receipts require re-verification.
+- Transactional receipt/event/graph projection shared by CLI/API/MCP. Analyzer v2
+  emits exact declaration identities; migration v4 retains commit/version facts.
+  Real provider metadata projects observed Git sessions; incomplete outcomes stay
+  UNKNOWN, passing coverage excludes failures, and contract changes retain stale
+  decision lineage. Graph freshness covers observed/analyzed commits, not a watcher.
+- Ephemeral loopback smoke-test ports preserve existing previews.
+
+Native Windows validation: `go test -race -v -count=1 ./...` with the actual image:
+13 packages passed, 101 test/subtest PASS lines, one explicit Git-dependent
+multiple-merge-base skip. `go vet ./...` passed. Real Docker tests cover binary
+bytes, executable modes, Unicode/comma/space paths, control-FD denial, background
+process denial, isolation, missing executable, timeout, cancellation, bounded
+redacted logs, recovery, stale receipts and concurrent staging CAS.
+The real demo has individual PASS, incompatible FAIL and compatible PASS, plus
+failed/stale/repeated landing refusal. Web export passed; live browser checks
+12/12 and accessibility smoke 9/9 passed. Five binaries cross-built; 237 dependency
+records have retained notices, none missing. Packaging and branch CI are pending
+final validation; cross-builds do not prove native execution on other hosts.
+Node tests: 45 passed, no skips/failures. The 20 deterministic synthetic benchmark
+fixtures still classify all 10 labeled conflicts and 10 controls as expected;
+raw timings are descriptive, not real-agent productivity evidence.
+Exact outputs: docs/evidence/core-* and benchmark.json. Older evidence below describes its named
+revision only; it does not certify the current branch.
+
+Remaining: native Linux/macOS branch CI and package checks, broader TypeScript
+project/config coverage, live providers/OpenCrawl (authorization/endpoint needed),
+background graph refresh and any signed/public release. Hosted preview remains
+the earlier owner-only static version; no deployment or audience change occurred.
 
 Updated 2026-11-26. **Development build; the complete Section 20 release contract
 is not declared complete.** Website/dashboard, packaging and readiness PRs #3/#4/#5 are merged into private
 master fa97894. Master CI 45821930506 passed Linux/macOS/Windows. An owner-only
 [hosted preview](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) is
-successfully deployed as version 1. Current follow-up branch codex/hosted-preview
+ successfully deployed as version 1. Earlier follow-up branch codex/hosted-preview
 records integration/deployment evidence only. [HANDOFF](../HANDOFF.md) has ownership
 and exact source/deployment identifiers.
 

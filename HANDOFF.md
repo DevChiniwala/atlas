@@ -21,7 +21,9 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-readiness`, `codex/hosted-preview`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/core-reliability`.
+The prior hosting/evidence checkout remains `atlas-codex-readiness`,
+`codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
 
 The hosted static source is a **different repository** at
@@ -37,7 +39,23 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   common-dir private state. Credential/query URLs fail before network or writes;
   failed probes preserve state; doctor honors --repo and probes analyzer startup.
   Focused Go tests passed; OpenCrawl Node tests 19/19 passed with no skips.
-  Native Windows exact-tree execution and shared graph projection remain underway.
+  Follow-up implementation now includes manifest-bound Git bytes/modes in Linux
+  tmpfs with a trusted Go runner. Native Windows Docker tests and full two-agent
+  FAIL/PASS/landing demo passed. Old receipts remain readable but cannot land
+  without current profile/manifest proof; rebuild/reapprove the verifier image.
+- Shared receipt/event/graph transaction now covers CLI, API jobs and MCP.
+  Analyzer v2 emits exact enclosing symbol identities and explicit module scope;
+  migration v4 retains snapshot/analyzer provenance with unknown legacy defaults.
+  Provider metadata projects real Git sessions, with optional existing ATLAS_TASK_ID.
+  Turn completion is not session closure. Missing checks yield UNKNOWN decisions;
+  changed observed contracts retain stale decision lineage; coverage is PASS-only.
+  Graph refresh is verification-driven and represents last-observed commits.
+- Native Windows `go test -race -v -count=1 ./...` passed 13 packages (101
+  test/subtest PASS lines; one explicit Git-dependent multiple-merge-base skip).
+  Vet, five cross-builds, web export, live workflow smoke 12 and a11y smoke 9 passed.
+  License audit retained 237 package records with no missing notices. Tests use
+  ephemeral loopback ports and preserve the existing preview. Packaging and new
+  Linux/macOS branch CI are being checked. Raw evidence: docs/evidence/core-*.
 
 - Integrated locked V2 website/dashboard: responsive dark/light themes, guides,
   six-scene labeled demo, real local preflight/conflicts/graph/receipts/jobs and

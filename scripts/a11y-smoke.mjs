@@ -9,7 +9,7 @@ const binary = path.join(root, 'bin', process.platform === 'win32' ? 'atlas.exe'
 const evidence = JSON.parse(fs.readFileSync(path.resolve(root, process.env.ATLAS_DEMO_EVIDENCE || 'docs/evidence/offline-demo.json'), 'utf8'));
 
 const server = spawn(binary, ['--repo', evidence.evidence[1].directory, 'open'], {
-  cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
+  cwd: root, windowsHide: true, env:{...process.env,ATLAS_DASHBOARD_PORT:'0'}, stdio: ['ignore', 'pipe', 'pipe'],
 });
 let browser;
 
@@ -19,7 +19,7 @@ try {
     const timer = setTimeout(() => reject(Error('startup timeout')), 15000);
     server.stdout.on('data', b => {
       data += b;
-      const m = data.match(/http:\/\/127\.0\.0\.1:7431\/dashboard\/#token=[^\s]+/);
+      const m = data.match(/http:\/\/127\.0\.0\.1:\d+\/dashboard\/#token=[^\s]+/);
       if (m) { clearTimeout(timer); resolve(m[0]); }
     });
     server.on('exit', () => { clearTimeout(timer); reject(Error('exited')); });
@@ -31,7 +31,7 @@ try {
 
   // Landing page a11y
   const landing = await context.newPage();
-  await landing.goto('http://127.0.0.1:7431/');
+  await landing.goto(new URL(url).origin+'/');
   await landing.getByRole('heading', {name: 'Run parallel coding agents without breaking main.'}).waitFor();
 
   const h1 = await landing.locator('h1').count();

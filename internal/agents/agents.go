@@ -92,7 +92,7 @@ func Normalize(provider, repo, worktree, session string, raw []byte) (Event, err
 	default:
 		return event, errors.New("unsupported provider")
 	}
-	if session == "" || len(session) > 256 {
+	if session == "" || len(session) > 256 || strings.ContainsAny(session, "\r\n\x00") {
 		return event, errors.New("provider session ID required")
 	}
 	for _, s := range event.Payload {

@@ -29,6 +29,8 @@ func TestContainerDenialsAndIsolation(t *testing.T) {
 		{"failed check", []string{"/usr/local/bin/node", "-e", "process.exit(1)"}, 10, "FAIL"},
 		{"missing executable", []string{"/atlas-does-not-exist"}, 10, "NOT_VERIFIED"},
 		{"timeout", []string{"/usr/local/bin/node", "-e", "setInterval(()=>{},1000)"}, 1, "NOT_VERIFIED"},
+		{"runner control FD inaccessible", []string{"/usr/local/bin/node", "-e", `try{require('fs').openSync('/proc/'+process.ppid+'/fd/1','w');process.exit(1)}catch(e){if(e.code!=='EACCES'&&e.code!=='EPERM')throw e}`}, 10, "PASS"},
+		{"escaped background process", []string{"/usr/local/bin/node", "-e", `require('child_process').spawn('/usr/local/bin/node',['-e','setInterval(()=>{},1000)'],{detached:true,stdio:'ignore'}).unref()`}, 10, "NOT_VERIFIED"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -87,4 +89,21 @@ func TestMissingDockerNeverFallsBackToHost(t *testing.T) {
 	if result.Status != "NOT_VERIFIED" {
 		t.Fatalf("%+v", result)
 	}
+}
+
+// execute is used by adversarial container tests, through the same production transport.
+func execute(ctx context.Context, dir, image string, check Check) CheckResult {
+	_ = dir
+	result := CheckResult{Name: check.Name, Argv: check.Argv, Status: "NOT_VERIFIED", Exit: -1}
+	m, b, e := inputBundle(nil, strings.Repeat("0", 40))
+	if e != nil {
+		return result
+	}
+	c, e := startContainer(ctx, m, b, Policy{Image: image, Checks: []Check{check}}, ledger.Hash("container-tests"))
+	if e != nil {
+		result.Log = e.Error()
+		return result
+	}
+	defer c.close()
+	return c.operation(ctx, "run-check", check)
 }

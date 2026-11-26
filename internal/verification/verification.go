@@ -4,19 +4,20 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
+	"github.com/DevChiniwala/atlas/internal/graph"
 	"github.com/DevChiniwala/atlas/internal/ledger"
-	"github.com/DevChiniwala/atlas/internal/scratch"
+	"github.com/DevChiniwala/atlas/internal/sandbox"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -87,17 +88,19 @@ type CheckResult struct {
 	Truncated bool     `json:"truncated"`
 }
 type Receipt struct {
-	ID         string           `json:"id"`
-	Report     conflicts.Report `json:"report"`
-	Target     string           `json:"target_ref"`
-	Old        string           `json:"target_old_sha"`
-	PolicyHash string           `json:"policy_hash"`
-	Image      string           `json:"executor_image_digest"`
-	Checks     []CheckResult    `json:"checks"`
-	Verdict    string           `json:"verdict"`
-	Reason     string           `json:"reason"`
-	Created    string           `json:"created_at"`
-	Hash       string           `json:"receipt_hash"`
+	ID               string           `json:"id"`
+	Report           conflicts.Report `json:"report"`
+	Target           string           `json:"target_ref"`
+	Old              string           `json:"target_old_sha"`
+	PolicyHash       string           `json:"policy_hash"`
+	Image            string           `json:"executor_image_digest"`
+	Checks           []CheckResult    `json:"checks"`
+	Verdict          string           `json:"verdict"`
+	Reason           string           `json:"reason"`
+	Created          string           `json:"created_at"`
+	Hash             string           `json:"receipt_hash"`
+	ExecutionProfile string           `json:"execution_profile,omitempty"`
+	ManifestHash     string           `json:"input_manifest_hash,omitempty"`
 }
 
 func (r Receipt) Digest() string { r.Hash = ""; return ledger.Hash(r) }
@@ -136,26 +139,6 @@ func Verify(ctx context.Context, c *gitops.Candidate, p Policy, s *ledger.Store,
 		return r, e
 	}
 	r.Report = report
-	var graph struct {
-		States map[string]struct {
-			Symbols      []json.RawMessage `json:"symbols"`
-			Dependencies []json.RawMessage `json:"dependencies"`
-		} `json:"states"`
-	}
-	if len(report.Evidence) > 0 {
-		if e = json.Unmarshal(report.Evidence, &graph); e != nil {
-			return r, e
-		}
-		for name, oid := range map[string]string{"base": c.Base, "left": c.Heads[0], "right": c.Heads[1], "candidate": c.Tree} {
-			facts := graph.States[name]
-			if e = s.Facts(oid, "symbol", facts.Symbols); e != nil {
-				return r, e
-			}
-			if e = s.Facts(oid, "dependency", facts.Dependencies); e != nil {
-				return r, e
-			}
-		}
-	}
 	r.Old, e = Target(ctx, c.Repo, target)
 	if e != nil {
 		return r, e
@@ -166,7 +149,9 @@ func Verify(ctx context.Context, c *gitops.Candidate, p Policy, s *ledger.Store,
 			r.Checks = append(r.Checks, CheckResult{Name: check.Name, Argv: check.Argv, Status: "NOT_VERIFIED", Exit: -1, Log: "Not run: " + reason})
 		}
 		r.Hash = r.Digest()
-		return r, s.Receipt(r.ID, r)
+		return r, s.ReceiptWith(r.ID, r, func(tx *sql.Tx) error {
+			return graph.ProjectVerification(tx, graph.VerificationInput{ID: r.ID, Report: r.Report, Verdict: r.Verdict, Reason: r.Reason, Created: r.Created})
+		})
 	}
 	if c.Textual {
 		r.Verdict = "FAIL"
@@ -185,56 +170,34 @@ func Verify(ctx context.Context, c *gitops.Candidate, p Policy, s *ledger.Store,
 	if !s.Approved(r.PolicyHash) {
 		return finish("policy is not approved; review config and run atlas config approve --accept-execution")
 	}
-	probe, stopProbe := context.WithTimeout(ctx, 5*time.Second)
-	e = exec.CommandContext(probe, "docker", "info", "--format", "{{.ServerVersion}}").Run()
-	stopProbe()
-	if e != nil {
-		return finish("Docker engine unavailable; no host fallback")
-	}
-	files, e := c.Snapshot(ctx, c.Tree)
+	candidateEntries, e := c.Entries(ctx, c.Tree)
 	if e != nil {
 		return finish(e.Error())
 	}
-	parent, e := scratch.Create("verify", c.Repo.Common)
+	manifest, bundle, e := inputBundle(candidateEntries, c.Tree)
 	if e != nil {
-		return r, e
+		return finish(e.Error())
 	}
-	defer os.RemoveAll(parent)
-	dir := filepath.Join(parent, "source")
-	if e = os.Mkdir(dir, 0755); e != nil {
-		return r, e
+	r.ExecutionProfile = sandbox.Profile
+	r.ManifestHash = manifest.Hash()
+	runtime, e := startContainer(ctx, manifest, bundle, p, ledger.Hash(c.Repo.Common))
+	if e != nil {
+		return finish(e.Error())
 	}
-	// The nonroot container must be able to traverse the mounted source on Unix.
-	if e = os.Chmod(dir, 0755); e != nil {
-		return r, e
-	}
-	for path, content := range files {
-		p := filepath.Join(dir, filepath.FromSlash(path))
-		if e = os.MkdirAll(filepath.Dir(p), 0755); e != nil {
-			return r, e
-		}
-		if e = os.WriteFile(p, []byte(content), 0666); e != nil {
-			return r, e
-		}
-	}
+	defer runtime.close()
 	for _, check := range p.Checks {
-		result := executeOwned(ctx, dir, p.Image, check, ledger.Hash(c.Repo.Common))
+		if e = runtime.tree(ctx); e != nil {
+			return finish(e.Error())
+		}
+		result := runtime.operation(ctx, "run-check", check)
 		r.Checks = append(r.Checks, result)
 		if result.Status != "PASS" {
 			r.Verdict = result.Status
 			return finish("required check " + check.Name + " did not pass")
 		}
-		for path, content := range files {
-			local := filepath.Join(dir, filepath.FromSlash(path))
-			info, statErr := os.Lstat(local)
-			if statErr != nil || !info.Mode().IsRegular() {
-				return finish("check replaced tracked candidate source")
-			}
-			b, e := os.ReadFile(local)
-			if e != nil || string(b) != content {
-				return finish("check modified tracked candidate source")
-			}
-		}
+	}
+	if e = runtime.tree(ctx); e != nil {
+		return finish(e.Error())
 	}
 	if report.Classification == "CONTRACT_BREAK" {
 		r.Verdict = "FAIL"
@@ -268,50 +231,6 @@ func (b *logBuffer) Write(p []byte) (int, error) {
 
 var secret = regexp.MustCompile(`(?i)(bearer\s+|(?:token|password|secret|api[_-]?key)\s*[:=]\s*)[^\s"']+`)
 
-func execute(ctx context.Context, dir, image string, c Check) CheckResult {
-	return executeOwned(ctx, dir, image, c, "")
-}
-func executeOwned(ctx context.Context, dir, image string, c Check, owner string) CheckResult {
-	started := time.Now()
-	ctx, cancel := context.WithTimeout(ctx, time.Duration(c.Timeout)*time.Second)
-	defer cancel()
-	name := "atlas-" + ledger.Hash(started)[:20]
-	args := []string{"run", "--rm", "--pull=never", "--name", name, "--network=none", "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--read-only", "--memory=512m", "--cpus=1", "--pids-limit=64", "--tmpfs=/tmp:rw,noexec,nosuid,size=64m", "--mount", "type=bind,src=" + dir + ",dst=/work", "--workdir=/work", "--entrypoint", c.Argv[0], image}
-	if owner != "" {
-		labels := []string{"--label", "io.atlas.managed=1", "--label", "io.atlas.repository=" + owner, "--label", "io.atlas.expires=" + strconv.FormatInt(started.Add(time.Duration(c.Timeout)*time.Second+30*time.Second).Unix(), 10)}
-		args = append(args[:len(args)-1], append(labels, image)...)
-	}
-	args = append(args, c.Argv[1:]...)
-	cmd := exec.CommandContext(ctx, "docker", args...)
-	var log logBuffer
-	cmd.Stdout = &log
-	cmd.Stderr = &log
-	e := cmd.Run()
-	redacted := secret.ReplaceAllString(log.String(), "${1}[REDACTED]")
-	if len(redacted) > 65536 {
-		redacted = strings.ToValidUTF8(redacted[:65536], "")
-		log.truncated = true
-	}
-	result := CheckResult{Name: c.Name, Argv: c.Argv, Status: "PASS", Exit: 0, Duration: time.Since(started).Milliseconds(), Log: redacted, Truncated: log.truncated}
-	if e != nil {
-		result.Status = "NOT_VERIFIED"
-		result.Exit = -1
-		var exit *exec.ExitError
-		if errors.As(e, &exit) {
-			result.Exit = exit.ExitCode()
-			if result.Exit > 0 && result.Exit < 125 {
-				result.Status = "FAIL"
-			}
-		}
-	}
-	if ctx.Err() != nil {
-		result.Status = "NOT_VERIFIED"
-		cleanup, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-		defer cancel()
-		exec.CommandContext(cleanup, "docker", "rm", "-f", name).Run()
-	}
-	return result
-}
 func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, id, target string) (string, error) {
 	var receipt Receipt
 	if e := s.ReadReceipt(id, &receipt); e != nil {
@@ -328,6 +247,9 @@ func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, i
 	}
 	if receipt.Image != p.Image || receipt.Report.Classification != "NO_DETECTED_CONFLICT" {
 		return "", errors.New("receipt execution environment or static verdict is inconsistent")
+	}
+	if receipt.ExecutionProfile != sandbox.Profile || !regexp.MustCompile(`^[a-f0-9]{64}$`).MatchString(receipt.ManifestHash) {
+		return "", errors.New("receipt lacks current exact-input execution proof; reverify")
 	}
 	if len(receipt.Checks) != len(p.Checks) {
 		return "", errors.New("incomplete receipt")
@@ -351,6 +273,17 @@ func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, i
 	defer c.Close()
 	if c.Textual || c.Tree != receipt.Report.Tree || strings.Join(c.Heads, ",") != strings.Join(receipt.Report.Heads, ",") {
 		return "", errors.New("input branches changed; reverify")
+	}
+	candidateEntries, e := c.Entries(ctx, c.Tree)
+	if e != nil {
+		return "", e
+	}
+	manifest, _, e := inputBundle(candidateEntries, c.Tree)
+	if e != nil {
+		return "", e
+	}
+	if manifest.Hash() != receipt.ManifestHash {
+		return "", errors.New("candidate input manifest changed; reverify")
 	}
 	args := []string{"-c", "user.name=ATLAS", "-c", "user.email=atlas@localhost", "commit-tree", c.Tree, "-p", c.Heads[0], "-p", c.Heads[1]}
 	b, e := gitops.Run(ctx, c.Dir, []byte("ATLAS verified integration "+id+"\n"), args...)

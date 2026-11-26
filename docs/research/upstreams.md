@@ -2,6 +2,24 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Exact-input execution follow-up, 2026-11-26
+
+Verified against local Docker client/server 29.3.1 and official references:
+[tmpfs](https://docs.docker.com/engine/storage/tmpfs/),
+[exec stdin](https://docs.docker.com/reference/cli/docker/container/exec/),
+[run restrictions](https://docs.docker.com/reference/cli/docker/container/run/).
+Use the existing Docker CLI transport, a restricted Linux tmpfs and an original
+Go runner rather than a new SDK dependency. Tmpfs can be backed by host swap;
+do not promise zero disk persistence. Native Windows uses Docker Desktop's
+local named pipe with a Linux engine; remote Docker contexts are refused.
+
+`docker buildx imagetools inspect golang:1.27.1-bookworm` resolved official index
+sha256:8d48e12ec56735e9358640898b9d9b9fcca110612ed8a5567438c0a1baa24e66,
+now pinned in verifier.Dockerfile. The runner uses only the standard library.
+[Go's BSD license](https://go.dev/LICENSE) and toolchain PATENTS are retained in
+the runtime image alongside ATLAS's original-code notices. No reference project
+source was copied. Linux extraction unit tests run during image construction.
+
 | Upstream | Inspected revision | License | Decision |
 |---|---|---|---|
 | [Radar](https://github.com/Jake-Network/radar/tree/v0.2.0) | v0.2.0, d13bf0e87220c5b48965575349797511ec328efe | MIT | Architectural reference; no source copied. Original private Git candidate implementation. |

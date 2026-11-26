@@ -196,7 +196,7 @@ Verify requires an approved container policy. Provider execution is explicit and
 			return failure(e, 4)
 		}
 		defer s.Close()
-		if e = s.Event(event.ID, event.Type, event); e != nil {
+		if e = agents.Record(ctx, s, event); e != nil {
 			return failure(e, 4)
 		}
 		return 0
@@ -293,7 +293,7 @@ Verify requires an approved container policy. Provider execution is explicit and
 			return failure(e, 4)
 		}
 		if len(v.Report.Evidence) > 0 {
-			populateGraph(s, v, c, pos[1], pos[2])
+			// Receipt and graph are persisted atomically inside verification.Verify.
 		}
 		output(v)
 		switch v.Verdict {
@@ -637,6 +637,9 @@ func connectOpenCrawl(ctx context.Context, r gitops.Repository, raw string, prob
 	if e != nil {
 		return nil, e
 	}
+	if token := os.Getenv("ATLAS_OPENCRAWL_TOKEN"); token != "" && strings.Contains(endpoint, token) {
+		return nil, connections.ErrEndpoint
+	}
 	b, e := probe(ctx, endpoint)
 	if e != nil {
 		return nil, fmt.Errorf("OpenCrawl discovery failed; connection state unchanged")
@@ -731,35 +734,4 @@ func analyzerHealthy(ctx context.Context) bool {
 		Version  string `json:"analyzer_version"`
 	}
 	return json.Unmarshal(out.data, &health) == nil && health.Protocol == "1" && strings.HasPrefix(health.Version, "atlas-ts/")
-}
-func populateGraph(s *ledger.Store, receipt verification.Receipt, c *gitops.Candidate, leftRef, rightRef string) {
-	svc := graph.Service{Store: s}
-	_, _ = s.DB.Exec("INSERT OR IGNORE INTO tasks(id,title,status,created_at) VALUES(?,?,?,?)",
-		"verify:"+receipt.ID, "Verify "+leftRef+" + "+rightRef, "completed", receipt.Created)
-	sessionID, e := svc.CreateSession(
-		"atlas-verify", ledger.Hash(c.Repo.Common), "verify:"+receipt.ID,
-		c.Dir, leftRef+"+"+rightRef, c.Base,
-	)
-	if e != nil {
-		return
-	}
-	_ = svc.EndSession(sessionID, "completed")
-	csID, e := svc.PopulateFromVerification(graph.PopulateInput{
-		ReceiptID:       receipt.ID,
-		SessionID:       sessionID,
-		BaseSHA:         c.Base,
-		HeadSHAs:        c.Heads,
-		CandidateSHA:    c.Tree,
-		AnalyzerVersion: "typescript-compiler-api",
-		Evidence:        receipt.Report.Evidence,
-	})
-	if e != nil || csID == "" {
-		return
-	}
-	assessment := "COMPATIBLE"
-	reason := receipt.Reason
-	if receipt.Report.Classification == "CONTRACT_BREAK" {
-		assessment = "INCOMPATIBLE"
-	}
-	_, _ = svc.RecordDecision(receipt.ID, csID, leftRef, rightRef, ledger.Hash(receipt.Report.Evidence), assessment, reason)
 }

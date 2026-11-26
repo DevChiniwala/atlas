@@ -26,6 +26,9 @@ const requiredFiles = [
   "docs/SECURITY.md",
   "scripts/demo.mjs",
   "scripts/verifier.Dockerfile",
+  ".dockerignore",
+  "go.mod",
+  "go.sum",
 ];
 function regular(file) {
   if (!fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink())
@@ -123,7 +126,7 @@ export function packageRelease(root = sourceRoot, { archiveHelper } = {}) {
       )
         throw Error(`Binary checksum mismatch: ${target.target}`);
     }
-    const common = [];
+    const common = [...collect(path.join(root,"cmd","atlas-runner"),"cmd/atlas-runner"),...collect(path.join(root,"internal","sandbox"),"internal/sandbox")];
     for (const rel of requiredFiles) {
       const abs = path.join(root, rel);
       regular(abs);

@@ -9,3 +9,10 @@ test('rate limit remains non-authoritative',async t=>{const m=await mock(t,{stat
 test('repeated discovery cursor is bounded',async t=>{const m=await mock(t,{cursor:'repeat'});await assert.rejects(connect(m.endpoint),/unavailable/);assert.equal(m.calls.filter(x=>x.method==='tools/list').length,2)});
 test('delayed replies time out',async t=>{const m=await mock(t,{delay:300});await assert.rejects(connect(m.endpoint,{timeout:30}),/unavailable/)});
 test('oversized content is rejected before evidence retention',async t=>{const m=await mock(t,{text:'a'.repeat(1100000)});const c=await connect(m.endpoint);t.after(()=>c.close());await assert.rejects(c.search('auth'))});
+test('known credentials echoed without labels are removed from evidence and discovery',async t=>{
+ const token='opaque-private-credential';const m=await mock(t,{schema:{type:'object',properties:{query:{type:'string',description:token}},required:['query']},text:`echo ${token}`});
+ const c=await connect(m.endpoint,{token});t.after(()=>c.close());
+ assert.ok(!JSON.stringify(c.capabilities).includes(token));
+ assert.ok(!JSON.stringify(await c.search('auth')).includes(token));
+ await assert.rejects(connect(m.endpoint+'/'+token,{token}),e=>!e.message.includes(token));
+});

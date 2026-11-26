@@ -3,6 +3,7 @@ package agents
 import (
 	"context"
 	"fmt"
+	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
 	"io"
 	"os"
@@ -45,7 +46,17 @@ func TestControlledCodexProcess(t *testing.T) {
 			cmd := exec.CommandContext(context.Background(), os.Args[0], "-test.run=^TestCodexStreamHelper$")
 			cmd.Env = append(os.Environ(), "ATLAS_TEST_CODEX_HELPER="+mode)
 			cmd.Stdin = strings.NewReader("private prompt")
-			err = ingestCodex(cmd, t.TempDir(), "fixture-repo", s)
+			root := t.TempDir()
+			for _, args := range [][]string{{"init", root}, {"-C", root, "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "--allow-empty", "-m", "base"}} {
+				if e := exec.Command("git", args...).Run(); e != nil {
+					t.Fatal(e)
+				}
+			}
+			repo, e := gitops.Discover(context.Background(), root)
+			if e != nil {
+				t.Fatal(e)
+			}
+			err = ingestCodex(context.Background(), cmd, root, ledger.Hash(repo.Common), s)
 			if (err == nil) != (mode == "success") {
 				t.Fatalf("unexpected result: %v", err)
 			}

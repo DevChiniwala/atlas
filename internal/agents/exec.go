@@ -17,10 +17,10 @@ func RunCodex(ctx context.Context, root, repo, prompt string, store *ledger.Stor
 	}
 	cmd := exec.CommandContext(ctx, "codex", "exec", "--json", "--cd", root, "--sandbox", "workspace-write", "-")
 	cmd.Stdin = &stringReader{s: prompt}
-	return ingestCodex(cmd, root, repo, store)
+	return ingestCodex(ctx, cmd, root, repo, store)
 }
 
-func ingestCodex(cmd *exec.Cmd, root, repo string, store *ledger.Store) error {
+func ingestCodex(ctx context.Context, cmd *exec.Cmd, root, repo string, store *ledger.Store) error {
 	cmd.Stderr = io.Discard
 	stdout, e := cmd.StdoutPipe()
 	if e != nil {
@@ -52,7 +52,7 @@ func ingestCodex(cmd *exec.Cmd, root, repo string, store *ledger.Store) error {
 			ingestErr = e
 			break
 		}
-		if e = store.Event(event.ID, event.Type, event); e != nil {
+		if e = Record(ctx, store, event); e != nil {
 			ingestErr = e
 			break
 		}
@@ -71,6 +71,15 @@ func ingestCodex(cmd *exec.Cmd, root, repo string, store *ledger.Store) error {
 		cmd.Process.Kill()
 	}
 	e = cmd.Wait()
+	if session != "" {
+		status := "completed"
+		if e != nil || ingestErr != nil || !completed {
+			status = "failed"
+		}
+		if endErr := endCodex(store, repo, session, status); endErr != nil {
+			return endErr
+		}
+	}
 	if ingestErr != nil {
 		return ingestErr
 	}

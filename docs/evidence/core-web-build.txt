@@ -1,0 +1,39 @@
+
+> @atlas/web@ build D:\OpenSource\repositories\atlas-codex-core\web
+> next build
+
+â–² Next.js 16.4.6 (Turbopack)
+âœ“ Running next.config.mjs took 80ms
+
+  Creating an optimized production build ...
+âœ“ Compiled successfully in 2.6s
+  Running TypeScript ...
+  Finished TypeScript in 3.5s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/16) ...
+  Generating static pages using 15 workers (4/16) 
+  Generating static pages using 15 workers (8/16) 
+  Generating static pages using 15 workers (12/16) 
+âœ“ Generating static pages using 15 workers (16/16) in 681ms
+  Finalizing page optimization ...
+
+Route (app)
+â”Œ â—‹ /
+â”œ â—‹ /_not-found
+â”œ â—‹ /benchmarks
+â”œ â—‹ /dashboard
+â”œ â—‹ /demo
+â”œ â—‹ /docs
+â”œ â—‹ /docs/cli
+â”œ â—‹ /docs/concepts
+â”œ â—‹ /docs/getting-started
+â”œ â—‹ /docs/integrations
+â”œ â—‹ /docs/opencrawl
+â”œ â—‹ /docs/security
+â”œ â—‹ /integrations
+â”œ â—‹ /robots.txt
+â”” â—‹ /sitemap.xml
+
+
+â—‹  (Static)  prerendered as static content
+

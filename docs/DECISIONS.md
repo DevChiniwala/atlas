@@ -5,6 +5,21 @@ worktrees. URL credentials/query/fragment are refused before discovery. Legacy
 working-tree config is ignored rather than copied because it may contain secrets.
 Only successful discovery atomically replaces metadata; diagnostics omit endpoints.
 
+Exact execution uses a trusted Go runner in the explicitly approved image and
+streams regular Git blobs into Linux tmpfs. Host permissions cannot represent
+Git executable modes portably, especially on native Windows. Receipt proof now
+binds the manifest/profile; old receipts stay readable and must be reverified.
+No new Docker SDK dependency is needed. Same-container controls are defense in
+depth, not a hostile tenant boundary.
+
+Receipt/event/graph persistence is one SQLite transaction shared by every entry
+point. Analyzer v2 supplies exact source/target identities; legacy ambiguous
+references get explicit module scope, never an arbitrary function. Migration v4
+adds provenance while leaving historical unknowns unknown. Provider sessions are
+observations of Git worktrees, not authenticated liveness claims. Decisions bind
+real contracts and incomplete outcomes remain UNKNOWN. Coverage lists passing
+receipts only. Projection runs on verification, without background watchers.
+
 1. Apache-2.0 for original ATLAS code, selected by the owner. Native Git is an executable dependency, not vendored source. No upstream project has been rebranded.
 2. A private bare repository references the source object directory read-only. Git writes candidate objects only there. Source refs are updated only by explicit land. Initial support is two local branches with one merge base.
 3. Static analysis uses the bundled TypeScript 6.0.3 compiler with an in-memory filesystem. It never imports project JavaScript or compiler plugins. External packages and complex tsconfig selection currently produce UNKNOWN.
