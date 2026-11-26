@@ -35,6 +35,10 @@ build/typecheck in checks.json. The initial no-image run skipped Docker tests;
 `go test -v -count=1 ./internal/verification` with explicit ATLAS_TEST_IMAGE then
 passed them (readiness-verification-tests.txt). One multiple-merge-base test is
 Git-version dependent and locally inapplicable. No skip is reported as a pass.
+Linux CI now reruns the verification package with the built immutable image and
+race detection, retaining ci-verification-tests.txt. This closes the earlier gap
+where container-specific Go tests were skipped before the image existed even
+though the separate Docker demonstration ran later.
 
 readiness-docker-demo.json tests current Windows source. wsl-smoke.json and
 wsl-docker-demo.json test the actual master Linux amd64 package in native WSL2

@@ -34,8 +34,10 @@ jobs:
       - run: node scripts/package-smoke.mjs
       - if: runner.os == 'Linux'
         run: |
+          set -euo pipefail
           docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
           export ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
+          go test -race -v -count=1 ./internal/verification | tee docs/evidence/ci-verification-tests.txt
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-demo.json
           pnpm demo
           export ATLAS_PACKAGE_TEST_IMAGE="$ATLAS_TEST_IMAGE"

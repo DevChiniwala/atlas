@@ -19,7 +19,8 @@ staging CAS gate is separate from GitHub branch protection.
 
 Worktree: `D:/OpenSource/repositories/atlas-codex-readiness`, branch
 `codex/release-readiness`, based on master bd46302. Implementation commit `dfcf275` is pushed in
-[PR #5](https://github.com/DevChiniwala/atlas/pull/5). Its CI is pending. Keep all new work/caches on D:.
+[PR #5](https://github.com/DevChiniwala/atlas/pull/5). Current head and CI outcomes
+are authoritative on that PR; baseline CI is separately identified below. Keep all new work/caches on D:.
 Preserve the original checkout's uncommitted CI work, Claude's worktree, and the
 separate UI/release worktrees. This batch requires its own CI/review; baseline CI
 is not evidence for new source. No new merge authorization is inferred from the
@@ -49,6 +50,10 @@ specific approval for #3/#4.
 - Static publication checks inspect actual exported HTML/robots/sitemap in both
   modes. CI tests local mode before packaging and a separate test-origin public
   build afterwards. Deployment instructions: docs/WEBSITE_DEPLOYMENT.md.
+- CI coverage correction: Linux runs image-enabled verification tests with race
+  detection after building the verifier image, retaining ci-verification-tests.txt.
+  The initial cross-platform run deliberately has no image; its container skips
+  must not be mistaken for execution. Pipeline failure propagation is explicit.
 
 ## Validation for this batch
 
@@ -83,7 +88,7 @@ Browser smoke owns 7431 briefly, then restores the previous preview.
 
 ## Remaining work and next action
 
-Finish review/CI for this batch and record the exact PR/head. Deployment needs the
+Review current PR #5 checks and obtain merge authorization. Deployment needs the
 chosen hostname/hosting project and explicit authorization. Minimal live provider
 calls need quota approval; real OpenCrawl needs an endpoint and credential-variable
 name (never a secret in chat). Those questions are pending. Signing/public

@@ -4,7 +4,7 @@ Updated 2026-11-26. **Development build; the complete Section 20 release contrac
 is not declared complete.** Website/dashboard and packaging PRs #3/#4 are merged
 into private master at bd46302. Master CI 45763131656 passed all three platforms.
 Current unmerged work: codex/release-readiness, implementation dfcf275,
-[PR #5](https://github.com/DevChiniwala/atlas/pull/5) (CI pending). [HANDOFF](../HANDOFF.md) records
+[PR #5](https://github.com/DevChiniwala/atlas/pull/5) (current head/checks on the PR). [HANDOFF](../HANDOFF.md) records
 ownership, exact integration state and next steps.
 
 | Area | State | Implemented and limits |
@@ -29,6 +29,8 @@ ownership, exact integration state and next steps.
   export/typecheck passed. Initial Docker skips were followed by explicit-image
   verification package tests passing (readiness-verification-tests.txt). One
   multiple-merge-base test is Git-version dependent and locally skipped.
+  Linux CI now reruns image-enabled verification with race detection after the
+  image build and publishes ci-verification-tests.txt; initial skips are explicit.
 - Fresh Windows Docker demo: readiness-docker-demo.json; master Linux package
   executed natively in WSL: wsl-smoke.json and wsl-docker-demo.json. Both real
   Docker demonstrations require individual PASS, incompatible FAIL, compatible

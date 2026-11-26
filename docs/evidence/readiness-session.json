@@ -5,12 +5,12 @@
   "tested_source_base": "bd463025b0f551cf9d6c11f04f47c8b395aaa1ba",
   "source_dirty_during_local_checks": true,
   "source_files_sha256": {
-    ".github/workflows/ci.yml": "2bae4de8b39edacb47f450181e8a78886ce72479fe007d6d09fd5e209860bc02",
-    "HANDOFF.md": "22ab95124ad1781cd9eaabe4c62d90bce883b0202e4cece7f341cb3be2425f50",
+    ".github/workflows/ci.yml": "2e94bb5893b25c1ef1fe4c29490595264f96de6fbac6ffc7f4a7cb5d7dd0899a",
+    "HANDOFF.md": "c5986cb5ee8955ac00595a354a7967bcfa979b016eefce9d2990e6a95cfdbbfe",
     "README.md": "85d24deddf8a27231a75d9f0f89ab8adb42ae82e74f33de30487168b07a591e5",
     "docs/DECISIONS.md": "0b551395c5efae7bf0a564a1b34920ff521e2859422aeeee10ff4d9c409c578a",
-    "docs/IMPLEMENTATION_STATUS.md": "0744d4aaf69ef83e04048eabe2b446b50c862057a7faf6dbf51a98db5a953680",
-    "docs/RELEASE_AUDIT.md": "2c3eb6e119f28e4fcf2ac58ee5beb09eb389df604a07281715aabc2b3318d3fc",
+    "docs/IMPLEMENTATION_STATUS.md": "9896f11f722b898a8cba21cf5de9c0623d66a6aead084475b28e9129b6f0f72c",
+    "docs/RELEASE_AUDIT.md": "eb3b6d74d2ec4e2388d13d223b2a4aa2a4e4845170f1a38726af4b9184327d97",
     "docs/WEBSITE_DEPLOYMENT.md": "d7525afc042a26d6c537d5c3404a7e614d191068ff6686d6d1cd3482567648f4",
     "docs/WEBSITE_IMPLEMENTATION_STATUS.md": "d38bfdba48db919e6e3d3fce35d20573d5e07e66b7caa6780c8945f6bc54f4fb",
     "docs/research/upstreams.md": "a620d509b54b0a2b94f3a1c25e9b1c737db7b6ec3140192c0f25a7ad5158c597",
@@ -219,6 +219,12 @@
   "git_status_at_recording": "Uncommitted tested batch based on bd46302; exact changed paths above. Commit and PR identifiers are recorded after creation in HANDOFF/PR.",
   "pushed_implementation_commit": "dfcf27585e5a718900679cd90f57bb66d4f3b9a9",
   "pull_request": "https://github.com/DevChiniwala/atlas/pull/5",
-  "ci_at_this_record": "Pending for this source; baseline master is separately recorded",
-  "evidence_encoding": "PowerShell UTF-16 verification output converted losslessly to UTF-8 for readable review"
+  "ci_at_this_record": "Current CI outcome and head are authoritative on PR #5; obsolete head runs were cancelled, not reported as passed",
+  "evidence_encoding": "PowerShell UTF-16 verification output converted losslessly to UTF-8 for readable review",
+  "ci_coverage_correction": {
+    "change": "Linux image-enabled go test -race -v -count=1 ./internal/verification after Docker build, with pipefail and tee",
+    "reason": "Initial cross-platform tests have no ATLAS_TEST_IMAGE and intentionally skip container tests; the demo alone did not execute those Go adversarial cases",
+    "evidence_on_ci": "docs/evidence/ci-verification-tests.txt",
+    "verification": "Windows explicit-image local invocation passed; current PR checks verify Linux race execution"
+  }
 }
