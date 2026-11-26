@@ -114,9 +114,11 @@ func startContainer(ctx context.Context, m sandbox.Manifest, bundle []byte, p Po
 	}
 	name := "atlas-" + strings.ToLower(rand.Text())
 	c := &container{name, m}
-	expiry := 60
+	// Include startup, per-check integrity/transport deadlines and final cleanup.
+	// Recovery must not mistake a slow but bounded active check for a crash.
+	expiry := 120
 	for _, check := range p.Checks {
-		expiry += check.Timeout + 10
+		expiry += check.Timeout + 40
 	}
 	args := []string{"run", "--detach", "--rm", "--pull=never", "--name", name, "--network=none", "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--read-only", "--memory=512m", "--memory-swap=512m", "--cpus=1", "--pids-limit=64", "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=64m", "--tmpfs=/work:rw,exec,nosuid,nodev,size=256m,mode=0700,uid=65534,gid=65534", "--workdir=/work", "--label", "io.atlas.managed=1", "--label", "io.atlas.repository=" + owner, "--label", "io.atlas.expires=" + strconv.FormatInt(time.Now().Add(time.Duration(expiry)*time.Second).Unix(), 10), "--entrypoint", "/opt/atlas/runner", p.Image, "idle"}
 	start, stop := context.WithTimeout(ctx, 30*time.Second)

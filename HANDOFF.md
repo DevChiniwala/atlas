@@ -50,12 +50,17 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   Turn completion is not session closure. Missing checks yield UNKNOWN decisions;
   changed observed contracts retain stale decision lineage; coverage is PASS-only.
   Graph refresh is verification-driven and represents last-observed commits.
-- Native Windows `go test -race -v -count=1 ./...` passed 13 packages (101
-  test/subtest PASS lines; one explicit Git-dependent multiple-merge-base skip).
+- Native Windows `go test -race -v -count=1 ./...` passed 13 packages (102
+  test/subtest PASS lines, no skips/failures). The old multiple-base test skip
+  came from a sequential-merge fixture, not Git version; immutable original tips
+  now create actual criss-cross history and exercise the denial. Recovery expiry
+  also includes integrity/transport budgets before a container can be reclaimed.
   Vet, five cross-builds, web export, live workflow smoke 12 and a11y smoke 9 passed.
   License audit retained 237 package records with no missing notices. Tests use
-  ephemeral loopback ports and preserve the existing preview. Packaging and new
-  Linux/macOS branch CI are being checked. Raw evidence: docs/evidence/core-*.
+  ephemeral loopback ports and preserve the existing preview. Clean cd24110
+  archives passed native Windows Docker and native WSL static/Docker demos.
+  Node 45/45 and all 20 synthetic benchmark fixtures passed. New Linux/macOS
+  branch CI remains pending. Raw evidence: docs/evidence/core-*.
 
 - Integrated locked V2 website/dashboard: responsive dark/light themes, guides,
   six-scene labeled demo, real local preflight/conflicts/graph/receipts/jobs and

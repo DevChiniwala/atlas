@@ -1,7 +1,7 @@
 === RUN   TestConnectionProbeFailurePreservesState
 --- PASS: TestConnectionProbeFailurePreservesState (0.02s)
 === RUN   TestConnectionStatusUsesRequestedRepo
---- PASS: TestConnectionStatusUsesRequestedRepo (0.27s)
+--- PASS: TestConnectionStatusUsesRequestedRepo (0.31s)
 === RUN   TestUsage
 {"error":"usage: atlas init|doctor|status|preflight|verify|receipt|land|config|version","exit_code":2,"schema_version":"1"}
 --- PASS: TestUsage (0.00s)
@@ -15,7 +15,7 @@ atlas 0.1.0-dev
 {"error":"git rev-parse: exit status 128: fatal: cannot change to '日本語/パス': No such file or directory\n","exit_code":4,"schema_version":"1"}
 {"error":"git rev-parse: exit status 128: fatal: cannot change to 'émojis/🚀/file': No such file or directory\n","exit_code":4,"schema_version":"1"}
 {"error":"git rev-parse: exit status 128: fatal: cannot change to 'spaces in path/dir': No such file or directory\n","exit_code":4,"schema_version":"1"}
---- PASS: TestAdversarialUnicodePaths (0.11s)
+--- PASS: TestAdversarialUnicodePaths (0.13s)
 === RUN   TestAdversarialFlagDangles
 {"error":"--repo requires a value","exit_code":2,"schema_version":"1"}
 {"error":"--target requires a value","exit_code":2,"schema_version":"1"}
@@ -31,15 +31,15 @@ atlas 0.1.0-dev
 === RUN   TestPruneUnknownFlags
 {"error":"--older-than requires a positive integer (days)","exit_code":2,"schema_version":"1"}
 {"error":"--older-than requires a positive integer (days)","exit_code":2,"schema_version":"1"}
---- PASS: TestPruneUnknownFlags (0.29s)
+--- PASS: TestPruneUnknownFlags (0.34s)
 PASS
-ok  	github.com/DevChiniwala/atlas/cmd/atlas	1.915s
+ok  	github.com/DevChiniwala/atlas/cmd/atlas	2.046s
 === RUN   TestNormalizePrivacyAndIdempotency
 --- PASS: TestNormalizePrivacyAndIdempotency (0.00s)
 === RUN   TestCodexRequiresSession
 --- PASS: TestCodexRequiresSession (0.00s)
 === RUN   TestSettingsPreserveAndDryRun
---- PASS: TestSettingsPreserveAndDryRun (0.03s)
+--- PASS: TestSettingsPreserveAndDryRun (0.04s)
 === RUN   TestCodexStreamHelper
 --- PASS: TestCodexStreamHelper (0.00s)
 === RUN   TestControlledCodexProcess
@@ -47,23 +47,23 @@ ok  	github.com/DevChiniwala/atlas/cmd/atlas	1.915s
 === RUN   TestControlledCodexProcess/malformed
 === RUN   TestControlledCodexProcess/failure
 === RUN   TestControlledCodexProcess/incomplete
---- PASS: TestControlledCodexProcess (6.21s)
-    --- PASS: TestControlledCodexProcess/success (2.66s)
-    --- PASS: TestControlledCodexProcess/malformed (0.49s)
-    --- PASS: TestControlledCodexProcess/failure (1.49s)
-    --- PASS: TestControlledCodexProcess/incomplete (1.58s)
+--- PASS: TestControlledCodexProcess (6.82s)
+    --- PASS: TestControlledCodexProcess/success (3.03s)
+    --- PASS: TestControlledCodexProcess/malformed (0.65s)
+    --- PASS: TestControlledCodexProcess/failure (1.57s)
+    --- PASS: TestControlledCodexProcess/incomplete (1.56s)
 === RUN   TestRecordedSessionMetadataAndTurnBoundary
---- PASS: TestRecordedSessionMetadataAndTurnBoundary (0.95s)
+--- PASS: TestRecordedSessionMetadataAndTurnBoundary (1.25s)
 === RUN   TestSettingsLockPreservesExistingConfiguration
 --- PASS: TestSettingsLockPreservesExistingConfiguration (0.01s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/agents	11.594s
+ok  	github.com/DevChiniwala/atlas/internal/agents	12.777s
 === RUN   TestAPIJobUsesSharedReceiptGraphProjection
---- PASS: TestAPIJobUsesSharedReceiptGraphProjection (9.02s)
+--- PASS: TestAPIJobUsesSharedReceiptGraphProjection (9.96s)
 === RUN   TestInspectionPolicyAndBranches
---- PASS: TestInspectionPolicyAndBranches (0.61s)
+--- PASS: TestInspectionPolicyAndBranches (0.74s)
 === RUN   TestInspectionReceipts
---- PASS: TestInspectionReceipts (0.11s)
+--- PASS: TestInspectionReceipts (0.13s)
 === RUN   TestVerificationRequestBoundaries
 === RUN   TestVerificationRequestBoundaries/unauthenticated
 === RUN   TestVerificationRequestBoundaries/no_consent
@@ -89,15 +89,15 @@ ok  	github.com/DevChiniwala/atlas/internal/agents	11.594s
 === RUN   TestLocalAuthorization
 --- PASS: TestLocalAuthorization (0.12s)
 === RUN   TestResourceScopedRoutes
---- PASS: TestResourceScopedRoutes (0.11s)
+--- PASS: TestResourceScopedRoutes (0.12s)
 === RUN   TestLocalRateLimit
 --- PASS: TestLocalRateLimit (0.00s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/api	14.937s
+ok  	github.com/DevChiniwala/atlas/internal/api	16.365s
 === RUN   TestCopyCannotBypassAnalyzerLimit
---- PASS: TestCopyCannotBypassAnalyzerLimit (0.04s)
+--- PASS: TestCopyCannotBypassAnalyzerLimit (0.06s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/conflicts	1.663s
+ok  	github.com/DevChiniwala/atlas/internal/conflicts	1.756s
 === RUN   TestEndpointPrivacy
 --- PASS: TestEndpointPrivacy (0.00s)
 === RUN   TestPrivateState
@@ -105,90 +105,89 @@ ok  	github.com/DevChiniwala/atlas/internal/conflicts	1.663s
 === RUN   TestLinkedStateRejected
 --- PASS: TestLinkedStateRejected (0.00s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/connections	1.702s
+ok  	github.com/DevChiniwala/atlas/internal/connections	1.842s
 === RUN   TestLeaseFencingAndRollback
---- PASS: TestLeaseFencingAndRollback (0.11s)
+--- PASS: TestLeaseFencingAndRollback (0.15s)
 === RUN   TestIntentVersion
---- PASS: TestIntentVersion (0.08s)
+--- PASS: TestIntentVersion (0.17s)
 === RUN   TestIntentLeaseEnforcement
---- PASS: TestIntentLeaseEnforcement (0.09s)
+--- PASS: TestIntentLeaseEnforcement (0.20s)
 === RUN   TestIntentRisksUseLatestVersionAndDistinctAgents
---- PASS: TestIntentRisksUseLatestVersionAndDistinctAgents (0.10s)
+--- PASS: TestIntentRisksUseLatestVersionAndDistinctAgents (0.17s)
 === RUN   TestScopeMatching
 --- PASS: TestScopeMatching (0.00s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/coordination	4.883s
+ok  	github.com/DevChiniwala/atlas/internal/coordination	5.123s
 === RUN   TestCandidateIsolation
---- PASS: TestCandidateIsolation (1.74s)
+--- PASS: TestCandidateIsolation (2.01s)
 === RUN   TestMultipleMergeBasesRejected
-    git_test.go:116: this git version resolves criss-cross to a single base; test not applicable
---- SKIP: TestMultipleMergeBasesRejected (1.17s)
+--- PASS: TestMultipleMergeBasesRejected (2.12s)
 === RUN   TestCancelledContextDuringSnapshot
---- PASS: TestCancelledContextDuringSnapshot (1.39s)
+--- PASS: TestCancelledContextDuringSnapshot (1.47s)
 === RUN   TestSubmoduleRejected
---- PASS: TestSubmoduleRejected (3.48s)
+--- PASS: TestSubmoduleRejected (3.74s)
 === RUN   TestPaths
 --- PASS: TestPaths (0.00s)
 === RUN   TestCopyCannotBypassGitLimit
---- PASS: TestCopyCannotBypassGitLimit (0.20s)
+--- PASS: TestCopyCannotBypassGitLimit (0.23s)
 === RUN   TestPortablePathBoundaries
 --- PASS: TestPortablePathBoundaries (0.00s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/gitops	9.759s
+ok  	github.com/DevChiniwala/atlas/internal/gitops	11.516s
 === RUN   TestMigrationV3TablesExist
 --- PASS: TestMigrationV3TablesExist (0.08s)
 === RUN   TestMigrationV3PreservesExistingData
---- PASS: TestMigrationV3PreservesExistingData (0.09s)
+--- PASS: TestMigrationV3PreservesExistingData (0.08s)
 === RUN   TestCreateSessionAndEnd
---- PASS: TestCreateSessionAndEnd (0.12s)
+--- PASS: TestCreateSessionAndEnd (0.09s)
 === RUN   TestPopulateFromVerification
---- PASS: TestPopulateFromVerification (0.10s)
+--- PASS: TestPopulateFromVerification (0.17s)
 === RUN   TestPopulateIdempotency
---- PASS: TestPopulateIdempotency (0.09s)
+--- PASS: TestPopulateIdempotency (0.18s)
 === RUN   TestAffectedAgents
---- PASS: TestAffectedAgents (0.09s)
+--- PASS: TestAffectedAgents (0.20s)
 === RUN   TestDisconnectedAgents
 --- PASS: TestDisconnectedAgents (0.15s)
 === RUN   TestRecordAndSupersede
---- PASS: TestRecordAndSupersede (0.14s)
+--- PASS: TestRecordAndSupersede (0.10s)
 === RUN   TestCompatibleEvolution
---- PASS: TestCompatibleEvolution (0.10s)
+--- PASS: TestCompatibleEvolution (0.12s)
 === RUN   TestReceiptCoverage
---- PASS: TestReceiptCoverage (0.10s)
+--- PASS: TestReceiptCoverage (0.14s)
 === RUN   TestMissingEvidence
---- PASS: TestMissingEvidence (0.08s)
+--- PASS: TestMissingEvidence (0.10s)
 === RUN   TestFullGraph
---- PASS: TestFullGraph (0.12s)
+--- PASS: TestFullGraph (0.11s)
 === RUN   TestProjectionAtomicAndTruthful
---- PASS: TestProjectionAtomicAndTruthful (0.13s)
+--- PASS: TestProjectionAtomicAndTruthful (0.18s)
 === RUN   TestExactEnclosingSymbolAttribution
---- PASS: TestExactEnclosingSymbolAttribution (0.08s)
+--- PASS: TestExactEnclosingSymbolAttribution (0.11s)
 === RUN   TestObservedBranchProjectionAndReplay
---- PASS: TestObservedBranchProjectionAndReplay (0.14s)
+--- PASS: TestObservedBranchProjectionAndReplay (0.15s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/graph	4.962s
+ok  	github.com/DevChiniwala/atlas/internal/graph	6.195s
 === RUN   TestDurabilityAndIdempotency
 --- PASS: TestDurabilityAndIdempotency (0.11s)
 === RUN   TestPrune
---- PASS: TestPrune (0.11s)
+--- PASS: TestPrune (0.09s)
 === RUN   TestV3MigrationKeepsHistoryAndUnknownProvenance
---- PASS: TestV3MigrationKeepsHistoryAndUnknownProvenance (0.29s)
+--- PASS: TestV3MigrationKeepsHistoryAndUnknownProvenance (0.44s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/ledger	3.811s
+ok  	github.com/DevChiniwala/atlas/internal/ledger	4.882s
 === RUN   TestManifestRejectsAmbiguousInputs
 --- PASS: TestManifestRejectsAmbiguousInputs (0.00s)
 === RUN   TestArchiveRefusesLinksAndHashMismatch
---- PASS: TestArchiveRefusesLinksAndHashMismatch (0.00s)
+--- PASS: TestArchiveRefusesLinksAndHashMismatch (0.01s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/sandbox	1.768s
+ok  	github.com/DevChiniwala/atlas/internal/sandbox	1.874s
 === RUN   TestRecoveryOwnershipExpiryAndContainment
---- PASS: TestRecoveryOwnershipExpiryAndContainment (0.01s)
+--- PASS: TestRecoveryOwnershipExpiryAndContainment (0.03s)
 === RUN   TestCorruptMarkerNeverAuthorizesDeletion
---- PASS: TestCorruptMarkerNeverAuthorizesDeletion (0.00s)
+--- PASS: TestCorruptMarkerNeverAuthorizesDeletion (0.01s)
 === RUN   TestSymlinkCannotRedirectCleanup
---- PASS: TestSymlinkCannotRedirectCleanup (0.00s)
+--- PASS: TestSymlinkCannotRedirectCleanup (0.01s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/scratch	1.799s
+ok  	github.com/DevChiniwala/atlas/internal/scratch	1.874s
 === RUN   TestContainerDenialsAndIsolation
 === RUN   TestContainerDenialsAndIsolation/nonroot_isolated_runtime
 === RUN   TestContainerDenialsAndIsolation/failed_check
@@ -198,50 +197,50 @@ ok  	github.com/DevChiniwala/atlas/internal/scratch	1.799s
 === RUN   TestContainerDenialsAndIsolation/escaped_background_process
 === RUN   TestContainerDenialsAndIsolation/cancelled
 === RUN   TestContainerDenialsAndIsolation/bounded_redacted_output
---- PASS: TestContainerDenialsAndIsolation (11.08s)
-    --- PASS: TestContainerDenialsAndIsolation/nonroot_isolated_runtime (1.60s)
-    --- PASS: TestContainerDenialsAndIsolation/failed_check (1.52s)
-    --- PASS: TestContainerDenialsAndIsolation/missing_executable (1.62s)
-    --- PASS: TestContainerDenialsAndIsolation/timeout (2.45s)
-    --- PASS: TestContainerDenialsAndIsolation/runner_control_FD_inaccessible (1.26s)
-    --- PASS: TestContainerDenialsAndIsolation/escaped_background_process (1.23s)
+--- PASS: TestContainerDenialsAndIsolation (12.22s)
+    --- PASS: TestContainerDenialsAndIsolation/nonroot_isolated_runtime (1.78s)
+    --- PASS: TestContainerDenialsAndIsolation/failed_check (1.55s)
+    --- PASS: TestContainerDenialsAndIsolation/missing_executable (1.70s)
+    --- PASS: TestContainerDenialsAndIsolation/timeout (2.65s)
+    --- PASS: TestContainerDenialsAndIsolation/runner_control_FD_inaccessible (1.45s)
+    --- PASS: TestContainerDenialsAndIsolation/escaped_background_process (1.41s)
     --- PASS: TestContainerDenialsAndIsolation/cancelled (0.01s)
-    --- PASS: TestContainerDenialsAndIsolation/bounded_redacted_output (1.38s)
+    --- PASS: TestContainerDenialsAndIsolation/bounded_redacted_output (1.66s)
 === RUN   TestExpiredContainerRecovery
---- PASS: TestExpiredContainerRecovery (1.06s)
+--- PASS: TestExpiredContainerRecovery (1.00s)
 === RUN   TestMissingDockerNeverFallsBackToHost
 --- PASS: TestMissingDockerNeverFallsBackToHost (0.00s)
 === RUN   TestContainerOwnershipAndExpiry
 --- PASS: TestContainerOwnershipAndExpiry (0.00s)
 === RUN   TestExactInputContainer
---- PASS: TestExactInputContainer (1.47s)
+--- PASS: TestExactInputContainer (1.55s)
 === RUN   TestRunnerOutputCannotImpersonateControl
---- PASS: TestRunnerOutputCannotImpersonateControl (1.13s)
+--- PASS: TestRunnerOutputCannotImpersonateControl (1.19s)
 === RUN   TestRemoteDockerContextRejectedBeforeProbe
 --- PASS: TestRemoteDockerContextRejectedBeforeProbe (0.00s)
 === RUN   TestObjectInstallationConcurrentAndComplete
---- PASS: TestObjectInstallationConcurrentAndComplete (0.10s)
+--- PASS: TestObjectInstallationConcurrentAndComplete (0.08s)
 === RUN   TestRecoveryOnlyReconcilesMatchingTarget
---- PASS: TestRecoveryOnlyReconcilesMatchingTarget (1.21s)
+--- PASS: TestRecoveryOnlyReconcilesMatchingTarget (1.34s)
 === RUN   TestPolicyValidation
 --- PASS: TestPolicyValidation (0.00s)
 === RUN   TestProtectedAndSymbolicTargets
---- PASS: TestProtectedAndSymbolicTargets (0.90s)
+--- PASS: TestProtectedAndSymbolicTargets (0.95s)
 === RUN   TestLandingFencesAndCAS
---- PASS: TestLandingFencesAndCAS (3.47s)
+--- PASS: TestLandingFencesAndCAS (3.76s)
 === RUN   TestReceiptTampering
---- PASS: TestReceiptTampering (0.68s)
+--- PASS: TestReceiptTampering (0.76s)
 === RUN   TestRedactionAndLogLimit
 --- PASS: TestRedactionAndLogLimit (0.00s)
 PASS
-ok  	github.com/DevChiniwala/atlas/internal/verification	24.428s
+ok  	github.com/DevChiniwala/atlas/internal/verification	27.321s
 === RUN   TestArchives
 === RUN   TestArchives/zip
 === RUN   TestArchives/tar.gz
---- PASS: TestArchives (0.03s)
-    --- PASS: TestArchives/zip (0.01s)
-    --- PASS: TestArchives/tar.gz (0.02s)
+--- PASS: TestArchives (0.07s)
+    --- PASS: TestArchives/zip (0.03s)
+    --- PASS: TestArchives/tar.gz (0.03s)
 === RUN   TestSymlinkRejected
 --- PASS: TestSymlinkRejected (0.01s)
 PASS
-ok  	github.com/DevChiniwala/atlas/scripts/archive	1.725s
+ok  	github.com/DevChiniwala/atlas/scripts/archive	1.847s

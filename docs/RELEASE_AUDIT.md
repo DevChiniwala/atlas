@@ -3,7 +3,8 @@
 Current follow-up: `codex/core-reliability` from master 82c19fe implements private
 connector state, mode-preserving exact-input execution and shared graph projection.
 Native Windows Docker tests/demo and Go race tests passed; source evidence is in
-core-*. Native Linux/macOS CI/package validation for this branch is pending. Older
+core-*. Clean cd24110 archives passed native Windows Docker and native WSL
+static/Docker demos. Native Linux/macOS branch CI is pending. Older
 CI below certifies only the source it names. The new execution profile rejects
 legacy receipts for landing, while keeping them readable. A full Section 20
 release candidate is still not declared ready. Live providers/OpenCrawl, broader

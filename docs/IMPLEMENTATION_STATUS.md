@@ -17,23 +17,27 @@ Implemented locally, based on master 82c19fe:
 - Ephemeral loopback smoke-test ports preserve existing previews.
 
 Native Windows validation: `go test -race -v -count=1 ./...` with the actual image:
-13 packages passed, 101 test/subtest PASS lines, one explicit Git-dependent
-multiple-merge-base skip. `go vet ./...` passed. Real Docker tests cover binary
+13 packages passed, 102 test/subtest PASS lines, no skips/failures. The previously
+skipped multiple-base fixture was sequential merging, not a Git-version issue;
+it now uses immutable tips to create and reject actual criss-cross history.
+`go vet ./...` passed. Real Docker tests cover binary
 bytes, executable modes, Unicode/comma/space paths, control-FD denial, background
 process denial, isolation, missing executable, timeout, cancellation, bounded
 redacted logs, recovery, stale receipts and concurrent staging CAS.
 The real demo has individual PASS, incompatible FAIL and compatible PASS, plus
 failed/stale/repeated landing refusal. Web export passed; live browser checks
 12/12 and accessibility smoke 9/9 passed. Five binaries cross-built; 237 dependency
-records have retained notices, none missing. Packaging and branch CI are pending
-final validation; cross-builds do not prove native execution on other hosts.
+records have retained notices, none missing. Clean-source cd24110 archives passed
+native Windows Docker and native WSL static/Docker demos. Branch CI remains
+pending; cross-builds do not prove native execution on other hosts. The follow-up
+also extends container recovery expiry to include bounded integrity/transport time.
 Node tests: 45 passed, no skips/failures. The 20 deterministic synthetic benchmark
 fixtures still classify all 10 labeled conflicts and 10 controls as expected;
 raw timings are descriptive, not real-agent productivity evidence.
 Exact outputs: docs/evidence/core-* and benchmark.json. Older evidence below describes its named
 revision only; it does not certify the current branch.
 
-Remaining: native Linux/macOS branch CI and package checks, broader TypeScript
+Remaining: native Linux/macOS branch CI, broader TypeScript
 project/config coverage, live providers/OpenCrawl (authorization/endpoint needed),
 background graph refresh and any signed/public release. Hosted preview remains
 the earlier owner-only static version; no deployment or audience change occurred.
@@ -42,7 +46,7 @@ Updated 2026-11-26. **Development build; the complete Section 20 release contrac
 is not declared complete.** Website/dashboard, packaging and readiness PRs #3/#4/#5 are merged into private
 master fa97894. Master CI 45821930506 passed Linux/macOS/Windows. An owner-only
 [hosted preview](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) is
- successfully deployed as version 1. Earlier follow-up branch codex/hosted-preview
+successfully deployed as version 1. Earlier follow-up branch codex/hosted-preview
 records integration/deployment evidence only. [HANDOFF](../HANDOFF.md) has ownership
 and exact source/deployment identifiers.
 

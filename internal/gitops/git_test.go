@@ -101,19 +101,21 @@ func TestMultipleMergeBasesRejected(t *testing.T) {
 	write("left.ts", "left-1")
 	git("add", ".")
 	git("commit", "-m", "left-1")
+	leftTip := git("rev-parse", "HEAD")
 	git("checkout", "main")
 	git("checkout", "-b", "right")
 	write("right.ts", "right-1")
 	git("add", ".")
 	git("commit", "-m", "right-1")
-	git("merge", "left", "-m", "merge-to-right")
+	rightTip := git("rev-parse", "HEAD")
+	git("merge", leftTip, "-m", "merge-to-right")
 	git("checkout", "left")
-	git("merge", "right", "-m", "merge-to-left")
-	// After cross-merge, check if merge-base --all returns multiple bases
-	b, _ := exec.Command("git", "-C", root, "merge-base", "--all", "left", "right").CombinedOutput()
-	bases := strings.Fields(strings.TrimSpace(string(b)))
-	if len(bases) <= 1 {
-		t.Skip("this git version resolves criss-cross to a single base; test not applicable")
+	// Merge the immutable original right tip, not its new merge commit. Merging
+	// the moving ref here merely fast-forwards left and never makes criss-cross.
+	git("merge", rightTip, "-m", "merge-to-left")
+	bases := strings.Fields(git("merge-base", "--all", "left", "right"))
+	if len(bases) != 2 {
+		t.Fatalf("fixture requires two merge bases, got %v", bases)
 	}
 	r, e := Discover(ctx, root)
 	if e != nil {
