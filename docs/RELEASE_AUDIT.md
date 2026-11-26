@@ -58,8 +58,7 @@ From a source checkout with pinned dependencies:
 Set ATLAS_PACKAGE_OFFLINE=1 to require cache-only installation in the smoke test.
 Set ATLAS_PACKAGE_TEST_IMAGE to an approved immutable local Docker image ID for
 container verification. SHA256SUMS provides integrity, not publisher identity.
-Artifacts are development packages; release signing keys, public deployment and
-public deployment have not been authorized. No signing identity is invented.
+Artifacts are development packages; release signing keys and public deployment have not been authorized. No signing identity is invented.
 
 If packaging crashes, an exclusive dist/packages/.packaging.lock may remain.
 Inspect the owning process before removing that one lock manually; there is no
