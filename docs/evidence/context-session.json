@@ -1,0 +1,318 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-11-27T06:17:06.671Z",
+  "base_commit": "df15e5ec2f16d3e8033f7f617fe42be442d26e89",
+  "parent_pull_request": 12,
+  "parent_merged": false,
+  "branch": "codex/opencrawl-task-context",
+  "source_dirty": true,
+  "results": {
+    "go": {
+      "packages": 15,
+      "pass_lines": 150,
+      "failures": 0,
+      "skips": 0
+    },
+    "node": {
+      "passed": 83,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cli_mock_checks": 9,
+    "web_checks": 12,
+    "a11y_checks": 9,
+    "licenses": {
+      "packages": 237,
+      "missing_notices": []
+    }
+  },
+  "commands": [
+    {
+      "command": "go test -race -v -count=1 ./...",
+      "env": {
+        "ATLAS_TEST_IMAGE": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9"
+      },
+      "exit_code": 0,
+      "evidence": "docs/evidence/context-go-tests.txt"
+    },
+    {
+      "command": "go test -race -v ./internal/history ./cmd/atlas",
+      "exit_code": 0,
+      "evidence": "D:/OpenSource/reviews/atlas-task-context/final-focused-go.txt",
+      "reason": "Final privacy-metadata validation follow-up"
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/context-node-tests.txt"
+    },
+    {
+      "command": "node scripts/context-smoke.mjs",
+      "env": {
+        "ATLAS_CONTEXT_EVIDENCE_FILE": "docs/evidence/context-smoke.json"
+      },
+      "exit_code": 0,
+      "fixture": "offline mock; real CLI/Git/SQLite"
+    },
+    {
+      "command": "node scripts/demo.mjs",
+      "env": {
+        "ATLAS_TEST_IMAGE": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+        "ATLAS_EVIDENCE_FILE": "D:/OpenSource/reviews/atlas-task-context/docker-demo.json"
+      },
+      "exit_code": 0,
+      "raw_sha256": "6c5c9be7b842a8007ceab79fd6a71c9af3615f2ce037ef10b5052e9fcaafc6fd",
+      "scenarios": [
+        {
+          "classification": "CONTRACT_BREAK",
+          "individual": [
+            "PASS",
+            "PASS"
+          ],
+          "combined": "FAIL",
+          "tree": "e65b10b032a8b1b56172bb95f0fafc449e694e44",
+          "receipt_id": "OR6KNABIA23FFJCP5T5O7S2BUY"
+        },
+        {
+          "classification": "NO_DETECTED_CONFLICT",
+          "individual": [
+            "PASS",
+            "PASS"
+          ],
+          "combined": "PASS",
+          "tree": "180c53312da81d7505cd61765e659a210e805e7e",
+          "receipt_id": "M3AW4ZHXCPFJFQG3WJ6GZ3PRTT"
+        }
+      ]
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "env": {
+        "NEXT_TELEMETRY_DISABLED": "1"
+      },
+      "exit_code": 0,
+      "evidence": "docs/evidence/context-web-build.txt"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "env": {
+        "ATLAS_DASHBOARD_PORT": "0"
+      },
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o D:/OpenSource/reviews/atlas-task-context/history-linux.test ./internal/history",
+      "exit_code": 0
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash -c \"TMPDIR=/home/devch/oss-campaign /mnt/d/OpenSource/reviews/atlas-task-context/history-linux.test -test.v=true\"",
+      "exit_code": 0,
+      "evidence": "docs/evidence/context-linux-tests.txt"
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o D:/OpenSource/reviews/atlas-task-context/cli-linux.test ./cmd/atlas",
+      "exit_code": 0
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash -c \"TMPDIR=/home/devch/oss-campaign /mnt/d/OpenSource/reviews/atlas-task-context/cli-linux.test -test.v=true -test.run=TestContext\"",
+      "exit_code": 0,
+      "evidence": "docs/evidence/context-linux-cli-tests.txt"
+    }
+  ],
+  "attempts": [
+    {
+      "command": "go test -race -v ./internal/history ./cmd/atlas",
+      "exit_code": 1,
+      "reason": "An evidence INSERT used nine placeholders for eight columns. Fixed; strengthened the rollback test to assert the forced event failure; final focused and full suites passed."
+    }
+  ],
+  "ci": {
+    "parent_run": 45946395707,
+    "attempt": 2,
+    "tests_started": false,
+    "blocker": "GitHub account billing/spending restriction",
+    "evidence": "docs/evidence/context-pr12-ci-blocker.json"
+  },
+  "limitations": [
+    "Live provider compatibility/authentication remains unverified; no real endpoint contacted.",
+    "No board/capture calls, original-fetch mapping or automatic enrichment.",
+    "Only bounded ASCII scopes and restricted schema subset; SDK legacy protocol negotiation.",
+    "Hashes/remote timestamps are untrusted provenance; context never grants verification or landing.",
+    "Native packages and current-head CI/review status are retained on the branch PR and D:/OpenSource/reviews/atlas-task-context."
+  ],
+  "evidence_normalization": "Text logs decoded from PowerShell BOM, normalized to UTF-8/LF and trailing whitespace trimmed; outcomes/content unchanged.",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "8c87451389624fa5d062a8cfa32058a515d4e766e6af14257fbba0ed7d056e51"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "c2942b497b99391d9ccb4b3c52c84c79c08c567a4bd8bc4d693e1a46710b184a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "43e67bbbc8da6fa6f02a551d3027e20033fc09b1b6223747515868fd571fc477"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "ddffdc5590921bee3dd70c7e7b0dd5b32706fdce48e3d81c8c0148afdbcbdd49"
+    },
+    {
+      "path": "adapters/opencrawl/context.mjs",
+      "sha256": "9a24ba13113f1adaf707379277ebf12e361872780822cfaf2de179bdd3160413"
+    },
+    {
+      "path": "adapters/opencrawl/context.test.mjs",
+      "sha256": "052396ba0620cea2850a19c3c26c0ba2a97044ebb094d303e886ada3015300d1"
+    },
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "6391b21adfccca7909043851707a542f0e81d7a14ee733f4a4cf4f0d2166e79a"
+    },
+    {
+      "path": "cmd/atlas/context.go",
+      "sha256": "5bd1f5bd6852bc83134637f3e4f1643fcde33a0fb0b47d8ace62768ed7bc18bf"
+    },
+    {
+      "path": "cmd/atlas/context_test.go",
+      "sha256": "e4ff86553fd1b6fee92c95d3f4d1aa19e9f97d2df104e0dda2925711513013fb"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "a6c871ff1a516275feb53d82482232aa06418acaf4678ab59f34869a832c2747"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "beaeabfcc4a8f879eefee0d2997530d9ce4c18b6d579d5a8ab87361fe5e88062"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "6d3b1978fa036ddd28af5a94f3460b4f78a9f8ed8cc942e86a8f0391633ca55b"
+    },
+    {
+      "path": "docs/OPENCRAWL.md",
+      "sha256": "a77f5b8a7f156d14c9d90ef8ee74645cdc092fed83f0e08cccf2a9bae6cfa8be"
+    },
+    {
+      "path": "docs/PACKAGE_README.md",
+      "sha256": "8b050c68883a4c81f78ee1745e37e21afda4ac9a7e92215a94677556f8e5d170"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "f9bc20281ed152270c60dc8b62c20b7b9799e7f1971207bfc2cc6fd369fbe559"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "af9ffeaee17fede2a794c9daa66cc61009b473b3164a1ea4d7d1fd27b213242c"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "2481398e77cf9ca51d1b7fdeb4ba8b5734be7e6c2a843442aee8b902192459ab"
+    },
+    {
+      "path": "docs/STATE_MACHINE.md",
+      "sha256": "7c5b97b8e0f8550715f73b58288f55152c1161e61fb7340d37726b038af8e70c"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "a557160e352d977a41be6ed6500c62c3175320ddc6c2427ea6085f85c3b22f7b"
+    },
+    {
+      "path": "docs/evidence/context-go-tests.txt",
+      "sha256": "bbe64a5f43e2824dd4c16eaefe8402082cd42052a3db9e9685e7f7d1b0c2b625"
+    },
+    {
+      "path": "docs/evidence/context-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/context-linux-cli-tests.txt",
+      "sha256": "1c18e51a95b4c0604bac8e22fe60783a43473a80e126c65dce1f3ee84270a9c1"
+    },
+    {
+      "path": "docs/evidence/context-linux-tests.txt",
+      "sha256": "10d6cc48275e71dafd348d6996fc44c80f0ce127022f5f2e891f8dd848974e5c"
+    },
+    {
+      "path": "docs/evidence/context-node-tests.txt",
+      "sha256": "49ecbb2ddd85a49a20b658fdd5bb8cc87176d14d3dd72908649b0aeab4e1f492"
+    },
+    {
+      "path": "docs/evidence/context-pr12-ci-blocker.json",
+      "sha256": "d38a087faa31019f2016ff2e54227335596e3fb7e451dea9d6bac6b59bfffe64"
+    },
+    {
+      "path": "docs/evidence/context-smoke.json",
+      "sha256": "234dc11b2c31bf80a14172014399c9d4c05dfe9c7cf52bf1406cc90204e621af"
+    },
+    {
+      "path": "docs/evidence/context-web-build.txt",
+      "sha256": "434ac75995ca82f67612814f34fba841da59ca747b4d626de213c3d445ee2ae9"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "f5dedc310d0416a543ab45679a00cc10c8e8c801bbb305167cfe9e7e2f5e34a9"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "65ea09d1f8433970334b14b4d8ae8e2eeeadc95e580206a5284ded54fa48165f"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "df82bddf32ba8e73a5bc9581ae031612b6cddb85cad08ec67d0f87ae3980b26d"
+    },
+    {
+      "path": "internal/history/context.go",
+      "sha256": "1a9103f63f76f5d8e541839c9d87ee3a0a48198c7070f6a8040a43e5293c7806"
+    },
+    {
+      "path": "internal/history/context_test.go",
+      "sha256": "4b7454a2a564a7aea77d665ac11fd0217e50c2dbcc09a7940c8dd37ab97b8501"
+    },
+    {
+      "path": "internal/history/store.go",
+      "sha256": "2f7ab4e676915454195f9a74e207c8d49d879243e7c127ba08a98dc6374ef469"
+    },
+    {
+      "path": "pkg/protocol/context.schema.json",
+      "sha256": "6a8ebf9ef7d334d9fee8e634ce918b6c67e8b3dc4aa60788920022ae72e46ae9"
+    },
+    {
+      "path": "pkg/protocol/context.test.mjs",
+      "sha256": "f860ff89a5f46519412382915ed6e2a9c0e87893eb69a77bbe9890b813965655"
+    },
+    {
+      "path": "scripts/context-smoke.mjs",
+      "sha256": "f53e5931069733224b0394fc54c3fbc8f82e350673b9b68562323c764a5be816"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "37eb68e315d4bca0f1206c59beb3bf4a563ff836972c74329e0d48b29bf0667c"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "41cd69572c1a299784aee651071c2288d16f507867fe85e54553a3a8e5c8ebb7"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "dedc55cc03ec4f0dab14034f6d5fe718fee973970db4fbc3db1bb6cb1a5d71e2"
+    }
+  ]
+}

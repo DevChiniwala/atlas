@@ -27,6 +27,7 @@ const requiredFiles = [
   "docs/DEPENDENCY_IMPORT.md",
   "docs/SECURITY.md",
   "scripts/demo.mjs",
+  "scripts/context-smoke.mjs",
   "scripts/verifier.Dockerfile",
   ".dockerignore",
   "go.mod",

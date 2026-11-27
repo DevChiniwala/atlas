@@ -1,0 +1,11 @@
+=== RUN   TestPreviewDoesNotShareTitleOrMutateGit
+--- PASS: TestPreviewDoesNotShareTitleOrMutateGit (0.14s)
+=== RUN   TestVersionedEvidenceIdempotencyFreshnessAndDeletion
+--- PASS: TestVersionedEvidenceIdempotencyFreshnessAndDeletion (0.07s)
+=== RUN   TestMigrationRollbackFutureVersionAndAtomicEvent
+--- PASS: TestMigrationRollbackFutureVersionAndAtomicEvent (0.07s)
+=== RUN   TestMalformedResponseAndForgedPreviewRejected
+--- PASS: TestMalformedResponseAndForgedPreviewRejected (0.06s)
+=== RUN   TestRetentionAndMigrationFailureRollback
+--- PASS: TestRetentionAndMigrationFailureRollback (0.23s)
+PASS

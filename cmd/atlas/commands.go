@@ -40,6 +40,7 @@ func command(ctx context.Context, args []string) int {
 	repo := "."
 	target := "refs/heads/atlas/staging"
 	receipt := ""
+	contextTask := ""
 	accept := false
 	apply := false
 	explicitTarget := false
@@ -48,7 +49,7 @@ func command(ctx context.Context, args []string) int {
 		a := args[i]
 		switch a {
 		case "--json", "--no-color":
-		case "--repo", "--target", "--receipt":
+		case "--repo", "--target", "--receipt", "--context-task":
 			if i+1 >= len(args) {
 				return failure(fmt.Errorf("%s requires a value", a), 2)
 			}
@@ -61,6 +62,11 @@ func command(ctx context.Context, args []string) int {
 				explicitTarget = true
 			case "--receipt":
 				receipt = args[i]
+			case "--context-task":
+				contextTask = args[i]
+				if contextTask == "" {
+					return failure(fmt.Errorf("--context-task requires a task ID"), 2)
+				}
 			}
 		case "--accept-execution":
 			accept = true
@@ -72,6 +78,9 @@ func command(ctx context.Context, args []string) int {
 	}
 	if len(pos) == 0 {
 		return failure(fmt.Errorf("usage: atlas init|doctor|status|preflight|verify|receipt|land|config|version"), 2)
+	}
+	if contextTask != "" && pos[0] != "preflight" {
+		return failure(fmt.Errorf("--context-task is only supported by preflight"), 2)
 	}
 	if pos[0] != "open" && pos[0] != "mcp" {
 		var stop context.CancelFunc
@@ -89,6 +98,8 @@ func command(ctx context.Context, args []string) int {
   receipt show ID | land --receipt ID --target REF
   config validate | config approve --accept-execution
   deps import PLAN.json [--apply --expect PREVIEW_SHA256]
+  context preview|fetch TASK --scope SCOPE [--accept-context-sharing --expect HASH]
+  context show|forget TASK [--apply] | preflight A B [--context-task TASK]
   task create TITLE | intent publish TASK AGENT SCOPE OPERATION
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]
@@ -126,7 +137,7 @@ Verify requires an approved container policy. Provider execution is explicit and
 		output(result)
 		return 0
 	}
-	known := map[string]bool{"deps": true, "init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true, "prune": true}
+	known := map[string]bool{"context": true, "deps": true, "init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true, "prune": true}
 	if !known[pos[0]] {
 		return failure(fmt.Errorf("unsupported command: %s", pos[0]), 2)
 	}
@@ -139,6 +150,9 @@ Verify requires an approved container policy. Provider execution is explicit and
 	}
 	if pos[0] == "deps" {
 		return importDependencies(ctx, r.Root, pos[1:], apply)
+	}
+	if pos[0] == "context" {
+		return contextCommand(ctx, r, pos[1:], apply)
 	}
 	if pos[0] == "agents" {
 		if len(pos) == 4 && pos[1] == "run" && pos[2] == "codex" {
@@ -269,9 +283,15 @@ Verify requires an approved container policy. Provider execution is explicit and
 			if ls, le := ledger.Open(r.Common); le == nil {
 				defer ls.Close()
 				svc := graph.Service{Store: ls}
+				if contextTask != "" {
+					enriched["historical_context"] = cachedContext(ls, contextTask, append([]string{report.Base}, report.Heads...))
+				}
 				if stale, se := svc.StaleDecisions(); se == nil && len(stale) > 0 {
 					enriched["stale_decisions"] = stale
 				}
+			}
+			if contextTask != "" && enriched["historical_context"] == nil {
+				enriched["historical_context"] = map[string]any{"status": "UNAVAILABLE", "authority": "untrusted_support_only", "network_used": false}
 			}
 			output(enriched)
 			switch report.Classification {

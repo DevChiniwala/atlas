@@ -72,6 +72,13 @@ Automatic importing, network installation and lockfile reconstruction are absent
 
 ## Temporal graph and coordination
 
+Optional history retrieval is explicit: `context preview` shows a task/symbol
+query, and `context fetch` requires sharing consent plus its exact preview hash.
+`preflight --context-task TASK_ID` attaches cached untrusted evidence offline;
+history never authorizes verification or landing. Setup, scopes, deletion and
+limitations: [OpenCrawl guide](docs/OPENCRAWL.md). Try its entire local mock flow
+without credentials using `node scripts/context-smoke.mjs` after building the CLI.
+
 Verification records a temporal graph of committed contracts and dependencies through the same transaction for CLI, API and MCP. Provider metadata associates observed sessions with exact branch heads. The graph represents analyzed snapshots; it does not claim complete agent liveness or cover uncommitted edits. Incomplete checks never produce compatible decisions or passing coverage.
 
 ```sh

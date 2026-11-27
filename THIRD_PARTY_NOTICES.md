@@ -1,5 +1,10 @@
 # Third-party notices
 
+Task-context retrieval uses the existing MIT-licensed MCP SDK 1.32.2. The adapter,
+SQLite projection, CLI workflow and offline fixtures are original ATLAS code;
+no OpenCrawl source was copied and no new dependency is added. OpenCrawl v0.6.0
+is an external Apache-2.0 API reference, not a bundled/rebranded engine.
+
 Dependency importer follow-up: original Go standard-library implementation, no
 new dependency or copied upstream code. Its demo packages are original synthetic
 Apache-2.0 ATLAS fixtures with retained LICENSE texts. User-imported bundles must

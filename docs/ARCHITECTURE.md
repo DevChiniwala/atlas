@@ -1,5 +1,12 @@
 # Architecture
 
+Optional task context is a separate opt-in path: preview a query/snapshot/connection
+fingerprint, explicitly accept sharing, discover a bounded read-only MCP search,
+normalize untrusted snippets and atomically retain typed context rows plus metadata
+events. The additive context projection has its own v1 migration; core ledger v4
+is unchanged. Cached preflight attachment makes no network calls and does not feed
+the deterministic verifier/landing policy. See OPENCRAWL.md and decision 13.
+
 Dependency import is outside analysis/verification: the Go CLI explicitly reads
 a selected local root through os.Root, previews hashes and publishes a new bounded
 type/config/notice snapshot only when the preview is accepted with --apply/--expect.

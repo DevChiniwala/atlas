@@ -1,5 +1,17 @@
 # Protocol version 1
 
+## Task context
+
+`context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME` is a new opt-in
+CLI workflow. Fetch additionally requires --accept-context-sharing and --expect
+with the exact preview_hash. `context show TASK` and `context forget TASK [--apply]`
+operate locally. Schemas: pkg/protocol/context.schema.json. The context projection
+has its own numbered version 1; the existing ledger schema and REST/MCP APIs are
+unchanged. `preflight A B --context-task TASK` adds cached historical_context only,
+never changes static/gate verdicts and makes no network calls. Context status
+AVAILABLE/PARTIAL/UNAVAILABLE is separate from verification PASS/FAIL/NOT_VERIFIED.
+See OPENCRAWL.md for privacy, provenance, staleness, deletion and exit details.
+
 ## Explicit dependency import
 
 `atlas --repo PATH deps import PLAN.json` returns a deterministic no-write preview.

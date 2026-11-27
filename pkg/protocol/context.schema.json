@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:atlas:context:1",
+  "definitions": {
+    "hash": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "preview": {
+      "type":"object","additionalProperties":false,
+      "required":["schema_version","task_id","scope","snapshot_sha","connection_fingerprint","outbound_query","preview_hash","sharing_approved"],
+      "properties": {
+        "schema_version":{"const":"1"},"task_id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,128}$"},"scope":{"type":"string","maxLength":270},
+        "snapshot_sha":{"type":"string","pattern":"^[a-f0-9]{40}([a-f0-9]{24})?$"},"connection_fingerprint":{"$ref":"#/definitions/hash"},"outbound_query":{"type":"string","minLength":1,"maxLength":256},"preview_hash":{"$ref":"#/definitions/hash"},"sharing_approved":{"type":"boolean"}
+      }
+    },
+    "evidence": {
+      "type":"object","additionalProperties":false,
+      "required":["remote_id","source_uri","source_type","redacted_excerpt","content_sha256","source_timestamp","remote_version","trust_level"],
+      "properties": {
+        "remote_id":{"type":"string","pattern":"^(sessions|memories|connectors):[A-Za-z0-9_:-]{1,256}$"},"source_uri":{"type":"string","pattern":"^opencrawl:"},"source_type":{"enum":["sessions","memories","connectors"]},"redacted_excerpt":{"type":"string","maxLength":4096},"content_sha256":{"$ref":"#/definitions/hash"},"source_timestamp":{"type":"string"},"remote_version":{"type":"string","pattern":"^([a-f0-9]{64})?$"},"trust_level":{"const":"untrusted"}
+      }
+    },
+    "response": {
+      "type":"object","additionalProperties":false,"required":["schema_version","status","reason","evidence"],
+      "properties": {
+        "schema_version":{"const":"1"},"status":{"enum":["AVAILABLE","PARTIAL","UNAVAILABLE"]},"reason":{"type":"string","maxLength":64},"evidence":{"type":"array","maxItems":5,"items":{"$ref":"#/definitions/evidence"}},"privacy_status":{"enum":["server_reports_tool_outputs_excluded","server_defaults_unconfirmed"]},"current_session_status":{"enum":["excluded","included","unavailable","unconfirmed"]},"tool":{"enum":["opencrawl_search_v1","opencrawl_search","search"]},"tool_schema_sha256":{"$ref":"#/definitions/hash"},"server_version":{"type":"string","maxLength":128},"adapter_version":{"const":"atlas-context/1 mcp-sdk/1.32.2"},"fetched_at":{"type":"string"}
+      },
+      "allOf":[{"if":{"properties":{"status":{"const":"UNAVAILABLE"}}},"then":{"properties":{"evidence":{"maxItems":0}}},"else":{"required":["tool","tool_schema_sha256","server_version","adapter_version","fetched_at"]}}]
+    },
+    "run": {
+      "type":"object","additionalProperties":false,"required":["id","request","response","captured_at","potentially_stale","stale_reasons"],
+      "properties": {"id":{"$ref":"#/definitions/hash"},"request":{"$ref":"#/definitions/preview"},"response":{"$ref":"#/definitions/response"},"captured_at":{"type":"string"},"potentially_stale":{"type":"boolean"},"stale_reasons":{"type":"array","items":{"enum":["different_snapshot","expired_or_clock_changed"]}}}
+    }
+  }
+}
