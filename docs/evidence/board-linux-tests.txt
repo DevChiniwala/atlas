@@ -1,0 +1,9 @@
+=== RUN   TestMetadataOnlyPlanAndChangedInputs
+--- PASS: TestMetadataOnlyPlanAndChangedInputs (0.15s)
+=== RUN   TestPreparationReservationAndAmbiguousOutcome
+--- PASS: TestPreparationReservationAndAmbiguousOutcome (0.10s)
+=== RUN   TestEventTransactionsAndExplicitDeletion
+--- PASS: TestEventTransactionsAndExplicitDeletion (0.10s)
+=== RUN   TestSchemaRollbackAndIntegrity
+--- PASS: TestSchemaRollbackAndIntegrity (0.38s)
+PASS

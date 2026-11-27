@@ -37,11 +37,13 @@ function fixture() {
     "docs/PROTOCOL.md",
     "docs/AGENT_ADAPTERS.md",
     "docs/OPENCRAWL.md",
+    "docs/BOARD_NOTIFICATIONS.md",
     "docs/TYPESCRIPT_ANALYZER.md",
     "docs/DEPENDENCY_IMPORT.md",
     "docs/SECURITY.md",
     "scripts/demo.mjs",
     "scripts/context-smoke.mjs",
+    "scripts/board-smoke.mjs",
     "scripts/verifier.Dockerfile",
     ".dockerignore",
     "go.mod",
@@ -53,6 +55,10 @@ function fixture() {
     "analyzers/typescript/solution.mjs",
     "analyzers/typescript/context.mjs",
     "adapters/mcp/server.mjs",
+    "adapters/opencrawl/client.mjs",
+    "adapters/opencrawl/context.mjs",
+    "adapters/opencrawl/mcp-session.mjs",
+    "adapters/opencrawl/board-publish.mjs",
     "pkg/protocol/contracts.schema.json",
     "docs/licenses/inventory.json",
     "docs/licenses/dependency-LICENSE",
@@ -163,10 +169,14 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "missing-project-loader",
     "missing-solution-loader",
     "missing-dependency-context",
+    "missing-mcp-session",
+    "missing-board-adapter",
   ]) {
     const { root, manifest, put } = fixture();
     if (condition === "missing-project-loader")
       fs.unlinkSync(path.join(root, "analyzers/typescript/project.mjs"));
+    if (condition === "missing-mcp-session")fs.unlinkSync(path.join(root,"adapters/opencrawl/mcp-session.mjs"));
+    if (condition === "missing-board-adapter")fs.unlinkSync(path.join(root,"adapters/opencrawl/board-publish.mjs"));
     if (condition === "missing-dependency-context")
       fs.unlinkSync(path.join(root, "analyzers/typescript/context.mjs"));
     if (condition === "missing-solution-loader")

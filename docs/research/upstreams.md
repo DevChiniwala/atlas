@@ -2,6 +2,25 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Board receipt publication, 2026-11-27
+
+Read pinned [v0.6.0 agent post schema/handler](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/board/agent-api.mts),
+[MCP registration](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/mcp/server.mts),
+[channel rules](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/board/channels.mts)
+and [message representation](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/board/messages.mts).
+Use only discovered board_post with explicit workspace, existing agent handle and
+one posts entry (id/channel/text/mentions/follow). Do not guess old post aliases,
+register presence or invent a private visibility argument. The provider checks
+workspace/account registration; compatibility and ACLs remain live-unverified.
+Interpret a matching messages result only as an untrusted acknowledgment.
+
+Original bounded schema mapping uses the existing MIT SDK 1.32.2's public raw
+requests and legacy negotiation, with no remote validator compilation. Runtime
+schema fingerprints and exact arguments are consent-bound; mock failure/ambiguity
+tests do not establish exactly-once delivery. No upstream source or new dependency
+is copied. Shared transport refactoring retains context tests and leaves Claude's
+pending legacy adapter files untouched. See BOARD_NOTIFICATIONS.md and decision 14.
+
 ## Task-bound OpenCrawl retrieval, 2026-11-27
 
 Rechecked pinned [v0.6.0 MCP source](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/mcp/server.mts),

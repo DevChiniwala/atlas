@@ -26,6 +26,7 @@ jobs:
       - run: go build -o bin/atlas${{ runner.os == 'Windows' && '.exe' || '' }} ./cmd/atlas
       - run: pnpm test
       - run: node scripts/context-smoke.mjs
+      - run: node scripts/board-smoke.mjs
       - run: pnpm format:web:check
       - run: pnpm --filter @atlas/web build
       - run: node scripts/build.mjs
@@ -43,6 +44,7 @@ jobs:
           go test -race -v -count=1 ./internal/verification | tee docs/evidence/ci-verification-tests.txt
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-demo.json
           pnpm demo
+          ATLAS_BOARD_TEST_IMAGE="$ATLAS_TEST_IMAGE" ATLAS_BOARD_EVIDENCE_FILE=docs/evidence/ci-board-docker.json node scripts/board-smoke.mjs
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-project-config-demo.json
           node scripts/demo.mjs --project-config
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-project-references-demo.json

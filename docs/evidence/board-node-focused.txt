@@ -1,0 +1,81 @@
+TAP version 13
+# Subtest: preparation discovers schemas without invoking board tools
+ok 1 - preparation discovers schemas without invoking board tools
+  ---
+  duration_ms: 141.1312
+  type: 'test'
+  ...
+# Subtest: explicit publish sends one exact payload, without mentions/follows/presence
+ok 2 - explicit publish sends one exact payload, without mentions/follows/presence
+  ---
+  duration_ms: 40.9337
+  type: 'test'
+  ...
+# Subtest: visibility/hash/expiry consent is checked before any network call
+ok 3 - visibility/hash/expiry consent is checked before any network call
+  ---
+  duration_ms: 4.1782
+  type: 'test'
+  ...
+# Subtest: schema drift, unsupported schemas and ambiguous tool names never post
+ok 4 - schema drift, unsupported schemas and ambiguous tool names never post
+  ---
+  duration_ms: 151.2313
+  type: 'test'
+  ...
+# Subtest: ambiguous post responses, timeout and remote errors are never retried
+ok 5 - ambiguous post responses, timeout and remote errors are never retried
+  ---
+  duration_ms: 182.4017
+  type: 'test'
+  ...
+# Subtest: credentials, arbitrary extra arguments and system channels are refused
+ok 6 - credentials, arbitrary extra arguments and system channels are refused
+  ---
+  duration_ms: 3.5956
+  type: 'test'
+  ...
+# Subtest: auth denial and unsupported endpoints degrade before board dispatch
+ok 7 - auth denial and unsupported endpoints degrade before board dispatch
+  ---
+  duration_ms: 13.6873
+  type: 'test'
+  ...
+# Packaged atlas-0.1.0-test-linux-amd64.tar.gz
+# Packaged atlas-0.1.0-test-linux-arm64.tar.gz
+# Packaged atlas-0.1.0-test-darwin-amd64.tar.gz
+# Packaged atlas-0.1.0-test-darwin-arm64.tar.gz
+# Packaged atlas-0.1.0-test-windows-amd64.zip
+# Subtest: five target-correct archives retain notices and matching checksums
+ok 8 - five target-correct archives retain notices and matching checksums
+  ---
+  duration_ms: 1503.7537
+  type: 'test'
+  ...
+# Subtest: packaging fails closed for missing binary, checksum tampering, partial manifest and missing notices
+ok 9 - packaging fails closed for missing binary, checksum tampering, partial manifest and missing notices
+  ---
+  duration_ms: 4258.2866
+  type: 'test'
+  ...
+# Subtest: unsafe version cannot escape package directory
+ok 10 - unsafe version cannot escape package directory
+  ---
+  duration_ms: 272.373
+  type: 'test'
+  ...
+# Subtest: concurrent packager cannot overwrite active output metadata
+ok 11 - concurrent packager cannot overwrite active output metadata
+  ---
+  duration_ms: 274.7647
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8613.3445

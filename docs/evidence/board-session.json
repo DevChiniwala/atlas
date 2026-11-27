@@ -1,0 +1,309 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-11-27T16:34:08.524Z",
+  "branch": "codex/opencrawl-board-consent",
+  "source_base": "f2c90ec3f822e2cbfa3387f29e685b2fe5168f10",
+  "working_tree_dirty": true,
+  "source_hashes": "SHA256 of working-tree bytes before commit; Git may normalize text CRLF to LF",
+  "files": [
+    {
+      "path": "adapters/opencrawl/board-publish.mjs",
+      "sha256": "ebd94794a04826eb6b4e8cde2c3b251ff577111632d80e7227ebedca8189382c"
+    },
+    {
+      "path": "adapters/opencrawl/board-publish.test.mjs",
+      "sha256": "8e72ab6efbb0f8cdfc19faa90792436072700818c7c0970b3e3e2fa08f745136"
+    },
+    {
+      "path": "adapters/opencrawl/mcp-session.mjs",
+      "sha256": "dd5d7c282e3678e64a0abef7245801c15dbcec5b258f46b9a9f84578bf160c5a"
+    },
+    {
+      "path": "cmd/atlas/board.go",
+      "sha256": "c402c6599c20d53481f908cb7f3824844b17fdc42cd8a8893672cc506573e74e"
+    },
+    {
+      "path": "cmd/atlas/board_test.go",
+      "sha256": "a2beffecbeaf9604ddf46eb5df81cf1d67006bf45dcc70d4d5b2e26d9b1ef3b2"
+    },
+    {
+      "path": "docs/BOARD_NOTIFICATIONS.md",
+      "sha256": "655c426d8f7b9f7e9ad537c91852dc8d5874f53a334391528ae25ebafe1f2206"
+    },
+    {
+      "path": "docs/evidence/board-go-focused.txt",
+      "sha256": "272ba30cd8984f7031bead71e184483f954340af68ea0a298b9cf9e824e0022b"
+    },
+    {
+      "path": "docs/evidence/board-go-tests.txt",
+      "sha256": "bfec00604a89c8fae082db780dce0dbaa87999920154c3afecf8d4c01488c070"
+    },
+    {
+      "path": "docs/evidence/board-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/board-linux-cli-tests.txt",
+      "sha256": "d6657121ac3507184a3ae5844ac75267e478c98ea87d7e2817fc2575e6ced72f"
+    },
+    {
+      "path": "docs/evidence/board-linux-tests.txt",
+      "sha256": "a7b70686c73c17895755bc8afc2abc937105b7adf5aa80a0123fd76c4fec3523"
+    },
+    {
+      "path": "docs/evidence/board-node-focused.txt",
+      "sha256": "853f8f21f28337d3d8ba5e9d316bbe2ef12ea4ffa3eb79999acf0dc51ab4cd3a"
+    },
+    {
+      "path": "docs/evidence/board-node-tests.txt",
+      "sha256": "17538e46b34dd0a49e0674364ec29aa45cc7fd7efc607bae7f6b67b9e61f0497"
+    },
+    {
+      "path": "docs/evidence/board-parent-ci-blocker.json",
+      "sha256": "16190abbd677118aa011c960d89b8e624827927daa2ca994eceac2b7b65916fc"
+    },
+    {
+      "path": "docs/evidence/board-smoke.json",
+      "sha256": "df0879093b2f452aac66bb10e161346e15f9f55844959d0b76066683e69439be"
+    },
+    {
+      "path": "docs/evidence/board-web-build.txt",
+      "sha256": "6dcad81c6618d794c3d052265b69fc5de498420794f6c672b88cf32b5427de16"
+    },
+    {
+      "path": "internal/board/board_test.go",
+      "sha256": "2d9433d269a4d7c3e73f725830c89726c6d0b6f344f223e98ece6c6adb0c6dfe"
+    },
+    {
+      "path": "internal/board/plan.go",
+      "sha256": "ce98e72d531f6f6ead029ee06099d27867da439ab3fe34e4fcf1ae69e9054a81"
+    },
+    {
+      "path": "internal/board/store.go",
+      "sha256": "147605b1f63907843d72bf80e0a945d3789221bf801f244001e9a34a867a414f"
+    },
+    {
+      "path": "pkg/protocol/board.schema.json",
+      "sha256": "0c589e23a59b8a674dfa7d730c6a0919fe652ff0ec971985a12bb362e2f5ab0c"
+    },
+    {
+      "path": "pkg/protocol/board.test.mjs",
+      "sha256": "8f59bbbda9ecb5e43f2ae3713270157a44ac091e381616f4090ccf27ea359b72"
+    },
+    {
+      "path": "scripts/board-smoke.mjs",
+      "sha256": "4dcdba538dddea0c07ab83770578d028f559fba558137ce5c721baa61804dd74"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "a7494be22868d98dbc967d0b8d09acdb5060f2cc40769ea8e1d38825a23f5f53"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "775de4b04931b552fa643e815f663f2f3ff53f2a2db878c68ee30893629d284c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c498efe2949e15efa70f9d8d67cadcafb4e4ac5adaa34b2f396b63cf9bfb8980"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "bec2e0e73b7e2050d21471e1efa9bda5432f16bd4234445e8b837c6d0ebd453e"
+    },
+    {
+      "path": "adapters/opencrawl/context.mjs",
+      "sha256": "113569930ee317b96ef7c267a3f0c2cf15cce34015f9ca6f1ee8c6e585dd9aed"
+    },
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "2fc8dff4b689651f00c8c9bdb35eca5ca6765ba1c378a0b9bcf53608b1638a95"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "89faa9cb8ffdacdf195acaabece0ee16ead13b7a361680f23c01bf3cf668a3ee"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "8137e79ad87bbac87fb60b9a656ade98af5dae91ec9157ad1dd73f6dbfdbe114"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "2ccd2338e6e2bd4b934022c94296f70a58ce8dca53af91dc7f8dd49fbaf9f1fd"
+    },
+    {
+      "path": "docs/OPENCRAWL.md",
+      "sha256": "9e43a2ef4d96a520f1812a90da76b82c12bf808abbf05ad7ef51acb2ab21be10"
+    },
+    {
+      "path": "docs/PACKAGE_README.md",
+      "sha256": "de14fe0e411a3ecddf1a0c68a6fb36340e1aecc3ebdeef6546e066f99653b3ae"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "553abfad6923fc038f6006c5a1846b7ed5585feefc1a22320f877750c81815a6"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "86a6c893956b403957a60614f2c9d2b42cd09328cae26ba4bbdd92a26fae7ee2"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "8181d2e2fd97f2cfae70d47a99a8b1b4bf2ce3abdaed6c5915671dcc160f910a"
+    },
+    {
+      "path": "docs/STATE_MACHINE.md",
+      "sha256": "6d8f157f9de0f1be6921a1d896b030e27d26cd57e6ebc43fc7ca367280c68aae"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "dfdf19ae7f7ce121416032de1fcabb11c04bf11a02cdc31ad30c15b889dd354e"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "e79fabf650b92c4516124c1581a10d12d7b7ea7e88219667171edd9d569260e4"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "a2be5e3b30b9fa831a88e9babfcd87be9b369e6120d5f26166af88f6b90fce2c"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "96fbab36512bacd142578010c738a00e84881ad12c7506c1c650439fcce1f423"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "ddb39f9234e5c63f39b9f8d55b8124a40932a74e592b0b3e1f7b85e7ab69330e"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "784229ba170e5f3b96ae25e31aeea84c25f27f73c8ff8b4f47cffd0cec567222"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "ccf9b2f065c46bd4ed936fbfaa9d52d24a0d88131d74571108f734a9a5176fe3"
+    }
+  ],
+  "commands": [
+    {
+      "command": "go test -race -v -count=1 -p 1 ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-go-tests.txt",
+      "packages": 16,
+      "pass_lines": 158,
+      "skips": 0
+    },
+    {
+      "command": "go test -race -v -count=1 ./internal/board ./cmd/atlas",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-go-focused.txt"
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0,
+      "evidence": "local command exit 0; no output"
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-node-tests.txt",
+      "passed": 91,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test adapters/opencrawl/board-publish.test.mjs scripts/package.test.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-node-focused.txt",
+      "passed": 11
+    },
+    {
+      "command": "node scripts/board-smoke.mjs (ATLAS_BOARD_EVIDENCE_FILE=docs/evidence/board-smoke.json)",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-smoke.json",
+      "checks": 10
+    },
+    {
+      "command": "node scripts/context-smoke.mjs (ATLAS_CONTEXT_EVIDENCE_FILE outside repo)",
+      "exit_code": 0,
+      "evidence": "D:/OpenSource/reviews/atlas-board-consent/context-regression.json",
+      "checks": 9
+    },
+    {
+      "command": "node scripts/board-smoke.mjs (ATLAS_BOARD_TEST_IMAGE set to explicit immutable image)",
+      "exit_code": 0,
+      "evidence": "D:/OpenSource/reviews/atlas-board-consent/board-docker.json",
+      "sha256": "6cb08664ba8f75fb0888e2198a29e559392c159997afae0a70a1115b1e91e9b3",
+      "receipt_verdict": "PASS",
+      "check_status": "PASS",
+      "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+      "tree": "21675a6aa97681d4b8b790e88e7d6a283b235743",
+      "landed": {
+        "commit": "f2c32b79e460c836f29461be57aeb098bc35d245",
+        "target": "refs/heads/atlas/staging"
+      }
+    },
+    {
+      "command": "pnpm --dir web build",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-web-build.txt"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0,
+      "evidence": "D:/OpenSource/reviews/atlas-board-consent/web-format.txt"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/web-smoke.json",
+      "checks": 12
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "checks": 9
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-license-audit.txt",
+      "packages": 237,
+      "missing_notices": []
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c ./internal/board; WSL nonroot board-linux.test -test.v=true",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-linux-tests.txt"
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c ./cmd/atlas; WSL nonroot cli-linux.test -test.v=true -test.run=TestBoard",
+      "exit_code": 0,
+      "evidence": "docs/evidence/board-linux-cli-tests.txt"
+    }
+  ],
+  "initial_failed_attempt": {
+    "command": "go test -race -v -count=1 ./... (overlapping other build/test workloads)",
+    "evidence": "D:/OpenSource/reviews/atlas-board-consent/first-parallel-race.txt",
+    "sha256": "35d9650934809f481ba24df7d237b2f6fd2646fe837a8261939b45527425f0e4",
+    "result": "two existing Docker cases reached bounded transport timeouts; no limits/fallback changed; subsequent serial full run passed"
+  },
+  "blockers": {
+    "ci": "docs/evidence/board-parent-ci-blocker.json",
+    "parents_unmerged": [
+      12,
+      13
+    ],
+    "current_matrix_and_independent_review": "required, not claimed",
+    "real_authenticated_opencrawl": "unverified; only loopback MCP writes executed"
+  },
+  "external_changes": {
+    "live_provider_posts": false,
+    "capture": false,
+    "deployment": false,
+    "billing_or_security_settings": false,
+    "github": "private feature branch/stacked PR intended; no merge"
+  },
+  "package_validation": "Run from the clean resulting commit; exact source-specific reports will be retained under D:/OpenSource/reviews/atlas-board-consent",
+  "next_milestone": "strictly read-only reconciliation evidence for ambiguous delivery, without automatic redispatch"
+}

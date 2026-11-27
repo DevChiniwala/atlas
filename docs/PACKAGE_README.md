@@ -64,6 +64,10 @@ the complete CLI workflow offline with `node scripts/context-smoke.mjs`. It star
 only a loopback mock and never calls real OpenCrawl or board services. See
 docs/OPENCRAWL.md for caching, deletion and unverified live compatibility.
 
+Board notifications require offline review, discovery preparation
+and explicit exact-hash/workspace consent. `node scripts/board-smoke.mjs` exercises
+this with a loopback mock, not a real workspace. See docs/BOARD_NOTIFICATIONS.md.
+
 Original source: Apache-2.0. Required dependency licenses and notices are retained
 in THIRD_PARTY_NOTICES.md and docs/licenses. Private development repository:
 https://github.com/DevChiniwala/atlas (access required).

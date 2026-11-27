@@ -1,5 +1,13 @@
 # Architecture
 
+Optional board delivery is separate from verification: generated receipt metadata
+is previewed offline, prepared by read-only schema discovery, and published only
+after exact-payload/workspace consent and an atomic SQLite reservation. The shared
+MCP transport is endpoint-pinned and avoids remote schema compilation. Ambiguous
+dispatch is fenced locally, not retried; external delivery and local state cannot
+be one transaction. A board ACK never enters landing authorization. See decision
+14 and BOARD_NOTIFICATIONS.md; core ledger v4/API contracts remain unchanged.
+
 Optional task context is a separate opt-in path: preview a query/snapshot/connection
 fingerprint, explicitly accept sharing, discover a bounded read-only MCP search,
 normalize untrusted snippets and atomically retain typed context rows plus metadata

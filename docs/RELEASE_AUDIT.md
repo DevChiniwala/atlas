@@ -1,5 +1,15 @@
 # Release acceptance audit
 
+Board-consent follow-up is stacked on #13/f2c90ec. Offline preview, discovered
+preparation, exact payload/visibility consent and fenced dispatch are implemented
+with ten real CLI/mock checks and a real Docker PASS -> mock ACK -> staging CAS
+control. Go race serial run: 16 packages/158 PASS lines, no skips/failures; Node
+91 plus focused follow-ups; web build/12 browser/nine a11y checks passed. Earlier
+parallel Docker deadline failures are retained, not counted as passing. Exact
+evidence: board-session.json; current packages/CI are tracked on the branch PR.
+Parent #13's retry was blocked before jobs by billing; no independent review,
+real-workspace write validation or full Section 20 readiness is claimed.
+
 Current task-context slice is stacked on unmerged PR #12 (df15e5e). Explicit
 read-only retrieval, offline attachment and bounded typed evidence are implemented;
 live provider compatibility and board writes remain unverified. Local Go race
