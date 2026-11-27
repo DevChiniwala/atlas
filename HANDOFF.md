@@ -1,11 +1,18 @@
 # ATLAS coordination handoff
 
 Updated 2026-11-27. Current integrated application source: private master
-`16d2585e9a39390ef41d19aebb187350c712e47e`. Owner-only hosted preview remains
+`c0bf6dc33463224f4091ff0da1b3be0a70c61fe0`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
+
+PR #9 merged normally after "do it continue" authorized the proposed next
+integration/milestone. Expected head 0cb95bd, merge c0bf6dc; both trees are
+879342cd95f3b467a99cc0f0821935f74d1f5bf7. PR CI 45893865335 and master push CI
+45897943858 passed Linux/macOS/Windows. No force/admin bypass or security-setting
+change. Exact record: docs/evidence/pr9-integration.json. Independent Copilot
+review was unavailable due to quota; no review approval is claimed.
 
 PR #8 merged normally after "whats next to be done do it" authorized the
 previously proposed integration/next milestone. Expected head d7394bb, merge
@@ -36,7 +43,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/typescript-project-references`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/typescript-dependency-context`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -48,6 +55,26 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Integrated PR #9 and implemented analyzer v5's snapshot dependency context.
+  Package-based configs, explicit ambient types/wildcards and local type roots
+  use committed Git data only. Names/versions, manifest hashes, scoped TS/JSON
+  fingerprints and selected declaration/config paths are recorded. Same-identity
+  conflicting package copies, unavailable/untyped imports and exceeded budgets
+  remain UNKNOWN. No host installation read, automatic importing, registry fetch,
+  package-script execution or registry-authentication claim is introduced.
+- Validation: 72 Node tests including 9 new context tests; Go race across 13
+  packages / 104 test/subtest PASS lines, zero skips/failures; vet, static web
+  build/formatting, 12 live browser and 9 a11y checks passed. Docker fixture:
+  individually PASS, incompatible FAIL, compatible PASS/land, stale/failed/policy-
+  changed/repeated landing rejected. Reduced selection gives compiler PASS but
+  UNKNOWN/NOT_VERIFIED and landing denial. The real ledger retains original Git
+  declaration edges. Typed subpaths cannot hide untyped entry points. Native
+  compiler parity and host-read/JS-payload/budget tests passed; no new dependency,
+  237 notice records with none missing. Exact files/commands: dependencies-session.json.
+  Source-specific package/matrix results are tracked on the branch PR and under
+  D:/OpenSource/reviews/atlas-dependency-context. The original synthetic fixture
+  packages retain ATLAS's Apache-2.0 license; no real npm package was copied.
 
 - Integrated PR #8 and implemented analyzer v4's local project-reference slice
   from merged master. Public solution-builder APIs preserve per-project options
@@ -188,10 +215,10 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-PR #8 and master push CI 45891019920 passed all three hosts and the approved merge
-is complete. Review the reference branch's matrix/package evidence, then extend
-external dependency/config-package coverage while preserving UNKNOWN for missing
-evidence. Current reference branch source is
+PR #9 and master push CI 45897943858 passed all three hosts and the approved merge
+is complete. Review the dependency-context branch's package/matrix evidence, then
+add an explicit audited import/bundle workflow for ignored dependencies, preserving
+UNKNOWN for missing evidence. Current dependency branch source is
 separate from integrated master and the unchanged owner-only deployment. The master
 worktree's user changes and Claude's worktree remain untouched.
 

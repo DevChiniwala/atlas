@@ -1,0 +1,237 @@
+{
+  "schema_version": "1",
+  "captured_at": "2026-11-27 04:40:59 UTC",
+  "branch": "codex/typescript-dependency-context",
+  "base_commit": "c0bf6dc33463224f4091ff0da1b3be0a70c61fe0",
+  "working_changes_recorded": true,
+  "source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "20833aed0a13cfb85c677a1423266515400d4d12fd7ba2e75d908c9ebefc606a"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "1b53fc4f3ae6b75d36a23530006819e934ca56bdafb45e6fb081b5a197bad5e6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "51204b2dbc1efe1315e3b2f675992b25ed8e121fdf23d9dfd042d8f6fc9ab982"
+    },
+    {
+      "path": "analyzers/typescript/context.mjs",
+      "sha256": "6fa078e7f12d9eb1c1255120a67d09cfb48457f6b558e639b4fee98e05bc0af6"
+    },
+    {
+      "path": "analyzers/typescript/context.test.mjs",
+      "sha256": "e4e67361552e8445390acac48891369e5467964f93932241b610590cd2163ef5"
+    },
+    {
+      "path": "analyzers/typescript/project.mjs",
+      "sha256": "c657081e86060bdbadfeec3ba99cba4beb7cddd453dd5dd5c09a120d91582621"
+    },
+    {
+      "path": "analyzers/typescript/worker.mjs",
+      "sha256": "49073989d02e3e2539e0038377fc7ac43a1594c8a5e6409231ca470f2fc8f8ea"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "59279bf00553afd190f7efc189cecc1e2816c098a36e6b0f7ab2b8855fd87537"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "30c476d6f6b6ee4d609d37a8edf0191de2e528305cae0eafb6bcd7c252637bc0"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "dcdce34e44645263ac71f064886e277e8b357aa44ff8c6981734c9c4f40589d2"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "3c82c6298727faf0bd8d15311fa334c91f6085e8de8be1e46be3d4b5bfb6a180"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "bc0f9b848e868b431c8aa4871b587ff790f5b4383c237d967ed1185cdfc6b3ff"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "cc461fe322e125d3c9f50e3f86d75725505968480ccc38499b54ed3dab153c69"
+    },
+    {
+      "path": "docs/TYPESCRIPT_ANALYZER.md",
+      "sha256": "fcf57caa5b753cb76fde4e32acf9d28ce4c0e9f2e2cc6a0075765381196af2e5"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "8b8be3b6869583b26b55358b8bf446ceffae36959491b4bc29d6d2672b3c9b33"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "1457b606cf9cd5f46e39558a6808e67418fa2a9095c6cb4f92e6b589f078136c"
+    },
+    {
+      "path": "docs/evidence/dependencies-demo-windows.json",
+      "sha256": "dcf9e0173f5266656c5b27437d266a442957826d8b50653381dbd273b860462d"
+    },
+    {
+      "path": "docs/evidence/dependencies-go-tests.txt",
+      "sha256": "19fc9e407f2d445be5affc58da2b8111892b115c94b505194586842c3e44f280"
+    },
+    {
+      "path": "docs/evidence/dependencies-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/dependencies-node-tests.txt",
+      "sha256": "5c9ad748f5ee7510e02a1cb4e47fefc8f53c4256e48d22593031ea1c9aa2d016"
+    },
+    {
+      "path": "docs/evidence/dependencies-web-build.txt",
+      "sha256": "69268ab1f80d0a73fe10c3621a0c92a2722abe7c29ce5374ec575a7374a89a32"
+    },
+    {
+      "path": "docs/evidence/pr9-integration.json",
+      "sha256": "e32c163b1e546a9fd05e1e807fe6b41fef972fa846f4459c5dc178e79ac36971"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "16892b3d80c1b497d3a2d973f9b99f45abe50c035aa5ab1a8f37f3a0d0f5213e"
+    },
+    {
+      "path": "docs/evidence/website-light.png",
+      "sha256": "7c8a5f642f75b1029743ddcc59c4eabb2b9634d4e5e37eff6ff26be51f10d268"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "a7f9fbfe0946409983dcc50f3d2db4a982de8c5c8ce55f6b160ec220330905eb"
+    },
+    {
+      "path": "internal/api/graph_projection_test.go",
+      "sha256": "ba42a170594bffce4f65cc42f51803a0331219aee9544b3f02697257dc883f64"
+    },
+    {
+      "path": "scripts/demo.mjs",
+      "sha256": "e159f29153c4fd8d52ff4c1ab9316e19e136028bd6b24d32ab9caca1f4a3b5d6"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "b8665030dca620419e05012962daec7b905ba7acc6a8a3193cdf0c94adf4496c"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "b4d5b4c181c0ed054b6af3d3057a005c63912e82447cee1c34664e08b90a405e"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "3ad968eecb78308567d5b285ab6f02193bd8a8e8e7553030c6210d68672ddc32"
+    },
+    {
+      "path": "web/app/docs/page.tsx",
+      "sha256": "212cd2bd7db686afa9119138da33a4bc9155bdb6c51f8494ca17be3cef565496"
+    }
+  ],
+  "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+  "environment": {
+    "go": "1.27.1",
+    "node": "22.23.4",
+    "pnpm": "10.33.2",
+    "git": "2.53.0.windows.2",
+    "docker_server": "29.3.1"
+  },
+  "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+  "commands": [
+    {
+      "command": "go test -race -v -count=1 -timeout 180s ./...",
+      "exit_code": 0,
+      "packages": 13,
+      "pass_lines": 104,
+      "skips": 0,
+      "failures": 0
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "passed": 72,
+      "new_context_tests": 9,
+      "skips": 0
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "exit_code": 0
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=<pinned ID> ATLAS_EVIDENCE_FILE=docs/evidence/dependencies-demo-windows.json node scripts/demo.mjs --snapshot-packages",
+      "exit_code": 0,
+      "notes": "Final code rerun includes untyped-entry guard and fingerprint-scope metadata."
+    },
+    {
+      "command": "pnpm format:web",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=docs/evidence/dependencies-demo-windows.json node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "checks": 12,
+      "page_errors": []
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "checks": 9
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "records": 237,
+      "missing_notices": 0
+    }
+  ],
+  "docker": {
+    "individual": "PASS",
+    "incompatible": "FAIL",
+    "compatible": "PASS",
+    "compatible_landing": "PASS",
+    "failed_stale_policy_changed_repeated_landing": "denied",
+    "original_declaration_graph_edges": "persisted",
+    "scope_reduction": {
+      "classification": "UNKNOWN",
+      "required_check": "PASS",
+      "gate": "NOT_VERIFIED",
+      "landing": "denied"
+    }
+  },
+  "implemented_context": {
+    "source": "git-snapshot",
+    "identity": "selected name/version and manifest SHA256",
+    "fingerprint_scope": "typescript-and-json",
+    "host_packages": "never read",
+    "same_identity_different_content": "UNKNOWN",
+    "untyped_static_imports": "UNKNOWN",
+    "limits": {
+      "packages": 32,
+      "files": 4096,
+      "bytes": 8388608,
+      "manifest_bytes": 65536
+    }
+  },
+  "notes": [
+    "Log encoding/line endings/trailing whitespace are normalized for source control; process exit codes and recorded outputs above remain exact evidence of outcomes.",
+    "The earlier eight-test focus output is retained outside the repository; the final nine-test context suite is included in the 72-test run.",
+    "All fixture packages are original Apache-2.0 examples, with retained ATLAS LICENSE files. No real npm library or new dependency is copied.",
+    "Native package and branch CI results are source-specific and retained on the PR and under D:/OpenSource/reviews/atlas-dependency-context.",
+    "No automatic import of ignored host dependencies, registry authentication, lockfile reconstruction, live provider/OpenCrawl call, deployment/audience change or signed release is claimed."
+  ],
+  "next_milestone": "Review/integrate this slice, then add an explicit audited dependency import/bundle workflow; missing evidence stays UNKNOWN."
+}

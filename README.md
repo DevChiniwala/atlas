@@ -51,15 +51,21 @@ The analyzer supports repository-root `tsconfig.json` with local JSON inheritanc
 file selection and local aliases. Its report lists the exact selected program and
 configuration hashes. Local project-reference solutions are freshly compiled in
 memory with per-project options and original-source consumer evidence. Missing
-references, ambiguous source mappings and unavailable external configuration/types
+references, ambiguous source mappings and unavailable snapshot configuration/types
 remain UNKNOWN. See [supported TypeScript scope](docs/TYPESCRIPT_ANALYZER.md).
 After building the verifier image, `node scripts/demo.mjs --project-config` runs
 the inherited-config/alias fixture with the same `ATLAS_TEST_IMAGE` environment
 used above; without an image its execution gate remains NOT_VERIFIED.
 `node scripts/demo.mjs --project-references` exercises transitive referenced
 projects, a real candidate `tsc --build` and rejection after a consumer project
-is dropped from the selected solution. Both modes require an image containing
+is dropped from the selected solution. For execution, these modes require an image containing
 the current trusted ATLAS runner, not merely a matching mutable tag name.
+`node scripts/demo.mjs --snapshot-packages` adds original synthetic config/type
+packages tracked in its disposable Git repositories. The analyzer resolves only
+snapshot packages, records versions and TypeScript/JSON content fingerprints, and
+refuses missing or inconsistent evidence. A local install alone is not analyzed;
+automatic importing of ignored dependencies is not implemented. Explicit vendored
+type roots and package-based config inheritance are documented in the scope guide.
 
 ## Temporal graph and coordination
 

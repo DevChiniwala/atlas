@@ -100,6 +100,23 @@ try {
     image ? ["FAIL", "PASS"] : ["NOT_VERIFIED", "NOT_VERIFIED"],
   );
   assert.equal(referencedDemo.scope_drop.receipt.verdict, "NOT_VERIFIED");
+  const packageDemo = JSON.parse(
+    run(process.execPath, ["scripts/demo.mjs", "--snapshot-packages"], temp),
+  );
+  assert.deepEqual(
+    packageDemo.evidence.map((e) => e.classification),
+    ["CONTRACT_BREAK", "NO_DETECTED_CONFLICT"],
+  );
+  assert.deepEqual(
+    packageDemo.evidence.map((e) => e.receipt.verdict),
+    image ? ["FAIL", "PASS"] : ["NOT_VERIFIED", "NOT_VERIFIED"],
+  );
+  assert.equal(packageDemo.scope_drop.receipt.verdict, "NOT_VERIFIED");
+  assert.ok(
+    packageDemo.evidence.every((e) =>
+      e.projected_edge.analyzer_version.startsWith("atlas-ts/5"),
+    ),
+  );
   assert.deepEqual(
     demo.evidence.map((e) => e.classification),
     ["CONTRACT_BREAK", "NO_DETECTED_CONFLICT"],
@@ -131,6 +148,7 @@ try {
       "native doctor",
       "packaged local-config inheritance, alias and file-selection fixture",
       "packaged project-reference build and original-source consumer evidence",
+      "packaged Git-snapshot config/type packages with versioned fingerprints",
       "narrowed configuration cannot authorize unverified integration",
       image
         ? "Docker candidate FAIL/PASS with individual PASS and stale landing rejection"

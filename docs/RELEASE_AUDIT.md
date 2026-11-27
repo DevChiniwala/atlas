@@ -1,5 +1,15 @@
 # Release acceptance audit
 
+Current integration: PR #9 merged as c0bf6dc; PR CI 45893865335 and master push
+CI 45897943858 passed all three hosts. The dependency-context branch adds analyzer
+v5's snapshot-only config/type package resolution, version/hash evidence and
+conflicting-copy/untyped-import guards. Local Go race/vet, 72 Node tests, real
+Docker fixtures, web export/formatting, 12 browser and 9 a11y checks passed.
+Exact files/commands: dependencies-session.json. Source-specific native package
+and branch-matrix results are tracked on the branch PR. Automatic importing of
+ignored dependencies and registry authentication are not implemented. No complete
+Section 20 release readiness or independent review is claimed.
+
 Current integration: PR #8 merged as 16d2585; PR CI 45888255655 and master push
 CI 45891019920 passed Linux/macOS/Windows. The project-reference branch adds
 analyzer v4's bounded in-memory solution build, fresh declaration provenance and

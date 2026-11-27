@@ -2,15 +2,22 @@
 
 The Go CLI owns Git snapshots, policy authorization, SQLite persistence, coordination and landing. Native Git computes merge candidates in a private bare object database with a read-only alternate pointing to source objects. It does not merge into the active worktree. The trusted Node worker reads virtual source snapshots with the TypeScript Compiler API and returns deterministic compiler/contract evidence; it never executes project plugins.
 
-Analyzer v4 resolves repository-root JSON config inheritance and file selection
+Analyzer v5 resolves repository-root JSON config inheritance and file selection
 through a closed virtual filesystem. Local aliases use the compiler resolver;
 config hashes and root/program file lists accompany each state. Compiler library
 declarations are the only host reads. Referenced solutions use a bounded local
 project graph and fresh in-memory compiler outputs; no build cache or tracked
 declaration output proves freshness. Consumer edges disclose compiler binding,
 declaration hashes and unique declaration-name mapping back to original source.
-Ambiguous mappings, external config packages and other unsupported inputs remain
+Ambiguous mappings, unavailable snapshot packages and other unsupported inputs remain
 UNKNOWN. See TYPESCRIPT_ANALYZER.md.
+
+Snapshot-provided configuration and type packages use the compiler's resolver,
+with no host installation reads or registry access. Selected package names,
+versions and scoped TypeScript/JSON hashes join the state evidence and changeset
+fingerprint. Inconsistent copies with the same identity, unavailable declarations
+and untyped static module bindings remain UNKNOWN. The verifier receives the same
+Git tree, so it cannot silently substitute a different host dependency install.
 
 Verification streams a binary-safe manifest and Git blobs into a tmpfs in one disposable, pinned Linux Docker container. A trusted Go runner materializes Git executable modes and compares tracked bytes/types/modes before and after approved argv execution. The host receives structured control responses separately from bounded check logs. No Git metadata, host credentials, Docker socket or host directories are mounted. Results bind input OIDs, tree OID, input manifest, execution profile, policy hash and image identity. Landing re-derives those preconditions and uses a Git transaction to verify both input refs and compare-and-swap staging. Local SQLite receives receipt, event and graph projection in one transaction. An event write after the ref transaction is not atomic across Git and SQLite; a durable pre-CAS attempt journal supports explicit reconciliation of observed matching targets. Recovery never infers that an interrupted transaction succeeded merely from a missing event.
 

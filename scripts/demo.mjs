@@ -11,23 +11,34 @@ const binary = path.join(
 );
 const configured = process.argv.slice(2).includes("--project-config");
 const referenced = process.argv.slice(2).includes("--project-references");
+const packaged = process.argv.slice(2).includes("--snapshot-packages");
 assert.ok(
-  !(configured && referenced) &&
+  [configured, referenced, packaged].filter(Boolean).length <= 1 &&
     process.argv
       .slice(2)
-      .every((a) => ["--project-config", "--project-references"].includes(a)),
-  "usage: node scripts/demo.mjs [--project-config | --project-references]",
+      .every((a) =>
+        [
+          "--project-config",
+          "--project-references",
+          "--snapshot-packages",
+        ].includes(a),
+      ),
+  "usage: node scripts/demo.mjs [--project-config | --project-references | --snapshot-packages]",
 );
-const authFile = referenced
-    ? "packages/api/src/auth.ts"
-    : configured
-      ? "src/auth.ts"
-      : "auth.ts",
-  consumerFile = referenced
-    ? "packages/app/src/client.ts"
-    : configured
-      ? "src/consumer.ts"
-      : "consumer.ts";
+const authFile = packaged
+    ? "node_modules/@atlas-fixture/contracts/index.d.ts"
+    : referenced
+      ? "packages/api/src/auth.ts"
+      : configured
+        ? "src/auth.ts"
+        : "auth.ts",
+  consumerFile = packaged
+    ? "src/client.ts"
+    : referenced
+      ? "packages/app/src/client.ts"
+      : configured
+        ? "src/consumer.ts"
+        : "consumer.ts";
 const env = {
   ...process.env,
   ATLAS_ANALYZER: path.join(root, "analyzers/typescript/worker.mjs"),
@@ -115,6 +126,64 @@ for (const compatible of [false, true]) {
       );
     write("other/unselected.ts", "const unselected:string=123;\n");
   }
+  if (packaged) {
+    write(
+      "tsconfig.json",
+      JSON.stringify({
+        extends: "@atlas-fixture/config",
+        compilerOptions: { types: ["atlas-fixture-globals"] },
+        include: ["src/**/*.ts"],
+      }),
+    );
+    write(
+      "node_modules/@atlas-fixture/config/package.json",
+      JSON.stringify({
+        name: "@atlas-fixture/config",
+        version: "1.0.0",
+        tsconfig: "strict.json",
+      }),
+    );
+    write(
+      "node_modules/@atlas-fixture/config/strict.json",
+      JSON.stringify({
+        compilerOptions: { strict: true, target: "es2022", module: "nodenext" },
+      }),
+    );
+    write(
+      "node_modules/@atlas-fixture/contracts/package.json",
+      JSON.stringify({
+        name: "@atlas-fixture/contracts",
+        version: "1.0.0",
+        types: "index.d.ts",
+      }),
+    );
+    write(
+      "node_modules/@types/atlas-fixture-globals/package.json",
+      JSON.stringify({
+        name: "@types/atlas-fixture-globals",
+        version: "1.0.0",
+        types: "index.d.ts",
+      }),
+    );
+    write(
+      "node_modules/@types/atlas-fixture-globals/index.d.ts",
+      "declare const ATLAS_FIXTURE_PROFILE:'offline';",
+    );
+    for (const name of [
+      "@atlas-fixture/config",
+      "@atlas-fixture/contracts",
+      "@types/atlas-fixture-globals",
+    ])
+      write(
+        `node_modules/${name}/LICENSE`,
+        fs.readFileSync(path.join(root, "LICENSE"), "utf8"),
+      );
+    write("src/anchor.ts", "export const anchor=1;");
+    write(
+      consumerFile,
+      "import type {AuthResponse} from '@atlas-fixture/contracts'; export type Contract=AuthResponse; export const profile=ATLAS_FIXTURE_PROFILE;",
+    );
+  }
   git("add", ".");
   git("commit", "-m", "base");
   git("checkout", "-b", "agent/a");
@@ -124,11 +193,20 @@ for (const compatible of [false, true]) {
       ? "export interface AuthResponse { userId: string; subjectId?: string }\n"
       : "export interface AuthResponse { subjectId: string }\n",
   );
+  if (packaged)
+    write(
+      "node_modules/@atlas-fixture/contracts/package.json",
+      JSON.stringify({
+        name: "@atlas-fixture/contracts",
+        version: compatible ? "1.1.0" : "2.0.0",
+        types: "index.d.ts",
+      }),
+    );
   git("commit", "-am", "contract");
   git("checkout", "-b", "agent/b", "main");
   write(
     consumerFile,
-    `import type {AuthResponse} from '${referenced ? "../../api/src/auth" : configured ? "@app/auth" : "./auth"}'; export const get=(r:AuthResponse)=>r.userId;\n`,
+    `import type {AuthResponse} from '${packaged ? "@atlas-fixture/contracts" : referenced ? "../../api/src/auth" : configured ? "@app/auth" : "./auth"}'; export const get=(r:AuthResponse)=>r.userId;${packaged ? " export type Contract=AuthResponse; export const profile=ATLAS_FIXTURE_PROFILE;" : ""}\n`,
   );
   git("add", ".");
   git("commit", "-m", "consumer");
@@ -146,6 +224,18 @@ for (const compatible of [false, true]) {
     compatible ? "NO_DETECTED_CONFLICT" : "CONTRACT_BREAK",
   );
   assert.equal(git("rev-parse", "HEAD"), before);
+  if (packaged) {
+    for (const state of Object.values(report.evidence.states)) {
+      assert.deepEqual(state.limitations, []);
+      assert.equal(state.configuration.dependency_context.packages.length, 3);
+    }
+    assert.equal(
+      report.evidence.states.candidate.configuration.dependency_context.packages.find(
+        (p) => p.name === "@atlas-fixture/contracts",
+      ).version,
+      compatible ? "1.1.0" : "2.0.0",
+    );
+  }
   if (configured) {
     for (const state of Object.values(report.evidence.states)) {
       assert.deepEqual(state.configuration.root_files, [
@@ -179,7 +269,7 @@ for (const compatible of [false, true]) {
   if (image) {
     const args = referenced
       ? ["--build", "--force", "--pretty", "false"]
-      : configured
+      : configured || packaged
         ? ["--project", "tsconfig.json", "--noEmit"]
         : [
             "--strict",
@@ -324,7 +414,7 @@ for (const compatible of [false, true]) {
     assert.equal(receipt.verdict, "NOT_VERIFIED");
   }
   let projectedEdge;
-  if (referenced) {
+  if (referenced || packaged) {
     const graph = JSON.parse(run(binary, ["--repo", dir, "graph"], root));
     const symbols = new Map(graph.symbols.map((s) => [s.id, s]));
     const edge = graph.edges.find(
@@ -332,11 +422,13 @@ for (const compatible of [false, true]) {
         symbols.get(e.from_symbol_id)?.path === consumerFile &&
         symbols.get(e.to_symbol_id)?.path === authFile &&
         symbols.get(e.to_symbol_id)?.qualified_name === "AuthResponse" &&
-        e.confidence.includes("source-name-mapped"),
+        (referenced
+          ? e.confidence.includes("source-name-mapped")
+          : e.confidence === "compiler-bound"),
     );
     assert.ok(edge, "reference evidence must persist into the real graph");
     assert.ok(edge.source_sha);
-    assert.match(edge.analyzer_version, /^atlas-ts\/4 /);
+    assert.match(edge.analyzer_version, /^atlas-ts\/5 /);
     projectedEdge = {
       source_sha: edge.source_sha,
       analyzer_version: edge.analyzer_version,
@@ -360,14 +452,17 @@ for (const compatible of [false, true]) {
   });
 }
 let scopeDrop;
-if (configured || referenced) {
+if (configured || referenced || packaged) {
   const dir = evidence[0].directory,
     git = (...args) => run("git", args, dir);
   git("checkout", "-b", "agent/narrow", "agent/a");
   const file = path.join(dir, "tsconfig.json"),
     settings = JSON.parse(fs.readFileSync(file, "utf8"));
   if (referenced) settings.references = [{ path: "./packages/api" }];
-  else settings.exclude.push(consumerFile);
+  else {
+    settings.exclude ??= [];
+    settings.exclude.push(consumerFile);
+  }
   fs.writeFileSync(file, JSON.stringify(settings));
   git("commit", "-am", "narrow candidate analysis scope");
   const report = JSON.parse(
@@ -412,11 +507,13 @@ if (configured || referenced) {
 }
 const result = {
   executed_at: new Date().toISOString(),
-  configuration_mode: referenced
-    ? "project-references"
-    : configured
-      ? "local-tsconfig"
-      : "atlas-defaults",
+  configuration_mode: packaged
+    ? "git-snapshot-packages"
+    : referenced
+      ? "project-references"
+      : configured
+        ? "local-tsconfig"
+        : "atlas-defaults",
   image: image || null,
   evidence,
   ...(scopeDrop ? { scope_drop: scopeDrop } : {}),

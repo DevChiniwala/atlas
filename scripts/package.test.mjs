@@ -49,6 +49,7 @@ function fixture() {
     "analyzers/typescript/worker.mjs",
     "analyzers/typescript/project.mjs",
     "analyzers/typescript/solution.mjs",
+    "analyzers/typescript/context.mjs",
     "adapters/mcp/server.mjs",
     "pkg/protocol/contracts.schema.json",
     "docs/licenses/inventory.json",
@@ -159,10 +160,13 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "native-payload",
     "missing-project-loader",
     "missing-solution-loader",
+    "missing-dependency-context",
   ]) {
     const { root, manifest, put } = fixture();
     if (condition === "missing-project-loader")
       fs.unlinkSync(path.join(root, "analyzers/typescript/project.mjs"));
+    if (condition === "missing-dependency-context")
+      fs.unlinkSync(path.join(root, "analyzers/typescript/context.mjs"));
     if (condition === "missing-solution-loader")
       fs.unlinkSync(path.join(root, "analyzers/typescript/solution.mjs"));
     if (condition === "stale-source") {

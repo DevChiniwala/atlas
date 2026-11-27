@@ -2,6 +2,24 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Snapshot package/type resolution, 2026-11-27
+
+Rechecked the pinned TypeScript 6.0.3 compiler's native config/module/type
+resolver behavior. Public parsing/CompilerHost APIs remain the boundary; no
+replacement package resolver or new dependency is introduced. Native compiler
+parity covers package `tsconfig` fields/subpaths, conditional type exports, custom
+type roots and paths containing spaces/Unicode. See the official
+[extends](https://www.typescriptlang.org/tsconfig/extends.html),
+[types](https://www.typescriptlang.org/tsconfig/types.html) and
+[module-resolution](https://www.typescriptlang.org/docs/handbook/modules/reference.html#node_modules-package-lookups)
+references. TypeScript 6 defaults to an empty ambient type list; the installed
+getAutomaticTypeDirectiveNames implementation confirms explicit `*` discovery.
+ATLAS preserves those options against closed Git snapshot callbacks and records
+selected package version/content provenance. Same-identity conflicting payloads
+and missing/untyped evidence remain UNKNOWN. Existing MIT SDK notices are
+retained; all demo packages are original synthetic Apache-2.0 fixtures, not
+third-party packages copied without attribution.
+
 ## Local project-reference analysis, 2026-11-27
 
 Verified TypeScript 6.0.3's public declarations for `System`, `CompilerHost`,
