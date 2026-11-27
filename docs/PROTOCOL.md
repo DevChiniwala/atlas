@@ -1,5 +1,17 @@
 # Protocol version 1
 
+## Explicit dependency import
+
+`atlas --repo PATH deps import PLAN.json` returns a deterministic no-write preview.
+`--apply --expect SHA256` requires that exact preview content hash and a fresh
+destination. Success is exit 0; invalid input, stale preview or unsupported source
+is exit 2; cancellation/output execution failure is exit 4. This command never
+issues a verification verdict or stages/commits files. Plan/report schema:
+pkg/protocol/dependency-import.schema.json;
+runtime also enforces bounded regular UTF-8 files, portable paths and license retention.
+The published snapshot/import.json records capture provenance. See DEPENDENCY_IMPORT.md
+for selection, native tsconfig mapping, commit requirements and crash recovery.
+
 CLI responses use JSON. `--repo PATH` chooses a local repository. `--json` and `--no-color` are accepted; JSON is currently the only report renderer. Branch inputs are local branch names or full `refs/heads/` refs, never shell commands. Exactly two distinct branches and one merge base are supported.
 
 Exit codes: 0 successful operation or no static conflict detected; 1 detected conflict, failed verification or refused landing; 2 invalid invocation/configuration; 3 UNKNOWN static analysis or NOT_VERIFIED gate; 4 execution/environment failure. Exit 0 from preflight is not permission to land.

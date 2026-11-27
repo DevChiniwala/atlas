@@ -63,9 +63,12 @@ the current trusted ATLAS runner, not merely a matching mutable tag name.
 `node scripts/demo.mjs --snapshot-packages` adds original synthetic config/type
 packages tracked in its disposable Git repositories. The analyzer resolves only
 snapshot packages, records versions and TypeScript/JSON content fingerprints, and
-refuses missing or inconsistent evidence. A local install alone is not analyzed;
-automatic importing of ignored dependencies is not implemented. Explicit vendored
-type roots and package-based config inheritance are documented in the scope guide.
+refuses missing or inconsistent evidence. A local install alone is not analyzed.
+Use the explicit, preview-pinned [dependency import workflow](docs/DEPENDENCY_IMPORT.md)
+to capture selected local declarations/configs with license texts, then review
+and commit the bundle. `node scripts/demo.mjs --imported-packages` exercises that
+workflow and removes its original installation before analysis/verification.
+Automatic importing, network installation and lockfile reconstruction are absent.
 
 ## Temporal graph and coordination
 

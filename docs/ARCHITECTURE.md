@@ -1,5 +1,13 @@
 # Architecture
 
+Dependency import is outside analysis/verification: the Go CLI explicitly reads
+a selected local root through os.Root, previews hashes and publishes a new bounded
+type/config/notice snapshot only when the preview is accepted with --apply/--expect.
+It neither changes tsconfig nor overlays host bytes into the compiler. Review and
+commit its regular files; native TS resolution and exact-tree container execution
+then consume identical Git content. Capture hashes are provenance, not signatures
+or legal certification. See DEPENDENCY_IMPORT.md and decision 12.
+
 The Go CLI owns Git snapshots, policy authorization, SQLite persistence, coordination and landing. Native Git computes merge candidates in a private bare object database with a read-only alternate pointing to source objects. It does not merge into the active worktree. The trusted Node worker reads virtual source snapshots with the TypeScript Compiler API and returns deterministic compiler/contract evidence; it never executes project plugins.
 
 Analyzer v5 resolves repository-root JSON config inheritance and file selection

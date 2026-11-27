@@ -1,0 +1,5 @@
+=== RUN   TestImportPlanSpecialFilesRefusedBeforeOpen
+{"error":"dependency import: plan must be a regular nonsymlink file","exit_code":2,"schema_version":"1"}
+{"error":"dependency import: plan must be a regular nonsymlink file","exit_code":2,"schema_version":"1"}
+--- PASS: TestImportPlanSpecialFilesRefusedBeforeOpen (0.00s)
+PASS

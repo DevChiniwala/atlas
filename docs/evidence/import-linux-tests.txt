@@ -1,0 +1,79 @@
+=== RUN   TestPreviewApplyPreservesNoticesAndPinsBytes
+--- PASS: TestPreviewApplyPreservesNoticesAndPinsBytes (0.01s)
+=== RUN   TestApplyRejectsChangedInputsAndMissingExpectation
+--- PASS: TestApplyRejectsChangedInputsAndMissingExpectation (0.00s)
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/../escape.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections//absolute.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x\file.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/a:secret.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/.env.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/CON.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x/../y.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x/node_modules/y.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/index.js
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/nul.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x./f.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x/_.d.ts
+--- PASS: TestRejectsMalformedPlansAndUnsafeSelections (0.05s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/../escape.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections//absolute.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x\file.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/a:secret.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/.env.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/CON.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x/../y.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x/node_modules/y.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/index.js (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/nul.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x./f.d.ts (0.00s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x/_.d.ts (0.00s)
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/missing_license
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/empty_notice
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/executable_notice
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/identity
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/unlicensed
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_JSON
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/manifest_budget
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/file_budget
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_UTF8
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/nul_text
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_selection
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_package
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/case_collision
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/package_budget
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/total_bytes
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_config
+--- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets (0.09s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/missing_license (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/empty_notice (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/executable_notice (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/identity (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/unlicensed (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_JSON (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/manifest_budget (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/file_budget (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_UTF8 (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/nul_text (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_selection (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_package (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/case_collision (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/package_budget (0.00s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/total_bytes (0.03s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_config (0.00s)
+=== RUN   TestConcurrentImportsOnlyOnePublishes
+--- PASS: TestConcurrentImportsOnlyOnePublishes (0.01s)
+=== RUN   TestCancellationAndExternalNoticeSelection
+--- PASS: TestCancellationAndExternalNoticeSelection (0.01s)
+=== RUN   TestCancelledPartialWriteIsUnpublishedAndRecoverable
+--- PASS: TestCancelledPartialWriteIsUnpublishedAndRecoverable (0.01s)
+=== RUN   TestFileCountBudgetAndUnicodePaths
+--- PASS: TestFileCountBudgetAndUnicodePaths (0.63s)
+=== RUN   TestRelativePnpmLinkAndEscapeDenials
+--- PASS: TestRelativePnpmLinkAndEscapeDenials (0.01s)
+=== RUN   TestDestinationSymlinkCannotEscape
+--- PASS: TestDestinationSymlinkCannotEscape (0.00s)
+=== RUN   TestSelectedPipeRefusedBeforeOpen
+--- PASS: TestSelectedPipeRefusedBeforeOpen (0.00s)
+PASS

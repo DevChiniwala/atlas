@@ -12,8 +12,10 @@ use the compiler resolver against Git snapshot files only. A normal host install
 does not supply evidence. TypeScript 6 defaults to an empty ambient `types` list;
 ATLAS preserves that default. Provide reviewed declaration/configuration files
 in the committed tree, for example a small vendored type root or selected package
-files under `node_modules`. No dependency import command, registry fetch or
-lockfile reconstruction is implemented. The bundled demo's packages are original
+files under `node_modules`. The separate explicit [dependency importer](DEPENDENCY_IMPORT.md)
+captures selected local declarations/configs with retained notices; a committed
+bundle and native tsconfig mapping are still required. Registry fetch and
+lockfile reconstruction are absent. The bundled demo's packages are original
 synthetic fixtures, not downloaded npm libraries.
 
 `configuration.dependency_context` records `source: git-snapshot`, selected
@@ -108,6 +110,7 @@ go build -o bin/atlas ./cmd/atlas
 ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/project-demo.json node scripts/demo.mjs --project-config
 ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/references-demo.json node scripts/demo.mjs --project-references
 ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/packages-demo.json node scripts/demo.mjs --snapshot-packages
+ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/imported-demo.json node scripts/demo.mjs --imported-packages
 ```
 
 On Windows build `bin/atlas.exe`; set `ATLAS_TEST_IMAGE` and `ATLAS_EVIDENCE_FILE`

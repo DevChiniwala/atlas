@@ -1,5 +1,11 @@
 # Third-party notices
 
+Dependency importer follow-up: original Go standard-library implementation, no
+new dependency or copied upstream code. Its demo packages are original synthetic
+Apache-2.0 ATLAS fixtures with retained LICENSE texts. User-imported bundles must
+preserve their own package licenses/notices and require redistribution review;
+the command does not certify compliance or registry identity.
+
 ATLAS original source is Apache-2.0. Radar, Foremerge and Agent Semaphore were researched as references; none of their implementation source is included.
 
 TypeScript 6.0.3 is distributed by Microsoft under Apache-2.0. Its package LICENSE.txt, ThirdPartyNoticeText.txt and copyright headers are retained in installed dependencies and the verifier image.

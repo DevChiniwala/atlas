@@ -2,6 +2,21 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Explicit local dependency import, 2026-11-27
+
+Verified [Go os.Root](https://pkg.go.dev/os@go1.27.1#Root) against installed Go
+1.27.1 `go doc os.Root`, including root-fenced links, Windows device-name behavior
+and documented mount/hostile-user limitations. Original standard-library-only
+implementation; existing BSD-3-Clause Go notices apply. No new package is added.
+[pnpm's link layout](https://pnpm.io/symlinked-node-modules-structure) confirms
+relative package links into .pnpm; permit them only within the selected source
+root, refuse escaping/absolute links and selected-file links. User configuration
+uses native [TypeScript paths](https://www.typescriptlang.org/tsconfig/paths.html),
+relative extends and typeRoots against the committed bundle. Paths do not rewrite
+runtime JavaScript imports. No private compiler overlay, registry request,
+lock reconstruction or lifecycle execution is introduced. Synthetic demo packages
+retain original ATLAS Apache-2.0 LICENSE texts; no real npm source is copied.
+
 ## Snapshot package/type resolution, 2026-11-27
 
 Rechecked the pinned TypeScript 6.0.3 compiler's native config/module/type

@@ -1,5 +1,18 @@
 # Release acceptance audit
 
+Current integration is PR #10, merge 4e98c4b with the tested head tree unchanged.
+Its three-host PR CI 45941478758 passed. Post-merge run 45944340187 did not start
+tests because GitHub reported account payment/spending restrictions. New-source
+CI is blocked, not passing. Billing was not modified. See pr10-integration.json.
+The dependency-import branch adds explicit preview/hash-pinned local type/config
+bundling, retained notices and a real Git-only/container fixture. Local race/vet,
+WSL adversarial importer checks, 74 Node tests, 237 retained notice records,
+static export/formatting, 12 browser and 9 a11y
+checks pass; exact final counts/evidence are in import-session.json. Source-specific
+packages are tracked on the branch PR and in D:/OpenSource/reviews/atlas-dependency-import.
+No full Section 20 readiness, independent review, deployment or live provider/
+OpenCrawl validation is claimed. Matrix completion remains a release blocker.
+
 Current integration: PR #9 merged as c0bf6dc; PR CI 45893865335 and master push
 CI 45897943858 passed all three hosts. The dependency-context branch adds analyzer
 v5's snapshot-only config/type package resolution, version/hash evidence and

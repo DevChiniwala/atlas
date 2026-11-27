@@ -1,0 +1,622 @@
+{
+  "schema_version": "1",
+  "base_commit": "4e98c4b19e75e97d6c4748f2d37bfbc655070e15",
+  "source_dirty": true,
+  "recorded_at": "2026-11-27T05:31:23.135Z",
+  "import_reports": [
+    {
+      "schema_version": "1",
+      "destination": "vendor/atlas-deps/fixture",
+      "packages": [
+        {
+          "name": "@atlas-fixture/config",
+          "version": "1.0.0",
+          "declared_license": "Apache-2.0"
+        },
+        {
+          "name": "@atlas-fixture/contracts",
+          "version": "1.0.0",
+          "declared_license": "Apache-2.0"
+        },
+        {
+          "name": "@types/atlas-fixture-globals",
+          "version": "1.0.0",
+          "declared_license": "Apache-2.0"
+        }
+      ],
+      "files": [
+        {
+          "path": "node_modules/@atlas-fixture/config/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/config/package.json",
+          "bytes": 98,
+          "sha256": "9eeeb9d406f49b8a7b2d39b7b8d38c53b4aeecafbf52fa63b9f9477d8ff5f87a"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/config/strict.json",
+          "bytes": 73,
+          "sha256": "158312ed667c6f0872d1b79b4593a5f6f0093e21d9b8063a7658080dc1f1f822"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/contracts/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/contracts/index.d.ts",
+          "bytes": 49,
+          "sha256": "9c4a2f8be5e0c3145ab55b499684f8dbe887232cf51db87615c9910b51883dcf"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/contracts/package.json",
+          "bytes": 97,
+          "sha256": "546792122c82fca0e2a841f1be2af265fb38cf178a45158b8e5d99ff68a5d60d"
+        },
+        {
+          "path": "node_modules/@types/atlas-fixture-globals/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "node_modules/@types/atlas-fixture-globals/index.d.ts",
+          "bytes": 46,
+          "sha256": "2204307a64fb80729d27e1880fd0bf040914ac112144fc6bb9d05ab3334d4f4e"
+        },
+        {
+          "path": "node_modules/@types/atlas-fixture-globals/package.json",
+          "bytes": 101,
+          "sha256": "ae5b004ae81526b3aed3f2cabcd9e937a2a5e309059e5266558b12dcf41031a5"
+        }
+      ],
+      "bundle_sha256": "1cd87bc8532d247f2508b547fda057df844d0f4ad3195e890aec44fef993d078",
+      "applied": true,
+      "commit_required": true
+    },
+    {
+      "schema_version": "1",
+      "destination": "vendor/atlas-deps/fixture",
+      "packages": [
+        {
+          "name": "@atlas-fixture/config",
+          "version": "1.0.0",
+          "declared_license": "Apache-2.0"
+        },
+        {
+          "name": "@atlas-fixture/contracts",
+          "version": "1.0.0",
+          "declared_license": "Apache-2.0"
+        },
+        {
+          "name": "@types/atlas-fixture-globals",
+          "version": "1.0.0",
+          "declared_license": "Apache-2.0"
+        }
+      ],
+      "files": [
+        {
+          "path": "node_modules/@atlas-fixture/config/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/config/package.json",
+          "bytes": 98,
+          "sha256": "9eeeb9d406f49b8a7b2d39b7b8d38c53b4aeecafbf52fa63b9f9477d8ff5f87a"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/config/strict.json",
+          "bytes": 73,
+          "sha256": "158312ed667c6f0872d1b79b4593a5f6f0093e21d9b8063a7658080dc1f1f822"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/contracts/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/contracts/index.d.ts",
+          "bytes": 49,
+          "sha256": "9c4a2f8be5e0c3145ab55b499684f8dbe887232cf51db87615c9910b51883dcf"
+        },
+        {
+          "path": "node_modules/@atlas-fixture/contracts/package.json",
+          "bytes": 97,
+          "sha256": "546792122c82fca0e2a841f1be2af265fb38cf178a45158b8e5d99ff68a5d60d"
+        },
+        {
+          "path": "node_modules/@types/atlas-fixture-globals/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "node_modules/@types/atlas-fixture-globals/index.d.ts",
+          "bytes": 46,
+          "sha256": "2204307a64fb80729d27e1880fd0bf040914ac112144fc6bb9d05ab3334d4f4e"
+        },
+        {
+          "path": "node_modules/@types/atlas-fixture-globals/package.json",
+          "bytes": 101,
+          "sha256": "ae5b004ae81526b3aed3f2cabcd9e937a2a5e309059e5266558b12dcf41031a5"
+        }
+      ],
+      "bundle_sha256": "1cd87bc8532d247f2508b547fda057df844d0f4ad3195e890aec44fef993d078",
+      "applied": true,
+      "commit_required": true
+    }
+  ],
+  "docker": {
+    "command": "node scripts/demo.mjs --imported-packages",
+    "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+    "exit_code": 0,
+    "raw_evidence": "D:/OpenSource/reviews/atlas-dependency-import/docker-demo.json",
+    "raw_sha256": "25d7f869067dcebdc8fb3b6a5251cc71fc165d39519e3a0d026ac3a3af8c3008",
+    "scenarios": [
+      {
+        "fixture": "incompatible",
+        "classification": "CONTRACT_BREAK",
+        "individual": [
+          "PASS",
+          "PASS"
+        ],
+        "combined": "FAIL",
+        "receipt": "RL5RR2BAV3HEPJKCK4NVLBE7WR",
+        "tree": "63712279d7fc1654a3b835613733d9176c5bee7e",
+        "input_manifest_hash": "5b5f810645bba3759e0b503468549d38648877522ba618453ebd036a41fbd3dc",
+        "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+        "execution_profile": "atlas-linux-tmpfs-v1",
+        "projected_edge": {
+          "source_sha": "63712279d7fc1654a3b835613733d9176c5bee7e",
+          "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+          "confidence": "compiler-bound",
+          "from": {
+            "commit_sha": "63712279d7fc1654a3b835613733d9176c5bee7e",
+            "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+            "id": "f061865c0e13c468eeaf60404b7cf51e5fd3c291552da79fb83e426c5617af31",
+            "changeset_id": "8f8b1ac219036bb86a9d68f6eb18eac659dbc02c2426f28f23ce4d03b271d045",
+            "snapshot": "candidate",
+            "path": "src/client.ts",
+            "qualified_name": "get",
+            "kind": "(r: AuthResponse) => any",
+            "signature_hash": "6daea40ea5c5a7f10a3adb0f0e86cb5dbc9f3ccab596b7e21a49253ac372f38f",
+            "source_line": 1,
+            "source_column": 74
+          },
+          "to": {
+            "commit_sha": "63712279d7fc1654a3b835613733d9176c5bee7e",
+            "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+            "id": "5e8d72afb365524262f721933bad80d50ae0798123b593b59b3738ccbce2337a",
+            "changeset_id": "8f8b1ac219036bb86a9d68f6eb18eac659dbc02c2426f28f23ce4d03b271d045",
+            "snapshot": "candidate",
+            "path": "vendor/atlas-deps/fixture/snapshot/node_modules/@atlas-fixture/contracts/index.d.ts",
+            "qualified_name": "AuthResponse",
+            "kind": "AuthResponse",
+            "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff",
+            "source_line": 1,
+            "source_column": 1
+          }
+        }
+      },
+      {
+        "fixture": "compatible",
+        "classification": "NO_DETECTED_CONFLICT",
+        "individual": [
+          "PASS",
+          "PASS"
+        ],
+        "combined": "PASS",
+        "receipt": "EBXRX76UCXXKXQC2UWQXO653QV",
+        "tree": "072db904e88e0949392c388260910701dba71bb2",
+        "input_manifest_hash": "a24ace020beccfff76a4eee262957177a2199c746f358aab9874d2d66391609d",
+        "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+        "execution_profile": "atlas-linux-tmpfs-v1",
+        "projected_edge": {
+          "source_sha": "520455d7ea0a66f1236cb6c1c94ca86abe4aa413",
+          "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+          "confidence": "compiler-bound",
+          "from": {
+            "commit_sha": "520455d7ea0a66f1236cb6c1c94ca86abe4aa413",
+            "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+            "id": "02f00b9d5f26820e6ebe83670791767db3e55c31f7328d3852df401e01e83d13",
+            "changeset_id": "eded5354d41d576682b57132afb8b832089f020298e148cb6d9b5bf9fa402e42",
+            "snapshot": "right",
+            "path": "src/client.ts",
+            "qualified_name": "get",
+            "kind": "(r: AuthResponse) => string",
+            "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42",
+            "source_line": 1,
+            "source_column": 74
+          },
+          "to": {
+            "commit_sha": "520455d7ea0a66f1236cb6c1c94ca86abe4aa413",
+            "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+            "id": "29f86d3fcd3f374690a06ef2c751fc183cfdc9cbb1d2367a1c928f3995aff0f7",
+            "changeset_id": "eded5354d41d576682b57132afb8b832089f020298e148cb6d9b5bf9fa402e42",
+            "snapshot": "right",
+            "path": "vendor/atlas-deps/fixture/snapshot/node_modules/@atlas-fixture/contracts/index.d.ts",
+            "qualified_name": "AuthResponse",
+            "kind": "AuthResponse",
+            "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4",
+            "source_line": 1,
+            "source_column": 1
+          }
+        }
+      }
+    ],
+    "scope_drop": {
+      "classification": "UNKNOWN",
+      "verdict": "NOT_VERIFIED",
+      "checks": [
+        {
+          "status": "PASS",
+          "exit_code": 0
+        }
+      ]
+    }
+  },
+  "ci_blocker": "Post-merge GitHub jobs did not start: account payment/spending limit. No billing changes.",
+  "commands": [
+    {
+      "command": "go test -race -v -count=1 ./...",
+      "env": {
+        "ATLAS_TEST_IMAGE": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9"
+      },
+      "exit_code": 0,
+      "evidence": "docs/evidence/import-go-tests.txt"
+    },
+    {
+      "command": "go test -race -v ./cmd/atlas",
+      "exit_code": 0,
+      "evidence": "D:/OpenSource/reviews/atlas-dependency-import/cli-final-tests.txt",
+      "reason": "Follow-up regular-plan pre-open validation"
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/import-node-tests.txt"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "env": {
+        "NEXT_TELEMETRY_DISABLED": "1"
+      },
+      "exit_code": 0,
+      "evidence": "docs/evidence/import-web-build.txt"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "env": {
+        "ATLAS_DASHBOARD_PORT": "0"
+      },
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o D:/OpenSource/reviews/atlas-dependency-import/import-linux.test ./internal/dependencies",
+      "exit_code": 0
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash -c \"TMPDIR=/home/devch/oss-campaign /mnt/d/OpenSource/reviews/atlas-dependency-import/import-linux.test -test.v=true\"",
+      "exit_code": 0,
+      "evidence": "docs/evidence/import-linux-tests.txt"
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o D:/OpenSource/reviews/atlas-dependency-import/cli-linux.test ./cmd/atlas",
+      "exit_code": 0
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash -c \"TMPDIR=/home/devch/oss-campaign /mnt/d/OpenSource/reviews/atlas-dependency-import/cli-linux.test -test.v=true -test.run=TestImportPlanSpecialFilesRefusedBeforeOpen\"",
+      "exit_code": 0,
+      "evidence": "docs/evidence/import-linux-plan-tests.txt"
+    },
+    {
+      "command": "node scripts/demo.mjs --imported-packages",
+      "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+      "exit_code": 0,
+      "raw_evidence": "D:/OpenSource/reviews/atlas-dependency-import/docker-demo.json",
+      "raw_sha256": "25d7f869067dcebdc8fb3b6a5251cc71fc165d39519e3a0d026ac3a3af8c3008",
+      "scenarios": [
+        {
+          "fixture": "incompatible",
+          "classification": "CONTRACT_BREAK",
+          "individual": [
+            "PASS",
+            "PASS"
+          ],
+          "combined": "FAIL",
+          "receipt": "RL5RR2BAV3HEPJKCK4NVLBE7WR",
+          "tree": "63712279d7fc1654a3b835613733d9176c5bee7e",
+          "input_manifest_hash": "5b5f810645bba3759e0b503468549d38648877522ba618453ebd036a41fbd3dc",
+          "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "projected_edge": {
+            "source_sha": "63712279d7fc1654a3b835613733d9176c5bee7e",
+            "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+            "confidence": "compiler-bound",
+            "from": {
+              "commit_sha": "63712279d7fc1654a3b835613733d9176c5bee7e",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "id": "f061865c0e13c468eeaf60404b7cf51e5fd3c291552da79fb83e426c5617af31",
+              "changeset_id": "8f8b1ac219036bb86a9d68f6eb18eac659dbc02c2426f28f23ce4d03b271d045",
+              "snapshot": "candidate",
+              "path": "src/client.ts",
+              "qualified_name": "get",
+              "kind": "(r: AuthResponse) => any",
+              "signature_hash": "6daea40ea5c5a7f10a3adb0f0e86cb5dbc9f3ccab596b7e21a49253ac372f38f",
+              "source_line": 1,
+              "source_column": 74
+            },
+            "to": {
+              "commit_sha": "63712279d7fc1654a3b835613733d9176c5bee7e",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "id": "5e8d72afb365524262f721933bad80d50ae0798123b593b59b3738ccbce2337a",
+              "changeset_id": "8f8b1ac219036bb86a9d68f6eb18eac659dbc02c2426f28f23ce4d03b271d045",
+              "snapshot": "candidate",
+              "path": "vendor/atlas-deps/fixture/snapshot/node_modules/@atlas-fixture/contracts/index.d.ts",
+              "qualified_name": "AuthResponse",
+              "kind": "AuthResponse",
+              "signature_hash": "4a4a0c277001c66f6c7a802639e5fcf55786f34253ce4b4b9add8127b21374ff",
+              "source_line": 1,
+              "source_column": 1
+            }
+          }
+        },
+        {
+          "fixture": "compatible",
+          "classification": "NO_DETECTED_CONFLICT",
+          "individual": [
+            "PASS",
+            "PASS"
+          ],
+          "combined": "PASS",
+          "receipt": "EBXRX76UCXXKXQC2UWQXO653QV",
+          "tree": "072db904e88e0949392c388260910701dba71bb2",
+          "input_manifest_hash": "a24ace020beccfff76a4eee262957177a2199c746f358aab9874d2d66391609d",
+          "policy_hash": "5b976a811720f8895e2c845359156cedc4b4be6cf2c202d120945f9fed24a2e5",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "projected_edge": {
+            "source_sha": "520455d7ea0a66f1236cb6c1c94ca86abe4aa413",
+            "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+            "confidence": "compiler-bound",
+            "from": {
+              "commit_sha": "520455d7ea0a66f1236cb6c1c94ca86abe4aa413",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "id": "02f00b9d5f26820e6ebe83670791767db3e55c31f7328d3852df401e01e83d13",
+              "changeset_id": "eded5354d41d576682b57132afb8b832089f020298e148cb6d9b5bf9fa402e42",
+              "snapshot": "right",
+              "path": "src/client.ts",
+              "qualified_name": "get",
+              "kind": "(r: AuthResponse) => string",
+              "signature_hash": "822a5d7fd68571d129436364024e4cc23080ef28d983144b9a76b96993045b42",
+              "source_line": 1,
+              "source_column": 74
+            },
+            "to": {
+              "commit_sha": "520455d7ea0a66f1236cb6c1c94ca86abe4aa413",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "id": "29f86d3fcd3f374690a06ef2c751fc183cfdc9cbb1d2367a1c928f3995aff0f7",
+              "changeset_id": "eded5354d41d576682b57132afb8b832089f020298e148cb6d9b5bf9fa402e42",
+              "snapshot": "right",
+              "path": "vendor/atlas-deps/fixture/snapshot/node_modules/@atlas-fixture/contracts/index.d.ts",
+              "qualified_name": "AuthResponse",
+              "kind": "AuthResponse",
+              "signature_hash": "82e9d2da0d8f6e6f21cad9d5495d537ca359beba4ff99e527a50675b612f05f4",
+              "source_line": 1,
+              "source_column": 1
+            }
+          }
+        }
+      ],
+      "scope_drop": {
+        "classification": "UNKNOWN",
+        "verdict": "NOT_VERIFIED",
+        "checks": [
+          {
+            "status": "PASS",
+            "exit_code": 0
+          }
+        ]
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "78ff57df224f213a0acb86c835c733458bd664f1b66e3ee4f5879085949dccba"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "8aa5ec65c3e5c718a7532d3b41e5c6dcb53ded64ff6c6df2724dec0ee9f6e649"
+    },
+    {
+      "path": "README.md",
+      "sha256": "57664b57c6faa2069f19db4d5a92f4316c92c993c3e2c118d423b19602961575"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "7209ea90c6b62e94cc533fe2c78605f8b76cb60233f25d53305f867c46f23fe4"
+    },
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "6c30fb0bbaf3c8a9fbff3cf0fe0cb9c5e1e274cf5d10ceade157465cea8691cf"
+    },
+    {
+      "path": "cmd/atlas/dependencies.go",
+      "sha256": "d1b6845fcff4d3feeeca21a181f7b0c2e557b5ddde1d1c849e5c7c9c4561e9f2"
+    },
+    {
+      "path": "cmd/atlas/dependencies_test.go",
+      "sha256": "d2c4eeb92ba393f38eea1f4b89ba21a3951aaccbb445c316405c0db223d14400"
+    },
+    {
+      "path": "cmd/atlas/dependencies_unix_test.go",
+      "sha256": "0a1d90dacd7ed507b52637f4a2665e8ebcf7f92e66e58a0893621cf5256ba7f7"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "5205d751dd6dff58c1a755a5181b15b7342f077ad9b8de26f143dd1afe2ddd2d"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "3d473120071f734ca724ccce59858f5ec5b89ac37fcf7f06c510725552574574"
+    },
+    {
+      "path": "docs/DEPENDENCY_IMPORT.md",
+      "sha256": "90489ae08bd9bd89b6b79eeff563b29c50cd10dd1a6f7eb3f96995444a4f7c02"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "098f3ded340d0044c7e32dff50670c63af3244935884594137d6cb5c2f6eeefb"
+    },
+    {
+      "path": "docs/PACKAGE_README.md",
+      "sha256": "d166f04d181f74da12d0c396503de7c7ee508df2ae169d06ca8b9b1b4d01ad21"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "ba8df660d30f0b44e2c074fe2570f6deae7fe39c78932f030a413fd5703e477f"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "a429fdade796c4441bf6971ed577fe5bd14816e48b39bf1f9c4a5b2bc125dc3f"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "c034345068129ac1c185b406eb2f3f6b76a955d4d4db4d9e0b52e6abb9e39422"
+    },
+    {
+      "path": "docs/TYPESCRIPT_ANALYZER.md",
+      "sha256": "ff61a8ca1afc8ad6f35b9155fc4b2b78d30ec182321cfa869fa77c28e612a162"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "60c574366b088ffea3d8434c6c78b96221b5f0e9734be7eb81133fb262855c14"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "2f0206a06e5c82f66dc145609caf071613e9bd9c6eb69d32fd40f9ede6212032"
+    },
+    {
+      "path": "docs/evidence/import-go-tests.txt",
+      "sha256": "730f27c2b8c6d786cf952b77d160bd60a429504f3af0e9227d7ccf2096748bda"
+    },
+    {
+      "path": "docs/evidence/import-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/import-linux-plan-tests.txt",
+      "sha256": "7452cd5a3b31b97a9de09d14fecde5872ffcbcba6bb3db75a4422aad6f907ff5"
+    },
+    {
+      "path": "docs/evidence/import-linux-tests.txt",
+      "sha256": "02ec4aceab23525f8ae22480275e2fb66ff9c3140ec01ac560bfea61979845a5"
+    },
+    {
+      "path": "docs/evidence/import-node-tests.txt",
+      "sha256": "d0dcb64cf9668b036d168934e05a1d28ff3cf0052fe275ba22915a0af7ee2109"
+    },
+    {
+      "path": "docs/evidence/import-web-build.txt",
+      "sha256": "51c7848c1b1edf18a20d202043ce170174cdb735e0ed22b5c0f96fe68c823b32"
+    },
+    {
+      "path": "docs/evidence/pr10-integration.json",
+      "sha256": "9bbf8efef0b8cd2e266163b2c53c9175806d9eb5a900e1776a5a3625430484c6"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "e60c827fc0f89fd6dd11d9a1db5eeea934385977d643ede02159592bc7b01a9c"
+    },
+    {
+      "path": "docs/evidence/website-light.png",
+      "sha256": "d392878a63ce0655ce681d1031810163330631d7b8fd859d30340139dc4310ab"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "891f5bccc5de5f18555db641461a32b55e7b058ee553dba56c916d9b6b105268"
+    },
+    {
+      "path": "internal/dependencies/import.go",
+      "sha256": "323a841c21b6584ee170ba76c149fe5f830cf61f62e1499f6e191d8fb5d32a98"
+    },
+    {
+      "path": "internal/dependencies/import_test.go",
+      "sha256": "a3c3474013267a7e4c1d445bb07da525dd8a46dd6fa3274bbd360277dd4f3eaf"
+    },
+    {
+      "path": "internal/dependencies/links_unix_test.go",
+      "sha256": "6b7834fa63541f150db140ade72f2a5fdaf95bbf96c9f701803d88b699cff54d"
+    },
+    {
+      "path": "pkg/protocol/dependency-import.schema.json",
+      "sha256": "ee19293206f63a0dd8caf20ad7ff3346f1ce64c5a97312f3170aa96e00faebb7"
+    },
+    {
+      "path": "pkg/protocol/dependency-import.test.mjs",
+      "sha256": "b19b17c146b78710d001a71cb0056a31ea9bf06c0425a3a97b473695eb7724d8"
+    },
+    {
+      "path": "scripts/demo.mjs",
+      "sha256": "eb4c9e2c573a2f6c527cc6b4c9d6ad56fca0d18cd8fb63f81bded39f8695b712"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "43d19c10157967420a8a9132808148de19410cb86bc0d3db9ab86f0140ef0ecf"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "2339a6d030e212ae702b1ed3d17cdc33d40e17420eac2793ac6a5adcb12b8c94"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "4fd24240f56ee70570cc27b3b71d85bf037026cce70cbed1db536ce300578e54"
+    }
+  ],
+  "results": {
+    "go": {
+      "packages": 14,
+      "pass_lines": 141,
+      "skips": 0,
+      "failures": 0
+    },
+    "node": {
+      "passed": 74,
+      "failed": 0,
+      "skipped": 0
+    },
+    "linux_importer_pass_lines": 39,
+    "license_audit": {
+      "packages": 237,
+      "missing_notices": []
+    },
+    "browser_checks": 12,
+    "a11y_checks": 9
+  },
+  "attempts": [
+    {
+      "command": "pnpm test",
+      "exit_code": 1,
+      "reason": "Packaging setup could not launch Go: the test process lacked its toolchain directory in PATH. Corrected environment; final run 74/74.",
+      "evidence": "D:/OpenSource/reviews/atlas-dependency-import/node-first-attempt.txt"
+    }
+  ],
+  "evidence_normalization": "Text logs decoded from PowerShell BOM and normalized to UTF-8/LF with trailing whitespace removed; no outcome/content altered."
+}

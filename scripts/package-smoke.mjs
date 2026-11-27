@@ -112,6 +112,13 @@ try {
     image ? ["FAIL", "PASS"] : ["NOT_VERIFIED", "NOT_VERIFIED"],
   );
   assert.equal(packageDemo.scope_drop.receipt.verdict, "NOT_VERIFIED");
+  const importedDemo = JSON.parse(
+    run(process.execPath, ["scripts/demo.mjs", "--imported-packages"], temp),
+  );
+  assert.deepEqual(importedDemo.evidence.map((e) => e.classification), ["CONTRACT_BREAK", "NO_DETECTED_CONFLICT"]);
+  assert.deepEqual(importedDemo.evidence.map((e) => e.receipt.verdict), image ? ["FAIL", "PASS"] : ["NOT_VERIFIED", "NOT_VERIFIED"]);
+  assert.ok(importedDemo.evidence.every((e) => e.import_report.applied && e.import_report.commit_required));
+  assert.equal(importedDemo.scope_drop.receipt.verdict, "NOT_VERIFIED");
   assert.ok(
     packageDemo.evidence.every((e) =>
       e.projected_edge.analyzer_version.startsWith("atlas-ts/5"),
@@ -149,6 +156,7 @@ try {
       "packaged local-config inheritance, alias and file-selection fixture",
       "packaged project-reference build and original-source consumer evidence",
       "packaged Git-snapshot config/type packages with versioned fingerprints",
+      "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
       "narrowed configuration cannot authorize unverified integration",
       image
         ? "Docker candidate FAIL/PASS with individual PASS and stale landing rejection"
