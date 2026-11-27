@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"sort"
 	"time"
 )
 
@@ -233,6 +234,12 @@ func (svc *Service) PopulateFromVerification(input PopulateInput) (string, error
 		}
 	}
 
+	sortedSymbolKeys := make([]string, 0, len(symbolIDs))
+	for k := range symbolIDs {
+		sortedSymbolKeys = append(sortedSymbolKeys, k)
+	}
+	sort.Strings(sortedSymbolKeys)
+
 	for snapshotName, state := range graph.States {
 		for _, raw := range state.Dependencies {
 			var dep AnalyzerDependency
@@ -241,12 +248,11 @@ func (svc *Service) PopulateFromVerification(input PopulateInput) (string, error
 			}
 			fromKey := ""
 			toKey := ""
-			for k, id := range symbolIDs {
-				_ = id
-				if matchesSymbolKey(k, snapshotName, dep.From.Path, "") {
+			for _, k := range sortedSymbolKeys {
+				if fromKey == "" && matchesSymbolKey(k, snapshotName, dep.From.Path, "") {
 					fromKey = k
 				}
-				if matchesSymbolKey(k, snapshotName, dep.To.Path, dep.To.Name) {
+				if toKey == "" && matchesSymbolKey(k, snapshotName, dep.To.Path, dep.To.Name) {
 					toKey = k
 				}
 			}

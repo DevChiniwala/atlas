@@ -2,7 +2,6 @@ package verification
 
 import (
 	"context"
-	"encoding/json"
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
@@ -164,10 +163,8 @@ func TestReceiptTampering(t *testing.T) {
 	s.Receipt(v.ID, v)
 	if _, e = Land(context.Background(), r, Policy{}, s, v.ID, v.Target); e == nil {
 		t.Fatal("tampered receipt accepted")
-	}
-	raw, _ := json.Marshal(v)
-	if !json.Valid(raw) {
-		t.Fatal("bad JSON")
+	} else if !strings.Contains(e.Error(), "digest") && !strings.Contains(e.Error(), "tamper") && !strings.Contains(e.Error(), "mismatch") && !strings.Contains(e.Error(), "malformed") {
+		t.Fatalf("expected tamper-related error, got: %v", e)
 	}
 }
 func TestRedactionAndLogLimit(t *testing.T) {

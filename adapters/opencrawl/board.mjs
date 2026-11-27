@@ -26,7 +26,6 @@ export async function postRisk(repoRoot, risks) {
       posted_at: new Date().toISOString(),
       trust_level: 'local',
     };
-    await client.close();
     return {posted: false, reason: 'board posting requires explicit authorization', payload};
   } catch (e) {
     return {posted: false, reason: e.message};
@@ -52,7 +51,6 @@ export async function postVerification(repoRoot, receipt) {
       posted_at: new Date().toISOString(),
       trust_level: 'local',
     };
-    await client.close();
     return {posted: false, reason: 'board posting requires explicit authorization', payload};
   } catch (e) {
     return {posted: false, reason: e.message};

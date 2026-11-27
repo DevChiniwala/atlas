@@ -15,7 +15,10 @@ import (
 type Store struct{ DB *sql.DB }
 
 func Hash(v any) string {
-	b, _ := json.Marshal(v)
+	b, e := json.Marshal(v)
+	if e != nil {
+		panic("ledger.Hash: unmarshalable value: " + e.Error())
+	}
 	s := sha256.Sum256(b)
 	return hex.EncodeToString(s[:])
 }
@@ -236,6 +239,12 @@ func (s *Store) Prune(olderThan time.Time) (PruneResult, error) {
 	) AND snapshot NOT IN (
 		SELECT DISTINCT json_extract(payload,'$.report.base_sha') FROM receipts
 		WHERE json_extract(payload,'$.report.base_sha') IS NOT NULL
+	) AND snapshot NOT IN (
+		SELECT DISTINCT json_extract(payload,'$.report.left_head_sha') FROM receipts
+		WHERE json_extract(payload,'$.report.left_head_sha') IS NOT NULL
+	) AND snapshot NOT IN (
+		SELECT DISTINCT json_extract(payload,'$.report.right_head_sha') FROM receipts
+		WHERE json_extract(payload,'$.report.right_head_sha') IS NOT NULL
 	)`)
 	if e != nil {
 		return r, e

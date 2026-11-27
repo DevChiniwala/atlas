@@ -16,6 +16,7 @@ import (
 )
 
 var oidPattern = regexp.MustCompile(`^[0-9a-f]{40}([0-9a-f]{24})?$`)
+var windowsDevicePattern = regexp.MustCompile(`^(COM|LPT)[1-9]$`)
 
 func IsOID(s string) bool { return oidPattern.MatchString(s) }
 
@@ -228,7 +229,7 @@ func ValidPath(p string) bool {
 			return false
 		}
 		stem := strings.ToUpper(strings.SplitN(s, ".", 2)[0])
-		if stem == "CON" || stem == "PRN" || stem == "AUX" || stem == "NUL" || stem == "CONIN$" || stem == "CONOUT$" || regexp.MustCompile(`^(COM|LPT)[1-9]$`).MatchString(stem) {
+		if stem == "CON" || stem == "PRN" || stem == "AUX" || stem == "NUL" || stem == "CONIN$" || stem == "CONOUT$" || windowsDevicePattern.MatchString(stem) {
 			return false
 		}
 	}

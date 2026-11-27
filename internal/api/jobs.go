@@ -10,7 +10,6 @@ import (
 	"github.com/DevChiniwala/atlas/internal/verification"
 	"io"
 	"net/http"
-	"regexp"
 	"strings"
 	"time"
 )
@@ -74,8 +73,7 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 		http.Error(w, "extra JSON", 400)
 		return true
 	}
-	branch := regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$`)
-	if !branch.MatchString(request.Left) || !branch.MatchString(request.Right) {
+	if !branchPattern.MatchString(request.Left) || !branchPattern.MatchString(request.Right) {
 		http.Error(w, "invalid branches", 400)
 		return true
 	}
@@ -136,6 +134,16 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 	json.NewEncoder(w).Encode(response)
 	go func() {
 		defer cancel()
+		defer func() {
+			if r := recover(); r != nil {
+				s.mu.Lock()
+				defer s.mu.Unlock()
+				if job.State == "running" {
+					job.State = "failed"
+					job.Error = "internal error"
+				}
+			}
+		}()
 		c, e := gitops.Prepare(ctx, s.Repo, request.Left, request.Right)
 		var receipt verification.Receipt
 		if e == nil {

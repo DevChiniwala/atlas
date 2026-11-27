@@ -12,10 +12,13 @@ import (
 	"net"
 	"net/http"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
 )
+
+var branchPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$`)
 
 type Server struct {
 	Repo          gitops.Repository
@@ -139,10 +142,16 @@ func (s *Server) Handler() http.Handler {
 				items := []json.RawMessage{}
 				for rows.Next() {
 					var raw string
-					rows.Scan(&raw)
+					if e := rows.Scan(&raw); e != nil {
+						continue
+					}
 					items = append(items, json.RawMessage(raw))
 				}
 				rows.Close()
+				if e := rows.Err(); e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
 				json.NewEncoder(w).Encode(map[string]any{"tasks": items})
 				return
 			}
@@ -155,10 +164,16 @@ func (s *Server) Handler() http.Handler {
 				claims := []json.RawMessage{}
 				for rows.Next() {
 					var raw string
-					rows.Scan(&raw)
+					if e := rows.Scan(&raw); e != nil {
+						continue
+					}
 					claims = append(claims, json.RawMessage(raw))
 				}
 				rows.Close()
+				if e := rows.Err(); e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
 				sessions, e := s.Store.DB.QueryContext(r.Context(), "SELECT json_object('id',id,'agent',agent,'repo',repo,'worktree',worktree,'branch_ref',branch_ref,'base_sha',base_sha,'started_at',started_at,'ended_at',ended_at,'status',status) FROM sessions ORDER BY started_at DESC LIMIT 200")
 				if e != nil {
 					http.Error(w, "query failed", 500)
@@ -167,10 +182,16 @@ func (s *Server) Handler() http.Handler {
 				sess := []json.RawMessage{}
 				for sessions.Next() {
 					var raw string
-					sessions.Scan(&raw)
+					if e := sessions.Scan(&raw); e != nil {
+						continue
+					}
 					sess = append(sess, json.RawMessage(raw))
 				}
 				sessions.Close()
+				if e := sessions.Err(); e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
 				json.NewEncoder(w).Encode(map[string]any{"claims": claims, "sessions": sess})
 				return
 			}
@@ -183,10 +204,16 @@ func (s *Server) Handler() http.Handler {
 				items := []json.RawMessage{}
 				for rows.Next() {
 					var raw string
-					rows.Scan(&raw)
+					if e := rows.Scan(&raw); e != nil {
+						continue
+					}
 					items = append(items, json.RawMessage(raw))
 				}
 				rows.Close()
+				if e := rows.Err(); e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
 				json.NewEncoder(w).Encode(map[string]any{"changesets": items})
 				return
 			}
@@ -199,10 +226,16 @@ func (s *Server) Handler() http.Handler {
 				items := []json.RawMessage{}
 				for rows.Next() {
 					var raw string
-					rows.Scan(&raw)
+					if e := rows.Scan(&raw); e != nil {
+						continue
+					}
 					items = append(items, json.RawMessage(raw))
 				}
 				rows.Close()
+				if e := rows.Err(); e != nil {
+					http.Error(w, "query failed", 500)
+					return
+				}
 				json.NewEncoder(w).Encode(map[string]any{"decisions": items})
 				return
 			}

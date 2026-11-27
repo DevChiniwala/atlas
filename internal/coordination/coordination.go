@@ -48,8 +48,9 @@ func (s Service) Intent(task, agent, scope, operation, base string) (string, err
 	default:
 		return "", errors.New("operation must be add, modify, remove or replace")
 	}
-	now := s.now().UTC().Format(time.RFC3339Nano)
-	nowMs := s.now().UnixMilli()
+	t := s.now().UTC()
+	now := t.Format(time.RFC3339Nano)
+	nowMs := t.UnixMilli()
 	id := rand.Text()
 	tx, e := s.Store.DB.Begin()
 	if e != nil {

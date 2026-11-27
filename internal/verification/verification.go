@@ -276,7 +276,7 @@ func executeOwned(ctx context.Context, dir, image string, c Check, owner string)
 	ctx, cancel := context.WithTimeout(ctx, time.Duration(c.Timeout)*time.Second)
 	defer cancel()
 	name := "atlas-" + ledger.Hash(started)[:20]
-	args := []string{"run", "--rm", "--pull=never", "--name", name, "--network=none", "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--read-only", "--memory=512m", "--cpus=1", "--pids-limit=64", "--tmpfs=/tmp:rw,noexec,nosuid,size=64m", "--mount", "type=bind,src=" + dir + ",dst=/work", "--workdir=/work", "--entrypoint", c.Argv[0], image}
+	args := []string{"run", "--rm", "--pull=never", "--name", name, "--network=none", "--user=65534:65534", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--read-only", "--memory=512m", "--cpus=1", "--pids-limit=64", "--tmpfs=/tmp:rw,noexec,nosuid,size=64m", "--mount", "type=bind,src=" + dir + ",dst=/work,readonly", "--workdir=/work", "--entrypoint", c.Argv[0], image}
 	if owner != "" {
 		labels := []string{"--label", "io.atlas.managed=1", "--label", "io.atlas.repository=" + owner, "--label", "io.atlas.expires=" + strconv.FormatInt(started.Add(time.Duration(c.Timeout)*time.Second+30*time.Second).Unix(), 10)}
 		args = append(args[:len(args)-1], append(labels, image)...)
