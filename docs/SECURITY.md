@@ -14,6 +14,13 @@ Verification is opt-in through an approved policy hash and explicit verify invoc
 
 The approved image must contain `/opt/atlas/runner`. Child stdout/stderr is bounded data, separate from runner control responses. The runner disables dumpability to protect its control descriptors through `/proc`, kills the check process group and refuses surviving processes. Container death, unsupported images and incomplete control responses yield NOT_VERIFIED. Remote Docker contexts are refused; Docker Desktop's local named pipe is supported. Rebuild the image and explicitly approve its new digest when upgrading. Legacy receipts remain readable but require re-verification to land under the new execution profile. This is defense in depth, not hostile multi-tenant isolation. Logs are capped and common credential patterns are redacted; redaction is best effort, not a guarantee for arbitrary secrets emitted by tests.
 
+Dependency lookup never consults untracked host packages, imports package scripts,
+fetches registry data or reconstructs lockfiles. It uses committed snapshot bytes
+and bounded manifest/declaration/configuration fingerprints. Same-name/version
+copies with differing typed/configuration content and untyped static imports are
+UNKNOWN. Package metadata is untrusted provenance, not an authenticity or license
+attestation. Automatic dependency capture/import is not implemented.
+
 Reference analysis uses a closed compiler System and bounded in-memory emit
 callback. It never runs project build scripts or emitted JavaScript, writes host
 outputs, or loads host project/config files. Tracked declaration/build-info

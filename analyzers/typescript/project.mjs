@@ -10,6 +10,7 @@ const posix = (s) => s.replaceAll("\\", "/");
 // libraries are read from disk, separately by the worker's compiler host.
 export function snapshotFS(files, limitations) {
   const virtual = new Map(),
+    reads = new Set(),
     dirs = new Map([[ROOT, { files: new Set(), directories: new Set() }]]);
   const canonical = (p) => {
     if (
@@ -89,10 +90,25 @@ export function snapshotFS(files, limitations) {
   };
   return {
     virtual,
+    reads,
     canonical,
     entries,
     readDirectory,
-    readFile: (p) => virtual.get(canonical(p)),
+    readFile: (p) => {
+      const name = canonical(p),
+        text = virtual.get(name);
+      if (text !== undefined) {
+        reads.add(name);
+        if (
+          path.posix.basename(name) === "package.json" &&
+          Buffer.byteLength(text, "utf8") > 65536
+        ) {
+          limitations.push("Package manifest exceeds 64 KiB");
+          return undefined;
+        }
+      }
+      return text;
+    },
     fileExists: (p) => virtual.has(canonical(p)),
     directoryExists: (p) => dirs.has(canonical(p)),
     getDirectories: (p) =>
@@ -119,6 +135,9 @@ export function loadProject(
         return undefined;
       }
       loaded.set(name, digest(text));
+      // Resolution manifests count toward the configuration budget and hash
+      // evidence, but their arbitrary `extends` fields are not tsconfig input.
+      if (path.posix.basename(name) === "package.json") return text;
       const parsed = ts.parseConfigFileTextToJson(name, text);
       const bases = parsed.config?.extends;
       for (const base of Array.isArray(bases)
@@ -128,12 +147,20 @@ export function loadProject(
           : []) {
         if (typeof base !== "string") continue; // Compiler reports invalid schema itself.
         const slash = posix(base);
+        const local = slash.startsWith("./") || slash.startsWith("../");
+        const packagePath =
+          /^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+(?:\/[a-z0-9._-]+)*$/i.test(
+            slash,
+          ) && !slash.split("/").some((s) => s === "." || s === "..");
         if (
-          !(slash.startsWith("./") || slash.startsWith("../")) ||
-          !fs.canonical(path.posix.resolve(path.posix.dirname(name), slash))
+          (local &&
+            !fs.canonical(
+              path.posix.resolve(path.posix.dirname(name), slash),
+            )) ||
+          (!local && !packagePath)
         )
           limitations.push(
-            "Only repository-local relative JSON configuration inheritance is supported",
+            "Configuration inheritance must resolve within the Git snapshot",
           );
       }
     }
@@ -170,8 +197,6 @@ export function loadProject(
   };
   if (options.plugins?.length)
     limitations.push("Compiler plugins are not executed");
-  if (options.types?.length || options.typeRoots?.length)
-    limitations.push("External type packages are not loaded");
   if (options.noCheck || options.noResolve)
     limitations.push(
       "Disabled type checking or module resolution is not supported",
@@ -184,7 +209,9 @@ export function loadProject(
   ])
     if (p && !fs.canonical(p))
       limitations.push("Configuration selects paths outside the Git snapshot");
-  options.types = [];
+  // TypeScript 6 defaults to no automatic ambient packages. An explicit list
+  // (including '*') remains restricted to this snapshot's closed filesystem.
+  options.types ??= [];
   const names = [...(parsed?.fileNames || [])].sort();
   if (
     !names.some((n) => /\.(tsx?|mts|cts)$/.test(n)) &&
@@ -197,7 +224,13 @@ export function loadProject(
   const relative = (p) => fs.canonical(p)?.slice(ROOT.length + 1) || p;
   const configFiles = [...loaded]
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-    .map(([p, sha256]) => ({ path: relative(p), sha256 }));
+    .map(([p, sha256]) => ({
+      path: relative(p),
+      sha256,
+      ...(path.posix.basename(p) === "package.json"
+        ? { kind: "package-manifest" }
+        : {}),
+    }));
   const metadata = {
     entrypoint: configured ? relative(entrypoint) : null,
     config_files: configFiles,
@@ -269,7 +302,13 @@ export function loadSolution(fs, limitations) {
     ...project.metadata,
     config_files: [...loaded]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([p, sha256]) => ({ path: relative(p), sha256 })),
+      .map(([p, sha256]) => ({
+        path: relative(p),
+        sha256,
+        ...(path.posix.basename(p) === "package.json"
+          ? { kind: "package-manifest" }
+          : {}),
+      })),
     root_files: [...new Set([...projects.values()].flatMap((p) => p.names))]
       .sort()
       .map(relative),

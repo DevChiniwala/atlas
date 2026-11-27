@@ -46,6 +46,8 @@ jobs:
           node scripts/demo.mjs --project-config
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-project-references-demo.json
           node scripts/demo.mjs --project-references
+          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-snapshot-packages-demo.json
+          node scripts/demo.mjs --snapshot-packages
           export ATLAS_PACKAGE_TEST_IMAGE="$ATLAS_TEST_IMAGE"
           node scripts/package-smoke.mjs
       - if: runner.os == 'Linux'

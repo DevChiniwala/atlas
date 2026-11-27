@@ -153,6 +153,7 @@ export function packageRelease(root = sourceRoot, { archiveHelper } = {}) {
       "analyzers/typescript/worker.mjs",
       "analyzers/typescript/project.mjs",
       "analyzers/typescript/solution.mjs",
+      "analyzers/typescript/context.mjs",
       "docs/licenses/inventory.json",
       "web/out/index.html",
     ])

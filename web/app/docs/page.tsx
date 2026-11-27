@@ -170,9 +170,11 @@ export default function Docs() {
           <li>
             Root TypeScript configurations support local JSON inheritance, file
             selection and path aliases. Local referenced projects use fresh
-            in-memory declarations and per-project options. Missing references,
-            ambiguous source mappings and unavailable external configuration or
-            types return UNKNOWN.
+            in-memory declarations and per-project options. Config/type packages
+            present in the Git snapshot carry version and content evidence.
+            Missing references, ambiguous mappings and unavailable snapshot
+            types return UNKNOWN. Untracked host installations are not
+            consulted.
           </li>
           <li>
             No detected static conflict is not a passing verification verdict.

@@ -1,6 +1,29 @@
 # Implementation status
 
-## Project-reference follow-up (codex/typescript-project-references)
+## Snapshot dependency context (codex/typescript-dependency-context)
+
+Integrated master is c0bf6dc (PR #9). PR CI 45893865335 and master push CI
+45897943858 passed all three hosts. The new analyzer v5 slice supports package
+config inheritance, explicit ambient types/wildcards and vendored type roots
+using snapshot data only. Selected package name/version, manifest hash, scoped
+TypeScript/JSON content fingerprints and used-file hashes join the evidence.
+Conflicting same-name/version copies, untyped entry points, absent context and
+exceeded limits remain UNKNOWN. Automatic importing of ignored dependencies,
+registry/lockfile reconstruction and package-authenticity attestation are absent.
+
+Local checks passed: 72 Node tests (9 new context cases), Go race across 13
+packages / 104 test/subtest PASS lines with zero skips/failures, vet, web export,
+formatting, 12 live browser checks, 9 a11y checks and 237 notice records without
+missing texts. The real Docker package fixture has individually green branches,
+incompatible FAIL, compatible PASS/land and stale/failed/repeated/policy-change
+landing denial. Reduced scope is compiler PASS but ATLAS NOT_VERIFIED. Native
+compiler parity, type-root/host isolation, malicious JS config, duplicate package
+identity and budget cases pass. Exact files/commands: dependencies-session.json.
+Package/matrix results remain source-specific on the branch PR and under
+D:/OpenSource/reviews/atlas-dependency-context. No hosted deployment or live
+provider/OpenCrawl call was made; complete Section 20 readiness is not claimed.
+
+## Integrated project-reference slice (v4, PR #9)
 
 PR #8 merged as 16d2585 with identical tested/merged trees. PR CI 45888255655 and
 master push CI 45891019920 passed all three hosts. The new analyzer v4 slice uses
@@ -86,8 +109,8 @@ raw timings are descriptive, not real-agent productivity evidence.
 Exact outputs: docs/evidence/core-* and benchmark.json. Older evidence below describes its named
 revision only; it does not certify the current branch.
 
-Remaining: reference branch review and installed dependency/config-package
-coverage, live providers/OpenCrawl (authorization/endpoint needed),
+Remaining: dependency-context branch review and explicit import/bundle coverage
+for ignored dependencies, live providers/OpenCrawl (authorization/endpoint needed),
 background graph refresh and any signed/public release. Hosted preview remains
 the earlier owner-only static version; no deployment or audience change occurred.
 
@@ -152,8 +175,8 @@ release, formal WCAG/physical-device certification or field performance claim.
 GitHub master was observed without server branch protection; no setting changed.
 The controlled ATLAS staging gate does not prevent same-user direct Git bypass.
 
-Next milestone: review the reference branch's validation, then tackle installed
-dependency/config-package coverage with honest UNKNOWN handling. Owner preview feedback and any public
+Next milestone: review the dependency-context branch, then implement an audited
+import/bundle workflow for ignored dependencies with honest UNKNOWN handling. Owner preview feedback and any public
 audience/custom-domain or live-provider work remain separate requests. Detailed
 criterion map: [RELEASE_AUDIT](RELEASE_AUDIT.md). Earlier records are in
 [history](handoffs/2026-11-26-pre-readiness.md).

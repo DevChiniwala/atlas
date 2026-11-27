@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { snapshotFS, loadSolution, ROOT } from "./project.mjs";
 import { buildSolution } from "./solution.mjs";
+import { dependencyContext } from "./context.mjs";
 
 const hash = (x) =>
   createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -256,6 +257,18 @@ export function analyze(files) {
         });
       }
       function visit(n) {
+        if (
+          ((ts.isImportDeclaration(n) && n.importClause) ||
+            ts.isExportDeclaration(n)) &&
+          n.moduleSpecifier &&
+          ts.isStringLiteralLike(n.moduleSpecifier) &&
+          !checker.getSymbolAtLocation(n.moduleSpecifier)?.declarations?.length
+        ) {
+          const at = location(n);
+          limitations.push(
+            `Unresolved or untyped module binding: ${at.path}:${at.line}`,
+          );
+        }
         if (ts.isIdentifier(n)) {
           let s = checker.getSymbolAtLocation(n);
           if (s?.flags & ts.SymbolFlags.Alias) s = checker.getAliasedSymbol(s);
@@ -330,6 +343,7 @@ export function analyze(files) {
     ),
     configuration: {
       ...project.metadata,
+      dependency_context: dependencyContext(fs, limitations),
       ...(project.referenced
         ? {
             generated_declarations: [...result.generated.values()]
@@ -408,7 +422,7 @@ export function compare(snapshots) {
     }
   return {
     schema_version: "1",
-    analyzer_version: `atlas-ts/4 typescript/${ts.version}`,
+    analyzer_version: `atlas-ts/5 typescript/${ts.version}`,
     classification: limitations.length
       ? "UNKNOWN"
       : introduced.length
@@ -428,7 +442,7 @@ if (
     process.stdout.write(
       JSON.stringify({
         schema_version: "1",
-        analyzer_version: `atlas-ts/4 typescript/${ts.version}`,
+        analyzer_version: `atlas-ts/5 typescript/${ts.version}`,
       }),
     );
   else {

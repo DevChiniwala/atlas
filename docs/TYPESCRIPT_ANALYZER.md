@@ -1,9 +1,37 @@
 # TypeScript snapshot analysis
 
-Analyzer v4 uses the pinned TypeScript 6.0.3 compiler. It never executes project
+Analyzer v5 uses the pinned TypeScript 6.0.3 compiler. It never executes project
 JavaScript, compiler plugins, package installs or build scripts. Project and
 configuration reads use immutable Git snapshot contents, not the host checkout.
 Only the compiler's bundled `lib.*.d.ts` files are read from disk.
+
+## Snapshot dependency context
+
+Package-based `extends`, explicit `types` (including `*`) and local `typeRoots`
+use the compiler resolver against Git snapshot files only. A normal host install
+does not supply evidence. TypeScript 6 defaults to an empty ambient `types` list;
+ATLAS preserves that default. Provide reviewed declaration/configuration files
+in the committed tree, for example a small vendored type root or selected package
+files under `node_modules`. No dependency import command, registry fetch or
+lockfile reconstruction is implemented. The bundled demo's packages are original
+synthetic fixtures, not downloaded npm libraries.
+
+`configuration.dependency_context` records `source: git-snapshot`, selected
+package roots/names/versions, manifest SHA256, used file hashes and a content
+fingerprint scoped explicitly to the package's TypeScript/JSON files. Selected
+local declarations outside package directories also have path/hash evidence.
+Unused TypeScript/JSON files in a selected package participate in its fingerprint
+so same-name/version copies cannot silently hide differing declarations through
+compiler deduplication. This is content provenance, not registry authentication
+or a package-license audit. The receipt's Git tree still binds the complete input.
+
+Selected packages require valid name/version metadata. Limits are 32 packages,
+4096 TypeScript/JSON/declaration files and 8 MiB total; manifests are at most
+64 KiB. Missing declarations, untyped import/export bindings, inconsistent copies,
+invalid metadata and exceeded budgets yield UNKNOWN. A typed subpath cannot
+conceal an untyped entry point in the same package. Manifest-only resolver probes
+do not invent selected packages. Configuration resolution hashes include manifests
+with `kind: package-manifest`, within the shared configuration budget.
 
 ## Supported configuration
 
@@ -43,8 +71,8 @@ so repository `traceResolution` cannot corrupt the JSON protocol.
 
 ## Explicit limits
 
-Missing/malformed/cyclic configs, out-of-snapshot selections, package-name
-configuration inheritance, unavailable external types, plugins,
+Missing/malformed/cyclic configs, out-of-snapshot selections, unavailable snapshot
+packages/types, plugins,
 `noCheck`, `noResolve` and JavaScript program inputs produce UNKNOWN. At most
 64 configuration files of 64 KiB UTF-8 each are read across inheritance and at
 most 32 projects. Cyclic/missing references, disabled declaration emit in a source
@@ -79,6 +107,7 @@ node --test analyzers/typescript/*.test.mjs
 go build -o bin/atlas ./cmd/atlas
 ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/project-demo.json node scripts/demo.mjs --project-config
 ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/references-demo.json node scripts/demo.mjs --project-references
+ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') ATLAS_EVIDENCE_FILE=docs/evidence/packages-demo.json node scripts/demo.mjs --snapshot-packages
 ```
 
 On Windows build `bin/atlas.exe`; set `ATLAS_TEST_IMAGE` and `ATLAS_EVIDENCE_FILE`

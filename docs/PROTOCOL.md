@@ -79,6 +79,16 @@ declaration-name mapping to source. Missing/ambiguous mappings are UNKNOWN.
 Dropping a still-present previously analyzed project/source remains UNKNOWN even
 if the reduced declared check passes, and cannot authorize landing.
 
+## Snapshot dependency evidence
+
+Analyzer v5 additionally reports `configuration.dependency_context` with source
+`git-snapshot`, selected package roots/names/versions, manifest SHA256, used file
+hashes and content fingerprints scoped to TypeScript/JSON. Selected non-package
+local declarations have path/hash facts. These facts participate in the state's
+evidence and changeset fingerprint; they are not registry authentication. Missing
+or inconsistent context, untyped static module bindings and exceeded budgets
+remain UNKNOWN. No new top-level Go API field or verification permission is added.
+
 ## Interrupted-operation recovery
 
 `atlas recover` is a dry-run report. Landing writes an intent event before its Git transaction. Recovery reports unresolved attempts whose current target matches the recorded commit; `--apply` records an `integration.reconciled` observation, never updates refs and never claims proof that the interrupted CAS ran. Changed targets remain unresolved.
