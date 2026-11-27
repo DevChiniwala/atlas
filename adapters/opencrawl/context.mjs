@@ -103,7 +103,9 @@ export async function fetchContext(endpoint, query, {token="",timeout=5000}={}) 
     try {schema=JSON.stringify(canonical(selected.inputSchema));args=searchArguments(selected.inputSchema,query);}catch{return failure("unsupported_schema");}
     const response=await client.request({method:"tools/call",params:{name:selected.name,arguments:args}},CallToolResultSchema,{timeout});
     const body=normalize(response,token);
-    return {schema_version:"1",...body,tool:selected.name,tool_schema_sha256:hash(schema),server_version:redact(client.getServerVersion()?.version??"unknown",token).slice(0,128),adapter_version:"atlas-context/1 mcp-sdk/1.32.2",fetched_at:new Date().toISOString()};
+    const normalized={schema_version:"1",...body,tool:selected.name,tool_schema_sha256:hash(schema),server_version:redact(client.getServerVersion()?.version??"unknown",token).slice(0,128),adapter_version:"atlas-context/1 mcp-sdk/1.32.2",fetched_at:new Date().toISOString()};
+    if(token&&JSON.stringify(normalized).includes(token))return failure("context_unavailable");
+    return normalized;
   } catch {return failure("context_unavailable");}
   finally {if(client)await client.close().catch(()=>{});}
 }

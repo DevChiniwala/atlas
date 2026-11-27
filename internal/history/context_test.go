@@ -177,6 +177,22 @@ func TestMalformedResponseAndForgedPreviewRejected(t *testing.T) {
 	if _, e := Save(s, p, response(), time.Now()); e == nil {
 		t.Fatal("forged preview saved")
 	}
+	token := strings.Repeat("a", 64)
+	t.Setenv("ATLAS_OPENCRAWL_TOKEN", token)
+	r := response()
+	r.Evidence[0].RemoteVersion = token
+	r.SchemaHash = strings.Repeat("b", 64)
+	b, _ = json.Marshal(r)
+	if _, e := Decode(b); e == nil {
+		t.Fatal("credential echoed in version metadata accepted")
+	}
+	r.Status = "UNAVAILABLE"
+	r.Evidence = []Evidence{}
+	r.FetchedAt = token
+	b, _ = json.Marshal(r)
+	if _, e := Decode(b); e == nil {
+		t.Fatal("credential in failed-response metadata accepted")
+	}
 }
 
 func TestRetentionAndMigrationFailureRollback(t *testing.T) {

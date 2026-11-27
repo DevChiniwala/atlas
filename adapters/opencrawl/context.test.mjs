@@ -55,6 +55,8 @@ test("known credentials are stripped before stdout and unsafe requests fail befo
   const r=await fetchContext(m.endpoint,"auth",{token});assert.equal(r.status,"AVAILABLE");assert.doesNotMatch(JSON.stringify(r),new RegExp(token+"|private|ghp_1234"));
   for(const endpoint of ["http://example.com/mcp",m.endpoint+"?token=x",m.endpoint+"/"+token,m.endpoint+"/"+encodeURIComponent(token)])assert.equal((await fetchContext(endpoint,"auth",{token})).status,"UNAVAILABLE");
   const before=m.calls.length;assert.equal((await fetchContext(m.endpoint,token,{token})).status,"UNAVAILABLE");assert.equal(m.calls.length,before);
+  const hex="a".repeat(64),metadata=await mock(t,{body:{...body,results:[{id:"memories:a",text:"ordinary context",version:hex}]}});
+  const guarded=await fetchContext(metadata.endpoint,"auth",{token:hex});assert.equal(guarded.status,"UNAVAILABLE");assert.ok(!JSON.stringify(guarded).includes(hex));
 });
 test("redirects and remote event streams are refused without following secondary URLs",async t=>{
   for(const options of [{redirect:true},{streaming:true}]){const m=await mock(t,options);assert.equal((await fetchContext(m.endpoint,"auth")).status,"UNAVAILABLE");assert.equal(m.calls.length,1);}

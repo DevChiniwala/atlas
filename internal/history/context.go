@@ -188,7 +188,7 @@ func Decode(raw []byte) (Response, error) {
 		if len(r.Evidence) > 0 {
 			return r, errors.New("unavailable context cannot contain evidence")
 		}
-		return r, nil
+		return guardMetadata(r)
 	}
 	if (r.Tool != "opencrawl_search_v1" && r.Tool != "opencrawl_search" && r.Tool != "search") || !hashPattern.MatchString(r.SchemaHash) || r.AdapterVersion != "atlas-context/1 mcp-sdk/1.32.2" {
 		return r, errors.New("invalid context provenance")
@@ -218,6 +218,15 @@ func Decode(raw []byte) (Response, error) {
 		item.Hash = digest([]byte(item.Excerpt))
 		r.Evidence[i] = item
 	}
+	return guardMetadata(r)
+}
+func guardMetadata(r Response) (Response, error) {
 	r.ServerVersion = Redact(r.ServerVersion)
+	if token := os.Getenv("ATLAS_OPENCRAWL_TOKEN"); token != "" {
+		normalized, _ := json.Marshal(r)
+		if strings.Contains(string(normalized), token) {
+			return Response{}, errors.New("credential-bearing context metadata refused")
+		}
+	}
 	return r, nil
 }

@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: runtime discovery retrieves bounded untrusted evidence with IDs/provenance and no writes
+ok 1 - runtime discovery retrieves bounded untrusted evidence with IDs/provenance and no writes
+  ---
+  duration_ms: 96.1782
+  type: 'test'
+  ...
+# Subtest: all documented search aliases work with structured and legacy JSON text
+ok 2 - all documented search aliases work with structured and legacy JSON text
+  ---
+  duration_ms: 63.5593
+  type: 'test'
+  ...
+# Subtest: schemas are checked before tools/call, without compiling remote patterns or references
+ok 3 - schemas are checked before tools/call, without compiling remote patterns or references
+  ---
+  duration_ms: 72.9362
+  type: 'test'
+  ...
+# Subtest: partial/unknown coverage and truncation never masquerade as complete context
+ok 4 - partial/unknown coverage and truncation never masquerade as complete context
+  ---
+  duration_ms: 55.0696
+  type: 'test'
+  ...
+# Subtest: malformed, empty, auth-denied, rate-limited, delayed and oversized responses degrade
+ok 5 - malformed, empty, auth-denied, rate-limited, delayed and oversized responses degrade
+  ---
+  duration_ms: 87.1024
+  type: 'test'
+  ...
+# Subtest: cursor loops, absent search tools and ambiguous aliases do not invoke remote tools
+ok 6 - cursor loops, absent search tools and ambiguous aliases do not invoke remote tools
+  ---
+  duration_ms: 37.8815
+  type: 'test'
+  ...
+# Subtest: known credentials are stripped before stdout and unsafe requests fail before network
+ok 7 - known credentials are stripped before stdout and unsafe requests fail before network
+  ---
+  duration_ms: 23.3197
+  type: 'test'
+  ...
+# Subtest: redirects and remote event streams are refused without following secondary URLs
+ok 8 - redirects and remote event streams are refused without following secondary URLs
+  ---
+  duration_ms: 9.4798
+  type: 'test'
+  ...
+# Subtest: actual CLI context capture validates with untrusted evidence only
+ok 9 - actual CLI context capture validates with untrusted evidence only
+  ---
+  duration_ms: 22.0158
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1042.3544

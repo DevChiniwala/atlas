@@ -92,6 +92,11 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   review fixes. They were not modified here. New context modules intentionally
   avoid overlapping that file ownership. Review/adapt #11 against current master;
   its old-baseline bind-mount assumptions are not proof about the current runner.
+- Final credential follow-up refuses known bearer tokens echoed in otherwise
+  valid version/provenance metadata, in both adapter output and Go persistence.
+  Regression tests isolate a 64-character hex token in remote_version. Focused
+  Node/Go tests pass; clean-head package evidence tracks the resulting source
+  commit separately from the earlier e46d285 artifacts.
 
 - Integrated PR #10 and implemented the explicit `deps import` CLI command.
   Preview reads named local declarations/configs and retains license/notice texts;

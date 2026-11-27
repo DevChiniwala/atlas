@@ -164,7 +164,7 @@
     },
     {
       "path": "HANDOFF.md",
-      "sha256": "c2942b497b99391d9ccb4b3c52c84c79c08c567a4bd8bc4d693e1a46710b184a"
+      "sha256": "fc250f85948db522d262b4bfd0560ec7b3ac0ecbdda9e8b675db5a0aae7866fd"
     },
     {
       "path": "README.md",
@@ -176,11 +176,11 @@
     },
     {
       "path": "adapters/opencrawl/context.mjs",
-      "sha256": "9a24ba13113f1adaf707379277ebf12e361872780822cfaf2de179bdd3160413"
+      "sha256": "695289efa4f0b1af8e6adc81878a18408a8620b5f5691bb8cae5c2c52737fc7b"
     },
     {
       "path": "adapters/opencrawl/context.test.mjs",
-      "sha256": "052396ba0620cea2850a19c3c26c0ba2a97044ebb094d303e886ada3015300d1"
+      "sha256": "5e916ffa48d73a2cfac54c9544686037feecd5ae64a7f0898e3b3bdab2606e47"
     },
     {
       "path": "cmd/atlas/commands.go",
@@ -251,6 +251,14 @@
       "sha256": "10d6cc48275e71dafd348d6996fc44c80f0ce127022f5f2e891f8dd848974e5c"
     },
     {
+      "path": "docs/evidence/context-metadata-go.txt",
+      "sha256": "52020395edc2bca89a1a7d5d0158bb7b1af4da1a380757a97b9d1f21d9e279a5"
+    },
+    {
+      "path": "docs/evidence/context-metadata-node.txt",
+      "sha256": "e3fa3bc84f0056ef589ad22d8a16aa49e60d2fe40439ed8311fbd1cf6fed658c"
+    },
+    {
       "path": "docs/evidence/context-node-tests.txt",
       "sha256": "49ecbb2ddd85a49a20b658fdd5bb8cc87176d14d3dd72908649b0aeab4e1f492"
     },
@@ -280,11 +288,11 @@
     },
     {
       "path": "internal/history/context.go",
-      "sha256": "1a9103f63f76f5d8e541839c9d87ee3a0a48198c7070f6a8040a43e5293c7806"
+      "sha256": "0a69de8b5681d0e02d0a639f7b4c2ed0c90832a0d64f08ad11e2122944bcbd13"
     },
     {
       "path": "internal/history/context_test.go",
-      "sha256": "4b7454a2a564a7aea77d665ac11fd0217e50c2dbcc09a7940c8dd37ab97b8501"
+      "sha256": "51399e41166bd1859c891fc4dc40c78a856338192e7f1ec65a6cbc47101953b9"
     },
     {
       "path": "internal/history/store.go",
@@ -314,5 +322,27 @@
       "path": "scripts/package.test.mjs",
       "sha256": "dedc55cc03ec4f0dab14034f6d5fe718fee973970db4fbc3db1bb6cb1a5d71e2"
     }
-  ]
+  ],
+  "metadata_guard_followup": {
+    "reason": "Known bearer tokens echoed into version/failed-response metadata are refused in adapter output and Go persistence; regression isolates a hex credential from unrelated schema hashes.",
+    "commands": [
+      {
+        "command": "go test -race -v ./internal/history ./cmd/atlas",
+        "exit_code": 0,
+        "evidence": "docs/evidence/context-metadata-go.txt"
+      },
+      {
+        "command": "node --test adapters/opencrawl/context.test.mjs pkg/protocol/context.test.mjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/context-metadata-node.txt",
+        "tests_passed": 9
+      },
+      {
+        "command": "go vet ./...",
+        "exit_code": 0
+      }
+    ],
+    "prior_clean_package_source": "e46d285168f1b0cd079f5ecfb7218bdfa548dae1",
+    "final_packages": "Source-specific record on the PR and D:/OpenSource/reviews/atlas-task-context"
+  }
 }
