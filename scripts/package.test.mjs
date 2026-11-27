@@ -41,6 +41,10 @@ function fixture() {
     "docs/TYPESCRIPT_ANALYZER.md",
     "docs/DEPENDENCY_IMPORT.md",
     "docs/SECURITY.md",
+    "docs/BENCHMARKS.md",
+    "benchmarks/run.mjs",
+    "benchmarks/fixtures.mjs",
+    "benchmarks/metrics.mjs",
     "scripts/demo.mjs",
     "scripts/context-smoke.mjs",
     "scripts/board-smoke.mjs",
@@ -173,6 +177,7 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "missing-mcp-session",
     "missing-board-adapter",
     "missing-board-reconciliation",
+    "missing-benchmark-metrics",
   ]) {
     const { root, manifest, put } = fixture();
     if (condition === "missing-project-loader")
@@ -180,6 +185,7 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     if (condition === "missing-mcp-session")fs.unlinkSync(path.join(root,"adapters/opencrawl/mcp-session.mjs"));
     if (condition === "missing-board-adapter")fs.unlinkSync(path.join(root,"adapters/opencrawl/board-publish.mjs"));
     if (condition === "missing-board-reconciliation")fs.unlinkSync(path.join(root,"adapters/opencrawl/board-reconcile.mjs"));
+    if (condition === "missing-benchmark-metrics")fs.unlinkSync(path.join(root,"benchmarks/metrics.mjs"));
     if (condition === "missing-dependency-context")
       fs.unlinkSync(path.join(root, "analyzers/typescript/context.mjs"));
     if (condition === "missing-solution-loader")

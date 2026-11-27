@@ -25,6 +25,7 @@ const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
 delete env.ATLAS_ANALYZER;
 delete env.ATLAS_TEST_IMAGE;
 delete env.ATLAS_BOARD_TEST_IMAGE;
+delete env.ATLAS_BENCH_TEST_IMAGE;
 delete env.ATLAS_EVIDENCE_FILE;
 const image = process.env.ATLAS_PACKAGE_TEST_IMAGE;
 if (image) {
@@ -83,6 +84,8 @@ try {
   const board=JSON.parse(run(process.execPath,["scripts/board-smoke.mjs"],temp));
   assert.equal(board.checks,16);assert.equal(board.acknowledged,"ACKNOWLEDGED");assert.equal(board.ambiguous,"OUTCOME_UNKNOWN");assert.equal(board.gate,"NOT_VERIFIED");
   const demo = JSON.parse(run(process.execPath, ["scripts/demo.mjs"], temp));
+  const benchmark=JSON.parse(run(process.execPath,["benchmarks/run.mjs","--cases","rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration"],temp,240000));
+  assert.equal(benchmark.summary.fixtures,5);assert.equal(benchmark.summary.static_unknown,2);assert.deepEqual(benchmark.summary.verification_statuses,{PASS:0,FAIL:1,NOT_VERIFIED:4});
   const configuredDemo = JSON.parse(
     run(process.execPath, ["scripts/demo.mjs", "--project-config"], temp),
   );

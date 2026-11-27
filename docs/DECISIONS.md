@@ -1,5 +1,20 @@
 # Engineering decisions
 
+17. Next.js source build/dev commands use a project-scoped CLI wrapper with
+NEXT_TELEMETRY_DISABLED=1. This enforces the privacy default on Windows and Unix
+without changing global preferences or requiring a shell-specific environment
+prefix. The wrapper forwards interruption and propagates exit/error status.
+Runtime distribution remains static assets plus the local Go server.
+
+16. Benchmark predictions must be measured, not fixture assumptions. Pin source/
+input hashes and actual Git path/merge results; retain compiler oracles separately
+from integration receipts. Invalid baselines and unsupported analysis are explicit
+controls, not semantic false positives or successful verification. Optional
+approved container checks provide the atlas-verified comparison; missing checks
+never become PASS. Quantiles remain descriptive, with no stochastic-agent,
+OpenCrawl-effect or productivity inference. Current release evidence has one
+canonical map; superseded status prose is retained as historical records.
+
 15. Board reconciliation records observations rather than promoting delivery.
 Pinned provider reads expose server IDs and actor/channel/text, not client post
 IDs. Therefore matches cannot identify which duplicate attempt committed, and

@@ -23,6 +23,8 @@ const commands = [
       "adapters/opencrawl/*.test.mjs",
       "adapters/mcp/*.test.mjs",
       "pkg/protocol/*.test.mjs",
+      "benchmarks/*.test.mjs",
+      "scripts/next.test.mjs",
       "scripts/scenario.test.mjs",
       "scripts/package.test.mjs",
       "scripts/licenses.test.mjs",

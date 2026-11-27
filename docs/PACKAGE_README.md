@@ -73,6 +73,12 @@ reconcile ID` previews an exact bounded query; --expect and --accept-read permit
 that read only. `board observations ID` stays offline. Matches never promote an
 uncertain dispatch or authorize a retry, deletion or integration.
 
+Benchmarks ship in benchmarks/. After dependency installation, run
+`node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration`
+for five generated offline controls. Default full corpus is 24. Actual container
+verification needs explicit ATLAS_BENCH_TEST_IMAGE; see docs/BENCHMARKS.md. A static
+compiler oracle never authorizes integration or substitutes for missing checks.
+
 Original source: Apache-2.0. Required dependency licenses and notices are retained
 in THIRD_PARTY_NOTICES.md and docs/licenses. Private development repository:
 https://github.com/DevChiniwala/atlas (access required).
