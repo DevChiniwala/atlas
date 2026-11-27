@@ -1,0 +1,11 @@
+=== RUN   TestBoardReadConsentAndHistoricalInputs
+--- PASS: TestBoardReadConsentAndHistoricalInputs (0.14s)
+=== RUN   TestBoardReadFailuresAndConnectionRaces
+=== RUN   TestBoardReadFailuresAndConnectionRaces/connection
+=== RUN   TestBoardReadFailuresAndConnectionRaces/state
+=== RUN   TestBoardReadFailuresAndConnectionRaces/timeout
+--- PASS: TestBoardReadFailuresAndConnectionRaces (0.33s)
+    --- PASS: TestBoardReadFailuresAndConnectionRaces/connection (0.11s)
+    --- PASS: TestBoardReadFailuresAndConnectionRaces/state (0.11s)
+    --- PASS: TestBoardReadFailuresAndConnectionRaces/timeout (0.11s)
+PASS

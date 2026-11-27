@@ -146,6 +146,9 @@ func publishBoard(ctx context.Context, r gitops.Repository, s *ledger.Store, id,
 	return status, 0, nil
 }
 func boardCommand(ctx context.Context, r gitops.Repository, args []string, apply bool) int {
+	if len(args) > 0 && (args[0] == "reconcile" || args[0] == "observations") {
+		return readBoardCommand(ctx, r, args, apply)
+	}
 	usage := func() int {
 		return failure(fmt.Errorf("board preview|prepare --receipt ID --workspace NAME --channel NAME --agent REGISTERED_HANDLE | board publish ID --expect HASH --accept-workspace-visibility | board status ID"), 2)
 	}

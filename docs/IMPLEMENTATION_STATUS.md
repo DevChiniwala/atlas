@@ -1,5 +1,36 @@
 # Implementation status
 
+## Board reconciliation (codex/opencrawl-board-reconcile)
+
+Implemented: offline exact-query previews; explicit hash-bound bounded reads;
+discovered pinned board_list/board_read; strict schema/response budgets; exact
+actor/channel/text matching; untrusted observations; transactional idempotency,
+integrity, retention and metadata lineage. Connection/state races discard results.
+Remote bodies/instructions are never retained. Observation projection v1 leaves
+core ledger v4, board dispatch v1, REST/MCP and verification gates unchanged.
+Neither match nor no-match changes delivery or permits retry/deletion/landing.
+
+Exact files, commands, results and hashes: docs/evidence/reconcile-session.json
+and D:/OpenSource/reviews/atlas-board-reconcile. The real CLI mock now has 16 checks;
+focused Node publication/read adapters pass 14 tests. Full-suite and package
+results are recorded there after execution, not inferred from synthetic receipts.
+Image-enabled Go race suite passes 16 packages with 167 test/subtest PASS lines,
+zero skips/failures; vet, 99 Node tests, focused 14 adapters, four native WSL
+observation tests and native CLI consent/race tests pass. Web export/formatting
+and the 237-package notice audit pass. Approved Docker control records real PASS,
+mock ACK and exact staging CAS. Initial image-absent Go run's four skips are
+retained separately, then rerun with the validated immutable image. Final browser
+and accessibility checks pass 12/9. A focused follow-up verifies future observation
+schemas cannot be deleted by an older binary; its rollback preserves publication.
+
+Blocked/unverified: #14 CI started no jobs due to account billing/spending; review
+quota is exhausted. #12/#13/#14 remain unmerged. Native macOS/ARM execution and
+authenticated provider behavior remain unverified. No live provider/model call,
+deployment or billing/security change. A bounded no-match never proves absence;
+an exact match cannot distinguish identical attempts or establish exactly-once
+delivery. Next: review the stack after CI restoration, then audit remaining core
+acceptance gaps and benchmark reproducibility.
+
 ## Board notification consent (codex/opencrawl-board-consent)
 
 Completed locally: offline receipt-only previews; discovery-only preparation;

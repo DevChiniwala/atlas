@@ -1,5 +1,11 @@
 # State transitions
 
+Reconciliation has no delivery transition. Dispatched publication -> offline
+query preview -> explicit read consent -> MATCH_OBSERVED/NO_MATCH_OBSERVED/
+AMBIGUOUS/UNAVAILABLE observation. Concurrent metadata/state changes discard the
+result; event/projection writes are atomic. DISPATCHING/OUTCOME_UNKNOWN remain
+fenced after matches. No retry, deletion or verified verdict follows an observation.
+
 Board notifications: offline preview -> discovery-only PREPARED -> explicit
 hash/visibility consent -> transactional DISPATCHING reservation -> ACKNOWLEDGED,
 NOT_SENT or OUTCOME_UNKNOWN. Duplicate/competing reservations refuse dispatch.

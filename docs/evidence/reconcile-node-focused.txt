@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: preparation discovers schemas without invoking board tools
+ok 1 - preparation discovers schemas without invoking board tools
+  ---
+  duration_ms: 118.3449
+  type: 'test'
+  ...
+# Subtest: explicit publish sends one exact payload, without mentions/follows/presence
+ok 2 - explicit publish sends one exact payload, without mentions/follows/presence
+  ---
+  duration_ms: 43.4716
+  type: 'test'
+  ...
+# Subtest: visibility/hash/expiry consent is checked before any network call
+ok 3 - visibility/hash/expiry consent is checked before any network call
+  ---
+  duration_ms: 4.6904
+  type: 'test'
+  ...
+# Subtest: schema drift, unsupported schemas and ambiguous tool names never post
+ok 4 - schema drift, unsupported schemas and ambiguous tool names never post
+  ---
+  duration_ms: 131.6655
+  type: 'test'
+  ...
+# Subtest: ambiguous post responses, timeout and remote errors are never retried
+ok 5 - ambiguous post responses, timeout and remote errors are never retried
+  ---
+  duration_ms: 159.5657
+  type: 'test'
+  ...
+# Subtest: credentials, arbitrary extra arguments and system channels are refused
+ok 6 - credentials, arbitrary extra arguments and system channels are refused
+  ---
+  duration_ms: 3.9572
+  type: 'test'
+  ...
+# Subtest: auth denial and unsupported endpoints degrade before board dispatch
+ok 7 - auth denial and unsupported endpoints degrade before board dispatch
+  ---
+  duration_ms: 15.4179
+  type: 'test'
+  ...
+# Subtest: bounded list and explicit ID reads compare exact records without write tools
+ok 8 - bounded list and explicit ID reads compare exact records without write tools
+  ---
+  duration_ms: 170.444
+  type: 'test'
+  ...
+# Subtest: read consent, payload and argument hash are required before networking
+ok 9 - read consent, payload and argument hash are required before networking
+  ---
+  duration_ms: 4.99
+  type: 'test'
+  ...
+# Subtest: absent and duplicate exact records are observations, never proof of absence or delivery
+ok 10 - absent and duplicate exact records are observations, never proof of absence or delivery
+  ---
+  duration_ms: 108.4332
+  type: 'test'
+  ...
+# Subtest: schema references, required unknown fields, misleading hints and duplicate names refuse reads
+ok 11 - schema references, required unknown fields, misleading hints and duplicate names refuse reads
+  ---
+  duration_ms: 102.0772
+  type: 'test'
+  ...
+# Subtest: malformed, excessive, duplicate or mismatched ID records fail closed
+ok 12 - malformed, excessive, duplicate or mismatched ID records fail closed
+  ---
+  duration_ms: 99.118
+  type: 'test'
+  ...
+# Subtest: authentication, rate limits, lost replies and timeouts never retry or fall back to writes
+ok 13 - authentication, rate limits, lost replies and timeouts never retry or fall back to writes
+  ---
+  duration_ms: 106.1862
+  type: 'test'
+  ...
+# Subtest: credential metadata and unsafe endpoints cannot leak into observations
+ok 14 - credential metadata and unsafe endpoints cannot leak into observations
+  ---
+  duration_ms: 20.7743
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1513.1505

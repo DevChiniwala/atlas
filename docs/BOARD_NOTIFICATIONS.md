@@ -89,9 +89,49 @@ The documented provider uses client post IDs for deduplication; ATLAS preserves
 the same logical id for the same receipt/destination/connection metadata. This
 is defense in depth, not an exactly-once delivery guarantee. Reconnecting or
 manually preparing another item can change identity metadata, so check remote
-state before considering any explicit retry. Automated reconciliation is absent.
+state before considering any explicit retry. Explicit read-only reconciliation
+is available below; automatic state promotion and redispatch are absent.
 Approval expiry uses the local wall clock, with rollback-before-creation refusal;
 it is not a trusted distributed time service.
+
+## Read-only reconciliation
+
+For DISPATCHING, OUTCOME_UNKNOWN or ACKNOWLEDGED items, preview a bounded read
+locally, then explicitly authorize that query:
+
+```sh
+atlas --repo /path/to/project board reconcile PREPARED_ID
+atlas --repo /path/to/project board reconcile PREPARED_ID --expect READ_PREVIEW_HASH --accept-read
+atlas --repo /path/to/project board observations PREPARED_ID
+```
+
+The default query calls discovered board_list once: same workspace/channel/sender,
+newest first, limit=20, selecting id/from/channel/text. It never follows a cursor.
+For a known positive numeric ID, include `--message-id MESSAGE_ID` in both preview
+and execution; board_read requires exactly that record. Read consent differs from
+publication consent. Original connection metadata and delivery state must match;
+reconnecting may invalidate reads of older items. Historical refs/policies may
+change: reconciliation compares the immutable prepared report. Neither report
+text nor source is sent as a query. Providers can observe protocol initialization
+and session close, but no board mutation tools are called.
+
+Results: MATCH_OBSERVED, NO_MATCH_OBSERVED, AMBIGUOUS or UNAVAILABLE. Matches require
+exact actor/channel/text and positive unique IDs. All results are untrusted.
+Client post IDs are not exposed by these reads, so identical earlier messages
+can match. A bounded no-match never proves non-delivery. List observations always
+declare partial=true; ID observations cover only that ID. Neither establishes
+ACLs, publisher identity, unique delivery, code correctness or landing permission.
+Exit 0 means one matching record observed; 3 means no conclusive single match/read
+unavailable; 2 means invalid consent/state; 4 means local persistence failure.
+
+Remote text stays in memory for comparison and is discarded. Query/provenance
+hashes, counts, matching IDs and local timestamps are retained in observation
+projection v1 with atomic metadata events. Latest 20 observations per publication
+are queryable; earlier metadata remains in events. Explicit eligible publication
+deletion removes its observation projection too. Corrupt/future schemas refuse
+reads. Expired write consent never becomes new write consent through a read.
+DISPATCHING/OUTCOME_UNKNOWN remain unchanged and refuse publish/forget after all
+observations. Real authenticated reconciliation is unverified; tests use mocks.
 
 ## Local retention and deletion
 

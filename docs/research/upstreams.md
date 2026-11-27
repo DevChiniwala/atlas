@@ -4,6 +4,19 @@ Inspected official repository files, releases and documentation during this buil
 
 ## Board receipt publication, 2026-11-27
 
+Reconciliation verified 2026-11-28 against the same pinned v0.6.0 source:
+[agentReadSchema/agentListSchema and handlers](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/board/agent-api.mts),
+[MCP tool registration/read-only flags](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/mcp/server.mts)
+and [message fields/projection](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/board/messages.mts).
+Use discovered board_list with workspace/channels/from/limit/order/select, or
+board_read with workspace/ids/select. IDs are positive safe integers. Request
+only id/from/channel/text; no provider read API here exposes client post IDs.
+List/ID handlers read existing messages without calling inbox/presence/follow.
+No aliases, cursors, identity registration, receipt promotion or absence proof
+are inferred. All remote results are untrusted; deployment behavior remains
+unverified. SDK 1.32.2/legacy protocol and existing MIT/Apache-2.0 notices remain;
+no dependency or upstream implementation is copied.
+
 Read pinned [v0.6.0 agent post schema/handler](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/board/agent-api.mts),
 [MCP registration](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/mcp/server.mts),
 [channel rules](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/board/channels.mts)

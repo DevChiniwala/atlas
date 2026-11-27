@@ -199,5 +199,18 @@ func Forget(s *ledger.Store, id string, apply bool, now time.Time) (Status, erro
 	if e = event(tx, "board:forget:"+id, "board.notification_forgotten", stamp, map[string]string{"id": id, "previous_state": status.State}); e != nil {
 		return Status{}, e
 	}
+	var observations int
+	if e = tx.QueryRow("SELECT COUNT(*) FROM sqlite_master WHERE name='board_observations'").Scan(&observations); e != nil {
+		return Status{}, e
+	}
+	if observations > 0 {
+		var version int
+		if e = tx.QueryRow("SELECT MAX(version) FROM board_observation_migrations").Scan(&version); e != nil || version != 1 {
+			return Status{}, errors.New("board observation state unsupported; deletion refused")
+		}
+		if _, e = tx.Exec("DELETE FROM board_observations WHERE publication_id=?", id); e != nil {
+			return Status{}, e
+		}
+	}
 	return status, tx.Commit()
 }

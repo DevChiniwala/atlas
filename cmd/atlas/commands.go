@@ -102,6 +102,8 @@ func command(ctx context.Context, args []string) int {
   context show|forget TASK [--apply] | preflight A B [--context-task TASK]
   board preview|prepare --receipt ID --workspace NAME --channel NAME --agent HANDLE
   board publish ID --expect HASH --accept-workspace-visibility | board status ID
+  board reconcile ID [--message-id NUMBER] [--expect HASH --accept-read]
+  board observations ID
   task create TITLE | intent publish TASK AGENT SCOPE OPERATION
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]

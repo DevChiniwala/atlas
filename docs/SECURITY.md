@@ -1,5 +1,14 @@
 # Security boundaries
 
+Board reconciliation has a separate exact-query read consent boundary. Only the
+pinned board_list/board_read operations are callable, with bounded discovery,
+one page/ID and no write fallback. Remote text is compared in memory then discarded;
+metadata observations remain untrusted, including exact matches. No matching
+record proves the outcome of a particular identical attempt; no bounded absence
+permits redispatch. Original connection/state changes invalidate reads. Provider
+read-only hints are required but are not trusted authorization or a guarantee of
+server behavior. Local observation hashes are not identity signatures.
+
 Board publishing is an explicit external write with exact canonical argument,
 destination, runtime schema and expiry binding. Receipt checks and a SQLite CAS
 reserve precede dispatch; missing consent, changed evidence or failed audit event

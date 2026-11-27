@@ -1,0 +1,9 @@
+=== RUN   TestReadObservationsRetainDeliveryFenceAndBoundedHistory
+--- PASS: TestReadObservationsRetainDeliveryFenceAndBoundedHistory (0.19s)
+=== RUN   TestObservationTransactionsAndSchemaRollback
+--- PASS: TestObservationTransactionsAndSchemaRollback (0.11s)
+=== RUN   TestObservationIntegrityAndExplicitCleanup
+--- PASS: TestObservationIntegrityAndExplicitCleanup (0.18s)
+=== RUN   TestObservationCredentialsCorruptionAndChronologicalOrdering
+--- PASS: TestObservationCredentialsCorruptionAndChronologicalOrdering (0.10s)
+PASS

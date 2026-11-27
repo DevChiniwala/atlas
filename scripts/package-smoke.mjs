@@ -81,7 +81,7 @@ try {
   assert.equal(context.classification,"CONTRACT_BREAK");
   assert.equal(context.verdict,"NOT_VERIFIED");
   const board=JSON.parse(run(process.execPath,["scripts/board-smoke.mjs"],temp));
-  assert.equal(board.checks,10);assert.equal(board.acknowledged,"ACKNOWLEDGED");assert.equal(board.ambiguous,"OUTCOME_UNKNOWN");assert.equal(board.gate,"NOT_VERIFIED");
+  assert.equal(board.checks,16);assert.equal(board.acknowledged,"ACKNOWLEDGED");assert.equal(board.ambiguous,"OUTCOME_UNKNOWN");assert.equal(board.gate,"NOT_VERIFIED");
   const demo = JSON.parse(run(process.execPath, ["scripts/demo.mjs"], temp));
   const configuredDemo = JSON.parse(
     run(process.execPath, ["scripts/demo.mjs", "--project-config"], temp),
@@ -163,6 +163,7 @@ try {
       "native doctor",
       "explicit task-context workflow against offline MCP mock; history cannot approve landing",
       "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+      "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
       "packaged local-config inheritance, alias and file-selection fixture",
       "packaged project-reference build and original-source consumer evidence",
       "packaged Git-snapshot config/type packages with versioned fingerprints",

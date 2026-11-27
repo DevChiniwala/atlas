@@ -2,6 +2,11 @@
 
 **Parallel agents. One verified result.**
 
+Optional board delivery reconciliation now has offline previews, explicit
+bounded-read consent and untrusted observations without retry/state promotion.
+See the [board guide](docs/BOARD_NOTIFICATIONS.md); `node scripts/board-smoke.mjs`
+exercises all 16 publication/read checks against a local mock, without credentials.
+
 ATLAS detects incompatible TypeScript changes across Git branches and verifies their combined code before an explicit staging-ref update. This is a working development build, **not a release candidate**. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
 ## Build and try it locally

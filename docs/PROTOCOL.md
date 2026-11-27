@@ -2,6 +2,15 @@
 
 ## Board notifications
 
+`board reconcile ID [--message-id NUMBER]` is an offline read preview. Execution
+requires `--expect READ_PREVIEW_HASH --accept-read` and the same query/connection/
+delivery state. Only board_list/board_read are callable. `board observations ID`
+reads the last 20 metadata observations offline. Schema:
+pkg/protocol/board-reconciliation.schema.json. MATCH_OBSERVED returns 0;
+NO_MATCH_OBSERVED/AMBIGUOUS/UNAVAILABLE return 3, invalid consent/state 2 and local
+persistence failure 4. These statuses are untrusted observations and cannot
+promote dispatch, verify code, authorize retry or affect any landing condition.
+
 `board preview|prepare --receipt ID --workspace NAME --channel NAME --agent HANDLE`
 previews immutable receipt metadata or explicitly discovers/prepares it.
 `board publish ID --expect APPROVAL_HASH --accept-workspace-visibility` is the
