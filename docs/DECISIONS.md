@@ -1,5 +1,12 @@
 # Engineering decisions
 
+18. Verification policies must not use an unbounded read before size validation.
+Use Go 1.27 root-relative handles, metadata/identity checks and a 64 KiB+1 reader.
+Reject observed links/reparse/special files and use nonblocking Unix opening.
+Root resolves traversal internally; O_NOFOLLOW alone is not treated as an atomic
+Root-level prohibition. Mutable regular-file data is still not a filesystem
+transaction; approval hashes bind the resulting policy. No new dependency.
+
 17. Next.js source build/dev commands use a project-scoped CLI wrapper with
 NEXT_TELEMETRY_DISABLED=1. This enforces the privacy default on Windows and Unix
 without changing global preferences or requiring a shell-specific environment

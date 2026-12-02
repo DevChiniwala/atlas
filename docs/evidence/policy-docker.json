@@ -1,0 +1,4917 @@
+{
+  "schema_version": "2",
+  "fixture_version": "2",
+  "completed": true,
+  "executed_at": "2026-12-02T19:10:38.470Z",
+  "configuration": {
+    "repetitions": 1,
+    "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+    "oracle": "pinned TypeScript Compiler API, strict explicit generated files; no configuration or execution gate",
+    "execution_consent": "explicit ATLAS_BENCH_TEST_IMAGE",
+    "network": "no provider/model/registry calls; Docker verification uses local image with network disabled"
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 7435HS                             ",
+    "cpu_count": 16,
+    "memory_bytes": 25439199232,
+    "node": "v22.23.4",
+    "typescript": "6.0.3",
+    "git": "git version 2.53.0.windows.2"
+  },
+  "provenance": {
+    "source_commit": "38cef8bd89b10f4916aedff9f7d663cb0ede83dd",
+    "source_dirty": true,
+    "binary_sha256": "19cb1985a12383e01a25fb121af7e073b58d339d74269a2424ab5bbec69abd9c",
+    "analyzer_sources": {
+      "worker.mjs": "49073989d02e3e2539e0038377fc7ac43a1594c8a5e6409231ca470f2fc8f8ea",
+      "project.mjs": "c657081e86060bdbadfeec3ba99cba4beb7cddd453dd5dd5c09a120d91582621",
+      "solution.mjs": "bb0e133e2cf39d0f7b52244d082c9b73f0d7d6c1c7cd53b4cec30eb5981fb8f6",
+      "context.mjs": "6fa078e7f12d9eb1c1255120a67d09cfb48457f6b558e639b4fee98e05bc0af6"
+    },
+    "corpus_sha256": "868164320441f1759e9f660834f029e66c45c021e9dd0f70106c598a820206c4",
+    "selected_sha256": "7ce088213a7a3f942c39a42331976a7eb387ab7d93423fb0f2374ba1a5700e06",
+    "fixtures": [
+      {
+        "id": "rename-field",
+        "name": "rename field",
+        "label": "contract_conflict",
+        "base": {
+          "api.ts": "export interface A { userId:string }\n",
+          "consumer.ts": "export {};\n"
+        },
+        "left": {
+          "api.ts": "export interface A { subjectId:string }\n"
+        },
+        "right": {
+          "consumer.ts": "import {A} from './api';export const f=(a:A)=>a.userId\n"
+        },
+        "expected": {
+          "classification": "CONTRACT_BREAK",
+          "git_clean": true,
+          "overlap": [],
+          "oracle": {
+            "base": 0,
+            "left": 0,
+            "right": 0,
+            "candidate": 1
+          },
+          "gate": "FAIL"
+        }
+      },
+      {
+        "id": "independent-features",
+        "name": "independent feature files",
+        "label": "compatible",
+        "base": {
+          "api.ts": "export const anchor=1;\n"
+        },
+        "left": {
+          "left.ts": "export const left=1;\n"
+        },
+        "right": {
+          "right.ts": "export const right=2;\n"
+        },
+        "expected": {
+          "classification": "NO_DETECTED_CONFLICT",
+          "git_clean": true,
+          "overlap": [],
+          "oracle": {
+            "base": 0,
+            "left": 0,
+            "right": 0,
+            "candidate": 0
+          },
+          "gate": "PASS"
+        }
+      },
+      {
+        "id": "textual-conflict",
+        "name": "same-file textual conflict",
+        "label": "textual_conflict",
+        "base": {
+          "api.ts": "export const value=1;\n"
+        },
+        "left": {
+          "api.ts": "export const value=2;\n"
+        },
+        "right": {
+          "api.ts": "export const value=3;\n"
+        },
+        "expected": {
+          "classification": "TEXTUAL_CONFLICT",
+          "git_clean": false,
+          "overlap": [
+            "api.ts"
+          ],
+          "oracle": {
+            "base": 0,
+            "left": 0,
+            "right": 0,
+            "candidate": null
+          },
+          "gate": "FAIL"
+        }
+      },
+      {
+        "id": "individual-branch-error",
+        "name": "individual branch already broken",
+        "label": "invalid_baseline",
+        "base": {
+          "api.ts": "export const value=1;\n"
+        },
+        "left": {
+          "left.ts": "export const bad:string=1;\n"
+        },
+        "right": {
+          "right.ts": "export const right=2;\n"
+        },
+        "expected": {
+          "classification": "UNKNOWN",
+          "git_clean": true,
+          "overlap": [],
+          "oracle": {
+            "base": 0,
+            "left": 1,
+            "right": 0,
+            "candidate": 1
+          },
+          "gate": "FAIL"
+        }
+      },
+      {
+        "id": "unsupported-configuration",
+        "name": "noCheck configuration cannot verify",
+        "label": "unsupported",
+        "base": {
+          "api.ts": "export const value=1;\n",
+          "tsconfig.json": "{\"compilerOptions\":{\"noCheck\":true}}\n"
+        },
+        "left": {
+          "left.ts": "export const left=1;\n"
+        },
+        "right": {
+          "right.ts": "export const right=2;\n"
+        },
+        "expected": {
+          "classification": "UNKNOWN",
+          "git_clean": true,
+          "overlap": [],
+          "oracle": {
+            "base": 0,
+            "left": 0,
+            "right": 0,
+            "candidate": 0
+          },
+          "gate": "NOT_VERIFIED"
+        }
+      }
+    ]
+  },
+  "methodology": "24 deterministic designed fixtures; measured Git/path baselines; compiler oracle is static evidence, not a verifier. Latency includes process startup; descriptive uncontrolled observations. No agent productivity or OpenCrawl effect measured.",
+  "rows": [
+    {
+      "id": "rename-field",
+      "label": "contract_conflict",
+      "fixture_sha256": "cb4235284544c2b7626cb58393278861e9ef1973ce6fcdca07e624fdb9ff445c",
+      "base_sha": "786af7fa8d41c7129aff7eedc79e338457dffd2e",
+      "input_shas": [
+        "329f2ac14e5dd355e21759ffc29e040128619029",
+        "57ff5b585e31e177c405eecb00f17dc18153bbe6"
+      ],
+      "candidate_tree_oid": "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad",
+      "git": {
+        "clean": true,
+        "exit_code": 0,
+        "tree": "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad"
+      },
+      "files": {
+        "left": [
+          "api.ts"
+        ],
+        "right": [
+          "consumer.ts"
+        ],
+        "overlap": []
+      },
+      "oracle": {
+        "base": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "left": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "right": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "candidate": {
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "code": 2339,
+              "path": "consumer.ts",
+              "message": "Property 'userId' does not exist on type 'A'."
+            }
+          ]
+        }
+      },
+      "static": {
+        "classification": "CONTRACT_BREAK",
+        "gate": "FAIL",
+        "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+        "limitations": []
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "git_only": 99.67699999999968,
+          "file_overlap": 172.4431999999997,
+          "atlas_static": 10901.301399999998,
+          "preflight_exit_code": 1
+        }
+      ],
+      "verification": {
+        "elapsed_ms": 18562.207,
+        "exit_code": 1,
+        "summary": {
+          "verdict": "FAIL",
+          "receipt_id": "P3RXI4SDC55FDK2XQ5MDBYPRJC",
+          "receipt_hash": "2c7bf5f5eebb3bda67e9658648378e6221f90a6f8e47dbceaf55a1cc416bbbb4",
+          "policy_hash": "6f1d3629eb7970dcac1e9527bc31da78a6e6b04922ebe8984a300a9136022906",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "input_manifest_hash": "33a1ac0ab785cf04f3c213341a4394a554d7f5de215920a5e63eed7b5ae3a1e8",
+          "checks": [
+            {
+              "name": "typecheck",
+              "status": "FAIL",
+              "exit_code": 2,
+              "duration_ms": 4940
+            }
+          ],
+          "reason": "required check typecheck did not pass"
+        },
+        "receipt": {
+          "id": "P3RXI4SDC55FDK2XQ5MDBYPRJC",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "D:/OpenSource/temp/windows/atlas-bench-v2-WI7mPn/rename-field",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field\\.git"
+            },
+            "refs": [
+              "refs/heads/a",
+              "refs/heads/b"
+            ],
+            "input_shas": [
+              "329f2ac14e5dd355e21759ffc29e040128619029",
+              "57ff5b585e31e177c405eecb00f17dc18153bbe6"
+            ],
+            "base_sha": "786af7fa8d41c7129aff7eedc79e338457dffd2e",
+            "candidate_tree_oid": "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad",
+            "classification": "CONTRACT_BREAK",
+            "gate": "FAIL",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "classification": "CONTRACT_BREAK",
+              "introduced": [
+                {
+                  "code": 2339,
+                  "path": "consumer.ts",
+                  "line": 1,
+                  "column": 49,
+                  "message": "Property 'userId' does not exist on type 'A'."
+                }
+              ],
+              "changes": [
+                {
+                  "side": "left",
+                  "name": "A",
+                  "path": "api.ts",
+                  "line": 1,
+                  "before": {
+                    "type": "A",
+                    "properties": [
+                      {
+                        "name": "userId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "after": {
+                    "type": "A",
+                    "properties": [
+                      {
+                        "name": "subjectId",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "signatures": []
+                  },
+                  "consumers": [
+                    {
+                      "from": {
+                        "path": "consumer.ts",
+                        "line": 1,
+                        "column": 43,
+                        "name": "f",
+                        "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                        "declaration_line": 1,
+                        "declaration_column": 38
+                      },
+                      "to": {
+                        "name": "A",
+                        "qualified_name": "A",
+                        "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                        "path": "api.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "consumer.ts",
+                        "line": 1,
+                        "column": 9,
+                        "name": "<module>",
+                        "symbol_key": "6f506e62f21d4e83ee6e975227b6999ffbde04d1278dee0c6a97b7b5ae3c283e",
+                        "declaration_line": 1,
+                        "declaration_column": 1
+                      },
+                      "to": {
+                        "name": "A",
+                        "qualified_name": "A",
+                        "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                        "path": "api.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    }
+                  ]
+                }
+              ],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "A",
+                      "qualified_name": "A",
+                      "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "A",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "cdd5acde0cf2f6d2e7f6aac6f81c35cc2c44eabdf96a03bffa5d13194ca8d208"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "5a64505345f3804ab3b56955640ec5476534d095fb88572ce1d731d47220fa47",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "candidate": {
+                  "diagnostics": [
+                    {
+                      "code": 2339,
+                      "path": "consumer.ts",
+                      "line": 1,
+                      "column": 49,
+                      "message": "Property 'userId' does not exist on type 'A'."
+                    }
+                  ],
+                  "symbols": [
+                    {
+                      "name": "A",
+                      "qualified_name": "A",
+                      "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "A",
+                        "properties": [
+                          {
+                            "name": "subjectId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "cb450810e3c612c6e3b1821ceb740d35b1636db827bc6215b17fbf355b53dc85"
+                    },
+                    {
+                      "name": "f",
+                      "qualified_name": "f",
+                      "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                      "path": "consumer.ts",
+                      "line": 1,
+                      "column": 38,
+                      "signature": {
+                        "type": "(a: A) => any",
+                        "properties": [],
+                        "signatures": [
+                          "(a: A): any"
+                        ]
+                      },
+                      "signature_hash": "87ab542aeaa7b16bb9aab560e5a2bb43875c2b381a9d9167c3cf5d6b8139a602"
+                    }
+                  ],
+                  "scopes": [
+                    {
+                      "name": "f",
+                      "qualified_name": "f",
+                      "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                      "path": "consumer.ts",
+                      "line": 1,
+                      "column": 38,
+                      "signature": {
+                        "type": "scope"
+                      },
+                      "signature_hash": "b6926df1f322967539ae3eafa56ff9e663bc5af8ec5adeb49c238782427eb392"
+                    },
+                    {
+                      "name": "A",
+                      "qualified_name": "A",
+                      "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "0bd937ee6a317b7b25a0ffb92dbc81bdf411db8b0f3058534eccf8e43546f575"
+                    },
+                    {
+                      "name": "<module>",
+                      "qualified_name": "<module>",
+                      "symbol_key": "6f506e62f21d4e83ee6e975227b6999ffbde04d1278dee0c6a97b7b5ae3c283e",
+                      "path": "consumer.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "module"
+                      },
+                      "signature_hash": "8ca3b6d644264aa6ef1d26d82aeed6b2ab3b38c39351cef260a1d1d5bc2b60ad"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "from": {
+                        "path": "consumer.ts",
+                        "line": 1,
+                        "column": 43,
+                        "name": "f",
+                        "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                        "declaration_line": 1,
+                        "declaration_column": 38
+                      },
+                      "to": {
+                        "name": "A",
+                        "qualified_name": "A",
+                        "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                        "path": "api.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "consumer.ts",
+                        "line": 1,
+                        "column": 9,
+                        "name": "<module>",
+                        "symbol_key": "6f506e62f21d4e83ee6e975227b6999ffbde04d1278dee0c6a97b7b5ae3c283e",
+                        "declaration_line": 1,
+                        "declaration_column": 1
+                      },
+                      "to": {
+                        "name": "A",
+                        "qualified_name": "A",
+                        "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                        "path": "api.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    }
+                  ],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "5a64505345f3804ab3b56955640ec5476534d095fb88572ce1d731d47220fa47",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "left": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "A",
+                      "qualified_name": "A",
+                      "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "A",
+                        "properties": [
+                          {
+                            "name": "subjectId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "cb450810e3c612c6e3b1821ceb740d35b1636db827bc6215b17fbf355b53dc85"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "5a64505345f3804ab3b56955640ec5476534d095fb88572ce1d731d47220fa47",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "A",
+                      "qualified_name": "A",
+                      "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "A",
+                        "properties": [
+                          {
+                            "name": "userId",
+                            "type": "string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "cdd5acde0cf2f6d2e7f6aac6f81c35cc2c44eabdf96a03bffa5d13194ca8d208"
+                    },
+                    {
+                      "name": "f",
+                      "qualified_name": "f",
+                      "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                      "path": "consumer.ts",
+                      "line": 1,
+                      "column": 38,
+                      "signature": {
+                        "type": "(a: A) => string",
+                        "properties": [],
+                        "signatures": [
+                          "(a: A): string"
+                        ]
+                      },
+                      "signature_hash": "35d7baed9da3ec4c03453d36a58b7e9b983ec95544b96cfee984776d6f341ac6"
+                    }
+                  ],
+                  "scopes": [
+                    {
+                      "name": "f",
+                      "qualified_name": "f",
+                      "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                      "path": "consumer.ts",
+                      "line": 1,
+                      "column": 38,
+                      "signature": {
+                        "type": "scope"
+                      },
+                      "signature_hash": "b6926df1f322967539ae3eafa56ff9e663bc5af8ec5adeb49c238782427eb392"
+                    },
+                    {
+                      "name": "A",
+                      "qualified_name": "A",
+                      "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "0bd937ee6a317b7b25a0ffb92dbc81bdf411db8b0f3058534eccf8e43546f575"
+                    },
+                    {
+                      "name": "<module>",
+                      "qualified_name": "<module>",
+                      "symbol_key": "6f506e62f21d4e83ee6e975227b6999ffbde04d1278dee0c6a97b7b5ae3c283e",
+                      "path": "consumer.ts",
+                      "line": 1,
+                      "column": 1,
+                      "signature": {
+                        "type": "module"
+                      },
+                      "signature_hash": "8ca3b6d644264aa6ef1d26d82aeed6b2ab3b38c39351cef260a1d1d5bc2b60ad"
+                    },
+                    {
+                      "name": "userId",
+                      "qualified_name": "userId",
+                      "symbol_key": "eeade2c69b39bb83ebe01eb9701f9086bf329e7ec3cac067913358eab4d3a02a",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 22,
+                      "signature": {
+                        "type": "declaration"
+                      },
+                      "signature_hash": "00141f81f62b4ad01a9ce4d6fcbdc8e10ff7c2c3e2fb1e5b18f9c6842f1eaa59"
+                    }
+                  ],
+                  "dependencies": [
+                    {
+                      "from": {
+                        "path": "consumer.ts",
+                        "line": 1,
+                        "column": 43,
+                        "name": "f",
+                        "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                        "declaration_line": 1,
+                        "declaration_column": 38
+                      },
+                      "to": {
+                        "name": "A",
+                        "qualified_name": "A",
+                        "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                        "path": "api.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "consumer.ts",
+                        "line": 1,
+                        "column": 49,
+                        "name": "f",
+                        "symbol_key": "2d056e95d22022c9386a2b93a2b5f758beb16eb4172d269284a28bb04e8c2b88",
+                        "declaration_line": 1,
+                        "declaration_column": 38
+                      },
+                      "to": {
+                        "name": "userId",
+                        "qualified_name": "userId",
+                        "symbol_key": "eeade2c69b39bb83ebe01eb9701f9086bf329e7ec3cac067913358eab4d3a02a",
+                        "path": "api.ts",
+                        "line": 1,
+                        "column": 22
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    },
+                    {
+                      "from": {
+                        "path": "consumer.ts",
+                        "line": 1,
+                        "column": 9,
+                        "name": "<module>",
+                        "symbol_key": "6f506e62f21d4e83ee6e975227b6999ffbde04d1278dee0c6a97b7b5ae3c283e",
+                        "declaration_line": 1,
+                        "declaration_column": 1
+                      },
+                      "to": {
+                        "name": "A",
+                        "qualified_name": "A",
+                        "symbol_key": "314c484c3ef33796ab1cef0383d6cbbbdb5fc1093bb228c7c25c6e7a857a90cf",
+                        "path": "api.ts",
+                        "line": 1,
+                        "column": 1
+                      },
+                      "kind": "reference",
+                      "confidence": "compiler-bound"
+                    }
+                  ],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "5a64505345f3804ab3b56955640ec5476534d095fb88572ce1d731d47220fa47",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "consumer.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                }
+              },
+              "limitations": []
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "6f1d3629eb7970dcac1e9527bc31da78a6e6b04922ebe8984a300a9136022906",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--strict",
+                "--noEmit",
+                "--ignoreConfig",
+                "--target",
+                "es2022",
+                "--module",
+                "nodenext",
+                "api.ts",
+                "consumer.ts"
+              ],
+              "status": "FAIL",
+              "exit_code": 2,
+              "duration_ms": 4940,
+              "log": "consumer.ts(1,49): error TS2339: Property 'userId' does not exist on type 'A'.\n",
+              "truncated": false
+            }
+          ],
+          "verdict": "FAIL",
+          "reason": "required check typecheck did not pass",
+          "created_at": "2026-12-02T19:11:00.7136215Z",
+          "receipt_hash": "2c7bf5f5eebb3bda67e9658648378e6221f90a6f8e47dbceaf55a1cc416bbbb4",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "33a1ac0ab785cf04f3c213341a4394a554d7f5de215920a5e63eed7b5ae3a1e8"
+        }
+      },
+      "expected_gate": "FAIL",
+      "expectations_met": true
+    },
+    {
+      "id": "independent-features",
+      "label": "compatible",
+      "fixture_sha256": "67988fa240c0b8049b5332c74f5a2e3a769f7a08c6e64611223a55c914bb46c9",
+      "base_sha": "ed509fcac7329098568f9089c4e70ecfcc30a234",
+      "input_shas": [
+        "38580e227888a2b33dd4cf879d832237cd87bdbb",
+        "a15d620386eb9b4e8ccb25504dee142521cd2b3f"
+      ],
+      "candidate_tree_oid": "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd",
+      "git": {
+        "clean": true,
+        "exit_code": 0,
+        "tree": "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd"
+      },
+      "files": {
+        "left": [
+          "left.ts"
+        ],
+        "right": [
+          "right.ts"
+        ],
+        "overlap": []
+      },
+      "oracle": {
+        "base": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "left": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "right": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "candidate": {
+          "exit_code": 0,
+          "diagnostics": []
+        }
+      },
+      "static": {
+        "classification": "NO_DETECTED_CONFLICT",
+        "gate": "NOT_VERIFIED",
+        "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+        "limitations": []
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "git_only": 86.44750000000204,
+          "file_overlap": 166.72869999999966,
+          "atlas_static": 10615.746399999996,
+          "preflight_exit_code": 0
+        }
+      ],
+      "verification": {
+        "elapsed_ms": 18111.682299999993,
+        "exit_code": 0,
+        "summary": {
+          "verdict": "PASS",
+          "receipt_id": "FYQA3DZGGLKAUOSPWZFFB5U73S",
+          "receipt_hash": "fa61677f33cd5bb770b149fda5d3e1c56ee6f5a4d47ef8a8d4191a9ddd137927",
+          "policy_hash": "3a2a9031737c2dc81a700acef4821df9ff1d09d9daf39eb6d44c1d7ff4bc2c77",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "input_manifest_hash": "97c47b8bf4504ce020ebb61530a4b36e12a71bc241e143cf5b0d9b81c31e8a96",
+          "checks": [
+            {
+              "name": "typecheck",
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 4541
+            }
+          ],
+          "reason": "all declared checks passed on the candidate tree"
+        },
+        "receipt": {
+          "id": "FYQA3DZGGLKAUOSPWZFFB5U73S",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "D:/OpenSource/temp/windows/atlas-bench-v2-WI7mPn/independent-features",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features\\.git"
+            },
+            "refs": [
+              "refs/heads/a",
+              "refs/heads/b"
+            ],
+            "input_shas": [
+              "38580e227888a2b33dd4cf879d832237cd87bdbb",
+              "a15d620386eb9b4e8ccb25504dee142521cd2b3f"
+            ],
+            "base_sha": "ed509fcac7329098568f9089c4e70ecfcc30a234",
+            "candidate_tree_oid": "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd",
+            "classification": "NO_DETECTED_CONFLICT",
+            "gate": "NOT_VERIFIED",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "classification": "NO_DETECTED_CONFLICT",
+              "introduced": [],
+              "changes": [],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "anchor",
+                      "qualified_name": "anchor",
+                      "symbol_key": "22d4e4b6fd982df81892cc339ff49de1d6981fc46d5d4ea088a283d37d78b10f",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "a5d2eafff93fb5388fe834f31f4f6f3863169c8a81f787b8dfb35484e3efb582",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "candidate": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "anchor",
+                      "qualified_name": "anchor",
+                      "symbol_key": "22d4e4b6fd982df81892cc339ff49de1d6981fc46d5d4ea088a283d37d78b10f",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    },
+                    {
+                      "name": "left",
+                      "qualified_name": "left",
+                      "symbol_key": "7c37189a68471a3f8852c4b3d200f12ba125e9c1c5e5d00cd22bf508a0ad97d9",
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    },
+                    {
+                      "name": "right",
+                      "qualified_name": "right",
+                      "symbol_key": "da549d6919228e81cdef8dd09240507199213af9bcb5868386e2c8e6eba23a00",
+                      "path": "right.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "2",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "6af8031860e2a97d0d3806b883d92f3e1858c816a572cad1ddbebccd3366e631"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "left.ts",
+                      "right.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "d4638489c49ab3b25d36f67338967f24850773bed3bdd595cac2cdcc06fba5da",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "left.ts",
+                      "right.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "left": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "anchor",
+                      "qualified_name": "anchor",
+                      "symbol_key": "22d4e4b6fd982df81892cc339ff49de1d6981fc46d5d4ea088a283d37d78b10f",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    },
+                    {
+                      "name": "left",
+                      "qualified_name": "left",
+                      "symbol_key": "7c37189a68471a3f8852c4b3d200f12ba125e9c1c5e5d00cd22bf508a0ad97d9",
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "left.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "b75de9635fe2f0cffd8fd4cfafbc26836e22b2e70ddaec3bb6fde5571061d490",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "left.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "anchor",
+                      "qualified_name": "anchor",
+                      "symbol_key": "22d4e4b6fd982df81892cc339ff49de1d6981fc46d5d4ea088a283d37d78b10f",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    },
+                    {
+                      "name": "right",
+                      "qualified_name": "right",
+                      "symbol_key": "da549d6919228e81cdef8dd09240507199213af9bcb5868386e2c8e6eba23a00",
+                      "path": "right.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "2",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "6af8031860e2a97d0d3806b883d92f3e1858c816a572cad1ddbebccd3366e631"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "right.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "dc32301fa9ed5d454bf901f0e1d3bce1dbb6e3abd6221a2cdb184b53ca752049",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "right.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                }
+              },
+              "limitations": []
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "3a2a9031737c2dc81a700acef4821df9ff1d09d9daf39eb6d44c1d7ff4bc2c77",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--strict",
+                "--noEmit",
+                "--ignoreConfig",
+                "--target",
+                "es2022",
+                "--module",
+                "nodenext",
+                "api.ts",
+                "left.ts",
+                "right.ts"
+              ],
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 4541,
+              "log": "",
+              "truncated": false
+            }
+          ],
+          "verdict": "PASS",
+          "reason": "all declared checks passed on the candidate tree",
+          "created_at": "2026-12-02T19:11:38.3464495Z",
+          "receipt_hash": "fa61677f33cd5bb770b149fda5d3e1c56ee6f5a4d47ef8a8d4191a9ddd137927",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "97c47b8bf4504ce020ebb61530a4b36e12a71bc241e143cf5b0d9b81c31e8a96"
+        }
+      },
+      "expected_gate": "PASS",
+      "expectations_met": true
+    },
+    {
+      "id": "textual-conflict",
+      "label": "textual_conflict",
+      "fixture_sha256": "521557ba47f65da8de781476128bd21674e6ad1d311367bdfcb38f05003afeae",
+      "base_sha": "6ad5de46b2a559961e166fe144a56d879c6256f4",
+      "input_shas": [
+        "075d6e9b7376d783b880600d58ad728b0b10d6f2",
+        "b0a256992d9b1ef99f144a70cceb8f2a87d58560"
+      ],
+      "candidate_tree_oid": null,
+      "git": {
+        "clean": false,
+        "exit_code": 1,
+        "tree": null
+      },
+      "files": {
+        "left": [
+          "api.ts"
+        ],
+        "right": [
+          "api.ts"
+        ],
+        "overlap": [
+          "api.ts"
+        ]
+      },
+      "oracle": {
+        "base": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "left": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "right": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "candidate": null
+      },
+      "static": {
+        "classification": "TEXTUAL_CONFLICT",
+        "gate": "FAIL",
+        "analyzer_version": null,
+        "limitations": []
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "git_only": 96.94430000000284,
+          "file_overlap": 166.44460000000254,
+          "atlas_static": 819.4348999999929,
+          "preflight_exit_code": 1
+        }
+      ],
+      "verification": {
+        "elapsed_ms": 1106.9152999999933,
+        "exit_code": 1,
+        "summary": {
+          "verdict": "FAIL",
+          "receipt_id": "Y3TB7Z4MVLMMWA7KHVMT5CRAFT",
+          "receipt_hash": "38e14add01c5a22e57b6d0e5ca5c326f8c735699ed8b980114a3e82f3e5274e6",
+          "policy_hash": "f1f8b4e3d294e1979373d9e4381c76c1ca0cbe7c05cb04f65b4187ae6663c03b",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "input_manifest_hash": null,
+          "checks": [
+            {
+              "name": "typecheck",
+              "status": "NOT_VERIFIED",
+              "exit_code": -1,
+              "duration_ms": 0
+            }
+          ],
+          "reason": "textual merge conflict"
+        },
+        "receipt": {
+          "id": "Y3TB7Z4MVLMMWA7KHVMT5CRAFT",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "D:/OpenSource/temp/windows/atlas-bench-v2-WI7mPn/textual-conflict",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict\\.git"
+            },
+            "refs": [
+              "refs/heads/a",
+              "refs/heads/b"
+            ],
+            "input_shas": [
+              "075d6e9b7376d783b880600d58ad728b0b10d6f2",
+              "b0a256992d9b1ef99f144a70cceb8f2a87d58560"
+            ],
+            "base_sha": "6ad5de46b2a559961e166fe144a56d879c6256f4",
+            "candidate_tree_oid": "bfd3f914c8c21b327125ac1299986c5f822ce516",
+            "classification": "TEXTUAL_CONFLICT",
+            "gate": "FAIL",
+            "reason": "100644 c9c6ddc791f016fc3022e48f5eed9f2adc865579 1\tapi.ts\n100644 d5c2abaf7170cfb8ce69f79619769b3d7980f585 2\tapi.ts\n100644 6d5967ebf5f9e3d81b39f054edf6e2ce9012f6dc 3\tapi.ts\n\n1\napi.ts\nAuto-merging\nAuto-merging api.ts\n\n1\napi.ts\nCONFLICT (contents)\nCONFLICT (content): Merge conflict in api.ts\n\n"
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "f1f8b4e3d294e1979373d9e4381c76c1ca0cbe7c05cb04f65b4187ae6663c03b",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--strict",
+                "--noEmit",
+                "--ignoreConfig",
+                "--target",
+                "es2022",
+                "--module",
+                "nodenext",
+                "api.ts"
+              ],
+              "status": "NOT_VERIFIED",
+              "exit_code": -1,
+              "duration_ms": 0,
+              "log": "Not run: textual merge conflict",
+              "truncated": false
+            }
+          ],
+          "verdict": "FAIL",
+          "reason": "textual merge conflict",
+          "created_at": "2026-12-02T19:12:04.0794275Z",
+          "receipt_hash": "38e14add01c5a22e57b6d0e5ca5c326f8c735699ed8b980114a3e82f3e5274e6"
+        }
+      },
+      "expected_gate": "FAIL",
+      "expectations_met": true
+    },
+    {
+      "id": "individual-branch-error",
+      "label": "invalid_baseline",
+      "fixture_sha256": "e2c6f07b2c08fbb2d716781209c4a5b2687200c5e773ef7830f8250f1700947d",
+      "base_sha": "6ad5de46b2a559961e166fe144a56d879c6256f4",
+      "input_shas": [
+        "73c86c59218ad2ad103527f21594f08d1508298d",
+        "46744d7aa890518d90bfc73dd50ae424e10e8d39"
+      ],
+      "candidate_tree_oid": "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9",
+      "git": {
+        "clean": true,
+        "exit_code": 0,
+        "tree": "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9"
+      },
+      "files": {
+        "left": [
+          "left.ts"
+        ],
+        "right": [
+          "right.ts"
+        ],
+        "overlap": []
+      },
+      "oracle": {
+        "base": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "left": {
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "code": 2322,
+              "path": "left.ts",
+              "message": "Type 'number' is not assignable to type 'string'."
+            }
+          ]
+        },
+        "right": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "candidate": {
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "code": 2322,
+              "path": "left.ts",
+              "message": "Type 'number' is not assignable to type 'string'."
+            }
+          ]
+        }
+      },
+      "static": {
+        "classification": "UNKNOWN",
+        "gate": "NOT_VERIFIED",
+        "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+        "limitations": [
+          "Baseline or individual branch has compiler errors; combination attribution is limited"
+        ]
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "git_only": 101.56969999999274,
+          "file_overlap": 182.6579000000056,
+          "atlas_static": 10673.7117,
+          "preflight_exit_code": 3
+        }
+      ],
+      "verification": {
+        "elapsed_ms": 18078.225000000006,
+        "exit_code": 1,
+        "summary": {
+          "verdict": "FAIL",
+          "receipt_id": "HQQ3JMZFWXOEZL56FT7Q7IX2VA",
+          "receipt_hash": "5b2fd8029066e7c917be9d58c0a03662a8307f72d33346258f4c100142d5dd24",
+          "policy_hash": "3a2a9031737c2dc81a700acef4821df9ff1d09d9daf39eb6d44c1d7ff4bc2c77",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "input_manifest_hash": "723f9033c768e33f38970d79cf3cadfa8c927d425bb1e39278204cb3c6fb35de",
+          "checks": [
+            {
+              "name": "typecheck",
+              "status": "FAIL",
+              "exit_code": 2,
+              "duration_ms": 4766
+            }
+          ],
+          "reason": "required check typecheck did not pass"
+        },
+        "receipt": {
+          "id": "HQQ3JMZFWXOEZL56FT7Q7IX2VA",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "D:/OpenSource/temp/windows/atlas-bench-v2-WI7mPn/individual-branch-error",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error\\.git"
+            },
+            "refs": [
+              "refs/heads/a",
+              "refs/heads/b"
+            ],
+            "input_shas": [
+              "73c86c59218ad2ad103527f21594f08d1508298d",
+              "46744d7aa890518d90bfc73dd50ae424e10e8d39"
+            ],
+            "base_sha": "6ad5de46b2a559961e166fe144a56d879c6256f4",
+            "candidate_tree_oid": "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9",
+            "classification": "UNKNOWN",
+            "gate": "NOT_VERIFIED",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "classification": "UNKNOWN",
+              "introduced": [],
+              "changes": [],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "a5d2eafff93fb5388fe834f31f4f6f3863169c8a81f787b8dfb35484e3efb582",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "candidate": {
+                  "diagnostics": [
+                    {
+                      "code": 2322,
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "message": "Type 'number' is not assignable to type 'string'."
+                    }
+                  ],
+                  "symbols": [
+                    {
+                      "name": "bad",
+                      "qualified_name": "bad",
+                      "symbol_key": "e53edf6e446d6b2fcd357a9714688d4afc8990d4fa7eeecdd1743e86e4bca865",
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "string",
+                        "properties": [
+                          {
+                            "name": "__@iterator@26292",
+                            "type": "() => StringIterator<string>",
+                            "optional": false
+                          },
+                          {
+                            "name": "anchor",
+                            "type": "(name: string) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "at",
+                            "type": "(index: number) => string | undefined",
+                            "optional": false
+                          },
+                          {
+                            "name": "big",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "blink",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "bold",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "charAt",
+                            "type": "(pos: number) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "charCodeAt",
+                            "type": "(index: number) => number",
+                            "optional": false
+                          },
+                          {
+                            "name": "codePointAt",
+                            "type": "(pos: number) => number | undefined",
+                            "optional": false
+                          },
+                          {
+                            "name": "concat",
+                            "type": "(...strings: string[]) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "endsWith",
+                            "type": "(searchString: string, endPosition?: number | undefined) => boolean",
+                            "optional": false
+                          },
+                          {
+                            "name": "fixed",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "fontcolor",
+                            "type": "(color: string) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "fontsize",
+                            "type": "{ (size: number): string; (size: string): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "includes",
+                            "type": "(searchString: string, position?: number | undefined) => boolean",
+                            "optional": false
+                          },
+                          {
+                            "name": "indexOf",
+                            "type": "(searchString: string, position?: number | undefined) => number",
+                            "optional": false
+                          },
+                          {
+                            "name": "italics",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "lastIndexOf",
+                            "type": "(searchString: string, position?: number | undefined) => number",
+                            "optional": false
+                          },
+                          {
+                            "name": "length",
+                            "type": "number",
+                            "optional": false
+                          },
+                          {
+                            "name": "link",
+                            "type": "(url: string) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "localeCompare",
+                            "type": "{ (that: string): number; (that: string, locales?: string | string[] | undefined, options?: CollatorOptions | undefined): number; (that: string, locales?: LocalesArgument, options?: CollatorOptions | undefined): number; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "match",
+                            "type": "{ (regexp: string | RegExp): RegExpMatchArray | null; (matcher: { [Symbol.match](string: string): RegExpMatchArray | null; }): RegExpMatchArray | null; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "matchAll",
+                            "type": "(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>",
+                            "optional": false
+                          },
+                          {
+                            "name": "normalize",
+                            "type": "{ (form: \"NFC\" | \"NFD\" | \"NFKC\" | \"NFKD\"): string; (form?: string | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "padEnd",
+                            "type": "(maxLength: number, fillString?: string | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "padStart",
+                            "type": "(maxLength: number, fillString?: string | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "repeat",
+                            "type": "(count: number) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "replace",
+                            "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { [Symbol.replace](string: string, replaceValue: string): string; }, replaceValue: string): string; (searchValue: { [Symbol.replace](string: string, replacer: (substring: string, ...args: any[]) => string): string; }, replacer: (substring: string, ...args: any[]) => string): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "replaceAll",
+                            "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "search",
+                            "type": "{ (regexp: string | RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "slice",
+                            "type": "(start?: number | undefined, end?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "small",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "split",
+                            "type": "{ (separator: string | RegExp, limit?: number | undefined): string[]; (splitter: { [Symbol.split](string: string, limit?: number | undefined): string[]; }, limit?: number | undefined): string[]; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "startsWith",
+                            "type": "(searchString: string, position?: number | undefined) => boolean",
+                            "optional": false
+                          },
+                          {
+                            "name": "strike",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "sub",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "substr",
+                            "type": "(from: number, length?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "substring",
+                            "type": "(start: number, end?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "sup",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleLowerCase",
+                            "type": "{ (locales?: string | string[] | undefined): string; (locales?: LocalesArgument): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleUpperCase",
+                            "type": "{ (locales?: string | string[] | undefined): string; (locales?: LocalesArgument): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLowerCase",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toUpperCase",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trim",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimEnd",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimLeft",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimRight",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimStart",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "59f5929b5b29378cef17d44ef03552aacd3e36a85c74572b4c4d2297c7384dc3"
+                    },
+                    {
+                      "name": "right",
+                      "qualified_name": "right",
+                      "symbol_key": "da549d6919228e81cdef8dd09240507199213af9bcb5868386e2c8e6eba23a00",
+                      "path": "right.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "2",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "6af8031860e2a97d0d3806b883d92f3e1858c816a572cad1ddbebccd3366e631"
+                    },
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "left.ts",
+                      "right.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "d4638489c49ab3b25d36f67338967f24850773bed3bdd595cac2cdcc06fba5da",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "left.ts",
+                      "right.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "left": {
+                  "diagnostics": [
+                    {
+                      "code": 2322,
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "message": "Type 'number' is not assignable to type 'string'."
+                    }
+                  ],
+                  "symbols": [
+                    {
+                      "name": "bad",
+                      "qualified_name": "bad",
+                      "symbol_key": "e53edf6e446d6b2fcd357a9714688d4afc8990d4fa7eeecdd1743e86e4bca865",
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "string",
+                        "properties": [
+                          {
+                            "name": "__@iterator@52530",
+                            "type": "() => StringIterator<string>",
+                            "optional": false
+                          },
+                          {
+                            "name": "anchor",
+                            "type": "(name: string) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "at",
+                            "type": "(index: number) => string | undefined",
+                            "optional": false
+                          },
+                          {
+                            "name": "big",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "blink",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "bold",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "charAt",
+                            "type": "(pos: number) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "charCodeAt",
+                            "type": "(index: number) => number",
+                            "optional": false
+                          },
+                          {
+                            "name": "codePointAt",
+                            "type": "(pos: number) => number | undefined",
+                            "optional": false
+                          },
+                          {
+                            "name": "concat",
+                            "type": "(...strings: string[]) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "endsWith",
+                            "type": "(searchString: string, endPosition?: number | undefined) => boolean",
+                            "optional": false
+                          },
+                          {
+                            "name": "fixed",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "fontcolor",
+                            "type": "(color: string) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "fontsize",
+                            "type": "{ (size: number): string; (size: string): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "includes",
+                            "type": "(searchString: string, position?: number | undefined) => boolean",
+                            "optional": false
+                          },
+                          {
+                            "name": "indexOf",
+                            "type": "(searchString: string, position?: number | undefined) => number",
+                            "optional": false
+                          },
+                          {
+                            "name": "italics",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "lastIndexOf",
+                            "type": "(searchString: string, position?: number | undefined) => number",
+                            "optional": false
+                          },
+                          {
+                            "name": "length",
+                            "type": "number",
+                            "optional": false
+                          },
+                          {
+                            "name": "link",
+                            "type": "(url: string) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "localeCompare",
+                            "type": "{ (that: string): number; (that: string, locales?: string | string[] | undefined, options?: CollatorOptions | undefined): number; (that: string, locales?: LocalesArgument, options?: CollatorOptions | undefined): number; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "match",
+                            "type": "{ (regexp: string | RegExp): RegExpMatchArray | null; (matcher: { [Symbol.match](string: string): RegExpMatchArray | null; }): RegExpMatchArray | null; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "matchAll",
+                            "type": "(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>",
+                            "optional": false
+                          },
+                          {
+                            "name": "normalize",
+                            "type": "{ (form: \"NFC\" | \"NFD\" | \"NFKC\" | \"NFKD\"): string; (form?: string | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "padEnd",
+                            "type": "(maxLength: number, fillString?: string | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "padStart",
+                            "type": "(maxLength: number, fillString?: string | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "repeat",
+                            "type": "(count: number) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "replace",
+                            "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { [Symbol.replace](string: string, replaceValue: string): string; }, replaceValue: string): string; (searchValue: { [Symbol.replace](string: string, replacer: (substring: string, ...args: any[]) => string): string; }, replacer: (substring: string, ...args: any[]) => string): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "replaceAll",
+                            "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "search",
+                            "type": "{ (regexp: string | RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "slice",
+                            "type": "(start?: number | undefined, end?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "small",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "split",
+                            "type": "{ (separator: string | RegExp, limit?: number | undefined): string[]; (splitter: { [Symbol.split](string: string, limit?: number | undefined): string[]; }, limit?: number | undefined): string[]; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "startsWith",
+                            "type": "(searchString: string, position?: number | undefined) => boolean",
+                            "optional": false
+                          },
+                          {
+                            "name": "strike",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "sub",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "substr",
+                            "type": "(from: number, length?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "substring",
+                            "type": "(start: number, end?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "sup",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleLowerCase",
+                            "type": "{ (locales?: string | string[] | undefined): string; (locales?: LocalesArgument): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleUpperCase",
+                            "type": "{ (locales?: string | string[] | undefined): string; (locales?: LocalesArgument): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLowerCase",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toUpperCase",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trim",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimEnd",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimLeft",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimRight",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "trimStart",
+                            "type": "() => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => string",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "eabb10db60661de80476f459ccb84f5380377e16e9035686bf72344d2be934c7"
+                    },
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "left.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "b75de9635fe2f0cffd8fd4cfafbc26836e22b2e70ddaec3bb6fde5571061d490",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "left.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "right",
+                      "qualified_name": "right",
+                      "symbol_key": "da549d6919228e81cdef8dd09240507199213af9bcb5868386e2c8e6eba23a00",
+                      "path": "right.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "2",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "6af8031860e2a97d0d3806b883d92f3e1858c816a572cad1ddbebccd3366e631"
+                    },
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": null,
+                    "config_files": [],
+                    "root_files": [
+                      "api.ts",
+                      "right.ts"
+                    ],
+                    "defaults": "atlas-strict-es2022-nodenext",
+                    "fingerprint": "dc32301fa9ed5d454bf901f0e1d3bce1dbb6e3abd6221a2cdb184b53ca752049",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "right.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": []
+                }
+              },
+              "limitations": [
+                "Baseline or individual branch has compiler errors; combination attribution is limited"
+              ]
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "3a2a9031737c2dc81a700acef4821df9ff1d09d9daf39eb6d44c1d7ff4bc2c77",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--strict",
+                "--noEmit",
+                "--ignoreConfig",
+                "--target",
+                "es2022",
+                "--module",
+                "nodenext",
+                "api.ts",
+                "left.ts",
+                "right.ts"
+              ],
+              "status": "FAIL",
+              "exit_code": 2,
+              "duration_ms": 4766,
+              "log": "left.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.\n",
+              "truncated": false
+            }
+          ],
+          "verdict": "FAIL",
+          "reason": "required check typecheck did not pass",
+          "created_at": "2026-12-02T19:12:24.3915329Z",
+          "receipt_hash": "5b2fd8029066e7c917be9d58c0a03662a8307f72d33346258f4c100142d5dd24",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "723f9033c768e33f38970d79cf3cadfa8c927d425bb1e39278204cb3c6fb35de"
+        }
+      },
+      "expected_gate": "FAIL",
+      "expectations_met": true
+    },
+    {
+      "id": "unsupported-configuration",
+      "label": "unsupported",
+      "fixture_sha256": "e6415cb6f654a18ebacb67e6fb69c27e60dc5219b81ae840e4a503c5adb335ce",
+      "base_sha": "e8734b6a3cc7564326543ba7bb1d88b0b83cf037",
+      "input_shas": [
+        "8323a12f5e7ebbdd24c3c1c232d82fa4204a4596",
+        "392d718880395e84ffea2e1faa031d411bd0f6be"
+      ],
+      "candidate_tree_oid": "3333a17a7732a97bf467bff23d0773bc31e14bde",
+      "git": {
+        "clean": true,
+        "exit_code": 0,
+        "tree": "3333a17a7732a97bf467bff23d0773bc31e14bde"
+      },
+      "files": {
+        "left": [
+          "left.ts"
+        ],
+        "right": [
+          "right.ts"
+        ],
+        "overlap": []
+      },
+      "oracle": {
+        "base": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "left": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "right": {
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        "candidate": {
+          "exit_code": 0,
+          "diagnostics": []
+        }
+      },
+      "static": {
+        "classification": "UNKNOWN",
+        "gate": "NOT_VERIFIED",
+        "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+        "limitations": [
+          "Disabled type checking or module resolution is not supported"
+        ]
+      },
+      "samples": [
+        {
+          "repeat": 0,
+          "git_only": 93.25209999999788,
+          "file_overlap": 183.70080000000598,
+          "atlas_static": 6186.718699999998,
+          "preflight_exit_code": 3
+        }
+      ],
+      "verification": {
+        "elapsed_ms": 13380.60030000002,
+        "exit_code": 3,
+        "summary": {
+          "verdict": "NOT_VERIFIED",
+          "receipt_id": "4GEF6SVU5FEGLDJTLU3XVZXEBM",
+          "receipt_hash": "c75b37f875fccf2a9023f95cfe8aac5d34676c84ac044613290c09fab84afe0e",
+          "policy_hash": "3a2a9031737c2dc81a700acef4821df9ff1d09d9daf39eb6d44c1d7ff4bc2c77",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "input_manifest_hash": "9a76de93bc9b7b5a7504f4593a21e363837ea643466b1006097a2766dde26efd",
+          "checks": [
+            {
+              "name": "typecheck",
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 4824
+            }
+          ],
+          "reason": "static analysis incomplete"
+        },
+        "receipt": {
+          "id": "4GEF6SVU5FEGLDJTLU3XVZXEBM",
+          "report": {
+            "schema_version": "1",
+            "repository": {
+              "root": "D:/OpenSource/temp/windows/atlas-bench-v2-WI7mPn/unsupported-configuration",
+              "git_common_dir": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration\\.git"
+            },
+            "refs": [
+              "refs/heads/a",
+              "refs/heads/b"
+            ],
+            "input_shas": [
+              "8323a12f5e7ebbdd24c3c1c232d82fa4204a4596",
+              "392d718880395e84ffea2e1faa031d411bd0f6be"
+            ],
+            "base_sha": "e8734b6a3cc7564326543ba7bb1d88b0b83cf037",
+            "candidate_tree_oid": "3333a17a7732a97bf467bff23d0773bc31e14bde",
+            "classification": "UNKNOWN",
+            "gate": "NOT_VERIFIED",
+            "evidence": {
+              "schema_version": "1",
+              "analyzer_version": "atlas-ts/5 typescript/6.0.3",
+              "classification": "UNKNOWN",
+              "introduced": [],
+              "changes": [],
+              "states": {
+                "base": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "b541ca638d2bfeaf9f158f8b59796b745ab5577ad50251b712acfb7cb533644a"
+                      }
+                    ],
+                    "root_files": [
+                      "api.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "cbcd53260875c9068ce313dccea66b02c0d0f3e6aa9a211e01456e8ca8e04a0d",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": [
+                    "Disabled type checking or module resolution is not supported"
+                  ]
+                },
+                "candidate": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "left",
+                      "qualified_name": "left",
+                      "symbol_key": "7c37189a68471a3f8852c4b3d200f12ba125e9c1c5e5d00cd22bf508a0ad97d9",
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    },
+                    {
+                      "name": "right",
+                      "qualified_name": "right",
+                      "symbol_key": "da549d6919228e81cdef8dd09240507199213af9bcb5868386e2c8e6eba23a00",
+                      "path": "right.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "2",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "6af8031860e2a97d0d3806b883d92f3e1858c816a572cad1ddbebccd3366e631"
+                    },
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "b541ca638d2bfeaf9f158f8b59796b745ab5577ad50251b712acfb7cb533644a"
+                      }
+                    ],
+                    "root_files": [
+                      "api.ts",
+                      "left.ts",
+                      "right.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "6529a4489dbbacce4c693f5656a89ae789ec7a8abe66b0809a5075d532c797bd",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "left.ts",
+                      "right.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": [
+                    "Disabled type checking or module resolution is not supported"
+                  ]
+                },
+                "left": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "left",
+                      "qualified_name": "left",
+                      "symbol_key": "7c37189a68471a3f8852c4b3d200f12ba125e9c1c5e5d00cd22bf508a0ad97d9",
+                      "path": "left.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    },
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "b541ca638d2bfeaf9f158f8b59796b745ab5577ad50251b712acfb7cb533644a"
+                      }
+                    ],
+                    "root_files": [
+                      "api.ts",
+                      "left.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "4fd6406f5eaf5f9d45c65b4c5d6fd730410850c1f28a0c09790761db19fd276f",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "left.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": [
+                    "Disabled type checking or module resolution is not supported"
+                  ]
+                },
+                "right": {
+                  "diagnostics": [],
+                  "symbols": [
+                    {
+                      "name": "right",
+                      "qualified_name": "right",
+                      "symbol_key": "da549d6919228e81cdef8dd09240507199213af9bcb5868386e2c8e6eba23a00",
+                      "path": "right.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "2",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "6af8031860e2a97d0d3806b883d92f3e1858c816a572cad1ddbebccd3366e631"
+                    },
+                    {
+                      "name": "value",
+                      "qualified_name": "value",
+                      "symbol_key": "f9c4c218482265ac94d4ee4f804b5181a0ec15ed4e9b0b01d6fac324dc5f99e7",
+                      "path": "api.ts",
+                      "line": 1,
+                      "column": 14,
+                      "signature": {
+                        "type": "1",
+                        "properties": [
+                          {
+                            "name": "toExponential",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toFixed",
+                            "type": "(fractionDigits?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toLocaleString",
+                            "type": "{ (locales?: string | string[] | undefined, options?: NumberFormatOptions | undefined): string; (locales?: LocalesArgument, options?: NumberFormatOptions | undefined): string; }",
+                            "optional": false
+                          },
+                          {
+                            "name": "toPrecision",
+                            "type": "(precision?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "toString",
+                            "type": "(radix?: number | undefined) => string",
+                            "optional": false
+                          },
+                          {
+                            "name": "valueOf",
+                            "type": "() => number",
+                            "optional": false
+                          }
+                        ],
+                        "signatures": []
+                      },
+                      "signature_hash": "5e4878b072adc92957b87807ceb9d87616eef1464b01edb44e2a793a1a25d533"
+                    }
+                  ],
+                  "scopes": [],
+                  "dependencies": [],
+                  "configuration": {
+                    "entrypoint": "tsconfig.json",
+                    "config_files": [
+                      {
+                        "path": "tsconfig.json",
+                        "sha256": "b541ca638d2bfeaf9f158f8b59796b745ab5577ad50251b712acfb7cb533644a"
+                      }
+                    ],
+                    "root_files": [
+                      "api.ts",
+                      "right.ts"
+                    ],
+                    "defaults": "typescript-config",
+                    "fingerprint": "f6d4614bc094310f117e2c29c20b692447af934c2f31df5f0cd671cc0c4818c5",
+                    "dependency_context": {
+                      "source": "git-snapshot",
+                      "packages": [],
+                      "local_declarations": [],
+                      "fingerprint": "68b1d78ffd05660109f7f89a798d7d81ee1145a23588ecc16e52a2761abe31bf"
+                    },
+                    "program_files": [
+                      "api.ts",
+                      "right.ts"
+                    ],
+                    "unselected_typescript_files": []
+                  },
+                  "limitations": [
+                    "Disabled type checking or module resolution is not supported"
+                  ]
+                }
+              },
+              "limitations": [
+                "Disabled type checking or module resolution is not supported"
+              ]
+            }
+          },
+          "target_ref": "refs/heads/atlas/staging",
+          "target_old_sha": "",
+          "policy_hash": "3a2a9031737c2dc81a700acef4821df9ff1d09d9daf39eb6d44c1d7ff4bc2c77",
+          "executor_image_digest": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+          "checks": [
+            {
+              "name": "typecheck",
+              "argv": [
+                "/usr/local/bin/node",
+                "/opt/atlas/node_modules/typescript/bin/tsc",
+                "--strict",
+                "--noEmit",
+                "--ignoreConfig",
+                "--target",
+                "es2022",
+                "--module",
+                "nodenext",
+                "api.ts",
+                "left.ts",
+                "right.ts"
+              ],
+              "status": "PASS",
+              "exit_code": 0,
+              "duration_ms": 4824,
+              "log": "",
+              "truncated": false
+            }
+          ],
+          "verdict": "NOT_VERIFIED",
+          "reason": "static analysis incomplete",
+          "created_at": "2026-12-02T19:12:57.1946278Z",
+          "receipt_hash": "c75b37f875fccf2a9023f95cfe8aac5d34676c84ac044613290c09fab84afe0e",
+          "execution_profile": "atlas-linux-tmpfs-v1",
+          "input_manifest_hash": "9a76de93bc9b7b5a7504f4593a21e363837ea643466b1006097a2766dde26efd"
+        }
+      },
+      "expected_gate": "NOT_VERIFIED",
+      "expectations_met": true
+    }
+  ],
+  "commands": [
+    {
+      "command": "git",
+      "args": [
+        "init",
+        "--object-format=sha1",
+        "-b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 119.1429999999998
+    },
+    {
+      "command": "git",
+      "args": [
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 82.50319999999988
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 100.52740000000017
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 156.4149
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 85.1545000000001
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 107.19029999999998
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 81.7342000000001
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "left"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 141.6011000000001
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 74.60590000000002
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 100.6298999999999
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 83.39390000000003
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "right"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 140.6293999999998
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 72.77590000000009
+    },
+    {
+      "command": "git",
+      "args": [
+        "merge-tree",
+        "--write-tree",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 99.67699999999968
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "786af7fa8d41c7129aff7eedc79e338457dffd2e",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 86.65209999999934
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "786af7fa8d41c7129aff7eedc79e338457dffd2e",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 85.2494000000006
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+        "preflight",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 1,
+      "elapsed_ms": 10901.301399999998
+    },
+    {
+      "command": "git",
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "-z",
+        "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 85.63929999999891
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad:api.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 86.94360000000233
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad:consumer.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 81.76630000000296
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+        "init"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 203.85329999999885
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+        "config",
+        "approve",
+        "--accept-execution"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 204.39650000000256
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+        "verify",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 1,
+      "elapsed_ms": 18562.207
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 86.81619999999384
+    },
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\rename-field",
+      "exit_code": 0,
+      "elapsed_ms": 103.47210000000632
+    },
+    {
+      "command": "git",
+      "args": [
+        "init",
+        "--object-format=sha1",
+        "-b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 133.33549999999377
+    },
+    {
+      "command": "git",
+      "args": [
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 90.65200000000186
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 94.18300000000454
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 145.7546000000002
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 74.32100000000355
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 98.37570000000414
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 88.98170000000391
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "left"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 141.21429999999964
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 72.24199999999837
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 102.17269999999553
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 89.76320000000123
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "right"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 139.08069999999861
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 81.59949999999662
+    },
+    {
+      "command": "git",
+      "args": [
+        "merge-tree",
+        "--write-tree",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 86.44750000000204
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "ed509fcac7329098568f9089c4e70ecfcc30a234",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 78.99309999999969
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "ed509fcac7329098568f9089c4e70ecfcc30a234",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 87.58879999999772
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+        "preflight",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 10615.746399999996
+    },
+    {
+      "command": "git",
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "-z",
+        "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 85.53480000000127
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd:api.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 79.43790000000445
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd:left.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 78.62019999999757
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd:right.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 75.59369999999763
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+        "init"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 199.65440000000672
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+        "config",
+        "approve",
+        "--accept-execution"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 209.90600000000268
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+        "verify",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 18111.682299999993
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 84.46140000000014
+    },
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\independent-features",
+      "exit_code": 0,
+      "elapsed_ms": 100.66399999998976
+    },
+    {
+      "command": "git",
+      "args": [
+        "init",
+        "--object-format=sha1",
+        "-b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 118.32860000000801
+    },
+    {
+      "command": "git",
+      "args": [
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 83.29000000000815
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 92.18409999999858
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 144.97759999999835
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 76.84590000000026
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 103.761599999998
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 89.87240000000747
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "left"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 139.6414999999979
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 67.98060000000987
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 97.41000000000349
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 81.8460999999952
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "right"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 139.28360000000976
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 78.28849999999511
+    },
+    {
+      "command": "git",
+      "args": [
+        "merge-tree",
+        "--write-tree",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 1,
+      "elapsed_ms": 96.94430000000284
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "6ad5de46b2a559961e166fe144a56d879c6256f4",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 84.82579999999143
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "6ad5de46b2a559961e166fe144a56d879c6256f4",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 81.46150000000489
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+        "preflight",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 1,
+      "elapsed_ms": 819.4348999999929
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+        "init"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 193.6975999999995
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+        "config",
+        "approve",
+        "--accept-execution"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 202.0162999999884
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+        "verify",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 1,
+      "elapsed_ms": 1106.9152999999933
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 75.32450000000244
+    },
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\textual-conflict",
+      "exit_code": 0,
+      "elapsed_ms": 83.55139999999665
+    },
+    {
+      "command": "git",
+      "args": [
+        "init",
+        "--object-format=sha1",
+        "-b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 106.79529999999795
+    },
+    {
+      "command": "git",
+      "args": [
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 81.97189999998955
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 90.35309999999299
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 138.83980000000156
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 76.60190000000875
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 96.60369999999239
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 86.03489999999874
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "left"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 136.57159999999567
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 73.96360000000277
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 103.04739999999583
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 77.36119999999937
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "right"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 133.0176999999967
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 71.17489999999816
+    },
+    {
+      "command": "git",
+      "args": [
+        "merge-tree",
+        "--write-tree",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 101.56969999999274
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "6ad5de46b2a559961e166fe144a56d879c6256f4",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 91.23769999999786
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "6ad5de46b2a559961e166fe144a56d879c6256f4",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 91.19999999999709
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+        "preflight",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 3,
+      "elapsed_ms": 10673.7117
+    },
+    {
+      "command": "git",
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "-z",
+        "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 79.0051999999996
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9:api.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 73.21279999999388
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9:left.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 80.73150000000896
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9:right.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 76.90510000000359
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+        "init"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 196.51929999999993
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+        "config",
+        "approve",
+        "--accept-execution"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 199.04899999999907
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+        "verify",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 1,
+      "elapsed_ms": 18078.225000000006
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 86.39569999999367
+    },
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\individual-branch-error",
+      "exit_code": 0,
+      "elapsed_ms": 92.51419999999052
+    },
+    {
+      "command": "git",
+      "args": [
+        "init",
+        "--object-format=sha1",
+        "-b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 120.07469999999739
+    },
+    {
+      "command": "git",
+      "args": [
+        "config",
+        "core.autocrlf",
+        "false"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 85.07129999999597
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 92.20530000000144
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 146.28429999999935
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 72.0106999999989
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 101.69990000000689
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 91.00419999999576
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "left"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 143.99980000000505
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 81.45829999999842
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "b",
+        "main"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 111.14160000000265
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 85.01959999999963
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "right"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 150.7143999999971
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 71.55530000000726
+    },
+    {
+      "command": "git",
+      "args": [
+        "merge-tree",
+        "--write-tree",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 93.25209999999788
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "e8734b6a3cc7564326543ba7bb1d88b0b83cf037",
+        "a"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 90.72990000000573
+    },
+    {
+      "command": "git",
+      "args": [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "e8734b6a3cc7564326543ba7bb1d88b0b83cf037",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 92.82150000000547
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+        "preflight",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 3,
+      "elapsed_ms": 6186.718699999998
+    },
+    {
+      "command": "git",
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "-z",
+        "3333a17a7732a97bf467bff23d0773bc31e14bde"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 78.77169999998296
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "3333a17a7732a97bf467bff23d0773bc31e14bde:api.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 77.22110000002431
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "3333a17a7732a97bf467bff23d0773bc31e14bde:left.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 81.61780000000726
+    },
+    {
+      "command": "git",
+      "args": [
+        "show",
+        "3333a17a7732a97bf467bff23d0773bc31e14bde:right.ts"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 79.19509999998263
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+        "init"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 207.84969999999157
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+        "config",
+        "approve",
+        "--accept-execution"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 0,
+      "elapsed_ms": 195.05830000000424
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+        "verify",
+        "a",
+        "b"
+      ],
+      "cwd": "D:\\OpenSource\\repositories\\atlas-codex-core",
+      "exit_code": 3,
+      "elapsed_ms": 13380.60030000002
+    },
+    {
+      "command": "git",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 88.26149999999325
+    },
+    {
+      "command": "git",
+      "args": [
+        "status",
+        "--porcelain",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "D:\\OpenSource\\temp\\windows\\atlas-bench-v2-WI7mPn\\unsupported-configuration",
+      "exit_code": 0,
+      "elapsed_ms": 99.7903000000224
+    }
+  ],
+  "expectations_met": true,
+  "summary": {
+    "fixtures": 5,
+    "strategies": {
+      "git_only": {
+        "all_labeled": {
+          "eligible": 3,
+          "excluded": 2,
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        "contract_only": {
+          "eligible": 2,
+          "excluded": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": null,
+          "recall": 0,
+          "coverage": 1
+        }
+      },
+      "file_overlap": {
+        "all_labeled": {
+          "eligible": 3,
+          "excluded": 2,
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "coverage": 1
+        },
+        "contract_only": {
+          "eligible": 2,
+          "excluded": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": null,
+          "recall": 0,
+          "coverage": 1
+        }
+      },
+      "atlas_static": {
+        "all_labeled": {
+          "eligible": 3,
+          "excluded": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        "contract_only": {
+          "eligible": 2,
+          "excluded": 3,
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        }
+      },
+      "atlas_verified": {
+        "all_labeled": {
+          "eligible": 3,
+          "excluded": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        },
+        "contract_only": {
+          "eligible": 2,
+          "excluded": 3,
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "unknown_positive": 0,
+          "unknown_negative": 0,
+          "precision": 1,
+          "recall": 1,
+          "coverage": 1
+        }
+      }
+    },
+    "verification_statuses": {
+      "PASS": 1,
+      "FAIL": 3,
+      "NOT_VERIFIED": 1
+    },
+    "required_check_statuses": {
+      "PASS": 2,
+      "FAIL": 2,
+      "NOT_VERIFIED": 1
+    },
+    "static_unknown": 2,
+    "latency": {
+      "git_only": {
+        "observations": 5,
+        "p50_ms": 96.94430000000284,
+        "p95_ms": 101.56969999999274
+      },
+      "file_overlap": {
+        "observations": 5,
+        "p50_ms": 172.4431999999997,
+        "p95_ms": 183.70080000000598
+      },
+      "atlas_static": {
+        "observations": 5,
+        "p50_ms": 10615.746399999996,
+        "p95_ms": 10901.301399999998
+      },
+      "atlas_verified": {
+        "observations": 5,
+        "p50_ms": 18078.225000000006,
+        "p95_ms": 18562.207
+      }
+    },
+    "atlas_opencrawl": {
+      "status": "NOT_RUN",
+      "reason": "No live provider or context-effect experiment"
+    },
+    "real_agent_productivity": {
+      "status": "NOT_MEASURED"
+    },
+    "verification_duration_ms": 69239.62990000001
+  }
+}

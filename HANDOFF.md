@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-28. Current integrated application source: private master
+Updated 2026-12-03. Current integrated application source: private master
 `4e98c4b19e75e97d6c4748f2d37bfbc655070e15`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
@@ -51,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/release-benchmark-audit`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/bounded-policy-reader`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -64,18 +64,53 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+- Bounded-policy batch: full image-enabled Go race run passes 16 packages with
+  171 PASS results and zero skips/failures; vet, 110 Node tests, static export,
+  formatting, 237-component notice audit, 12 browser and nine a11y checks pass.
+  Latest focused Windows/Linux runs pass five/seven test functions. Five real
+  container controls produce 1 PASS / 3 FAIL / 1 NOT_VERIFIED as expected.
+  Commands, source hashes and raw receipts are in docs/evidence/policy-session.json.
+  Initial stopped-Docker and missing-Go-PATH failures remain preserved separately;
+  both were corrected before successful reruns. Next: clean-head five-target
+  packages, native extraction checks and this branch's own CI/PR review. Protected
+  integration, deployment and live provider operations remain separate.
+
+- Current benchmark parent is 38cef8b. PR #16 CI 46845256802 passed Linux,
+  macOS and Windows after Git-native root detection; the two earlier Windows
+  provenance failures remain recorded. This does not approve the policy branch
+  or imply an independent review. Copilot quota remains unavailable separately.
+
 - The initial path.relative follow-up at 1150920 still failed on the Windows
   runner. Root detection now uses Git's --is-inside-work-tree/--show-prefix
   semantics instead of comparing rendered filesystem paths. Nested packages
   remain un-attributed; uppercase Windows regression and diagnostic context are
-  retained. Local regression passes; new CI must decide runner compatibility.
+  retained. Local regression and final CI 46845256802 pass; both earlier failed
+  runner results remain historical evidence.
+
+- Policy loading now confines reads with os.Root handles, rejects observed
+  links/reparse points and nonregular files, checks identities/metadata before
+  and after reading, and consumes at most 64 KiB plus one overflow byte. Unix
+  opening is nonblocking to refuse FIFO replacement without waiting for writers.
+  This is not a filesystem transaction or a stalled-filesystem I/O deadline.
+  Normal JSON/schema/policy hash and verification/landing contracts are unchanged.
+- Focused native Windows tests cover bounds, parser behavior, file identity and
+  real junction refusal; native Linux/WSL adds real symlink/FIFO/socket checks.
+  A bounded child process tests FIFO behavior without hanging the test runner.
+  Full checks/receipts and exact evidence follow in policy-session.json and
+  D:/OpenSource/reviews/atlas-policy-reader. No production receipt is synthesized.
+- PR #16 Windows CI exposed path-casing provenance equality. The first separate
+  fix in atlas-codex-benchmark-fix at 1150920 was insufficient; Git-native root
+  detection at 38cef8b passed final CI. Both updates were fast-forwarded into
+  this worktree without overwriting policy work. Earlier billing blocks are
+  historical. No normal merge or protection bypass has occurred.
 
 - PR #16 CI started genuine jobs on 2026-12-02. macOS passed; Windows exposed
   a case-sensitive realpath equality in benchmark provenance. The parent fix
   uses platform-aware path.relative and tests uppercase Windows paths while
   preserving nested-repository refusal. Focused native Windows regression passes.
   Earlier facc315 package evidence remains scoped to that commit, not this fix.
-  CI/review must be rechecked; no billing/security or protected-main change.
+  Final parent CI passed at 38cef8b; review is separate. No billing/security or
+  protected-main change.
 
 - Release/benchmark audit is stacked on unmerged #15/0d09c47. Canonical
   RELEASE_AUDIT.md now distinguishes current feature-stack evidence, historical
@@ -385,16 +420,15 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-PR #10 is merged; its PR checks passed, but master and new branch CI must not be
-treated as validated while GitHub jobs are blocked by account billing/spending.
-PR #12's dependency import, #13's context and #14's board publication remain
-unmerged. Reconciliation is stacked on #14; integrate in order after CI/review.
-The owner must resolve GitHub billing/spending before the matrix can execute;
-do not modify those settings automatically. Review/adapt Claude's separate #11
+PR #10 is merged. #12–#16 remain unmerged; integrate in order only after current
+checks/review. CI is executing again as of 2026-12-02; do not label it billing-
+blocked without inspecting current jobs. #16's first Windows run failed a casing
+regression, fixed at 1150920. This branch adds bounded policy reads on that head.
+Do not modify billing/security automatically. Review/adapt Claude's separate #11
 against current architecture before integrating it. Read-only reconciliation is
-implemented locally; ambiguous delivery still needs human/provider inspection.
-Next local slice: audit remaining core acceptance gaps and benchmark
-reproducibility, keeping automatic redispatch and state promotion absent.
+implemented; ambiguous delivery still needs human/provider inspection. Next:
+finish current-source matrix/review and repeat clean-checkout release checks,
+keeping automatic redispatch and state promotion absent.
 Live credentials and actual workspace writes require separate authorization.
 The master worktree's user changes, Claude's worktree and owner-only deployment
 remain untouched.

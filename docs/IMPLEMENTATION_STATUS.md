@@ -1,5 +1,32 @@
 # Implementation status
 
+## Bounded policy reads (codex/bounded-policy-reader)
+
+Implemented: 64 KiB policy bounds before unbounded allocation; root-relative
+directory/file handles; observed symlink/reparse/special-file refusal; file and
+directory identity/metadata checks; Unix nonblocking opening. Existing parser,
+policy schema/hash and exact-candidate/receipt/landing gates remain unchanged.
+Focused native Windows and Linux/WSL tests pass, including a real junction,
+symlinks, FIFO/socket refusal and a counting reader proving the byte budget.
+Exact completed commands/results: docs/evidence/policy-session.json and
+D:/OpenSource/reviews/atlas-policy-reader. Full-source/runtime checks are recorded
+there after execution, not inferred from the focused tests.
+
+Limits: this is not an atomic snapshot against a same-privilege writer or a
+deadline for a stalled kernel/filesystem. Hardlink/mount aliases are not identity
+attestations. Unsupported platforms refuse opening rather than falling back.
+Current parent #16 CI executes again; its prior Windows casing failure was
+fixed fully by Git-native root detection at 38cef8b; the intermediate 1150920
+normalization did not resolve the runner failure. Final parent CI 46845256802
+passed all three hosts. This policy branch still needs its own current matrix
+and review. #12–#16 remain unmerged. No deployment, global
+preferences, billing/protection changes, provider call or model credits used.
+Local regression: 16 image-enabled Go race packages, 171 test/subtest PASS lines,
+zero skips/failures; vet; 110 Node tests and static export/formatting pass. The
+initial image-enabled attempt failed because Docker was stopped; its original
+output is retained separately, then the healthy-engine full run passed. Five
+actual CLI/container controls exercise the new reader and retain real receipts.
+
 ## Release and benchmark audit (codex/release-benchmark-audit)
 
 Implemented: canonical current acceptance map separated from historical evidence;

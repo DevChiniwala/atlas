@@ -1,0 +1,15 @@
+=== RUN   TestPolicyBoundariesAndSchemaPreserved
+--- PASS: TestPolicyBoundariesAndSchemaPreserved (0.02s)
+=== RUN   TestPolicyReaderBoundsConsumedBytes
+--- PASS: TestPolicyReaderBoundsConsumedBytes (0.00s)
+=== RUN   TestPolicyIdentityRejectsReplacement
+--- PASS: TestPolicyIdentityRejectsReplacement (0.00s)
+=== RUN   TestPolicySymlinksRefused
+--- PASS: TestPolicySymlinksRefused (0.01s)
+=== RUN   TestPolicyFIFO
+--- PASS: TestPolicyFIFO (0.01s)
+=== RUN   TestPolicySocketRefused
+--- PASS: TestPolicySocketRefused (0.00s)
+=== RUN   TestPolicyValidation
+--- PASS: TestPolicyValidation (0.00s)
+PASS

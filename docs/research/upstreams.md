@@ -2,6 +2,17 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+Policy reader, 2026-12-02: inspected installed Go 1.27.1 os.Root/OpenRoot/Lstat/
+OpenFile and Windows/Unix implementation behavior, plus the official
+[Root API](https://pkg.go.dev/os@go1.27.1#Root) and
+[traversal-resistant APIs explanation](https://go.dev/blog/osroot).
+Root confines relative traversal but does not promise physical-origin validation,
+an immutable snapshot or general filesystem I/O deadlines. The Unix Root API
+resolves symlinks internally even when its first open uses O_NOFOLLOW; use scoped
+handles and identity checks, with O_NONBLOCK for FIFO races. Windows reparse
+attributes are checked through the documented Win32FileAttributeData. API usage
+only; no Go implementation code copied or additional dependency introduced.
+
 Benchmark audit, 2026-11-28: the pinned installed TypeScript 6.0.3 compiler help
 confirms --ignoreConfig. The existing public createCompilerHost/createProgram/
 getPreEmitDiagnostics APIs provide a strict independent fixture oracle with a

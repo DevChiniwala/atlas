@@ -1,5 +1,13 @@
 # Security boundaries
 
+Policy configuration is read through root-relative directory/file handles with a
+64 KiB plus one-byte overflow budget. Observed symlinks/reparse points, special
+files and identity/metadata changes are refused. Unix opening is nonblocking to
+prevent FIFO replacement waiting for a writer. Handles constrain path traversal;
+this is not an atomic snapshot against same-privilege writers, a stalled-filesystem
+deadline or a physical-origin assertion about hardlinks/mounts. Content policy
+approval and immutable verification/landing checks remain the authorization gate.
+
 Board reconciliation has a separate exact-query read consent boundary. Only the
 pinned board_list/board_read operations are callable, with bounded discovery,
 one page/ID and no write fallback. Remote text is compared in memory then discarded;

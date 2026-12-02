@@ -1,5 +1,9 @@
 # Third-party notices
 
+The bounded policy reader is original ATLAS implementation using the existing
+Go standard library. Public Root/file APIs were inspected, not copied. No new
+dependency or upstream implementation source was added; existing notices remain.
+
 Benchmark v2 and its synthetic fixtures are original ATLAS implementation using
 the existing pinned TypeScript 6.0.3 (Apache-2.0) and native Git CLI. No dependency
 or upstream implementation was added/copied; existing license texts remain.

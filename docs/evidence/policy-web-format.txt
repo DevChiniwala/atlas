@@ -1,0 +1,6 @@
+
+> atlas-workspace@ format:web:check D:\OpenSource\repositories\atlas-codex-core
+> prettier --check "web/app/**/*.{ts,tsx,css}"
+
+Checking formatting...
+All matched files use Prettier code style!
