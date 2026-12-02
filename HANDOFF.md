@@ -64,6 +64,12 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+- The initial path.relative follow-up at 1150920 still failed on the Windows
+  runner. Root detection now uses Git's --is-inside-work-tree/--show-prefix
+  semantics instead of comparing rendered filesystem paths. Nested packages
+  remain un-attributed; uppercase Windows regression and diagnostic context are
+  retained. Local regression passes; new CI must decide runner compatibility.
+
 - PR #16 CI started genuine jobs on 2026-12-02. macOS passed; Windows exposed
   a case-sensitive realpath equality in benchmark provenance. The parent fix
   uses platform-aware path.relative and tests uppercase Windows paths while
