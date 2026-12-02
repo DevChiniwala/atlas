@@ -64,6 +64,13 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+- PR #16 CI started genuine jobs on 2026-12-02. macOS passed; Windows exposed
+  a case-sensitive realpath equality in benchmark provenance. The parent fix
+  uses platform-aware path.relative and tests uppercase Windows paths while
+  preserving nested-repository refusal. Focused native Windows regression passes.
+  Earlier facc315 package evidence remains scoped to that commit, not this fix.
+  CI/review must be rechecked; no billing/security or protected-main change.
+
 - Release/benchmark audit is stacked on unmerged #15/0d09c47. Canonical
   RELEASE_AUDIT.md now distinguishes current feature-stack evidence, historical
   master and external gates; prior audit prose is retained under docs/handoffs.
