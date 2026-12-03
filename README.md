@@ -31,6 +31,10 @@ The demo creates disposable repositories. Both branches typecheck separately; on
 
 ## Verify the exact candidate
 
+Keep `.atlas/config.json` a regular local file in a real `.atlas` directory.
+Policy reads reject links/reparse points and special files, enforce a 64 KiB
+limit and refuse detected identity or metadata changes during reading.
+
 Docker is optional for static analysis, required for execution. Building the fixture image downloads pinned Go/Node bases; subsequent verification uses its local immutable image ID, never pulls, and never falls back to host execution. Native Windows uses Docker Desktop's Linux engine; Linux and macOS also require a local Linux container engine. Git blobs stream into container tmpfs, preserving binary bytes and executable modes without a host bind mount. Upgrading requires rebuilding the verifier image and explicitly approving its new policy digest; old receipts remain readable but must be reverified before landing.
 
 ```sh

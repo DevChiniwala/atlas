@@ -1,0 +1,326 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-02T19:19:59.411Z",
+  "source_base": "38cef8bd89b10f4916aedff9f7d663cb0ede83dd",
+  "branch": "codex/bounded-policy-reader",
+  "source_dirty": true,
+  "hash_semantics": "Working-tree bytes; Git may normalize line endings. Manifest excludes itself.",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "67092f5a75f2f811f5a11339b3e8254b4d212252e7e44a14a746f0033457c1fe"
+    },
+    {
+      "path": "README.md",
+      "sha256": "81646d657103d3bacdd5618b485613abd8e8326cd560555548827ee5b56f5e8b"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "b0630b172c52db2ef8729c87ce60735d3491e9db1a4f20643114da90b495bc08"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "27d03d7a12d76f33c7eedd4521d98b04fa5b6d89860b9afb2cb09c1aaeb1b19f"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "f29c670b454ce825aa7cf0c25a732ad44bae96a3a6b4aa78f8dd77c231f65d4d"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "33a982154c8055374be09b2695ef9e02c04c123f3187e251c413b6133ca6480d"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "c6298da6db4637c150fe725cce07a4d34085f988b1fb256fa919ac03bca81560"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "9ec881f335c136d9d22745872d8be8bb8e8e2212d3ae7e686ecdd96b22ffc666"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "d2878629643fca9d8c53ee38bf9b97bb8221193847e2156fa5ff3ab1011c952b"
+    },
+    {
+      "path": "docs/evidence/policy-docker.json",
+      "sha256": "fc7dfebefd7b308b2c56ce2382c6427b59053047effd34a362b48e342beb09b8"
+    },
+    {
+      "path": "docs/evidence/policy-go-tests.txt",
+      "sha256": "a3de36934ddfa40b5f3dc0349ab64f34eceb2a85f6e89d2f6dd5994e8f707df3"
+    },
+    {
+      "path": "docs/evidence/policy-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/policy-linux-tests.txt",
+      "sha256": "70924aa015f92372843c173abdf0d1a9bda57a9bb4ef380c14131a3b43b3f66c"
+    },
+    {
+      "path": "docs/evidence/policy-node-tests.txt",
+      "sha256": "2ff513f211b80ed4aae2f3066888086dc799c8b0669300284bfa2cd473c139dc"
+    },
+    {
+      "path": "docs/evidence/policy-parent-ci.json",
+      "sha256": "bfc55439dd6448e13d9113cb2128f19abcabdbf1945d03d925b999fa1e82cc42"
+    },
+    {
+      "path": "docs/evidence/policy-provenance-tests.txt",
+      "sha256": "d7ad3e1091b5bab2f4b4c2bd89b887ee10fa6299a360751e0f3e31ed2b3a1e2c"
+    },
+    {
+      "path": "docs/evidence/policy-vet.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/policy-web-build.txt",
+      "sha256": "2947b0e5d173afd8fa556d4391ada0a5d1a4b078864d0b1a856de1310fd5727f"
+    },
+    {
+      "path": "docs/evidence/policy-web-format.txt",
+      "sha256": "de5a194e05aaaf4fc7cef1ce8cf868ab6dca56360515863ba5df3902d8593da9"
+    },
+    {
+      "path": "docs/evidence/policy-windows-tests.txt",
+      "sha256": "b1b8330ec81d782ac4de8d9a42d8fd4bc8073e04fffb1c46eeebb3f6e9065177"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "f1a4da98926fe6f8c17e29d89966f71c94f76a689a5c780bf7060372fd05dedb"
+    },
+    {
+      "path": "docs/evidence/website-mobile.png",
+      "sha256": "db329103bd1fa9110aa13662b03434ddfff7f76e11181a308be310d92c1c15bc"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "e4ebb09750f6684c8f9fdfa4dc3a8f378c8b2553ad49d01f7d1427f8b7514ee0"
+    },
+    {
+      "path": "internal/verification/policy_file.go",
+      "sha256": "a05fe56fec9c80b4c3e3bd4c680411dfd47cffa599e5af4780fb40d444594e87"
+    },
+    {
+      "path": "internal/verification/policy_file_other.go",
+      "sha256": "c0dcd1f52b3e99b50344d82be52fac9d3d8e5a64bce40b8e3898563b8a22bff2"
+    },
+    {
+      "path": "internal/verification/policy_file_test.go",
+      "sha256": "39268721d3a2f1206801d8464c207b1d01fb85ba176b89950c34841989cd41df"
+    },
+    {
+      "path": "internal/verification/policy_file_unix.go",
+      "sha256": "7f032027e1c145828042bfb25c657a57ddce4e7df3de9ab491bb175721aed61c"
+    },
+    {
+      "path": "internal/verification/policy_file_unix_test.go",
+      "sha256": "61936d7b7de4445edd3e5a42275a0fb203a6fea7152a175b6897fcbae00699fa"
+    },
+    {
+      "path": "internal/verification/policy_file_windows.go",
+      "sha256": "a3e354e1ce8b01a521a2fd836e66e1225f081a01d98384b2f1c47c8b726f9694"
+    },
+    {
+      "path": "internal/verification/policy_file_windows_test.go",
+      "sha256": "340864cbf83188eef65c9df9bd194568d35e15d1d8f966cbe47bd9cfd2014f3d"
+    },
+    {
+      "path": "internal/verification/verification.go",
+      "sha256": "a92d6347c463562bb455cd1bbf55ef1e1d1acf2e8d0de2d918f5e49926418e77"
+    }
+  ],
+  "counts": {
+    "go_packages": 16,
+    "go_pass": 171,
+    "go_skipped": 0,
+    "go_failed": 0,
+    "windows": 5,
+    "linux": 7
+  },
+  "commands": [
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 go test -race -v -count=1 -p 1 ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-go-tests.txt",
+      "notes": "Full successful run after starting the existing local Docker engine; later test-only fixture setup error checks were covered by the focused Windows/Linux reruns."
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-vet.txt",
+      "notes": "Completed on the final policy source."
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-node-tests.txt",
+      "notes": "110 tests before isolated parent provenance fix; final focused provenance rerun and parent all-platform CI cover that follow-up."
+    },
+    {
+      "command": "go test -v -count=1 ./internal/verification -run ^TestPolicy",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-windows-tests.txt",
+      "notes": "Native Windows, including real junction refusal."
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o D:/OpenSource/reviews/atlas-policy-reader/policy-linux.test ./internal/verification; wsl.exe -d Ubuntu-24.04 --user devch --exec env TMPDIR=/home/devch/oss-campaign /mnt/d/OpenSource/reviews/atlas-policy-reader/policy-linux.test -test.v -test.run=^TestPolicy",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-linux-tests.txt",
+      "notes": "Native Linux binary; regular config reached through each symlink is proven readable; FIFO child has a three-second deadline; Unix socket refusal."
+    },
+    {
+      "command": "node --test benchmarks/provenance.test.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-provenance-tests.txt",
+      "notes": "Final Git-native root detection, uppercase Windows spelling and nested-package refusal."
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-web-build.txt",
+      "notes": "Static export; project-scoped telemetry disabled."
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-web-format.txt"
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-license-audit.txt",
+      "notes": "237 components; no missing notices."
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/web-smoke.json",
+      "notes": "12 checks; no page errors."
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "notes": "Nine smoke checks, not a complete accessibility certification."
+    },
+    {
+      "command": "ATLAS_BENCH_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration --output D:/OpenSource/reviews/atlas-policy-reader/policy-docker.json",
+      "exit_code": 0,
+      "evidence": "docs/evidence/policy-docker.json",
+      "notes": "Actual CLI/candidate container checks with immutable local image; no host fallback."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "evidence": null
+    }
+  ],
+  "parent_ci": {
+    "head": "38cef8bd89b10f4916aedff9f7d663cb0ede83dd",
+    "run_id": 46845256802,
+    "conclusion": "success",
+    "hosts": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "evidence": "docs/evidence/policy-parent-ci.json",
+    "scope": "Parent #16, not the uncommitted policy follow-up."
+  },
+  "container": {
+    "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+    "summary": {
+      "PASS": 1,
+      "FAIL": 3,
+      "NOT_VERIFIED": 1
+    },
+    "required_checks": {
+      "PASS": 2,
+      "FAIL": 2,
+      "NOT_VERIFIED": 1
+    },
+    "rows": [
+      {
+        "id": "rename-field",
+        "tree": "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad",
+        "input_shas": [
+          "329f2ac14e5dd355e21759ffc29e040128619029",
+          "57ff5b585e31e177c405eecb00f17dc18153bbe6"
+        ],
+        "classification": "CONTRACT_BREAK",
+        "verdict": "FAIL",
+        "expectations_met": true
+      },
+      {
+        "id": "independent-features",
+        "tree": "6331c9624a5f612beb6e50b5eb7c4ffa7b9aaffd",
+        "input_shas": [
+          "38580e227888a2b33dd4cf879d832237cd87bdbb",
+          "a15d620386eb9b4e8ccb25504dee142521cd2b3f"
+        ],
+        "classification": "NO_DETECTED_CONFLICT",
+        "verdict": "PASS",
+        "expectations_met": true
+      },
+      {
+        "id": "textual-conflict",
+        "tree": null,
+        "input_shas": [
+          "075d6e9b7376d783b880600d58ad728b0b10d6f2",
+          "b0a256992d9b1ef99f144a70cceb8f2a87d58560"
+        ],
+        "classification": "TEXTUAL_CONFLICT",
+        "verdict": "FAIL",
+        "expectations_met": true
+      },
+      {
+        "id": "individual-branch-error",
+        "tree": "b774114b6f4cc0dea3e300cb1a957fa0179e3ad9",
+        "input_shas": [
+          "73c86c59218ad2ad103527f21594f08d1508298d",
+          "46744d7aa890518d90bfc73dd50ae424e10e8d39"
+        ],
+        "classification": "UNKNOWN",
+        "verdict": "FAIL",
+        "expectations_met": true
+      },
+      {
+        "id": "unsupported-configuration",
+        "tree": "3333a17a7732a97bf467bff23d0773bc31e14bde",
+        "input_shas": [
+          "8323a12f5e7ebbdd24c3c1c232d82fa4204a4596",
+          "392d718880395e84ffea2e1faa031d411bd0f6be"
+        ],
+        "classification": "UNKNOWN",
+        "verdict": "NOT_VERIFIED",
+        "expectations_met": true
+      }
+    ]
+  },
+  "retained_unsuccessful_attempts": [
+    {
+      "path": "D:/OpenSource/reviews/atlas-policy-reader/initial-go-docker-unavailable.txt",
+      "sha256": "5e90199bd32f6f23920642bd9042c2ed707d60633f3a1b83c452d0e4f509f90c",
+      "reason": "Docker engine was stopped; container-dependent checks failed/returned NOT_VERIFIED; full successful rerun follows."
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-policy-reader/initial-license-tool-path.txt",
+      "sha256": "88f6d7489df833115f9f9e6ae419e588f3e6d640ef98a4fb3c222862f7aae47b",
+      "reason": "Go was missing from this subprocess PATH; reran with the installed pinned D: toolchain."
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-policy-reader/initial-linux-flag-quoting.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "PowerShell split an unquoted dotted Go test flag; corrected invocation passed."
+    }
+  ],
+  "limitations": [
+    "Byte bound, not an atomic filesystem snapshot or hard kernel I/O deadline.",
+    "No physical-origin claim about hardlinks/mount aliases.",
+    "Five-target clean-head package and native archive results will be recorded outside the repository after the source commit.",
+    "Policy-branch CI, independent review and ordered stack integration remain separate.",
+    "No live provider/model/OpenCrawl operation, deployment, signing, global configuration or protected-main update performed."
+  ]
+}

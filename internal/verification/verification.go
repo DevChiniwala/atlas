@@ -35,12 +35,9 @@ type Policy struct {
 
 func Load(root string) (Policy, error) {
 	var p Policy
-	b, e := os.ReadFile(filepath.Join(root, ".atlas", "config.json"))
+	b, e := readPolicyFile(root)
 	if e != nil {
 		return p, e
-	}
-	if len(b) > 65536 {
-		return p, errors.New("policy too large")
 	}
 	d := json.NewDecoder(bytes.NewReader(b))
 	d.DisallowUnknownFields()
