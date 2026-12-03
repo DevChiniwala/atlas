@@ -72,6 +72,13 @@ Automatic importing, network installation and lockfile reconstruction are absent
 
 ## Temporal graph and coordination
 
+Optional [board notifications](docs/BOARD_NOTIFICATIONS.md) use offline receipt
+previews, discovery-only preparation and a separate exact-hash publish command
+with explicit workspace visibility consent. No automatic posts or agent
+registration occur. Test the complete flow without credentials using
+`node scripts/board-smoke.mjs`; its local mock acknowledgment cannot authorize
+unverified integration.
+
 Optional history retrieval is explicit: `context preview` shows a task/symbol
 query, and `context fetch` requires sharing consent plus its exact preview hash.
 `preflight --context-task TASK_ID` attaches cached untrusted evidence offline;

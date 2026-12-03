@@ -1,5 +1,10 @@
 # Third-party notices
 
+Board notification consent and the shared bounded transport use the existing
+MIT-licensed MCP SDK 1.32.2. All new workflow/state/test code is original ATLAS;
+no OpenCrawl implementation source is copied, and no dependency is added. The
+pinned Apache-2.0 OpenCrawl API is an external compatibility reference.
+
 Task-context retrieval uses the existing MIT-licensed MCP SDK 1.32.2. The adapter,
 SQLite projection, CLI workflow and offline fixtures are original ATLAS code;
 no OpenCrawl source was copied and no new dependency is added. OpenCrawl v0.6.0

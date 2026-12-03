@@ -51,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/opencrawl-task-context`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/opencrawl-board-consent`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -63,6 +63,37 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Board receipt notifications are implemented on a branch stacked on PR #13's
+  f2c90ec. Preview is offline; prepare performs schema discovery only; publish
+  requires exact approval hash and explicit workspace-visibility consent. No
+  agent registration, presence, mentions, follow, capture or automatic post.
+  Only generated immutable receipt metadata is sent, never logs/source/reasons.
+  Passing receipts must contain complete approved exact-input check evidence.
+- A separately numbered board projection v1 reserves dispatch with SQLite CAS
+  and a transactional metadata event before the external call. Concurrent
+  publishers cannot both reserve; ambiguous delivery is OUTCOME_UNKNOWN with
+  no automatic retry/deletion. Schema drift/expiry/source changes refuse sends.
+  Prepared/acknowledged/not-sent local records have explicit deletion; unresolved
+  records remain fenced. Core ledger v4, REST/MCP and landing are unchanged.
+- Shared bounded endpoint-pinned raw SDK transport now serves context and board
+  paths; context regression tests passed. Claude's legacy client.mjs/board.mjs
+  and review PR #11 were not modified. The pinned API has no private per-message
+  visibility field: consent acknowledges authorized workspace collaborators.
+- Local tests: 16 Go race packages / 158 test/subtest PASS lines, zero skips or
+  failures on the serial run; 91 Node tests plus focused follow-ups; ten real
+  CLI/Git/SQLite checks against a loopback board mock; real compatible Docker
+  typecheck PASS -> mock notification ACK -> exact staging CAS landing. A mock
+  ACK of NOT_VERIFIED never lands. Web build/formatting, 12 browser/nine a11y
+  checks and source-specific package validation are recorded in board-session.json
+  and D:/OpenSource/reviews/atlas-board-consent. Initial parallel race execution
+  hit Docker transport deadlines in two cases (NOT_VERIFIED); failed output is
+  retained, and the serial suite passed without changing production deadlines.
+- Parent PR #13 CI was retried once; jobs again did not start due to GitHub
+  payments/spending restrictions. Exact annotations: board-parent-ci-blocker.json.
+  PRs #12/#13 remain unmerged; no billing/security/protection setting changed.
+  Real workspace posting/authentication is unverified; all sends in this batch
+  targeted the local mock. No deployment, global config edit or model call.
 
 - Explicit task-bound OpenCrawl retrieval is implemented on a branch stacked on
   PR #12's df15e5e, without merging that parent while CI is blocked. The user
@@ -283,23 +314,23 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 PR #10 is merged; its PR checks passed, but master and new branch CI must not be
 treated as validated while GitHub jobs are blocked by account billing/spending.
-PR #12's dependency-import slice remains unmerged; review its local/native
-evidence and rerun the matrix after the owner resolves billing. This context
-slice is stacked on that branch and must be integrated after its parent with
-normal checks/approval. Do not change spending limits automatically. Review the
-separate Claude PR #11 against the current architecture before integrating it.
-Next engine slice: schema-discovered board message previews and exact-payload,
-visibility-scoped consent for optional posting, tested through local mocks. Live
-credentials and actual workspace writes still require separate authorization.
+PR #12's dependency import and #13's context slice remain unmerged. The board
+slice is stacked on #13 and must be integrated in order after normal CI/review.
+The owner must resolve GitHub billing/spending before the matrix can execute;
+do not modify those settings automatically. Review/adapt Claude's separate #11
+against current architecture before integrating it. Next local slice: read-only
+reconciliation of ambiguous board dispatch against discovered provider reads,
+with matched evidence and no automatic retry, plus remaining release hardening.
+Live credentials and actual workspace writes require separate authorization.
 The master worktree's user changes, Claude's worktree and owner-only deployment
 remain untouched.
 
 Review the hosted preview under the owner's account; public audience/custom-domain
 changes require the corresponding user request. Optional live Claude/Codex checks
 still need explicit model-quota approval. Real OpenCrawl requires an endpoint and
-credential-variable name. Board writes remain authorization-required previews;
-automatic enrichment/approved posting are not implemented. Explicit read-only
-task retrieval is implemented and mock-tested; capture stays off.
+credential-variable name. Explicit board posting now has hash/visibility consent
+and mock tests; no real workspace write is verified. Automatic enrichment/posting
+remain absent. Explicit task retrieval is mock-tested; capture stays off.
 
 The product remains a development build. No signed release, field performance,
 formal accessibility/physical-device certification or complete arbitrary-language

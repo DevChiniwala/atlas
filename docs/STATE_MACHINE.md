@@ -1,5 +1,13 @@
 # State transitions
 
+Board notifications: offline preview -> discovery-only PREPARED -> explicit
+hash/visibility consent -> transactional DISPATCHING reservation -> ACKNOWLEDGED,
+NOT_SENT or OUTCOME_UNKNOWN. Duplicate/competing reservations refuse dispatch.
+Crash-pending/unknown outcomes do not automatically retry and cannot be forgotten
+through the normal deletion command. Local deletion of other states needs --apply
+and retains metadata audit history. There is no board-state transition to PASS
+or integration authorization; acknowledgments are untrusted provider observations.
+
 Task context has a separate lifecycle: offline preview -> explicit hash-bound
 sharing consent -> bounded retrieval -> AVAILABLE/PARTIAL/UNAVAILABLE capture.
 Changed inputs during retrieval discard the response. Capture rows, typed evidence

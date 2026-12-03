@@ -100,6 +100,8 @@ func command(ctx context.Context, args []string) int {
   deps import PLAN.json [--apply --expect PREVIEW_SHA256]
   context preview|fetch TASK --scope SCOPE [--accept-context-sharing --expect HASH]
   context show|forget TASK [--apply] | preflight A B [--context-task TASK]
+  board preview|prepare --receipt ID --workspace NAME --channel NAME --agent HANDLE
+  board publish ID --expect HASH --accept-workspace-visibility | board status ID
   task create TITLE | intent publish TASK AGENT SCOPE OPERATION
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]
@@ -137,7 +139,7 @@ Verify requires an approved container policy. Provider execution is explicit and
 		output(result)
 		return 0
 	}
-	known := map[string]bool{"context": true, "deps": true, "init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true, "prune": true}
+	known := map[string]bool{"board": true, "context": true, "deps": true, "init": true, "status": true, "preflight": true, "verify": true, "receipt": true, "land": true, "config": true, "task": true, "intent": true, "claim": true, "agents": true, "agent-event": true, "open": true, "mcp": true, "recover": true, "graph": true, "inspect": true, "prune": true}
 	if !known[pos[0]] {
 		return failure(fmt.Errorf("unsupported command: %s", pos[0]), 2)
 	}
@@ -153,6 +155,13 @@ Verify requires an approved container policy. Provider execution is explicit and
 	}
 	if pos[0] == "context" {
 		return contextCommand(ctx, r, pos[1:], apply)
+	}
+	if pos[0] == "board" {
+		boardArgs := pos[1:]
+		if receipt != "" {
+			boardArgs = append(boardArgs, "--receipt", receipt)
+		}
+		return boardCommand(ctx, r, boardArgs, apply)
 	}
 	if pos[0] == "agents" {
 		if len(pos) == 4 && pos[1] == "run" && pos[2] == "codex" {

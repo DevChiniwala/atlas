@@ -1,5 +1,35 @@
 # Implementation status
 
+## Board notification consent (codex/opencrawl-board-consent)
+
+Completed locally: offline receipt-only previews; discovery-only preparation;
+payload/destination/schema/expiry-bound workspace visibility consent; reserved
+single dispatch; typed acknowledged/not-sent/unknown outcomes; metadata-only
+transactional events; explicit safe local deletion. No auto-post, account setup,
+presence, mentions, follows, capture or board-derived merge authorization. The
+new component migration v1 leaves core ledger v4 and REST/MCP gates unchanged.
+Shared transport preserves context behavior and rejects secondary endpoints,
+remote schema evaluation and unsupported responses. See BOARD_NOTIFICATIONS.md.
+
+Passed locally: 16 Go race packages / 158 test/subtest PASS lines (no skips or
+failures in serial run), vet, 91 Node tests and focused schema/package/rollback
+follow-ups; ten CLI/Git/SQLite board checks with a local mock; approved real
+Docker compatible candidate PASS, mock ACK and exact staging CAS landing. A
+NOT_VERIFIED receipt remains unlandable after ACK. Web export/formatting, 12
+browser and nine a11y checks passed. Exact commands/paths/hashes and source-specific
+package evidence: board-session.json and D:/OpenSource/reviews/atlas-board-consent.
+Initial parallel execution hit bounded Docker transport deadlines in two existing
+cases; failed evidence is retained and production limits were unchanged.
+
+Blocked/unverified: parent PR #13 rerun again started no CI jobs due to GitHub
+account billing/spending restrictions. #12/#13 remain unmerged; this branch is
+stacked on f2c90ec, with independent review and current matrix still required.
+No billing change, protection bypass, live OpenCrawl/model call or deployment.
+Real authenticated board ACL/identity/delivery semantics are unverified. This is
+not an exactly-once system or a release-readiness claim. Automatic ambiguous-write
+reconciliation/retry is absent. Next: restore CI/review the stack and implement
+strictly read-only reconciliation evidence without automatic redispatch.
+
 ## Explicit task context (codex/opencrawl-task-context)
 
 Completed locally: preview/hash/consent-bound context retrieval, snapshot-race

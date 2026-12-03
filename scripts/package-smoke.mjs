@@ -24,11 +24,13 @@ const commands = [];
 const env = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" };
 delete env.ATLAS_ANALYZER;
 delete env.ATLAS_TEST_IMAGE;
+delete env.ATLAS_BOARD_TEST_IMAGE;
 delete env.ATLAS_EVIDENCE_FILE;
 const image = process.env.ATLAS_PACKAGE_TEST_IMAGE;
 if (image) {
   assert.match(image, /^sha256:[a-f0-9]{64}$/);
   env.ATLAS_TEST_IMAGE = image;
+  env.ATLAS_BOARD_TEST_IMAGE = image;
 }
 function run(command, args, cwd, timeout = 180000) {
   const result = spawnSync(command, args, {
@@ -78,6 +80,8 @@ try {
   assert.equal(context.checks,9);
   assert.equal(context.classification,"CONTRACT_BREAK");
   assert.equal(context.verdict,"NOT_VERIFIED");
+  const board=JSON.parse(run(process.execPath,["scripts/board-smoke.mjs"],temp));
+  assert.equal(board.checks,10);assert.equal(board.acknowledged,"ACKNOWLEDGED");assert.equal(board.ambiguous,"OUTCOME_UNKNOWN");assert.equal(board.gate,"NOT_VERIFIED");
   const demo = JSON.parse(run(process.execPath, ["scripts/demo.mjs"], temp));
   const configuredDemo = JSON.parse(
     run(process.execPath, ["scripts/demo.mjs", "--project-config"], temp),
@@ -158,6 +162,7 @@ try {
       "production dependency installation",
       "native doctor",
       "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+      "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
       "packaged local-config inheritance, alias and file-selection fixture",
       "packaged project-reference build and original-source consumer evidence",
       "packaged Git-snapshot config/type packages with versioned fingerprints",

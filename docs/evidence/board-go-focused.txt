@@ -1,0 +1,83 @@
+=== RUN   TestMetadataOnlyPlanAndChangedInputs
+--- PASS: TestMetadataOnlyPlanAndChangedInputs (1.74s)
+=== RUN   TestPreparationReservationAndAmbiguousOutcome
+--- PASS: TestPreparationReservationAndAmbiguousOutcome (1.49s)
+=== RUN   TestEventTransactionsAndExplicitDeletion
+--- PASS: TestEventTransactionsAndExplicitDeletion (1.51s)
+=== RUN   TestSchemaRollbackAndIntegrity
+--- PASS: TestSchemaRollbackAndIntegrity (6.15s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/board	16.951s
+=== RUN   TestBoardConsentDispatchAndUncertainOutcome
+--- PASS: TestBoardConsentDispatchAndUncertainOutcome (2.48s)
+=== RUN   TestBoardSchemaDriftAndSourceRacesPreventDispatch
+=== RUN   TestBoardSchemaDriftAndSourceRacesPreventDispatch/schema
+=== RUN   TestBoardSchemaDriftAndSourceRacesPreventDispatch/source
+--- PASS: TestBoardSchemaDriftAndSourceRacesPreventDispatch (4.19s)
+    --- PASS: TestBoardSchemaDriftAndSourceRacesPreventDispatch/schema (1.85s)
+    --- PASS: TestBoardSchemaDriftAndSourceRacesPreventDispatch/source (2.34s)
+=== RUN   TestContextFetchConsentAndInputRaces
+=== RUN   TestContextFetchConsentAndInputRaces/head
+=== RUN   TestContextFetchConsentAndInputRaces/connection
+--- PASS: TestContextFetchConsentAndInputRaces (3.90s)
+    --- PASS: TestContextFetchConsentAndInputRaces/head (1.34s)
+    --- PASS: TestContextFetchConsentAndInputRaces/connection (1.19s)
+=== RUN   TestContextCommandRejectsUnsupportedOrImplicitActions
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"fetch requires --accept-context-sharing and --expect PREVIEW_HASH","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"--context-task is only supported by preflight","exit_code":2,"schema_version":"1"}
+--- PASS: TestContextCommandRejectsUnsupportedOrImplicitActions (0.92s)
+=== RUN   TestDependencyImportCLIContract
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"error":"dependency import: plan must be a regular nonsymlink file","exit_code":2,"schema_version":"1"}
+{"error":"dependency import: --apply requires --expect with the preview bundle_sha256","exit_code":2,"schema_version":"1"}
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"schema_version":"1","destination":"vendor/atlas-deps/test","packages":[{"name":"types","version":"1.0.0","declared_license":"Apache-2.0"}],"files":[{"path":"node_modules/types/LICENSE","bytes":65,"sha256":"77191a5aa976895a94a5d93d805b9c6faff18b8385737443affdfc62b2aa6610"},{"path":"node_modules/types/index.d.ts","bytes":28,"sha256":"2cb176ff02dfcbf993419730a0119c8fed1bf8ea80eb93fb5b87b5af5746a272"},{"path":"node_modules/types/package.json","bytes":78,"sha256":"354ffcc3252cf10ef4d57d3f12683697a4e0945e8d79e6b497d5128550f96dc8"}],"bundle_sha256":"67ec10899d542e9cd515501f8af52aad990aedfc187a5d207847d61a3fd54762","applied":false,"commit_required":true}
+{"error":"dependency import: cancelled","exit_code":4,"schema_version":"1"}
+{"schema_version":"1","destination":"vendor/atlas-deps/test","packages":[{"name":"types","version":"1.0.0","declared_license":"Apache-2.0"}],"files":[{"path":"node_modules/types/LICENSE","bytes":65,"sha256":"77191a5aa976895a94a5d93d805b9c6faff18b8385737443affdfc62b2aa6610"},{"path":"node_modules/types/index.d.ts","bytes":28,"sha256":"2cb176ff02dfcbf993419730a0119c8fed1bf8ea80eb93fb5b87b5af5746a272"},{"path":"node_modules/types/package.json","bytes":78,"sha256":"354ffcc3252cf10ef4d57d3f12683697a4e0945e8d79e6b497d5128550f96dc8"}],"bundle_sha256":"67ec10899d542e9cd515501f8af52aad990aedfc187a5d207847d61a3fd54762","applied":true,"commit_required":true}
+{"error":"dependency import: destination already exists or cannot be checked; use a new bundle name","exit_code":2,"schema_version":"1"}
+--- PASS: TestDependencyImportCLIContract (1.56s)
+=== RUN   TestConnectionProbeFailurePreservesState
+--- PASS: TestConnectionProbeFailurePreservesState (0.03s)
+=== RUN   TestConnectionStatusUsesRequestedRepo
+--- PASS: TestConnectionStatusUsesRequestedRepo (0.53s)
+=== RUN   TestUsage
+{"error":"usage: atlas init|doctor|status|preflight|verify|receipt|land|config|version","exit_code":2,"schema_version":"1"}
+--- PASS: TestUsage (0.00s)
+=== RUN   TestUnknown
+{"error":"land requires --receipt and --target","exit_code":2,"schema_version":"1"}
+--- PASS: TestUnknown (0.00s)
+=== RUN   TestVersion
+atlas 0.1.0-dev
+--- PASS: TestVersion (0.00s)
+=== RUN   TestAdversarialUnicodePaths
+{"error":"git rev-parse: exit status 128: fatal: cannot change to '日本語/パス': No such file or directory\n","exit_code":4,"schema_version":"1"}
+{"error":"git rev-parse: exit status 128: fatal: cannot change to 'émojis/🚀/file': No such file or directory\n","exit_code":4,"schema_version":"1"}
+{"error":"git rev-parse: exit status 128: fatal: cannot change to 'spaces in path/dir': No such file or directory\n","exit_code":4,"schema_version":"1"}
+--- PASS: TestAdversarialUnicodePaths (0.22s)
+=== RUN   TestAdversarialFlagDangles
+{"error":"--repo requires a value","exit_code":2,"schema_version":"1"}
+{"error":"--target requires a value","exit_code":2,"schema_version":"1"}
+{"error":"--receipt requires a value","exit_code":2,"schema_version":"1"}
+--- PASS: TestAdversarialFlagDangles (0.00s)
+=== RUN   TestAdversarialInjectionAttempts
+{"error":"unsupported command: ; rm -rf /","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: $(whoami)","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: `id`","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: ../../../etc/passwd","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: status\u0000inject","exit_code":2,"schema_version":"1"}
+--- PASS: TestAdversarialInjectionAttempts (0.00s)
+=== RUN   TestPruneUnknownFlags
+{"error":"--older-than requires a positive integer (days)","exit_code":2,"schema_version":"1"}
+{"error":"--older-than requires a positive integer (days)","exit_code":2,"schema_version":"1"}
+--- PASS: TestPruneUnknownFlags (0.63s)
+PASS
+ok  	github.com/DevChiniwala/atlas/cmd/atlas	15.692s

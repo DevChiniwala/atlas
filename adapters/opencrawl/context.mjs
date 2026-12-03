@@ -1,11 +1,8 @@
 // Explicit read-only context retrieval. Kept separate from the legacy adapter
 // while its independent review is pending. No board/capture tools are invoked.
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { ListToolsResultSchema, CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import {openSession} from "./mcp-session.mjs";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { endpointURL } from "./client.mjs";
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 const names = ["opencrawl_search_v1", "opencrawl_search", "search"];
@@ -18,7 +15,7 @@ export function redact(value, token = "") {
     .replace(/https?:\/\/[^/\s@]+@[^\s]+/g,"[REDACTED_URL]")
     .replace(/[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,"");
 }
-function canonical(value, depth = 0) {
+export function canonical(value, depth = 0) {
   if (depth > 16) throw Error("schema");
   if (Array.isArray(value)) return value.map(v => canonical(v,depth+1));
   if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k],depth+1)]));
@@ -26,7 +23,7 @@ function canonical(value, depth = 0) {
 }
 // Never compile remote regexes/$refs or let the SDK cache remote output-schema
 // validators. Support a bounded primitive subset; other schemas fail closed.
-function primitive(schema, value) {
+export function primitive(schema, value) {
   if (!schema || typeof schema !== "object" || Array.isArray(schema)) return false;
   const allowed = ["type","title","description","default","enum","const","minLength","maxLength","minimum","maximum"];
   if (Object.keys(schema).some(k=>!allowed.includes(k))) return false;
@@ -73,37 +70,17 @@ function normalize(result, token) {
 export async function fetchContext(endpoint, query, {token="",timeout=5000}={}) {
   let client;
   try {
-    const url=endpointURL(endpoint);
-    if (!Number.isInteger(timeout)||timeout<20||timeout>10000||typeof query!=="string"||query.length<1||query.length>256||/[\x00-\x1f]/.test(query)||redact(query,token)!==query||token&&(endpoint.includes(token)||decodeURIComponent(url.pathname).includes(token))) return failure("invalid_request");
-    const boundedFetch=async(input,init)=>{
-      const requested=new URL(input instanceof Request?input.url:input);
-      if(requested.href!==url.href)throw Error("endpoint_changed");
-      const response=await fetch(input,{...init,redirect:"error",signal:AbortSignal.any([...(init?.signal?[init.signal]:[]),AbortSignal.timeout(timeout)])});
-      if (response.headers.get("content-type")?.includes("text/event-stream")) throw Error("streaming");
-      let size=0;const chunks=[];
-      if(response.body)for await(const chunk of response.body){size+=chunk.length;if(size>1048576)throw Error("budget");chunks.push(chunk);}
-      return new Response(Buffer.concat(chunks),{status:response.status,headers:response.headers});
-    };
-    client=new Client({name:"atlas-context",version:"0.1.0"},{capabilities:{}});
-    const transport=new StreamableHTTPClientTransport(url,{fetch:boundedFetch,requestInit:{headers:token?{Authorization:`Bearer ${token}`}:{},redirect:"error"},reconnectionOptions:{maxRetries:0,initialReconnectionDelay:100,maxReconnectionDelay:100,reconnectionDelayGrowFactor:1}});
-    await client.connect(transport,{timeout});
-    // request() uses the public SDK transport without listTools()'s automatic
-    // remote outputSchema compilation. We validate our restricted result below.
-    let cursor;const cursors=new Set(),tools=[];
-    for(let page=0;;page++){
-      if(page>=16)throw Error("discovery");
-      const result=await client.request({method:"tools/list",params:cursor?{cursor}:{}},ListToolsResultSchema,{timeout});
-      tools.push(...result.tools);if(tools.length>128)throw Error("discovery");
-      cursor=result.nextCursor;if(!cursor)break;if(cursors.has(cursor))throw Error("discovery");cursors.add(cursor);
-    }
+    if(typeof query!=="string"||query.length<1||query.length>256||/[\x00-\x1f]/.test(query)||redact(query,token)!==query)return failure("invalid_request");
+    client=await openSession(endpoint,{token,timeout});
+    const tools=await client.discover();
     const selected=names.map(n=>tools.find(t=>t.name===n)).find(Boolean);
     if(!selected)return failure("no_supported_search");
     if(tools.filter(t=>t.name===selected.name).length!==1)return failure("ambiguous_tool");
     let args,schema;
     try {schema=JSON.stringify(canonical(selected.inputSchema));args=searchArguments(selected.inputSchema,query);}catch{return failure("unsupported_schema");}
-    const response=await client.request({method:"tools/call",params:{name:selected.name,arguments:args}},CallToolResultSchema,{timeout});
+    const response=await client.call(selected.name,args);
     const body=normalize(response,token);
-    const normalized={schema_version:"1",...body,tool:selected.name,tool_schema_sha256:hash(schema),server_version:redact(client.getServerVersion()?.version??"unknown",token).slice(0,128),adapter_version:"atlas-context/1 mcp-sdk/1.32.2",fetched_at:new Date().toISOString()};
+    const normalized={schema_version:"1",...body,tool:selected.name,tool_schema_sha256:hash(schema),server_version:redact(client.version(),token).slice(0,128),adapter_version:"atlas-context/1 mcp-sdk/1.32.2",fetched_at:new Date().toISOString()};
     if(token&&JSON.stringify(normalized).includes(token))return failure("context_unavailable");
     return normalized;
   } catch {return failure("context_unavailable");}

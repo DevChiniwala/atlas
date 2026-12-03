@@ -1,5 +1,18 @@
 # Protocol version 1
 
+## Board notifications
+
+`board preview|prepare --receipt ID --workspace NAME --channel NAME --agent HANDLE`
+previews immutable receipt metadata or explicitly discovers/prepares it.
+`board publish ID --expect APPROVAL_HASH --accept-workspace-visibility` is the
+separate external-write boundary. `board status ID` is local; `board forget ID
+[--apply]` handles explicit local retention. Schema: pkg/protocol/board.schema.json.
+Visibility is a local workspace-wide consent declaration, not a fabricated provider
+ACL parameter. PREPARED -> DISPATCHING is a SQLite CAS plus event; subsequent
+ACKNOWLEDGED/NOT_SENT/OUTCOME_UNKNOWN states never grant verification/landing.
+Component schema v1 is additive; core ledger v4 and REST/MCP APIs are unchanged.
+See BOARD_NOTIFICATIONS.md for exits, expiry, payloads and ambiguous-outcome limits.
+
 ## Task context
 
 `context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME` is a new opt-in

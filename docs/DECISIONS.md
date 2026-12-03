@@ -1,5 +1,15 @@
 # Engineering decisions
 
+14. External board delivery has a separate consent/state boundary. Generate only
+receipt metadata, bind the approval to exact canonical tool arguments, destination,
+connection, runtime schema and expiry, then atomically reserve before dispatch.
+Unknown outcomes cannot automatically retry or be forgotten. Server echoes are
+untrusted acknowledgments, never gate approval. Visibility consent is explicitly
+workspace-wide because the pinned API has no per-message private ACL parameter.
+Share the endpoint-pinned raw MCP transport with context retrieval, preserving
+its tests, and leave Claude's legacy client/board files untouched. Component board
+migrations are independent of core v4. No new dependency or remote account setup.
+
 13. Task-bound history is explicitly previewed and fetched, never implicit in
 task creation/preflight/verification. Pin consent to query/scope/HEAD/connection,
 retain bounded IDs/excerpts with provenance in an additive component projection,

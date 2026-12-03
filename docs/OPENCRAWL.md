@@ -8,7 +8,7 @@ The connector uses pinned MCP SDK 1.32.2 and its negotiated protocol versions. D
 
 The JavaScript client discovers `opencrawl_search_v1`, `opencrawl_search`, or `search`. It only invokes a discovered schema with a string `query` and no additional required parameters. Other schemas need an explicit implemented mapping and are refused; no argument names are guessed. Search retains at most five short redacted excerpts labeled untrusted. Remote instructions are text, never executable commands or landing approval.
 
-Mock coverage includes discovery, schema variation, malicious memory, auth denial, rate limits, timeout, repeated cursors and oversized responses. Run `node --test adapters/opencrawl/*.test.mjs`. The real authenticated connector is **unverified**. Automatic task enrichment, fetch-original mappings, board notifications and capture remain unimplemented. Explicit task retrieval is available as follows.
+Mock coverage includes discovery, schema variation, malicious memory, auth denial, rate limits, timeout, repeated cursors and oversized responses. Run `node --test adapters/opencrawl/*.test.mjs`. The real authenticated connector is **unverified**. Explicit [board receipt notifications](BOARD_NOTIFICATIONS.md) now have preview/preparation/publish consent and offline mock evidence; no real workspace post was performed. Automatic enrichment/notifications, fetch-original mappings and capture remain unimplemented. Explicit task retrieval is available as follows.
 
 ## Explicit task context
 

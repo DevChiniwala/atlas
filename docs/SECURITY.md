@@ -1,5 +1,16 @@
 # Security boundaries
 
+Board publishing is an explicit external write with exact canonical argument,
+destination, runtime schema and expiry binding. Receipt checks and a SQLite CAS
+reserve precede dispatch; missing consent, changed evidence or failed audit event
+prevent sending. No raw source, transcripts, logs or free-form reasons are posted.
+Provider ACKs are untrusted echoes, not signatures or gate approvals. Workspace
+visibility consent cannot enforce a remote ACL; real authentication/permissions
+remain unverified. Ambiguous writes cannot automatically retry or be erased by
+normal local cleanup. Local hashes/SQLite do not defend against an unrestricted
+same-OS-user adversary. No direct-message/private ACL is invented. Details and
+retention/clock/transport limits: BOARD_NOTIFICATIONS.md.
+
 Task-context retrieval is explicit and preview-hash-bound. Queries contain only
 reviewed file/symbol tokens; no task title or source body is uploaded. The new
 adapter pins every HTTP request to the selected endpoint, refuses redirects/SSE,

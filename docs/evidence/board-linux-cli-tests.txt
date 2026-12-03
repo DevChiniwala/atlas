@@ -1,0 +1,9 @@
+=== RUN   TestBoardConsentDispatchAndUncertainOutcome
+--- PASS: TestBoardConsentDispatchAndUncertainOutcome (0.16s)
+=== RUN   TestBoardSchemaDriftAndSourceRacesPreventDispatch
+=== RUN   TestBoardSchemaDriftAndSourceRacesPreventDispatch/schema
+=== RUN   TestBoardSchemaDriftAndSourceRacesPreventDispatch/source
+--- PASS: TestBoardSchemaDriftAndSourceRacesPreventDispatch (0.25s)
+    --- PASS: TestBoardSchemaDriftAndSourceRacesPreventDispatch/schema (0.12s)
+    --- PASS: TestBoardSchemaDriftAndSourceRacesPreventDispatch/source (0.13s)
+PASS
