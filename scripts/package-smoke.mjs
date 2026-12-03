@@ -74,6 +74,10 @@ try {
     process.platform === "win32" ? "atlas.exe" : "atlas",
   );
   const doctor = JSON.parse(run(executable, ["doctor"], temp));
+  const context = JSON.parse(run(process.execPath,["scripts/context-smoke.mjs"],temp));
+  assert.equal(context.checks,9);
+  assert.equal(context.classification,"CONTRACT_BREAK");
+  assert.equal(context.verdict,"NOT_VERIFIED");
   const demo = JSON.parse(run(process.execPath, ["scripts/demo.mjs"], temp));
   const configuredDemo = JSON.parse(
     run(process.execPath, ["scripts/demo.mjs", "--project-config"], temp),
@@ -153,6 +157,7 @@ try {
       "dashboard and notices retained",
       "production dependency installation",
       "native doctor",
+      "explicit task-context workflow against offline MCP mock; history cannot approve landing",
       "packaged local-config inheritance, alias and file-selection fixture",
       "packaged project-reference build and original-source consumer evidence",
       "packaged Git-snapshot config/type packages with versioned fingerprints",

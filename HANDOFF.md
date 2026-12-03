@@ -51,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/dependency-import`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/opencrawl-task-context`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -63,6 +63,40 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Explicit task-bound OpenCrawl retrieval is implemented on a branch stacked on
+  PR #12's df15e5e, without merging that parent while CI is blocked. The user
+  authorized continuation with "do it". PR #12 CI was retried once; attempt 2
+  again started no jobs because of GitHub billing/spending restrictions. Exact
+  annotations: docs/evidence/context-pr12-ci-blocker.json. No billing changes.
+- New context preview/fetch/show/forget commands pin sharing to query, scope,
+  committed HEAD and connection fingerprint. Titles/source contents are not sent.
+  Runtime tools/schema discovery retrieves at most five redacted untrusted
+  excerpts with source IDs/timestamps and version/hash provenance. Unsupported
+  schemas/remote output/redirects/event streams degrade; no schema refs/regexes
+  are compiled and no board/capture tools are called. Snapshot races discard data.
+- A separately numbered additive SQLite context projection v1 retains typed
+  evidence, atomic metadata-only events, idempotent capture IDs, 24-hour/snapshot
+  staleness and bounded retention with explicit deletion. Core user_version=4,
+  REST/MCP contracts and verification authorization are unchanged. Optional
+  preflight --context-task attaches only offline cache, preserving verdict/exit.
+- Local evidence: 15 Go race packages / 150 test/subtest PASS lines, zero skips/
+  failures; 83 Node tests; native WSL history/consent tests; nine real CLI workflow
+  checks with a local MCP mock; default Docker individual PASS, combined FAIL/PASS
+  and staging denials; web export/formatting, 12 browser and 9 a11y checks; 237
+  notice records without missing texts. Exact commands/files: context-session.json.
+  Source-specific package evidence is on the branch PR and under
+  D:/OpenSource/reviews/atlas-task-context. No live endpoint/model/board operation
+  or hosted deployment was performed. The real provider remains unverified.
+- Claude's separate PR #11 (9fbdee1) owns existing client.mjs/board.mjs and core
+  review fixes. They were not modified here. New context modules intentionally
+  avoid overlapping that file ownership. Review/adapt #11 against current master;
+  its old-baseline bind-mount assumptions are not proof about the current runner.
+- Final credential follow-up refuses known bearer tokens echoed in otherwise
+  valid version/provenance metadata, in both adapter output and Go persistence.
+  Regression tests isolate a 64-character hex token in remote_version. Focused
+  Node/Go tests pass; clean-head package evidence tracks the resulting source
+  commit separately from the earlier e46d285 artifacts.
 
 - Integrated PR #10 and implemented the explicit `deps import` CLI command.
   Preview reads named local declarations/configs and retains license/notice texts;
@@ -249,20 +283,23 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 PR #10 is merged; its PR checks passed, but master and new branch CI must not be
 treated as validated while GitHub jobs are blocked by account billing/spending.
-The explicit dependency-import slice is on codex/dependency-import. Review its
-local/native package evidence and PR; rerun the three-platform matrix after the
-account owner resolves billing. Do not change spending limits automatically.
-Next unimplemented engine slice: task-bound optional OpenCrawl enrichment with
-schema-discovered queries and approved sanitized posting; preserve offline behavior
-and test discovery/schema variation/failure/injection with local mocks. Real
-remote credentials/board visibility consent remain separate. The master worktree's
-user changes, Claude's worktree and the owner-only deployment remain untouched.
+PR #12's dependency-import slice remains unmerged; review its local/native
+evidence and rerun the matrix after the owner resolves billing. This context
+slice is stacked on that branch and must be integrated after its parent with
+normal checks/approval. Do not change spending limits automatically. Review the
+separate Claude PR #11 against the current architecture before integrating it.
+Next engine slice: schema-discovered board message previews and exact-payload,
+visibility-scoped consent for optional posting, tested through local mocks. Live
+credentials and actual workspace writes still require separate authorization.
+The master worktree's user changes, Claude's worktree and owner-only deployment
+remain untouched.
 
 Review the hosted preview under the owner's account; public audience/custom-domain
 changes require the corresponding user request. Optional live Claude/Codex checks
 still need explicit model-quota approval. Real OpenCrawl requires an endpoint and
 credential-variable name. Board writes remain authorization-required previews;
-automatic enrichment/approved posting are not implemented. Capture stays off.
+automatic enrichment/approved posting are not implemented. Explicit read-only
+task retrieval is implemented and mock-tested; capture stays off.
 
 The product remains a development build. No signed release, field performance,
 formal accessibility/physical-device certification or complete arbitrary-language

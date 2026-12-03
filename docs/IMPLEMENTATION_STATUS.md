@@ -1,5 +1,37 @@
 # Implementation status
 
+## Explicit task context (codex/opencrawl-task-context)
+
+Completed locally: preview/hash/consent-bound context retrieval, snapshot-race
+discard, restricted runtime schema discovery, bounded redacted source-ID evidence,
+an additive typed SQLite projection with transactional events/idempotency, stale
+cache annotations, retention/deletion, and optional offline preflight attachment.
+No default networking, code/title upload, remote schema compilation or gate
+authorization. REST/MCP contracts and core ledger version 4 are unchanged.
+
+Validated: Go race across 15 packages (150 test/subtest PASS lines, no skips/
+failures), vet, 83 Node tests, native Linux/WSL history/consent tests, nine CLI
+integration checks against a local MCP mock, default real Docker FAIL/PASS with
+individual PASS and landing denial, web export/formatting, 12 browser checks,
+nine a11y checks and 237 license records without missing notices. Exact commands,
+changed-file hashes and captured outputs: docs/evidence/context-session.json.
+Source-specific package results are retained on the branch PR and under
+D:/OpenSource/reviews/atlas-task-context.
+
+Blocked: PR #12's rerun attempt 2 again started no GitHub jobs due to account
+payment/spending restrictions. This branch is stacked on unmerged df15e5e; no
+new-source CI success or independent review is claimed. Billing/security settings
+were not changed. Existing Claude review PR #11 uses a separate worktree and its
+files were preserved. No merge of either PR was forced or bypassed.
+
+Unverified/planned: real authenticated OpenCrawl compatibility, fetch-original
+mapping, approved board posting and automatic enrichment. The SDK negotiates
+legacy protocols; native 2026-07-28 support is not claimed. Cached excerpts do not
+prove live permission or candidate-specific semantic freshness. Hosted preview,
+live providers, signing and full Section 20 release readiness remain unverified.
+Next: restore CI/review the stacked changes, then implement exact-payload board
+previews/visibility-scoped posting consent with offline mocks.
+
 ## Explicit dependency import (codex/dependency-import)
 
 Integrated PR #10 is master 4e98c4b, with identical tested/merged tree. Its PR CI

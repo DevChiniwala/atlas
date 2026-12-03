@@ -1,5 +1,15 @@
 # Release acceptance audit
 
+Current task-context slice is stacked on unmerged PR #12 (df15e5e). Explicit
+read-only retrieval, offline attachment and bounded typed evidence are implemented;
+live provider compatibility and board writes remain unverified. Local Go race
+15 packages/150 PASS lines, 83 Node tests, WSL context tests, nine real CLI/mock
+workflow checks, Docker conflict/control checks, web build, 12 browser/nine a11y
+checks and 237 retained notice records passed. Exact evidence: context-session.json.
+PR #12 CI attempt 2 again started no jobs due to billing/spending restrictions;
+source-specific package/matrix status is recorded on the branch PR. No full
+release readiness or independent review is claimed. Existing PR #11 was preserved.
+
 Current integration is PR #10, merge 4e98c4b with the tested head tree unchanged.
 Its three-host PR CI 45941478758 passed. Post-merge run 45944340187 did not start
 tests because GitHub reported account payment/spending restrictions. New-source

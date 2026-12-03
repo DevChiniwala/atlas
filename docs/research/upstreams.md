@@ -2,6 +2,26 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Task-bound OpenCrawl retrieval, 2026-11-27
+
+Rechecked pinned [v0.6.0 MCP source](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/mcp/server.mts),
+[workspace search](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/search/workspace.mts)
+and [presentation](https://github.com/getopencrawl/opencrawl-core/blob/v0.6.0/src/search/presentation.mts).
+Search aliases expose runtime schemas and structuredContent.results or equivalent
+JSON text, source-qualified IDs, excerpt text, provenance, partial/truncated flags
+and searchContext. No upstream code was copied; original normalization retains
+only a bounded subset and labels all provider statements untrusted. Board/fetch
+mappings remain separate work. OpenCrawl remains an external Apache-2.0 reference.
+
+Inspected installed MIT SDK 1.32.2 declarations/implementation: public
+Client.request, ListToolsResultSchema, CallToolResultSchema, Streamable HTTP
+transport and getServerVersion. The SDK's listTools automatically compiles remote
+output schemas; the new path uses public requests and restricted bounded parsing
+instead. Its declared latest protocol is 2025-11-25, not the newer
+[2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools).
+Mocks test actual legacy negotiation. Real v0.6.0 authentication/compatibility is
+unverified. Existing SDK notices remain unchanged; no new dependency is added.
+
 ## Explicit local dependency import, 2026-11-27
 
 Verified [Go os.Root](https://pkg.go.dev/os@go1.27.1#Root) against installed Go

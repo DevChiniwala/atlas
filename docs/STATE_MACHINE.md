@@ -1,5 +1,13 @@
 # State transitions
 
+Task context has a separate lifecycle: offline preview -> explicit hash-bound
+sharing consent -> bounded retrieval -> AVAILABLE/PARTIAL/UNAVAILABLE capture.
+Changed inputs during retrieval discard the response. Capture rows, typed evidence
+and metadata events commit together; repeated identical capture IDs are idempotent.
+Staleness is derived at read time without rewriting history. Forget is a count
+preview until --apply atomically deletes task context and records metadata only.
+There is no context-to-PASS or context-to-landing transition.
+
 Task creation records an open task. Publishing an intent creates a new version tied to the task/agent/scope and current base SHA. General task completion and replanning transitions are not yet implemented.
 
 A claim is acquired only when absent, released or expired. Acquire increments its epoch. Renew/release must match owner and epoch and occur before expiry. A persisted high-water clock detects rollback and fences active claims; claims do not grant landing authority.

@@ -1,5 +1,16 @@
 # Security boundaries
 
+Task-context retrieval is explicit and preview-hash-bound. Queries contain only
+reviewed file/symbol tokens; no task title or source body is uploaded. The new
+adapter pins every HTTP request to the selected endpoint, refuses redirects/SSE,
+and uses restricted primitive schema validation without remote refs/regex/output-
+schema compilation. Excerpts are untrusted, bounded and redacted before retention.
+Current-session exclusion and remote versions remain unknown when not established;
+cache data does not prove current remote access. Context deletion is logical SQLite
+deletion, not forensic erasure from WAL/backups. No board/capture call is made and
+context cannot authorize verification/landing. Existing legacy adapter limitations
+remain distinct; see OPENCRAWL.md for opt-in, timeout, retention and trust details.
+
 Assets: source code, repository refs, verification policies, local ledger, logs and provider credentials. Untrusted inputs include repository content, agent events, MCP responses and web requests.
 
 Preflight runs trusted Git and the bundled compiler only. Candidate Git has isolated configuration, disabled hooks, disabled lazy fetches and no configured custom merge drivers. The source checkout and refs are not modified. Symlinks and submodules are unsupported and result in UNKNOWN.

@@ -1,0 +1,365 @@
+=== RUN   TestContextFetchConsentAndInputRaces
+=== RUN   TestContextFetchConsentAndInputRaces/head
+=== RUN   TestContextFetchConsentAndInputRaces/connection
+--- PASS: TestContextFetchConsentAndInputRaces (2.99s)
+    --- PASS: TestContextFetchConsentAndInputRaces/head (1.13s)
+    --- PASS: TestContextFetchConsentAndInputRaces/connection (0.98s)
+=== RUN   TestContextCommandRejectsUnsupportedOrImplicitActions
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"fetch requires --accept-context-sharing and --expect PREVIEW_HASH","exit_code":2,"schema_version":"1"}
+{"error":"context preview|fetch TASK --scope file:PATH|symbol:PATH#NAME [--accept-context-sharing --expect HASH] | context show|forget TASK [--apply]","exit_code":2,"schema_version":"1"}
+{"error":"--context-task is only supported by preflight","exit_code":2,"schema_version":"1"}
+--- PASS: TestContextCommandRejectsUnsupportedOrImplicitActions (1.21s)
+=== RUN   TestDependencyImportCLIContract
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"error":"dependency import: plan must be a regular nonsymlink file","exit_code":2,"schema_version":"1"}
+{"error":"dependency import: --apply requires --expect with the preview bundle_sha256","exit_code":2,"schema_version":"1"}
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"error":"deps import PLAN.json [--apply --expect PREVIEW_SHA256]","exit_code":2,"schema_version":"1"}
+{"schema_version":"1","destination":"vendor/atlas-deps/test","packages":[{"name":"types","version":"1.0.0","declared_license":"Apache-2.0"}],"files":[{"path":"node_modules/types/LICENSE","bytes":65,"sha256":"77191a5aa976895a94a5d93d805b9c6faff18b8385737443affdfc62b2aa6610"},{"path":"node_modules/types/index.d.ts","bytes":28,"sha256":"2cb176ff02dfcbf993419730a0119c8fed1bf8ea80eb93fb5b87b5af5746a272"},{"path":"node_modules/types/package.json","bytes":78,"sha256":"354ffcc3252cf10ef4d57d3f12683697a4e0945e8d79e6b497d5128550f96dc8"}],"bundle_sha256":"67ec10899d542e9cd515501f8af52aad990aedfc187a5d207847d61a3fd54762","applied":false,"commit_required":true}
+{"error":"dependency import: cancelled","exit_code":4,"schema_version":"1"}
+{"schema_version":"1","destination":"vendor/atlas-deps/test","packages":[{"name":"types","version":"1.0.0","declared_license":"Apache-2.0"}],"files":[{"path":"node_modules/types/LICENSE","bytes":65,"sha256":"77191a5aa976895a94a5d93d805b9c6faff18b8385737443affdfc62b2aa6610"},{"path":"node_modules/types/index.d.ts","bytes":28,"sha256":"2cb176ff02dfcbf993419730a0119c8fed1bf8ea80eb93fb5b87b5af5746a272"},{"path":"node_modules/types/package.json","bytes":78,"sha256":"354ffcc3252cf10ef4d57d3f12683697a4e0945e8d79e6b497d5128550f96dc8"}],"bundle_sha256":"67ec10899d542e9cd515501f8af52aad990aedfc187a5d207847d61a3fd54762","applied":true,"commit_required":true}
+{"error":"dependency import: destination already exists or cannot be checked; use a new bundle name","exit_code":2,"schema_version":"1"}
+--- PASS: TestDependencyImportCLIContract (1.25s)
+=== RUN   TestConnectionProbeFailurePreservesState
+--- PASS: TestConnectionProbeFailurePreservesState (0.01s)
+=== RUN   TestConnectionStatusUsesRequestedRepo
+--- PASS: TestConnectionStatusUsesRequestedRepo (0.39s)
+=== RUN   TestUsage
+{"error":"usage: atlas init|doctor|status|preflight|verify|receipt|land|config|version","exit_code":2,"schema_version":"1"}
+--- PASS: TestUsage (0.00s)
+=== RUN   TestUnknown
+{"error":"land requires --receipt and --target","exit_code":2,"schema_version":"1"}
+--- PASS: TestUnknown (0.00s)
+=== RUN   TestVersion
+atlas 0.1.0-dev
+--- PASS: TestVersion (0.00s)
+=== RUN   TestAdversarialUnicodePaths
+{"error":"git rev-parse: exit status 128: fatal: cannot change to '日本語/パス': No such file or directory\n","exit_code":4,"schema_version":"1"}
+{"error":"git rev-parse: exit status 128: fatal: cannot change to 'émojis/🚀/file': No such file or directory\n","exit_code":4,"schema_version":"1"}
+{"error":"git rev-parse: exit status 128: fatal: cannot change to 'spaces in path/dir': No such file or directory\n","exit_code":4,"schema_version":"1"}
+--- PASS: TestAdversarialUnicodePaths (0.18s)
+=== RUN   TestAdversarialFlagDangles
+{"error":"--repo requires a value","exit_code":2,"schema_version":"1"}
+{"error":"--target requires a value","exit_code":2,"schema_version":"1"}
+{"error":"--receipt requires a value","exit_code":2,"schema_version":"1"}
+--- PASS: TestAdversarialFlagDangles (0.00s)
+=== RUN   TestAdversarialInjectionAttempts
+{"error":"unsupported command: ; rm -rf /","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: $(whoami)","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: `id`","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: ../../../etc/passwd","exit_code":2,"schema_version":"1"}
+{"error":"unsupported command: status\u0000inject","exit_code":2,"schema_version":"1"}
+--- PASS: TestAdversarialInjectionAttempts (0.00s)
+=== RUN   TestPruneUnknownFlags
+{"error":"--older-than requires a positive integer (days)","exit_code":2,"schema_version":"1"}
+{"error":"--older-than requires a positive integer (days)","exit_code":2,"schema_version":"1"}
+--- PASS: TestPruneUnknownFlags (0.43s)
+PASS
+ok  	github.com/DevChiniwala/atlas/cmd/atlas	7.694s
+=== RUN   TestNormalizePrivacyAndIdempotency
+--- PASS: TestNormalizePrivacyAndIdempotency (0.00s)
+=== RUN   TestCodexRequiresSession
+--- PASS: TestCodexRequiresSession (0.00s)
+=== RUN   TestSettingsPreserveAndDryRun
+--- PASS: TestSettingsPreserveAndDryRun (0.06s)
+=== RUN   TestCodexStreamHelper
+--- PASS: TestCodexStreamHelper (0.00s)
+=== RUN   TestControlledCodexProcess
+=== RUN   TestControlledCodexProcess/success
+=== RUN   TestControlledCodexProcess/malformed
+=== RUN   TestControlledCodexProcess/failure
+=== RUN   TestControlledCodexProcess/incomplete
+--- PASS: TestControlledCodexProcess (7.06s)
+    --- PASS: TestControlledCodexProcess/success (2.92s)
+    --- PASS: TestControlledCodexProcess/malformed (0.60s)
+    --- PASS: TestControlledCodexProcess/failure (1.91s)
+    --- PASS: TestControlledCodexProcess/incomplete (1.63s)
+=== RUN   TestRecordedSessionMetadataAndTurnBoundary
+--- PASS: TestRecordedSessionMetadataAndTurnBoundary (1.51s)
+=== RUN   TestSettingsLockPreservesExistingConfiguration
+--- PASS: TestSettingsLockPreservesExistingConfiguration (0.02s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/agents	13.501s
+=== RUN   TestAPIJobUsesSharedReceiptGraphProjection
+--- PASS: TestAPIJobUsesSharedReceiptGraphProjection (10.59s)
+=== RUN   TestInspectionPolicyAndBranches
+--- PASS: TestInspectionPolicyAndBranches (0.89s)
+=== RUN   TestInspectionReceipts
+--- PASS: TestInspectionReceipts (0.11s)
+=== RUN   TestVerificationRequestBoundaries
+=== RUN   TestVerificationRequestBoundaries/unauthenticated
+=== RUN   TestVerificationRequestBoundaries/no_consent
+=== RUN   TestVerificationRequestBoundaries/argument_injection
+=== RUN   TestVerificationRequestBoundaries/unknown_field
+=== RUN   TestVerificationRequestBoundaries/trailing_JSON
+=== RUN   TestVerificationRequestBoundaries/oversized
+=== RUN   TestVerificationRequestBoundaries/missing_policy
+--- PASS: TestVerificationRequestBoundaries (0.12s)
+    --- PASS: TestVerificationRequestBoundaries/unauthenticated (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/no_consent (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/argument_injection (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/unknown_field (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/trailing_JSON (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/oversized (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/missing_policy (0.00s)
+=== RUN   TestCancellationRequiresAuthorization
+--- PASS: TestCancellationRequiresAuthorization (0.00s)
+=== RUN   TestDashboardPortRemainsLoopback
+--- PASS: TestDashboardPortRemainsLoopback (0.00s)
+=== RUN   TestEmbeddingProtectionOnEveryResponse
+--- PASS: TestEmbeddingProtectionOnEveryResponse (0.00s)
+=== RUN   TestLocalAuthorization
+--- PASS: TestLocalAuthorization (0.12s)
+=== RUN   TestResourceScopedRoutes
+--- PASS: TestResourceScopedRoutes (0.15s)
+=== RUN   TestLocalRateLimit
+--- PASS: TestLocalRateLimit (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/api	17.129s
+=== RUN   TestCopyCannotBypassAnalyzerLimit
+--- PASS: TestCopyCannotBypassAnalyzerLimit (0.06s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/conflicts	1.723s
+=== RUN   TestEndpointPrivacy
+--- PASS: TestEndpointPrivacy (0.00s)
+=== RUN   TestPrivateState
+--- PASS: TestPrivateState (0.02s)
+=== RUN   TestLinkedStateRejected
+--- PASS: TestLinkedStateRejected (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/connections	1.918s
+=== RUN   TestLeaseFencingAndRollback
+--- PASS: TestLeaseFencingAndRollback (0.16s)
+=== RUN   TestIntentVersion
+--- PASS: TestIntentVersion (0.16s)
+=== RUN   TestIntentLeaseEnforcement
+--- PASS: TestIntentLeaseEnforcement (0.17s)
+=== RUN   TestIntentRisksUseLatestVersionAndDistinctAgents
+--- PASS: TestIntentRisksUseLatestVersionAndDistinctAgents (0.14s)
+=== RUN   TestScopeMatching
+--- PASS: TestScopeMatching (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/coordination	5.380s
+=== RUN   TestPreviewApplyPreservesNoticesAndPinsBytes
+--- PASS: TestPreviewApplyPreservesNoticesAndPinsBytes (0.06s)
+=== RUN   TestApplyRejectsChangedInputsAndMissingExpectation
+--- PASS: TestApplyRejectsChangedInputsAndMissingExpectation (0.03s)
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/../escape.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections//absolute.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x\file.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/a:secret.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/.env.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/CON.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x/../y.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x/node_modules/y.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/index.js
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/nul.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x./f.d.ts
+=== RUN   TestRejectsMalformedPlansAndUnsafeSelections/x/_.d.ts
+--- PASS: TestRejectsMalformedPlansAndUnsafeSelections (0.15s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/../escape.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections//absolute.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x\file.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/a:secret.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/.env.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/CON.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x/../y.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x/node_modules/y.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/index.js (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/nul.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x./f.d.ts (0.01s)
+    --- PASS: TestRejectsMalformedPlansAndUnsafeSelections/x/_.d.ts (0.01s)
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/missing_license
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/empty_notice
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/executable_notice
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/identity
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/unlicensed
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_JSON
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/manifest_budget
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/file_budget
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_UTF8
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/nul_text
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_selection
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_package
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/case_collision
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/package_budget
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/total_bytes
+=== RUN   TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_config
+--- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets (0.45s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/missing_license (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/empty_notice (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/executable_notice (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/identity (0.02s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/unlicensed (0.02s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_JSON (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/manifest_budget (0.03s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/file_budget (0.02s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_UTF8 (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/nul_text (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_selection (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/duplicate_package (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/case_collision (0.01s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/package_budget (0.04s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/total_bytes (0.20s)
+    --- PASS: TestRejectsMissingLicensesInvalidIdentityAndBudgets/invalid_config (0.02s)
+=== RUN   TestConcurrentImportsOnlyOnePublishes
+--- PASS: TestConcurrentImportsOnlyOnePublishes (0.03s)
+=== RUN   TestCancellationAndExternalNoticeSelection
+--- PASS: TestCancellationAndExternalNoticeSelection (0.04s)
+=== RUN   TestCancelledPartialWriteIsUnpublishedAndRecoverable
+--- PASS: TestCancelledPartialWriteIsUnpublishedAndRecoverable (0.05s)
+=== RUN   TestFileCountBudgetAndUnicodePaths
+--- PASS: TestFileCountBudgetAndUnicodePaths (9.91s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/dependencies	12.650s
+=== RUN   TestCandidateIsolation
+--- PASS: TestCandidateIsolation (2.95s)
+=== RUN   TestMultipleMergeBasesRejected
+--- PASS: TestMultipleMergeBasesRejected (2.06s)
+=== RUN   TestCancelledContextDuringSnapshot
+--- PASS: TestCancelledContextDuringSnapshot (1.78s)
+=== RUN   TestSubmoduleRejected
+--- PASS: TestSubmoduleRejected (4.57s)
+=== RUN   TestPaths
+--- PASS: TestPaths (0.00s)
+=== RUN   TestCopyCannotBypassGitLimit
+--- PASS: TestCopyCannotBypassGitLimit (0.21s)
+=== RUN   TestPortablePathBoundaries
+--- PASS: TestPortablePathBoundaries (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/gitops	13.605s
+=== RUN   TestMigrationV3TablesExist
+--- PASS: TestMigrationV3TablesExist (0.14s)
+=== RUN   TestMigrationV3PreservesExistingData
+--- PASS: TestMigrationV3PreservesExistingData (0.13s)
+=== RUN   TestCreateSessionAndEnd
+--- PASS: TestCreateSessionAndEnd (0.17s)
+=== RUN   TestPopulateFromVerification
+--- PASS: TestPopulateFromVerification (0.17s)
+=== RUN   TestPopulateIdempotency
+--- PASS: TestPopulateIdempotency (0.12s)
+=== RUN   TestAffectedAgents
+--- PASS: TestAffectedAgents (0.13s)
+=== RUN   TestDisconnectedAgents
+--- PASS: TestDisconnectedAgents (0.18s)
+=== RUN   TestRecordAndSupersede
+--- PASS: TestRecordAndSupersede (0.19s)
+=== RUN   TestCompatibleEvolution
+--- PASS: TestCompatibleEvolution (0.14s)
+=== RUN   TestReceiptCoverage
+--- PASS: TestReceiptCoverage (0.14s)
+=== RUN   TestMissingEvidence
+--- PASS: TestMissingEvidence (0.12s)
+=== RUN   TestFullGraph
+--- PASS: TestFullGraph (0.14s)
+=== RUN   TestProjectionAtomicAndTruthful
+--- PASS: TestProjectionAtomicAndTruthful (0.19s)
+=== RUN   TestExactEnclosingSymbolAttribution
+--- PASS: TestExactEnclosingSymbolAttribution (0.13s)
+=== RUN   TestObservedBranchProjectionAndReplay
+--- PASS: TestObservedBranchProjectionAndReplay (0.20s)
+=== RUN   TestUnselectedContractIsNotReportedRemoved
+--- PASS: TestUnselectedContractIsNotReportedRemoved (0.25s)
+=== RUN   TestUnknownAnalysisCannotEstablishContractDeletion
+--- PASS: TestUnknownAnalysisCannotEstablishContractDeletion (0.20s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/graph	7.592s
+=== RUN   TestPreviewDoesNotShareTitleOrMutateGit
+--- PASS: TestPreviewDoesNotShareTitleOrMutateGit (1.04s)
+=== RUN   TestVersionedEvidenceIdempotencyFreshnessAndDeletion
+--- PASS: TestVersionedEvidenceIdempotencyFreshnessAndDeletion (0.66s)
+=== RUN   TestMigrationRollbackFutureVersionAndAtomicEvent
+--- PASS: TestMigrationRollbackFutureVersionAndAtomicEvent (0.82s)
+=== RUN   TestMalformedResponseAndForgedPreviewRejected
+--- PASS: TestMalformedResponseAndForgedPreviewRejected (0.76s)
+=== RUN   TestRetentionAndMigrationFailureRollback
+--- PASS: TestRetentionAndMigrationFailureRollback (2.25s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/history	10.505s
+=== RUN   TestDurabilityAndIdempotency
+--- PASS: TestDurabilityAndIdempotency (0.16s)
+=== RUN   TestPrune
+--- PASS: TestPrune (0.16s)
+=== RUN   TestV3MigrationKeepsHistoryAndUnknownProvenance
+--- PASS: TestV3MigrationKeepsHistoryAndUnknownProvenance (0.40s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/ledger	5.333s
+=== RUN   TestManifestRejectsAmbiguousInputs
+--- PASS: TestManifestRejectsAmbiguousInputs (0.00s)
+=== RUN   TestArchiveRefusesLinksAndHashMismatch
+--- PASS: TestArchiveRefusesLinksAndHashMismatch (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/sandbox	1.966s
+=== RUN   TestRecoveryOwnershipExpiryAndContainment
+--- PASS: TestRecoveryOwnershipExpiryAndContainment (0.08s)
+=== RUN   TestCorruptMarkerNeverAuthorizesDeletion
+--- PASS: TestCorruptMarkerNeverAuthorizesDeletion (0.01s)
+=== RUN   TestSymlinkCannotRedirectCleanup
+--- PASS: TestSymlinkCannotRedirectCleanup (0.01s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/scratch	1.930s
+=== RUN   TestContainerDenialsAndIsolation
+=== RUN   TestContainerDenialsAndIsolation/nonroot_isolated_runtime
+=== RUN   TestContainerDenialsAndIsolation/failed_check
+=== RUN   TestContainerDenialsAndIsolation/missing_executable
+=== RUN   TestContainerDenialsAndIsolation/timeout
+=== RUN   TestContainerDenialsAndIsolation/runner_control_FD_inaccessible
+=== RUN   TestContainerDenialsAndIsolation/escaped_background_process
+=== RUN   TestContainerDenialsAndIsolation/cancelled
+=== RUN   TestContainerDenialsAndIsolation/bounded_redacted_output
+--- PASS: TestContainerDenialsAndIsolation (14.69s)
+    --- PASS: TestContainerDenialsAndIsolation/nonroot_isolated_runtime (2.20s)
+    --- PASS: TestContainerDenialsAndIsolation/failed_check (2.16s)
+    --- PASS: TestContainerDenialsAndIsolation/missing_executable (2.17s)
+    --- PASS: TestContainerDenialsAndIsolation/timeout (3.04s)
+    --- PASS: TestContainerDenialsAndIsolation/runner_control_FD_inaccessible (1.77s)
+    --- PASS: TestContainerDenialsAndIsolation/escaped_background_process (1.71s)
+    --- PASS: TestContainerDenialsAndIsolation/cancelled (0.01s)
+    --- PASS: TestContainerDenialsAndIsolation/bounded_redacted_output (1.63s)
+=== RUN   TestExpiredContainerRecovery
+--- PASS: TestExpiredContainerRecovery (1.13s)
+=== RUN   TestMissingDockerNeverFallsBackToHost
+--- PASS: TestMissingDockerNeverFallsBackToHost (0.00s)
+=== RUN   TestContainerOwnershipAndExpiry
+--- PASS: TestContainerOwnershipAndExpiry (0.00s)
+=== RUN   TestExactInputContainer
+--- PASS: TestExactInputContainer (1.71s)
+=== RUN   TestRunnerOutputCannotImpersonateControl
+--- PASS: TestRunnerOutputCannotImpersonateControl (1.41s)
+=== RUN   TestRemoteDockerContextRejectedBeforeProbe
+--- PASS: TestRemoteDockerContextRejectedBeforeProbe (0.00s)
+=== RUN   TestObjectInstallationConcurrentAndComplete
+--- PASS: TestObjectInstallationConcurrentAndComplete (0.09s)
+=== RUN   TestRecoveryOnlyReconcilesMatchingTarget
+--- PASS: TestRecoveryOnlyReconcilesMatchingTarget (1.42s)
+=== RUN   TestPolicyValidation
+--- PASS: TestPolicyValidation (0.00s)
+=== RUN   TestProtectedAndSymbolicTargets
+--- PASS: TestProtectedAndSymbolicTargets (1.01s)
+=== RUN   TestLandingFencesAndCAS
+--- PASS: TestLandingFencesAndCAS (3.85s)
+=== RUN   TestReceiptTampering
+--- PASS: TestReceiptTampering (0.73s)
+=== RUN   TestRedactionAndLogLimit
+--- PASS: TestRedactionAndLogLimit (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/verification	30.879s
+=== RUN   TestArchives
+=== RUN   TestArchives/zip
+=== RUN   TestArchives/tar.gz
+--- PASS: TestArchives (0.14s)
+    --- PASS: TestArchives/zip (0.10s)
+    --- PASS: TestArchives/tar.gz (0.03s)
+=== RUN   TestSymlinkRejected
+--- PASS: TestSymlinkRejected (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/scripts/archive	1.950s

@@ -1,5 +1,15 @@
 # Engineering decisions
 
+13. Task-bound history is explicitly previewed and fetched, never implicit in
+task creation/preflight/verification. Pin consent to query/scope/HEAD/connection,
+retain bounded IDs/excerpts with provenance in an additive component projection,
+and attach cache data only through an optional CLI flag. No remote acknowledgment
+can influence gate decisions. Use restricted primitive schema mapping with public
+SDK requests rather than compiling arbitrary remote JSON schemas. Keep the new
+adapter separate from the existing client/board modules under Claude's pending
+review PR #11; this avoids overlapping file ownership. Defer refactoring until
+that review is integrated. Actual provider compatibility remains unverified.
+
 Core follow-up: connector metadata belongs under Git common-dir, shared by linked
 worktrees. URL credentials/query/fragment are refused before discovery. Legacy
 working-tree config is ignored rather than copied because it may contain secrets.

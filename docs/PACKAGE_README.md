@@ -59,6 +59,11 @@ it previews local type/config selections, preserves notices, requires an exact
 preview hash to apply, and never installs packages. Review and commit its output
 before analysis/verification.
 
+Optional task context uses explicit preview/fetch consent; test
+the complete CLI workflow offline with `node scripts/context-smoke.mjs`. It starts
+only a loopback mock and never calls real OpenCrawl or board services. See
+docs/OPENCRAWL.md for caching, deletion and unverified live compatibility.
+
 Original source: Apache-2.0. Required dependency licenses and notices are retained
 in THIRD_PARTY_NOTICES.md and docs/licenses. Private development repository:
 https://github.com/DevChiniwala/atlas (access required).
