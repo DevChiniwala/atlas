@@ -1,0 +1,17 @@
+{
+  "repository": "DevChiniwala/atlas",
+  "pull_request": 10,
+  "authorization": "User replied 'do it' to the proposed PR #10 integration and audited dependency-import milestone.",
+  "expected_head": "7c7bc1d977b4fb804082ae35cd040b1cca278414",
+  "merge_commit": "4e98c4b19e75e97d6c4748f2d37bfbc655070e15",
+  "tested_and_merged_tree": "9e6767570a05db3cdf878e1f17a3b69f40f497ec",
+  "method": "normal merge with expected-head precondition; no protection/admin bypass",
+  "pr_ci": {"run_id": 45941478758, "conclusion": "success", "hosts": ["Linux", "macOS", "Windows"]},
+  "post_merge_ci": {
+    "run_id": 45944340187, "conclusion": "failure", "tests_started": false,
+    "blocker": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "job_ids": [140325490158, 140325490439, 140325490460], "billing_modified": false
+  },
+  "independent_review": "No approval claimed; Copilot quota exhausted on PR #10.",
+  "deployment_changed": false
+}

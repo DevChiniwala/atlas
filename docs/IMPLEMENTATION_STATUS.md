@@ -1,5 +1,38 @@
 # Implementation status
 
+## Explicit dependency import (codex/dependency-import)
+
+Integrated PR #10 is master 4e98c4b, with identical tested/merged tree. Its PR CI
+45941478758 passed Linux/macOS/Windows. Master push 45944340187 is **blocked**:
+GitHub rejected every job before execution due to payments/spending limit. No
+billing/security settings changed and no new-source CI success is claimed.
+
+Completed locally: preview-first `deps import`, exact expected-hash apply,
+source-root fencing, bounded file selection, license/notice retention, immutable
+new-destination publication, cancellation cleanup, schema/report tests and a real
+ignored-install -> reviewed bundle -> committed Git -> Docker verification fixture.
+Native tsconfig mapping is explicit; there is no private compiler overlay, install,
+registry call, lifecycle execution or automatic config/Git staging. Capture hashes
+do not prove authorship/legal compliance. Runtime dependencies are not bundled.
+
+Windows Go race/vet (14 packages, 141 test/subtest PASS lines, zero skips/failures),
+74 Node tests (zero skips/failures), 237 notice records (none missing),
+native WSL import/path/link/special-file tests, web build/
+formatting and required 12 browser/9 a11y checks passed. Real Docker proves
+individual PASS, incompatible FAIL, compatible PASS/land and stale/failed/policy-
+changed/repeated landing refusal. Dropped scope stays NOT_VERIFIED despite a
+passing compiler. Exact commands, final test counts, source hashes and outcomes:
+docs/evidence/import-session.json. Native package evidence is source-specific under
+D:/OpenSource/reviews/atlas-dependency-import and on the branch PR.
+
+Partial/unsupported: automatic transitive/lockfile reconstruction, runtime package
+capture, external/absolute workspace package links, legal certification and power-
+loss durability. A crash can leave an unpublished reserved bundle; inspect it and
+use a new name or remove only that abandoned bundle. Preview/apply never authorize
+landing. Hosted/private deployment and live provider/OpenCrawl status are unchanged.
+Next: review this slice and restore the matrix after billing; then implement
+task-bound optional history enrichment with offline malicious-response mocks.
+
 ## Snapshot dependency context (codex/typescript-dependency-context)
 
 Integrated master is c0bf6dc (PR #9). PR CI 45893865335 and master push CI

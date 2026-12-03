@@ -19,7 +19,13 @@ fetches registry data or reconstructs lockfiles. It uses committed snapshot byte
 and bounded manifest/declaration/configuration fingerprints. Same-name/version
 copies with differing typed/configuration content and untyped static imports are
 UNKNOWN. Package metadata is untrusted provenance, not an authenticity or license
-attestation. Automatic dependency capture/import is not implemented.
+attestation. The separate explicit [dependency importer](DEPENDENCY_IMPORT.md)
+reads only a user-selected source root and selected package files. Apply requires
+the reviewed preview hash and a fresh vendor destination; it changes neither
+the Git index nor tsconfig. Source and destination accesses use os.Root; escaping
+package links, selected-file links, special files and nonportable paths are refused.
+Notices are retained, but their presence is not proof of legal compliance. No
+implicit capture, registry/install/lifecycle execution or runtime bundling occurs.
 
 Reference analysis uses a closed compiler System and bounded in-memory emit
 callback. It never runs project build scripts or emitted JavaScript, writes host

@@ -11,9 +11,12 @@ const binary = path.join(
 );
 const configured = process.argv.slice(2).includes("--project-config");
 const referenced = process.argv.slice(2).includes("--project-references");
-const packaged = process.argv.slice(2).includes("--snapshot-packages");
+const imported = process.argv.slice(2).includes("--imported-packages");
+const packaged = imported || process.argv.slice(2).includes("--snapshot-packages");
+const packageRoot = imported ? "vendor/atlas-deps/fixture/snapshot/node_modules/" : "node_modules/";
 assert.ok(
   [configured, referenced, packaged].filter(Boolean).length <= 1 &&
+    process.argv.slice(2).length <= 1 &&
     process.argv
       .slice(2)
       .every((a) =>
@@ -21,12 +24,13 @@ assert.ok(
           "--project-config",
           "--project-references",
           "--snapshot-packages",
+          "--imported-packages",
         ].includes(a),
       ),
-  "usage: node scripts/demo.mjs [--project-config | --project-references | --snapshot-packages]",
+  "usage: node scripts/demo.mjs [--project-config | --project-references | --snapshot-packages | --imported-packages]",
 );
 const authFile = packaged
-    ? "node_modules/@atlas-fixture/contracts/index.d.ts"
+    ? packageRoot + "@atlas-fixture/contracts/index.d.ts"
     : referenced
       ? "packages/api/src/auth.ts"
       : configured
@@ -73,7 +77,7 @@ for (const compatible of [false, true]) {
     fs.writeFileSync(path.join(dir, p), s);
   };
   git("init", "-b", "main");
-  write(authFile, "export interface AuthResponse { userId: string }\n");
+  write(imported ? "node_modules/@atlas-fixture/contracts/index.d.ts" : authFile, "export interface AuthResponse { userId: string }\n");
   write(consumerFile, "export {};\n");
   if (configured) {
     write(
@@ -130,8 +134,14 @@ for (const compatible of [false, true]) {
     write(
       "tsconfig.json",
       JSON.stringify({
-        extends: "@atlas-fixture/config",
-        compilerOptions: { types: ["atlas-fixture-globals"] },
+        extends: imported ? "./" + packageRoot + "@atlas-fixture/config/strict.json" : "@atlas-fixture/config",
+        compilerOptions: {
+          types: ["atlas-fixture-globals"],
+          ...(imported ? {
+            typeRoots: ["./" + packageRoot + "@types"],
+            paths: { "@atlas-fixture/contracts": ["./" + packageRoot + "@atlas-fixture/contracts"] },
+          } : {}),
+        },
         include: ["src/**/*.ts"],
       }),
     );
@@ -141,6 +151,7 @@ for (const compatible of [false, true]) {
         name: "@atlas-fixture/config",
         version: "1.0.0",
         tsconfig: "strict.json",
+        license: "Apache-2.0",
       }),
     );
     write(
@@ -155,6 +166,7 @@ for (const compatible of [false, true]) {
         name: "@atlas-fixture/contracts",
         version: "1.0.0",
         types: "index.d.ts",
+        license: "Apache-2.0",
       }),
     );
     write(
@@ -163,6 +175,7 @@ for (const compatible of [false, true]) {
         name: "@types/atlas-fixture-globals",
         version: "1.0.0",
         types: "index.d.ts",
+        license: "Apache-2.0",
       }),
     );
     write(
@@ -184,6 +197,40 @@ for (const compatible of [false, true]) {
       "import type {AuthResponse} from '@atlas-fixture/contracts'; export type Contract=AuthResponse; export const profile=ATLAS_FIXTURE_PROFILE;",
     );
   }
+  let importReport;
+  if (imported) {
+    // Exercise a real ignored local install, not an analyzer-only overlay.
+    write(".gitignore", "node_modules/\nimport-plan.json\n");
+    write("node_modules/@atlas-fixture/contracts/index.d.ts", "export interface AuthResponse { userId: string }\n");
+    write("node_modules/@atlas-fixture/contracts/.env", "PRIVATE_FIXTURE_SENTINEL");
+    write("node_modules/@atlas-fixture/contracts/index.js", "throw Error('must not execute');");
+    const plan = {
+      schema_version: "1", source_root: "node_modules", destination: "vendor/atlas-deps/fixture",
+      packages: [
+        { name: "@atlas-fixture/config", configs: ["strict.json"] },
+        { name: "@atlas-fixture/contracts", declarations: ["index.d.ts"] },
+        { name: "@types/atlas-fixture-globals", declarations: ["index.d.ts"] },
+      ],
+    };
+    write("import-plan.json", JSON.stringify(plan));
+    const args = ["--repo", dir, "deps", "import", "import-plan.json"];
+    const preview = JSON.parse(run(binary, args, root));
+    assert.equal(preview.applied, false);
+    assert.equal(fs.existsSync(path.join(dir, plan.destination)), false);
+    const notice = fs.readFileSync(path.join(dir, "node_modules/@atlas-fixture/contracts/LICENSE"), "utf8");
+    write("node_modules/@atlas-fixture/contracts/LICENSE", notice + "\nchanged after preview\n");
+    run(binary, [...args, "--apply", "--expect", preview.bundle_sha256], root, 2);
+    write("node_modules/@atlas-fixture/contracts/LICENSE", notice);
+    importReport = JSON.parse(run(binary, [...args, "--apply", "--expect", preview.bundle_sha256], root));
+    assert.equal(importReport.applied, true);
+    run(binary, [...args, "--apply", "--expect", preview.bundle_sha256], root, 2);
+    assert.equal(fs.existsSync(path.join(dir, packageRoot, "@atlas-fixture/contracts/.env")), false);
+    assert.equal(fs.existsSync(path.join(dir, packageRoot, "@atlas-fixture/contracts/index.js")), false);
+    // Remove the ignored installation and the initially written fixture copy.
+    // All later analysis AND container checks have only the imported Git bytes.
+    fs.rmSync(path.join(dir, "node_modules"), { recursive: true });
+    git("add", "-f", plan.destination);
+  }
   git("add", ".");
   git("commit", "-m", "base");
   git("checkout", "-b", "agent/a");
@@ -195,11 +242,12 @@ for (const compatible of [false, true]) {
   );
   if (packaged)
     write(
-      "node_modules/@atlas-fixture/contracts/package.json",
+      packageRoot + "@atlas-fixture/contracts/package.json",
       JSON.stringify({
         name: "@atlas-fixture/contracts",
         version: compatible ? "1.1.0" : "2.0.0",
         types: "index.d.ts",
+        license: "Apache-2.0",
       }),
     );
   git("commit", "-am", "contract");
@@ -439,6 +487,7 @@ for (const compatible of [false, true]) {
   }
   evidence.push({
     fixture: compatible ? "compatible" : "incompatible",
+    ...(imported ? { import_report: importReport } : {}),
     directory: dir,
     classification: report.classification,
     individual_diagnostics: {
@@ -507,7 +556,7 @@ if (configured || referenced || packaged) {
 }
 const result = {
   executed_at: new Date().toISOString(),
-  configuration_mode: packaged
+  configuration_mode: imported ? "explicit-imported-packages" : packaged
     ? "git-snapshot-packages"
     : referenced
       ? "project-references"

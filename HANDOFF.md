@@ -1,11 +1,19 @@
 # ATLAS coordination handoff
 
 Updated 2026-11-27. Current integrated application source: private master
-`c0bf6dc33463224f4091ff0da1b3be0a70c61fe0`. Owner-only hosted preview remains
+`4e98c4b19e75e97d6c4748f2d37bfbc655070e15`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
+
+PR #10 merged normally after "do it" authorized the proposed integration and
+dependency-import milestone. Expected head 7c7bc1d, merge 4e98c4b; identical
+tested/merged tree 9e6767570a05db3cdf878e1f17a3b69f40f497ec. PR CI 45941478758
+passed all three hosts. Post-merge CI 45944340187 did not start any test job:
+GitHub reported failed payments/spending limit. Billing/security settings were
+not modified. Do not describe that master run as passing. Exact evidence:
+docs/evidence/pr10-integration.json. No independent review approval is claimed.
 
 PR #9 merged normally after "do it continue" authorized the proposed next
 integration/milestone. Expected head 0cb95bd, merge c0bf6dc; both trees are
@@ -43,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/typescript-dependency-context`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/dependency-import`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -55,6 +63,30 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Integrated PR #10 and implemented the explicit `deps import` CLI command.
+  Preview reads named local declarations/configs and retains license/notice texts;
+  apply requires the exact preview hash and a fresh vendor destination. Bounded
+  os.Root reads support internal relative pnpm links and refuse escapes, selected
+  symlinks, devices, executable notices, invalid metadata/JSON and exceeded budgets.
+  A new snapshot publishes by rename with exclusive reservation and cancellation
+  cleanup. No installs, network, lifecycle execution, automatic staging, tsconfig
+  editing or analyzer cache overlay. Committed regular bundle files are used by
+  both native TS config and exact-tree verification. Capture provenance is not
+  legal certification, registry authentication or a signature.
+- The imported-package fixture deletes its ignored source installation before
+  preflight and checks: both branches individually PASS, incompatible combined
+  FAIL, compatible PASS/land, stale/policy-changed/failed/repeated land denial,
+  persisted original declaration edges and narrowed-scope NOT_VERIFIED. New
+  schema tests validate actual CLI reports. Windows race/vet, native WSL importer
+  adversarial tests, web export/formatting, 12 live browser and 9 a11y checks pass.
+  Node suite: 74 PASS, zero skips/failures; Go race: 14 packages and 141 test/subtest
+  PASS lines, zero skips/failures; notice audit: 237 records, none missing.
+  Exact commands/counts/file hashes: docs/evidence/import-session.json; current
+  source-specific packages/review records: D:/OpenSource/reviews/atlas-dependency-import.
+  Retained first Node attempt failed to launch Go from PATH, then was rerun with
+  the explicit toolchain. GitHub CI is blocked by billing before execution.
+  No hosted deployment, model call, real OpenCrawl operation or global config edit.
 
 - Integrated PR #9 and implemented analyzer v5's snapshot dependency context.
   Package-based configs, explicit ambient types/wildcards and local type roots
@@ -215,12 +247,16 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-PR #9 and master push CI 45897943858 passed all three hosts and the approved merge
-is complete. Review the dependency-context branch's package/matrix evidence, then
-add an explicit audited import/bundle workflow for ignored dependencies, preserving
-UNKNOWN for missing evidence. Current dependency branch source is
-separate from integrated master and the unchanged owner-only deployment. The master
-worktree's user changes and Claude's worktree remain untouched.
+PR #10 is merged; its PR checks passed, but master and new branch CI must not be
+treated as validated while GitHub jobs are blocked by account billing/spending.
+The explicit dependency-import slice is on codex/dependency-import. Review its
+local/native package evidence and PR; rerun the three-platform matrix after the
+account owner resolves billing. Do not change spending limits automatically.
+Next unimplemented engine slice: task-bound optional OpenCrawl enrichment with
+schema-discovered queries and approved sanitized posting; preserve offline behavior
+and test discovery/schema variation/failure/injection with local mocks. Real
+remote credentials/board visibility consent remain separate. The master worktree's
+user changes, Claude's worktree and the owner-only deployment remain untouched.
 
 Review the hosted preview under the owner's account; public audience/custom-domain
 changes require the corresponding user request. Optional live Claude/Codex checks

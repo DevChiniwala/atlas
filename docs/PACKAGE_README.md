@@ -54,6 +54,11 @@ local server. Repository-local ledgers and any explicitly installed hooks are
 separate: uninstall hooks with the CLI first. Do not delete a project's Git
 common directory. This package changes no global agent configuration.
 
+The optional `deps import` command is documented in docs/DEPENDENCY_IMPORT.md;
+it previews local type/config selections, preserves notices, requires an exact
+preview hash to apply, and never installs packages. Review and commit its output
+before analysis/verification.
+
 Original source: Apache-2.0. Required dependency licenses and notices are retained
 in THIRD_PARTY_NOTICES.md and docs/licenses. Private development repository:
 https://github.com/DevChiniwala/atlas (access required).

@@ -38,6 +38,7 @@ function fixture() {
     "docs/AGENT_ADAPTERS.md",
     "docs/OPENCRAWL.md",
     "docs/TYPESCRIPT_ANALYZER.md",
+    "docs/DEPENDENCY_IMPORT.md",
     "docs/SECURITY.md",
     "scripts/demo.mjs",
     "scripts/verifier.Dockerfile",
