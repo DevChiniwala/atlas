@@ -1,7 +1,7 @@
 # Release acceptance audit
 
-Updated 2026-12-03 against benchmark head 38cef8b and the bounded-policy follow-up.
-Integrated master is still 4e98c4b; PRs #12–#16 are unmerged. This table describes
+Updated 2026-12-03 against policy head 1758421 and the MCP response follow-up.
+Integrated master is still 4e98c4b; PRs #12–#17 are unmerged. This table describes
 the feature stack, not shipped master.
 Historical audit prose is preserved in
 [the prior checkpoint](handoffs/2026-11-28-pre-release-benchmark-audit.md).
@@ -24,7 +24,7 @@ means a material portion is incomplete; BLOCKED means an external gate is absent
 | Offline OpenCrawl mock and honest real status | Context, publication and read-only reconciliation CLI/mock suites; real authenticated endpoint/ACL behavior unverified. | LOCAL (mock) |
 | No default sensitive history transmission | Metadata-only adapters; explicit hash/scope/visibility opt-ins; token ingress/response tests. No live provider calls in this audit. | LOCAL |
 | Truthful mobile/desktop website/dashboard | Static export, 12 Go-server browser checks and nine a11y smoke checks; hosted authenticated visual QA unverified, owner-only preview remains older fa97894. | PARTIAL |
-| Core/adversarial current-source CI published | #16 run 46845256802 passed Linux/macOS/Windows at 38cef8b. Both earlier Windows provenance failures are retained; Git-native root detection resolved them. The policy follow-up still needs its own current matrix/review. | PENDING |
+| Core/adversarial current-source CI published | #17 run 46950733203 passed Linux/macOS/Windows at 1758421; #16 is also green. MCP response follow-up still needs its own matrix/review. Claude #11 requires adaptation; its untested API/ledger fixes are not implied complete. | PENDING |
 | Reproducible raw benchmarks without fake claims | v2 measures Git/path baselines, compiler oracles, static decisions and opt-in actual receipts; unknowns/invalid baselines and omitted experiments explicit. Full results/commands: benchmark-session.json. | LOCAL |
 | Retained licenses/notices | Pinned 237-component inventory, package audit and missing-notice refusal tests. No new dependency or copied upstream implementation in benchmark follow-up. | LOCAL |
 | README/status/handoff match implementation | Current canonical audit replaces stale board/CI claims; history remains separate. Exact changed files, commands and hashes in benchmark-session.json. | LOCAL |
@@ -34,7 +34,7 @@ local Go/Node/browser counts are in each session manifest, never inferred from
 an earlier master run. Live provider testing needs separately authorized quota;
 real OpenCrawl needs endpoint/auth details and explicit operation consent. No
 billing, repository-protection, public audience, signing or deployment change is
-implied. Policy follow-up macOS runtime validation awaits its own CI; ARM
+implied. MCP follow-up macOS runtime validation awaits its own CI; ARM
 artifacts are cross-built, not runtime-tested. Independent review is tracked separately; no approval inferred
 from build results.
 
@@ -42,8 +42,8 @@ The benchmark does not establish real-agent productivity, production precision,
 OpenCrawl effectiveness, field reliability or a performance advantage. Follow the
 [benchmark guide](BENCHMARKS.md) to reproduce observations and their limitations.
 
-Next: finish the policy matrix/review, integrate the stack in order, review/adapt
-Claude's separate #11 without overwriting its work, then repeat clean-checkout
+Next: finish the MCP matrix/review, adapt the remaining #11 API/ledger issues,
+integrate the stack in order without overwriting Claude's work, then repeat clean-checkout
 release checks. Keep publication/signing and live-provider operations explicit.
 
 Policy-read follow-up, 2026-12-02: Load now uses root-relative handles, rejects
@@ -53,5 +53,6 @@ junction/symlink/FIFO/socket cases; exact full checks are in policy-session.json
 This closes the read-before-size-check gap for the tested platforms. It is not
 an atomic filesystem snapshot, kernel I/O deadline or hostile-kernel certification.
 Parent #16 CI 46845256802 passed at 38cef8b. The intermediate 1150920 path
-normalization did not resolve the Windows runner failure. Treat older billing/job
-results as historical, not current policy-branch readiness.
+normalization did not resolve the Windows runner failure. Policy #17 CI
+46950733203 also passed at 1758421, with native Windows/WSL archive controls.
+Treat older billing/job results as historical, not current MCP-branch readiness.

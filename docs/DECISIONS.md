@@ -1,5 +1,12 @@
 # Engineering decisions
 
+19. Local MCP tool failures return fixed isError messages, not raw unexpected
+process output or parser exceptions. Only object JSON reports may populate
+structuredContent. Exit 1/3 domain reports retain their semantics; unexpected
+exits and process limits never become a PASS report. Git remains authoritative
+after early branch syntax checks. Test the actual stdio/CLI path from packages
+in addition to injected executor cases; keep provider execution absent.
+
 18. Verification policies must not use an unbounded read before size validation.
 Use Go 1.27 root-relative handles, metadata/identity checks and a 64 KiB+1 reader.
 Reject observed links/reparse/special files and use nonblocking Unix opening.

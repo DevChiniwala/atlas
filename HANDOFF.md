@@ -51,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/bounded-policy-reader`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/mcp-response-hardening`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -63,6 +63,29 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Policy PR #17 head 1758421 passes Linux/macOS/Windows CI 46950733203. All five
+  clean-head archives have checked SHA256 values; extracted Windows and nonroot
+  WSL each passed five actual approved-image controls (1 PASS / 3 FAIL /
+  1 NOT_VERIFIED). Base/head/candidate OIDs match across platforms. Merge-preview
+  tree equals tested head f722f1a2691542ad20aedbe4a7214fd6887e29a7. Exact native
+  archive/receipt/CI record: D:/OpenSource/reviews/atlas-policy-reader/final-session.json.
+  Independent review remains unavailable due to Copilot quota; no merge occurred.
+- Forward compatibility review of Claude's #11 is in
+  docs/reviews/2026-12-03-claude-pr11.md. Do not cherry-pick the patch wholesale:
+  graph/container implementations were replaced; its prune paths do not match
+  current input_shas; skipping scan errors would retain partial-success responses.
+  Claude-owned ledger/legacy OpenCrawl files remain untouched.
+- MCP response handling now requires an object JSON report, returns private
+  structured errors on malformed output or process failures, and rejects prefixed
+  dot/empty branch components early. Tool names and approved CLI gate are unchanged.
+  Six focused tests, all 115 Node tests and seven actual stdio/CLI smoke checks
+  pass; the smoke script ships in packages and runs in source/package CI.
+  Browser workflow 12, accessibility smoke nine and the 237-component notice
+  audit also pass. Exact commands/source hashes: docs/evidence/mcp-session.json.
+  The first smoke fixture incorrectly used identical branches; the CLI correctly
+  refused it. The corrected fixture has two distinct committed branches. Initial
+  failures and successful reruns remain in D:/OpenSource/reviews/atlas-mcp-hardening.
 
 - Bounded-policy batch: full image-enabled Go race run passes 16 packages with
   171 PASS results and zero skips/failures; vet, 110 Node tests, static export,
@@ -420,14 +443,15 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-PR #10 is merged. #12–#16 remain unmerged; integrate in order only after current
-checks/review. CI is executing again as of 2026-12-02; do not label it billing-
-blocked without inspecting current jobs. #16's first Windows run failed a casing
-regression, fixed at 1150920. This branch adds bounded policy reads on that head.
+PR #10 is merged. #12–#17 remain unmerged; integrate in order only after current
+checks/review. #16 final CI passed at 38cef8b after Git-native root detection;
+1150920 normalization was insufficient. #17 CI 46950733203 passed at 1758421.
+This branch adds MCP response hardening on #17 and needs its own current checks.
 Do not modify billing/security automatically. Review/adapt Claude's separate #11
 against current architecture before integrating it. Read-only reconciliation is
 implemented; ambiguous delivery still needs human/provider inspection. Next:
-finish current-source matrix/review and repeat clean-checkout release checks,
+finish the MCP matrix/review, then address API job recovery and fail-closed query
+handling identified in #11 before repeating clean-checkout release checks,
 keeping automatic redispatch and state promotion absent.
 Live credentials and actual workspace writes require separate authorization.
 The master worktree's user changes, Claude's worktree and owner-only deployment

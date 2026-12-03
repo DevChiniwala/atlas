@@ -77,6 +77,8 @@ try {
     process.platform === "win32" ? "atlas.exe" : "atlas",
   );
   const doctor = JSON.parse(run(executable, ["doctor"], temp));
+  const mcp = JSON.parse(run(process.execPath, ["scripts/mcp-smoke.mjs"], temp));
+  assert.equal(mcp.checks, 7); assert.equal(mcp.completed, true);
   const context = JSON.parse(run(process.execPath,["scripts/context-smoke.mjs"],temp));
   assert.equal(context.checks,9);
   assert.equal(context.classification,"CONTRACT_BREAK");
@@ -164,6 +166,7 @@ try {
       "dashboard and notices retained",
       "production dependency installation",
       "native doctor",
+      "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
       "explicit task-context workflow against offline MCP mock; history cannot approve landing",
       "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
       "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",

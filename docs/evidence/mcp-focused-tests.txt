@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: MCP accepts object reports from successful and expected negative CLI exits
+ok 1 - MCP accepts object reports from successful and expected negative CLI exits
+  ---
+  duration_ms: 3.7653
+  type: 'test'
+  ...
+# Subtest: MCP refuses malformed and nonobject JSON without returning raw process output
+ok 2 - MCP refuses malformed and nonobject JSON without returning raw process output
+  ---
+  duration_ms: 5.0521
+  type: 'test'
+  ...
+# Subtest: MCP execution failures never become reports even when stdout claims PASS
+ok 3 - MCP execution failures never become reports even when stdout claims PASS
+  ---
+  duration_ms: 0.9178
+  type: 'test'
+  ...
+# Subtest: MCP branch arguments reject dot components, options and extra fields
+ok 4 - MCP branch arguments reject dot components, options and extra fields
+  ---
+  duration_ms: 1.1986
+  type: 'test'
+  ...
+# Subtest: real stdio server exposes tools including guarded verify and rejects argument injection
+ok 5 - real stdio server exposes tools including guarded verify and rejects argument injection
+  ---
+  duration_ms: 1333.5622
+  type: 'test'
+  ...
+# Subtest: stdio server reports child failure, rejects prefixed dot paths and remains responsive
+ok 6 - stdio server reports child failure, rejects prefixed dot paths and remains responsive
+  ---
+  duration_ms: 1003.6911
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3299.3179
