@@ -865,11 +865,11 @@
   },
   {
     "name": "go-standard-library",
-    "version": "1.27.1",
+    "version": "1.27.4",
     "license": "BSD-3-Clause",
     "notices": [
-      "go-standard-library-1.27.1-LICENSE",
-      "go-standard-library-1.27.1-PATENTS"
+      "go-standard-library-1.27.4-LICENSE",
+      "go-standard-library-1.27.4-PATENTS"
     ]
   },
   {

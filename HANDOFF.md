@@ -7,6 +7,13 @@ Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
 
+The user approved verified v0.1.0-beta.1 with public source, packages/docs and
+the existing Sites URL. After privacy review, publish an unannounced source
+candidate for public CI; integrate through normal reviewed PRs and release only
+after the gates pass. These choices do not need reconfirmation. Billing increases,
+forced merges, secret/history destruction, paid models and global agent settings
+remain outside that authorization. Active preparation: draft PR #23, based on #22.
+
 The user's "yes do it" approved normal in-order merges of #12–#19 at their
 requested heads after current CI passed, including base retargeting. All eight
 are merged into private master. Every source head passed Linux/macOS/Windows;
@@ -90,6 +97,20 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Runtime audit updates active requirements, go.mod, CI and Docker base digests
+  to official security patches Go 1.27.4 / Node 22.23.5. Both Windows SDK archives
+  match official checksums; task toolchains/caches remain on D:. Historical
+  benchmark/compiler records are not relabeled. New verifier immutable ID:
+  sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7.
+  Fresh upgraded-runtime Go race passes 205 results in 16 packages, no skips or
+  failures; Node 123 and the static export pass. New-runtime clean packages/CI
+  still need verification.
+- Clean edcfafa passes five archives and 15 native Windows package checks, but
+  uses the old Go/Node/image environment. The earlier ea056ae attempt exceeded
+  its outer 600-second harness limit. Instrumentation measured about 826 seconds
+  for all package commands, so the parent now allows 1200 seconds for the full
+  image sequence while preserving every child/check limit. No checks were skipped.
 
 - Public-beta preparation is isolated on `codex/public-beta-readiness`, based on
   7504979, without modifying the original or Claude worktrees. cross-spawn is

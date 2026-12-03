@@ -20,11 +20,18 @@ node scripts/publication-smoke.mjs
 Replace the example with the approved hostname. Origins with credentials, paths,
 query strings, fragments, local hostnames or IP addresses are rejected without
 echoing their values. No DNS ownership or TLS availability is inferred by this
-validation. The build emits canonical and social URLs for eleven public routes,
+validation. The build emits canonical and social URLs for twelve public routes,
 `robots.txt` and `sitemap.xml`. Dashboard pages always carry `noindex, nofollow`
 and are absent from the sitemap. These directives guide crawlers; they are not
 access controls. The public dashboard route shows the labeled fixture when no
-local API connection is configured. Private API data is never baked into HTML.
+local API connection is configured. Hosted origins discard local credentials and
+never enter live mode or request the API. Private data is never baked into HTML.
+
+Direct beta download links require `ATLAS_RELEASE_PUBLISHED=1` at build time;
+enable it only after the exact versioned GitHub release assets exist and pass
+anonymous download/checksum checks. Without it the page links to Releases for
+current status and advertises no asset. Local packages leave this flag unset.
+Social metadata uses an actual 1200 by 630 PNG; editable SVG artwork is retained.
 
 Publish only **`web/out/`** to a static HTTPS host. Configure directory-index
 serving for trailing-slash routes and serve `404.html` for missing files; do not

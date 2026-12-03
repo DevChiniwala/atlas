@@ -10,7 +10,7 @@ The dashboard runs locally; the public demo uses clearly labeled fixture data.
 
 Download the archive for your platform from this release, verify its SHA256SUMS
 entry, and extract it to a directory you own. Use Git with merge-tree --write-tree,
-Node 22 and pnpm 10.33.2. In that directory run:
+Node 22.23.5 and pnpm 10.33.2. In that directory run:
 
 ```sh
 pnpm install --prod --frozen-lockfile --ignore-scripts

@@ -2,6 +2,17 @@
 
 ## Public beta preparation (unmerged)
 
+Runtime follow-up: verified official security patches Go 1.27.4 / Node 22.23.5;
+active requirements, go.mod, CI and both Docker base digests are updated. Fresh
+upgraded-runtime Go race passes 205 results in 16 packages with no failures/skips;
+Node passes 123 and the static export builds. Verifier immutable ID:
+8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7.
+Upgraded-runtime clean archives, final CI and release execution remain pending.
+Clean edcfafa passes five archives and 15 Windows package checks in the old
+environment. Its complete image sequence takes about 826 seconds here; a first
+600-second harness timeout is retained privately. The 1200-second parent budget
+keeps all individual command/check limits and records their actual durations.
+
 Target: v0.1.0-beta.1, public source candidate first, then CI-gated packages and
 the existing Sites website. Repository visibility and hosting remain unchanged
 until the complete privacy/history/artifact audit passes. No beta release is

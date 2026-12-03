@@ -5,6 +5,11 @@ cross-spawn transitive dependency is pinned to 7.1.0. Its unchanged license is
 retained in docs/licenses and the regenerated inventory. No upstream source was
 copied or rebranded. The MCP SDK remains pinned to 1.32.2.
 
+Active beta builds now use Go 1.27.4; its unchanged BSD-3-Clause LICENSE/PATENTS
+are copied from the selected SDK and included in archives. Node 22.23.5 is the
+documented runtime and pinned official verifier base. Runtime archives do not
+redistribute Node itself. Earlier versions below describe historical artifacts.
+
 The bounded policy reader is original ATLAS implementation using the existing
 Go standard library. Public Root/file APIs were inspected, not copied. No new
 dependency or upstream implementation source was added; existing notices remain.

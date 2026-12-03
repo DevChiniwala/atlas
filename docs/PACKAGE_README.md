@@ -10,7 +10,7 @@ does not require a hosted service.
 
 ## Prerequisites and setup
 
-Use Git with merge-tree --write-tree, Node 22 LTS and pnpm 10.33.2.
+Use Git with merge-tree --write-tree, Node 22.23.5 and pnpm 10.33.2.
 Go is not needed to run this extracted package. Docker is optional for static
 analysis and required for approved verification. Never run repository tests on
 the host as a fallback.
