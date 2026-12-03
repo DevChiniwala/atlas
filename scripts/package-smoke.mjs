@@ -66,6 +66,7 @@ try {
   run("tar", ["-xf", archive, "-C", temp], root);
   assert.ok(fs.existsSync(path.join(temp, "docs/licenses/inventory.json")));
   assert.ok(fs.existsSync(path.join(temp, "web/out/dashboard/index.html")));
+  assert.ok(fs.existsSync(path.join(temp, "web/out/third-party-notices.txt")));
   const install = [
     "install",
     "--prod",

@@ -70,6 +70,7 @@ function fixture() {
     "docs/licenses/inventory.json",
     "docs/licenses/dependency-LICENSE",
     "web/out/index.html",
+    "web/out/third-party-notices.txt",
   ])
     put(name, "fixture payload");
   put(
@@ -170,6 +171,7 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "tampered",
     "partial",
     "notices",
+    "browser-notices",
     "empty-inventory",
     "stale-source",
     "native-payload",
@@ -184,6 +186,8 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "missing-benchmark-metrics",
   ]) {
     const { root, manifest, put } = fixture();
+    if (condition === "browser-notices")
+      fs.unlinkSync(path.join(root, "web/out/third-party-notices.txt"));
     if (condition === "missing-project-loader")
       fs.unlinkSync(path.join(root, "analyzers/typescript/project.mjs"));
     if (condition === "missing-mcp-session")fs.unlinkSync(path.join(root,"adapters/opencrawl/mcp-session.mjs"));
