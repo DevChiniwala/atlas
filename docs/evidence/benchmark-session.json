@@ -1,0 +1,443 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-11-27T19:27:40.350Z",
+  "source_base": "0d09c47932e76d0152ea41da04bbd448b003209f",
+  "source_dirty": true,
+  "branch": "codex/release-benchmark-audit",
+  "hash_semantics": "working-tree bytes; Git may normalize CRLF to LF",
+  "files": [
+    {
+      "path": "benchmarks/artifact.test.mjs",
+      "sha256": "28fda96c37bd11c2857e6b9dc737dd83c215dd47236771bbc8d2bd193ca3e6e2"
+    },
+    {
+      "path": "benchmarks/benchmark.test.mjs",
+      "sha256": "3fe80b33e9a00c49fd23741d9a75a87aeffa81e2179ac0375f3268311945068c"
+    },
+    {
+      "path": "benchmarks/fixtures.mjs",
+      "sha256": "89f4952247a9f13d7b56d4805b2637ddafd780a2b7bcdcfc6791a9281b4d0c1a"
+    },
+    {
+      "path": "benchmarks/metrics.mjs",
+      "sha256": "18f71d5ecd00cc602e33c46fc4d8354e33d59f1c7bddd3af6e7f9129615bb159"
+    },
+    {
+      "path": "benchmarks/provenance.test.mjs",
+      "sha256": "890d8e0d3d7544f929666c1c204cd05b3607b7969edb7f493cbd0a10184b4a24"
+    },
+    {
+      "path": "docs/evidence/benchmark-go-tests.txt",
+      "sha256": "2a692d4377e50b08721c513ce8bb879283ab97fb6d5cdf81ec795a3494230c22"
+    },
+    {
+      "path": "docs/evidence/benchmark-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/benchmark-next-tests.txt",
+      "sha256": "e02261e58ea2f93457ef652de288e4c8adb0e5d16e22e27f4e0abc5d690ba3b3"
+    },
+    {
+      "path": "docs/evidence/benchmark-node-tests.txt",
+      "sha256": "7aa965a9f76e28f85c4e6d43b0837857247feab60348e4c30d2a9bc1ea445b21"
+    },
+    {
+      "path": "docs/evidence/benchmark-parent-ci.json",
+      "sha256": "bd4c2172a8f76db8ee1275dba416bf4d18d65cb4a158e1032a8b294bea35977d"
+    },
+    {
+      "path": "docs/evidence/benchmark-static-smoke.json",
+      "sha256": "38a0bf6a1af5d4a2e2a95ff99f2d061798f1889da348e934051004808ed61467"
+    },
+    {
+      "path": "docs/evidence/benchmark-unit-tests.txt",
+      "sha256": "ed17f51609d4de180489aac50e6f8f49494c0696fe7298480e0b1792e61bd328"
+    },
+    {
+      "path": "docs/evidence/benchmark-verified-v2.json",
+      "sha256": "a3b5f6c05b9c80a5c84e4dbb4b5e87a03119a08288e00362edfe17582efc9e88"
+    },
+    {
+      "path": "docs/evidence/benchmark-web-build.txt",
+      "sha256": "cdc259ae546e975e1b64f44d4c5df854d25bb104413a51a6cc7a298710b2efc6"
+    },
+    {
+      "path": "docs/handoffs/2026-11-28-pre-release-benchmark-audit.md",
+      "sha256": "47ed7587071d881e27ba8d8af8771996c09709ad84e72308c78c35c63e07b632"
+    },
+    {
+      "path": "scripts/next.mjs",
+      "sha256": "335a0478fc584f98f41d592d0792c76f0b01b11f9cca296b064cb4e4bf0a4523"
+    },
+    {
+      "path": "scripts/next.test.mjs",
+      "sha256": "63e87575da687b8d1ee8424ac0dd44d74340bf679caf8a5bd674def6b9f5e8b6"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "520e318198fe953f0257827e5c45513337e29c1cf4adf77f408c11b34d62b461"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "84d51c4cdce7bddd25c29bb89f66eac2879f8e0d6156a752c21f3efd276e9652"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "4db2684ff57558732de9141ba2271c85297219b07e93737016c29ebff9aac240"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bbe3486be2c98835c3e772cc4f5b8f3ebb898a43dc69260ee86021c5c141ef33"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "16a3dba1d0f0cebbf68e44397825c720318c4f00db179d975d1f526e475b1429"
+    },
+    {
+      "path": "benchmarks/run.mjs",
+      "sha256": "b6f8f846dbc2f4561a0e0953a5c6f8c94acc478722e1cbab1f7c9f818a9bfe47"
+    },
+    {
+      "path": "docs/BENCHMARKS.md",
+      "sha256": "7d71979df71a4c3df3a1df0f9771ee095eade5674a52b890d731210f57f937e9"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "4f00ee29778be6c269b3caa13a10b6c445837c247dc9250014540956166cefca"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "0107a0cc5225685fa3176d27851260dba286ec0edf4413152aa94899533c51ab"
+    },
+    {
+      "path": "docs/PACKAGE_README.md",
+      "sha256": "dff051acffb01292bc1d3c49235a4f59fc6a3ece9df69d2e980f04247e745537"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "4c74e24ffd5255b5a9dff20b8fbb041004dc95d459c6541da7b1067ee739a060"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "be3afafe3701052b5c7a48441795741a3b2a42576fad2a35634a11e41a5a9dd2"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "62623798310ee7b55d9d652e1704850e558de19a67833b5e3920f8cab647f33b"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "026b76369407a724c9cd6215933fd4b205985b04e1a6ac041521a40aa8480643"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "d6c56cbef4d6d8aabca8152f91a704560a58e316660307138c7f2b20923c8f23"
+    },
+    {
+      "path": "docs/evidence/website-mobile.png",
+      "sha256": "fdd9742864891c4feead684d16d462d6ff67ae541cf5a5f7ab43d4961922d605"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "1ff84e4653b71fa32ee00586b254d18f5754b8896ec3b10739e43a2e25930c6a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "271a468964d3f6b38340c448619fb807e1a279783d2564675ef9134324c6dbc5"
+    },
+    {
+      "path": "scripts/check.mjs",
+      "sha256": "650cd373133decfe77b785da864085a1d720b2781d1a5a1d8310eab831a5d3d7"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "6cdbc2340af9ae0749c8f4fa2477b239ddfe2acca92c2a18bfa460bd6cc1e4e4"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "b193a96a3505cf0b3fe8322828fdff0c8bdb22e746b2ec6c2cbae5eed63b1b5c"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "bbce40d4e0c0ab10e57a83546a6c41fe28a6150f99c89262c0e958df3c838461"
+    },
+    {
+      "path": "web/app/benchmarks/page.tsx",
+      "sha256": "b876b2962dbb327a051535afb1eae2139236a6141f8e7a0eb896c502974c566d"
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "07aed7a55f11c5a3f2c7aef691b0ca3ccee2c6fd1192c439ff220db540d0d59b"
+    }
+  ],
+  "commands": [
+    {
+      "command": "node --test benchmarks/benchmark.test.mjs",
+      "evidence": "docs/evidence/benchmark-unit-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration --output D:/OpenSource/reviews/atlas-release-benchmarks/static-smoke.json",
+      "evidence": "docs/evidence/benchmark-static-smoke.json",
+      "exit_code": 0
+    },
+    {
+      "command": "ATLAS_BENCH_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 node benchmarks/run.mjs --output docs/evidence/benchmark-verified-v2.json",
+      "evidence": "docs/evidence/benchmark-verified-v2.json",
+      "exit_code": 0
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 go test -race -v -count=1 -p 1 ./...",
+      "evidence": "docs/evidence/benchmark-go-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "node --test scripts/next.test.mjs",
+      "evidence": "docs/evidence/benchmark-next-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "go vet ./...",
+      "evidence": "exit 0, no stdout",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm test",
+      "evidence": "docs/evidence/benchmark-node-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm format:web:check",
+      "evidence": "exit 0",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "evidence": "docs/evidence/benchmark-web-build.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "evidence": "docs/evidence/benchmark-license-audit.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "evidence": "docs/evidence/web-smoke.json",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "exit_code": 0
+    },
+    {
+      "command": "exported benchmark route copy assertions",
+      "evidence": "exit 0",
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "go_packages": 16,
+    "go_pass_lines": 167,
+    "go_skips": 0,
+    "node_pass": 108,
+    "next_wrapper_pass": 2,
+    "web_smoke": 12,
+    "a11y": 9,
+    "license_records": 237
+  },
+  "benchmark": {
+    "summary": {
+      "fixtures": 24,
+      "strategies": {
+        "git_only": {
+          "all_labeled": {
+            "eligible": 22,
+            "excluded": 2,
+            "tp": 1,
+            "fp": 0,
+            "tn": 11,
+            "fn": 10,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": 1,
+            "recall": 0.09090909090909091,
+            "coverage": 1
+          },
+          "contract_only": {
+            "eligible": 21,
+            "excluded": 3,
+            "tp": 0,
+            "fp": 0,
+            "tn": 11,
+            "fn": 10,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": null,
+            "recall": 0,
+            "coverage": 1
+          }
+        },
+        "file_overlap": {
+          "all_labeled": {
+            "eligible": 22,
+            "excluded": 2,
+            "tp": 1,
+            "fp": 0,
+            "tn": 11,
+            "fn": 10,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": 1,
+            "recall": 0.09090909090909091,
+            "coverage": 1
+          },
+          "contract_only": {
+            "eligible": 21,
+            "excluded": 3,
+            "tp": 0,
+            "fp": 0,
+            "tn": 11,
+            "fn": 10,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": null,
+            "recall": 0,
+            "coverage": 1
+          }
+        },
+        "atlas_static": {
+          "all_labeled": {
+            "eligible": 22,
+            "excluded": 2,
+            "tp": 11,
+            "fp": 0,
+            "tn": 11,
+            "fn": 0,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": 1,
+            "recall": 1,
+            "coverage": 1
+          },
+          "contract_only": {
+            "eligible": 21,
+            "excluded": 3,
+            "tp": 10,
+            "fp": 0,
+            "tn": 11,
+            "fn": 0,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": 1,
+            "recall": 1,
+            "coverage": 1
+          }
+        },
+        "atlas_verified": {
+          "all_labeled": {
+            "eligible": 22,
+            "excluded": 2,
+            "tp": 11,
+            "fp": 0,
+            "tn": 11,
+            "fn": 0,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": 1,
+            "recall": 1,
+            "coverage": 1
+          },
+          "contract_only": {
+            "eligible": 21,
+            "excluded": 3,
+            "tp": 10,
+            "fp": 0,
+            "tn": 11,
+            "fn": 0,
+            "unknown_positive": 0,
+            "unknown_negative": 0,
+            "precision": 1,
+            "recall": 1,
+            "coverage": 1
+          }
+        }
+      },
+      "verification_statuses": {
+        "PASS": 11,
+        "FAIL": 12,
+        "NOT_VERIFIED": 1
+      },
+      "required_check_statuses": {
+        "PASS": 12,
+        "FAIL": 11,
+        "NOT_VERIFIED": 1
+      },
+      "static_unknown": 2,
+      "latency": {
+        "git_only": {
+          "observations": 24,
+          "p50_ms": 66.95039999997243,
+          "p95_ms": 81.07759999996051
+        },
+        "file_overlap": {
+          "observations": 24,
+          "p50_ms": 120.95639999996638,
+          "p95_ms": 161.5333999999566
+        },
+        "atlas_static": {
+          "observations": 24,
+          "p50_ms": 7483.4302000000025,
+          "p95_ms": 8290.17320000002
+        },
+        "atlas_verified": {
+          "observations": 24,
+          "p50_ms": 11941.26919999998,
+          "p95_ms": 13748.672099999967
+        }
+      },
+      "atlas_opencrawl": {
+        "status": "NOT_RUN",
+        "reason": "No live provider or context-effect experiment"
+      },
+      "real_agent_productivity": {
+        "status": "NOT_MEASURED"
+      },
+      "verification_duration_ms": 279371.44620000006
+    },
+    "fixture_sha256": "868164320441f1759e9f660834f029e66c45c021e9dd0f70106c598a820206c4",
+    "source_binary_sha256": "005ec3b0d641605c4895a60c4272be23ea8b5f787f700ef81a880b27c789ca0d",
+    "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+    "notes": "designed synthetic corpus; no real-agent or OpenCrawl effect results"
+  },
+  "followups": [
+    "Initial partial smoke failed virtual-root directory module resolution; retained initial-static-smoke.json records that failure. Closed virtual root/library host and positive tests fixed it.",
+    "Scoped Git metadata regression was added after the full numerical run; it changes installed-source attribution only, not measured decisions; final tests/native packages cover it."
+  ],
+  "initial_failure": {
+    "path": "D:/OpenSource/reviews/atlas-release-benchmarks/initial-static-smoke.json",
+    "sha256": "12dc105d5d7f40e753042f72e97677770a4877aba01163fbf22d6a7354653061"
+  },
+  "blockers": {
+    "parents_unmerged": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "ci": "docs/evidence/benchmark-parent-ci.json",
+    "independent_review": "Copilot quota exhausted",
+    "authenticated_provider_and_hosted_qa": "unverified"
+  },
+  "external_changes": {
+    "live_provider": false,
+    "model_calls": false,
+    "billing_or_security": false,
+    "deployment": false,
+    "merge": false
+  },
+  "native_packages": "Source-specific clean-head archive checks/raw reports under D:/OpenSource/reviews/atlas-release-benchmarks",
+  "next": "bound and harden policy-file reads with adversarial tests; restore CI/review and preserve Claude ownership"
+}

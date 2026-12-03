@@ -1,7 +1,89 @@
-# Reproducible synthetic benchmark
+# Reproducible synthetic benchmarks
 
-Build `bin/atlas` (or `.exe` on Windows), install pinned dependencies, then run `pnpm bench`. The harness generates 20 deterministic temporary repositories and writes raw source, input/base/tree OIDs, classification, environment and observed elapsed times to `docs/evidence/benchmark.json`.
+Build bin/atlas (bin/atlas.exe on Windows), install the pinned dependencies once,
+then run `pnpm bench`. Version 2 generates 24 deterministic Git repositories with
+fixed author dates and SHA-1 format, measures real merge-tree/path-diff operations,
+and calls the real CLI. It writes docs/evidence/benchmark-latest.json (ignored).
+Choose --output FILE.json to retain a named report. No model/API credentials are
+needed. Re-running replaces that local report; use distinct names to retain runs.
 
-Ten labeled incompatible changes cover renamed/removed/retyped fields, required fields/arguments, unions, return shapes, enums and schema version literals. Ten compatible controls cover backward-compatible additions, widening and equivalent contracts. All inputs typecheck individually. All combinations are Git-clean and edit separate files, so Git-only and file-overlap detect none of these deliberately selected contract cases.
+```sh
+pnpm bench
+node benchmarks/run.mjs --repetitions 3 --output docs/evidence/benchmark-repeat.json
+node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration --output docs/evidence/benchmark-smoke.json
+```
 
-The recorded run detected 10/10 labeled conflicts and no false positives on the 10 controls. This is a small designed corpus, not an estimate of real-world precision/recall. Timings are one observation per fixture on the recorded machine, not a statistically controlled performance comparison. Full container integration is tested separately by the two-case demo; there are no real-agent, OpenCrawl, recovery-cost or productivity benchmark results.
+Twenty original cross-file fixtures cover ten contract breaks and ten compatible
+controls. New fixtures cover independent features, a true textual conflict, an
+already-broken individual branch and noCheck configuration. Labels/expected
+outcomes and exact source bytes are in benchmarks/fixtures.mjs. Corpus, selection,
+binary and analyzer hashes plus immutable input/base/tree OIDs bind every run.
+The compiler oracle uses a fresh strict TypeScript program over generated files
+and pinned standard libraries; it ignores tsconfig intentionally and never executes
+repository code. It confirms baseline/branch/candidate diagnostic expectations,
+but is not a verification receipt or independent language implementation.
+
+Git-only blocks textual merge failure. File-overlap intersects actual NUL-delimited
+Git diffs (no rename detection), including same-file warnings in the textual case.
+ATLAS static records classifications/unknowns and process exit codes. Without
+execution consent, real verify calls produce NOT_VERIFIED (textual conflict FAIL).
+The oracle is never substituted for a successful integration gate.
+
+## Actual container comparison
+
+The verifier image must already be built locally and reviewed. Set its immutable
+image ID explicitly; there are no pulls, host-execution fallbacks or network-enabled
+checks. Only generated benchmark code is checked. The runner approves the generated
+one-check policy in each disposable fixture, invokes actual verify and retains its
+complete receipt, logs, policy/image/profile/manifest hashes and check results.
+
+```sh
+ATLAS_BENCH_TEST_IMAGE=sha256:YOUR_APPROVED_LOCAL_IMAGE_ID node benchmarks/run.mjs --output docs/evidence/benchmark-verified.json
+```
+
+PowerShell: assign `$env:ATLAS_BENCH_TEST_IMAGE` to that exact sha256 ID, then run
+the same Node command. This environment variable is explicit execution consent.
+The supported fixture image/layout is built by scripts/verifier.Dockerfile; see
+README for its safe build/approval procedure. A claimed PASS must include the
+expected tree, inputs, image and complete exact-command check evidence. Missing
+Docker/checks remain NOT_VERIFIED and make image-enabled expectations fail; raw
+partial/completed outcomes remain in the report with a nonzero harness exit.
+No test is silently rerun or deadline relaxed.
+
+The broken branch is excluded from combination-attribution metrics even when its
+candidate check fails. The unsupported config can pass the declared compiler
+command while the overall gate stays NOT_VERIFIED. Textual conflict checks are
+not executed. These are expected negative controls, not successful verification.
+
+## Metrics and limits
+
+Reports include actual command/exit/duration records, independent oracle
+compiler diagnostics, measured paths, full receipts and per-fixture expectations.
+Gate and required-check status counts are separate. Confusion tables distinguish
+contract-only cases from all labeled conflicts, show excluded negative controls,
+and retain unknown-positive/negative abstentions. Recall includes abstained
+positives in its denominator; precision is null when nothing was predicted.
+No unknown becomes a PASS or an invisible exclusion.
+
+Repeated latency samples cover Git, path overlap and static preflight; verification
+runs once per fixture and retains its own observed duration. Nearest-rank p50/p95
+include process startup. These are uncontrolled descriptive timings on the
+recorded platform/CPU, not a performance advantage or statistical confidence
+interval. Do not compare timings across platforms as controlled measurements.
+OpenCrawl, real-agent productivity/cost, stochastic seeds and recovery efficiency
+are explicitly NOT_RUN/NOT_MEASURED. No benefit is inferred from their absence.
+
+Historical v1 twenty-case evidence remains docs/evidence/benchmark.json. Current
+v2 source checks use benchmark-static-smoke.json and benchmark-verified-v2.json;
+source-specific package reports are linked from the branch PR/session manifest.
+The recorded v2 Windows run completed all 24 expected outcomes: gate PASS=11,
+FAIL=12, NOT_VERIFIED=1; required checks PASS=12, FAIL=11, NOT_VERIFIED=1. The
+extra passing check belongs to unsupported analysis and does not authorize landing.
+All ten labeled cross-file contract breaks were detected; eleven compatible
+controls passed. Git/path baselines identified the one textual conflict. The
+invalid-baseline and unsupported cases are separately labeled, not silently scored.
+These figures describe this deliberately designed corpus only.
+Scratch repositories are direct nonsymlink children of the selected temporary
+root and are removed on normal/error completion. Forced termination can leave a
+generated scratch directory; inspect its ownership before manual removal. Partial
+reports remain marked incomplete. Runtime archives include the harness and guide.

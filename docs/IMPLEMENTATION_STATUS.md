@@ -1,5 +1,44 @@
 # Implementation status
 
+## Release and benchmark audit (codex/release-benchmark-audit)
+
+Implemented: canonical current acceptance map separated from historical evidence;
+24-fixture benchmark v2 with measured Git/path baselines, strict compiler oracles,
+actual candidate verification only under explicit image consent, raw receipts,
+exact command/OID/source hashes, descriptive quantiles and honest abstention/
+invalid-baseline accounting. Missing checks never inherit oracle success. The
+harness/guide ship in runtime archives with component-completeness tests.
+Build/dev now enforce Next.js telemetry opt-out in the child environment through
+a project-scoped wrapper, preserving global preferences and the static export.
+
+Seven initial focused benchmark tests and five real CLI no-image cases pass. The
+image-enabled corpus met all 24 expectations, with 11 PASS/12 FAIL/1 NOT_VERIFIED
+gates and 12 PASS/11 FAIL/1 NOT_VERIFIED required checks. Unsupported analysis
+retains NOT_VERIFIED after compiler success; invalid baseline attribution remains
+UNKNOWN. Raw metrics, commands, source bytes and receipts are retained. A focused
+metadata follow-up prevents unrelated parent repositories supplying provenance.
+Exact completed source/full-corpus/native package commands, results and hashes are in
+docs/evidence/benchmark-session.json and D:/OpenSource/reviews/atlas-release-benchmarks.
+No performance advantage or real-agent productivity claim is made. Historical
+v1 data remains intact. Initial module-resolution defect is recorded separately.
+Current regression: 16 image-enabled Go race packages / 167 test/subtest PASS
+lines, zero skips/failures; vet; 108 Node tests plus two focused build-wrapper
+tests; static export/formatting and 237-package notice audit pass. Build/dev
+opt-out, exit/error propagation and interruption cleanup are covered. The
+benchmark route's exported copy is checked directly; browser evidence follows
+the existing 12-check workflow and nine-check accessibility smoke.
+
+Blocked/unverified: #12–#15 remain unmerged; #15 current CI started zero jobs due
+to billing/spending and Copilot review quota is exhausted. Real providers, hosted
+authenticated QA, current macOS/ARM runtime and release/signing remain external
+gates. No billing/protection/audience/deployment or live-provider change. Next:
+restore matrix/review and integrate in order, then repeat clean-checkout release
+checks; review Claude's separate #11 against current architecture.
+Next unblocked hardening: replace policy Load's read-before-size-check with a
+bounded regular-file/path-safe reader and real oversized/special/symlink tests.
+This known resource/path gap remains open; current fixtures are not a claim of
+complete hostile-repository resilience.
+
 ## Board reconciliation (codex/opencrawl-board-reconcile)
 
 Implemented: offline exact-query previews; explicit hash-bound bounded reads;

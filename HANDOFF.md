@@ -51,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/opencrawl-board-reconcile`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/release-benchmark-audit`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -63,6 +63,51 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- The initial path.relative follow-up at 1150920 still failed on the Windows
+  runner. Root detection now uses Git's --is-inside-work-tree/--show-prefix
+  semantics instead of comparing rendered filesystem paths. Nested packages
+  remain un-attributed; uppercase Windows regression and diagnostic context are
+  retained. Local regression passes; new CI must decide runner compatibility.
+
+- PR #16 CI started genuine jobs on 2026-12-02. macOS passed; Windows exposed
+  a case-sensitive realpath equality in benchmark provenance. The parent fix
+  uses platform-aware path.relative and tests uppercase Windows paths while
+  preserving nested-repository refusal. Focused native Windows regression passes.
+  Earlier facc315 package evidence remains scoped to that commit, not this fix.
+  CI/review must be rechecked; no billing/security or protected-main change.
+
+- Release/benchmark audit is stacked on unmerged #15/0d09c47. Canonical
+  RELEASE_AUDIT.md now distinguishes current feature-stack evidence, historical
+  master and external gates; prior audit prose is retained under docs/handoffs.
+  It no longer says board writes are unimplemented or old master CI proves the
+  latest stack. #15 CI 46051869388 started no jobs due to billing; review quota
+  remains exhausted. No billing/security/deployment or live-provider changes.
+- Benchmark v2 measures actual Git/path baselines and checks generated baseline,
+  branch and candidate code with a strict compiler oracle. Corpus: 24 cases,
+  including textual conflict, invalid baseline and unsupported configuration.
+  Optional explicit ATLAS_BENCH_TEST_IMAGE runs real candidate verification and
+  stores complete receipts; no host fallback or oracle-derived gate PASS.
+  Typed metrics retain abstentions/exclusions, real command timings and hashes.
+  Runtime packages ship the harness/guide and reject missing components.
+- Seven initial focused benchmark tests and five no-image CLI cases pass. The
+  image-enabled corpus completed 24 expected outcomes: gate counts 11 PASS,
+  12 FAIL, 1 NOT_VERIFIED; required checks 12 PASS/11 FAIL/1 NOT_VERIFIED. Broken
+  baseline attribution stays UNKNOWN and noCheck cannot turn compiler success
+  into verification. Scoped Git provenance is covered by a final regression test.
+  Full source, image-enabled corpus and package results are in benchmark-session.json
+  and D:/OpenSource/reviews/atlas-release-benchmarks after execution. Initial
+  smoke exposed a virtual-root module-resolution error; positive oracle tests
+  and the corrected smoke pass. Failed partial report remains retained locally.
+- Regression: 16 image-enabled Go race packages / 167 PASS lines without skips/
+  failures, vet, 108 Node tests, two Next-wrapper tests, web export/formatting
+  and 237 retained license records pass. Build/dev now force project-scoped
+  telemetry opt-out without changing global preferences. Exit/error/signal
+  behavior is tested, and the actual build uses the wrapper.
+- Local follow-up identified in this audit: verification.Load reads the policy
+  before its 64 KiB guard. Bounded regular-file and symlink/special-file handling
+  still need hardening with cross-platform tests; do not claim that boundary is
+  complete. This is the next unblocked slice while CI is externally blocked.
 
 - Read-only board reconciliation is implemented on a branch stacked on PR #14's
   07956f9. Offline previews bind read arguments, publication, delivery state and

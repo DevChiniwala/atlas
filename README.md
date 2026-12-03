@@ -2,6 +2,11 @@
 
 **Parallel agents. One verified result.**
 
+Benchmark v2 now measures 24 synthetic cases with real Git/path baselines,
+compiler evidence and optional approved container receipts. Run `pnpm bench`;
+see [methodology and limits](docs/BENCHMARKS.md) and the current
+[release acceptance audit](docs/RELEASE_AUDIT.md).
+
 Optional board delivery reconciliation now has offline previews, explicit
 bounded-read consent and untrusted observations without retry/state promotion.
 See the [board guide](docs/BOARD_NOTIFICATIONS.md); `node scripts/board-smoke.mjs`

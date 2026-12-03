@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: versioned corpus covers positive controls and abstentions with unique stable IDs
+ok 1 - versioned corpus covers positive controls and abstentions with unique stable IDs
+  ---
+  duration_ms: 1.1489
+  type: 'test'
+  ...
+# Subtest: NUL path parsing measures overlap without breaking spaces, newlines or Unicode
+ok 2 - NUL path parsing measures overlap without breaking spaces, newlines or Unicode
+  ---
+  duration_ms: 1.7126
+  type: 'test'
+  ...
+# Subtest: unknowns remain abstentions in coverage and recall; invalid baselines are excluded
+ok 3 - unknowns remain abstentions in coverage and recall; invalid baselines are excluded
+  ---
+  duration_ms: 0.4112
+  type: 'test'
+  ...
+# Subtest: nearest-rank latency quantiles handle empty and invalid samples explicitly
+ok 4 - nearest-rank latency quantiles handle empty and invalid samples explicitly
+  ---
+  duration_ms: 5.9111
+  type: 'test'
+  ...
+# Subtest: strict compiler oracle validates independent generated files and combined mismatch
+ok 5 - strict compiler oracle validates independent generated files and combined mismatch
+  ---
+  duration_ms: 6494.6084
+  type: 'test'
+  ...
+# Subtest: PASS summaries require the tested image/tree/inputs and every required check
+ok 6 - PASS summaries require the tested image/tree/inputs and every required check
+  ---
+  duration_ms: 4.5102
+  type: 'test'
+  ...
+# Subtest: CLI arguments refuse unknown/duplicate options and excessive repetitions
+ok 7 - CLI arguments refuse unknown/duplicate options and excessive repetitions
+  ---
+  duration_ms: 1.7059
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7178.1668

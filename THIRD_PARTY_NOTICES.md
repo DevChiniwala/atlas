@@ -1,5 +1,9 @@
 # Third-party notices
 
+Benchmark v2 and its synthetic fixtures are original ATLAS implementation using
+the existing pinned TypeScript 6.0.3 (Apache-2.0) and native Git CLI. No dependency
+or upstream implementation was added/copied; existing license texts remain.
+
 Read-only board reconciliation is original ATLAS implementation using the same
 pinned SDK 1.32.2 (MIT); no dependency or copied component is added. OpenCrawl
 v0.6.0 read schemas are external Apache-2.0 compatibility references. Existing

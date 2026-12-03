@@ -2,6 +2,19 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+Benchmark audit, 2026-11-28: the pinned installed TypeScript 6.0.3 compiler help
+confirms --ignoreConfig. The existing public createCompilerHost/createProgram/
+getPreEmitDiagnostics APIs provide a strict independent fixture oracle with a
+closed generated-source/trusted-library host. This is compiler evidence, not a
+verifier receipt. Native Git diff -z and merge-tree provide measured baselines;
+no new dependency, provider API or copied upstream implementation is introduced.
+
+Next.js 16.4.6's installed telemetry/storage.js explicitly honors
+NEXT_TELEMETRY_DISABLED; [official telemetry documentation](https://nextjs.org/telemetry)
+confirms the environment opt-out. Project build/dev set it only in the child process.
+The documented Node CLI is resolved from the existing pinned installation. No
+global `next telemetry` preference or additional dependency is modified.
+
 ## Board receipt publication, 2026-11-27
 
 Reconciliation verified 2026-11-28 against the same pinned v0.6.0 source:

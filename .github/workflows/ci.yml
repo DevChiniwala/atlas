@@ -27,6 +27,7 @@ jobs:
       - run: pnpm test
       - run: node scripts/context-smoke.mjs
       - run: node scripts/board-smoke.mjs
+      - run: node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration
       - run: pnpm format:web:check
       - run: pnpm --filter @atlas/web build
       - run: node scripts/build.mjs
@@ -41,6 +42,7 @@ jobs:
           set -euo pipefail
           docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
           export ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
+          ATLAS_BENCH_TEST_IMAGE="$ATLAS_TEST_IMAGE" node benchmarks/run.mjs --output docs/evidence/ci-benchmark-v2.json
           go test -race -v -count=1 ./internal/verification | tee docs/evidence/ci-verification-tests.txt
           export ATLAS_EVIDENCE_FILE=docs/evidence/ci-demo.json
           pnpm demo
