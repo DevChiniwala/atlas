@@ -6,7 +6,7 @@ import {createHash} from "node:crypto";
 import {pathToFileURL} from "node:url";
 export const fingerprint=value=>createHash("sha256").update(JSON.stringify(canonical(value))).digest("hex");
 const fail=reason=>({schema_version:"1",status:"NOT_SENT",reason});
-function schemaValue(schema,value,depth=0){
+export function schemaValue(schema,value,depth=0){
   if(depth>6||!schema||typeof schema!=="object")return false;
   if(Array.isArray(value)){
     if(Object.keys(schema).some(k=>!["type","items","minItems","maxItems","default","description","title"].includes(k))||schema.type!=="array"||!schema.items)return false;

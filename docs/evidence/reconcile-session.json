@@ -1,0 +1,306 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-11-27T18:45:01.685Z",
+  "source_base": "07956f9ad0a0aea3778255042d273b30d8c85d9c",
+  "branch": "codex/opencrawl-board-reconcile",
+  "source_dirty": true,
+  "hash_semantics": "working-tree bytes before commit; Git can normalize CRLF to LF",
+  "files": [
+    {
+      "path": "adapters/opencrawl/board-reconcile.mjs",
+      "sha256": "bd7151958388a686dc03b88ec7a20286290d7808542e187d96183d23d5b9b45c"
+    },
+    {
+      "path": "adapters/opencrawl/board-reconcile.test.mjs",
+      "sha256": "d581a36dbe5f2bdbf724225d7d40dd2580523ea59e8966ed595e6558228202d7"
+    },
+    {
+      "path": "cmd/atlas/board_reconcile.go",
+      "sha256": "4897b8cdb8edc0bb190638c6102c6eb27ddfa8ce388eb2c597bd7167a699c97c"
+    },
+    {
+      "path": "cmd/atlas/board_reconcile_test.go",
+      "sha256": "40681a6bd28fa9b68a7b03fe133535374c9b300af1be32f7e772338b06062b25"
+    },
+    {
+      "path": "docs/evidence/reconcile-go-focused.txt",
+      "sha256": "801150ccc663e044209b6166dab310c81b9aa22124d8062a7c72846d46a3c6c6"
+    },
+    {
+      "path": "docs/evidence/reconcile-go-tests.txt",
+      "sha256": "7d42a6705254ce676031d33d1123b10dd1c0d7dabf4a9b5fcb999b2935568831"
+    },
+    {
+      "path": "docs/evidence/reconcile-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/reconcile-linux-cli-tests.txt",
+      "sha256": "3e3b7bdf9361d522009eaec2d8bdce2d1b2e414ec3447975bfed474aad87ff0a"
+    },
+    {
+      "path": "docs/evidence/reconcile-linux-tests.txt",
+      "sha256": "f83e6c927fec7cec845af5e4a1527228e44f69bc93a0c49e38c6b0dcea0dccbd"
+    },
+    {
+      "path": "docs/evidence/reconcile-node-focused.txt",
+      "sha256": "179c26cae80fa2bdf330cb60743401fbd62f61fdeb9872df72fe4d4869517d8a"
+    },
+    {
+      "path": "docs/evidence/reconcile-node-tests.txt",
+      "sha256": "59728e9837d9471d1c72732b10b3fc580f926336df360e2b3ecebcd1a911fda5"
+    },
+    {
+      "path": "docs/evidence/reconcile-parent-ci.json",
+      "sha256": "c1c850fb78645b69566e480e2ac279d2f7a9a8703bd7fda711392752a1e386eb"
+    },
+    {
+      "path": "docs/evidence/reconcile-smoke.json",
+      "sha256": "c2d67d07fb885b52bd20eaef693320ac9828ffcf6ec6d526f19a280e8f162193"
+    },
+    {
+      "path": "docs/evidence/reconcile-web-build.txt",
+      "sha256": "ce56436737ff031322e5eac6fce0dd6e232817c051737bff1ca06c49d7640e84"
+    },
+    {
+      "path": "internal/board/reconcile.go",
+      "sha256": "3cb6bcab8a8be4e7e735601e8f2553e1ba609f68a9d277d5c5d8f269fb46bad1"
+    },
+    {
+      "path": "internal/board/reconcile_test.go",
+      "sha256": "226112cb6eb3e1e23a280436f7faf1f4bf8cd48cf920904990663757bef5cc28"
+    },
+    {
+      "path": "pkg/protocol/board-reconciliation.schema.json",
+      "sha256": "847ddf0ee501e4b57989bd61206dc57c712b5601db751685eda9ec1c70eb6260"
+    },
+    {
+      "path": "pkg/protocol/board-reconciliation.test.mjs",
+      "sha256": "efb4c009b85ad0726c294a03abb9a47bbf5613b3eb1f74749c7a52f64c7427cf"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "4dcdfd8954e5373a1e7c994c92a926160a28fdf39d98a25b1b53199b8c947d8e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d9a95f94e007ff6a515f2809296933f6da51197e71b0529ee5f123ac6aa32b02"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "246677f19be25feba0f2e64f94bdc1e5ad9a9e50f516c8dd34c81fea8a696412"
+    },
+    {
+      "path": "adapters/opencrawl/board-publish.mjs",
+      "sha256": "b5804991eb549b1941954e522d5ddde6e173d883c7c0191fde9e47ed68525e5e"
+    },
+    {
+      "path": "cmd/atlas/board.go",
+      "sha256": "59dd674596f518fa207f34986a558aaf8845a8bd7078e2e05cc26668cf1a52e2"
+    },
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "a4720c36fcddacb67e14489a3d90821433d7c9282d6738b331224b290a3973ff"
+    },
+    {
+      "path": "docs/BOARD_NOTIFICATIONS.md",
+      "sha256": "7d3819f6e1a9f89c12a6dbad21ae992504eba1a74aae207eda4957253f40ba14"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "b8d3980e2f404e00f82e42caedffb248e4b7c768e11e2d7ec67ce94f1bdc529a"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "73d5142506a568bf2ab29c9433e79ade9ce53679113d9cd39db1f8829d88e7c8"
+    },
+    {
+      "path": "docs/PACKAGE_README.md",
+      "sha256": "ab9df51d72c0f5905f95dc3216b5bc4751e6e5610d38e87ddd148967cec714f8"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "1010115907dd68927ca78377d7b55e4e737edf87fcf899812dff99e93dd86373"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "47ed7587071d881e27ba8d8af8771996c09709ad84e72308c78c35c63e07b632"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "e42fd062411246953f7124729cc170e372c904cbff0a2fa00b639d50c0642857"
+    },
+    {
+      "path": "docs/STATE_MACHINE.md",
+      "sha256": "070b104935f76ad822a0414b6c0403cf8bae00f8180bda56acd4b8cee5d72fa5"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "4b0e813e3226cd7ed0847be75d8f1da115590b2df41db69dee37855a5a818cf4"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "17f9af0dd159422fe76be490345c2e15287af8f9b933770bb3e259834b3da8a7"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "da9ee14849478456e2269a52f5899ae43b8d68109e0d0bda95dc296fbf3ac380"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "358f1a991a7da6eeab70daa2c458a090b7851fa011b529b593d2344ee3660956"
+    },
+    {
+      "path": "internal/board/store.go",
+      "sha256": "ac15712fad9883f7928cd75fe88c39235f05a275f60b33e0dc9b1c4aa16a1ed3"
+    },
+    {
+      "path": "scripts/board-smoke.mjs",
+      "sha256": "b8065a2f8a4b04a13bb97fd68ad717a7cb389feef2045dfbbb6fe92f38ae4a4f"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "1ded99aee9dd789b7abadf229b28fe91a2d67c81f20dd1346282edd56dd39977"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "1e3ffa652f432205d0de8b869083090d19bd8e3e158edfb8d7bed559160bf22a"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "67b084eec928cf27a96c4fa8b83e7aceb1f343157835b514e782e79c987f69fc"
+    }
+  ],
+  "commands": [
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 go test -race -v -count=1 -p 1 ./...",
+      "evidence": "docs/evidence/reconcile-go-tests.txt",
+      "packages": 16,
+      "pass_lines": 167,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "go test -race -v -count=1 ./internal/board ./cmd/atlas (final future-schema deletion rollback follow-up)",
+      "evidence": "docs/evidence/reconcile-go-focused.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "go vet ./...",
+      "evidence": "exit 0, no stdout",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm test",
+      "evidence": "docs/evidence/reconcile-node-tests.txt",
+      "passed": 99,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "node --test adapters/opencrawl/board-reconcile.test.mjs adapters/opencrawl/board-publish.test.mjs",
+      "evidence": "docs/evidence/reconcile-node-focused.txt",
+      "passed": 14,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/board-smoke.mjs",
+      "evidence": "docs/evidence/reconcile-smoke.json",
+      "checks": 16,
+      "exit_code": 0
+    },
+    {
+      "command": "ATLAS_BOARD_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 node scripts/board-smoke.mjs",
+      "evidence": "D:/OpenSource/reviews/atlas-board-reconcile/reconcile-docker.json",
+      "sha256": "3ba743192d87a4471e5f86eed187a7b86d9ec26279feebb6603db92db51ae666",
+      "verdict": "PASS",
+      "check": "PASS",
+      "image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+      "tree": "21675a6aa97681d4b8b790e88e7d6a283b235743",
+      "landed": {
+        "commit": "681bcebe6a4ef48172d37328349c54b11ec1f5a6",
+        "target": "refs/heads/atlas/staging"
+      },
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/context-smoke.mjs",
+      "evidence": "D:/OpenSource/reviews/atlas-board-reconcile/context-regression.json",
+      "checks": 9,
+      "sha256": "66801972bb9644e2bd8e2f0f9407ca7b23fe225670af4a0509c0e1f6e730b7c9",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm format:web:check",
+      "evidence": "exit 0; all matched files use Prettier code style",
+      "exit_code": 0
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "evidence": "docs/evidence/reconcile-web-build.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "evidence": "docs/evidence/reconcile-license-audit.txt",
+      "packages": 237,
+      "missing_notices": [],
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "evidence": "docs/evidence/web-smoke.json",
+      "checks": 12,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "checks": 9,
+      "exit_code": 0
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c ./internal/board; nonroot WSL board-linux.test -test.v=true -test.run=Test.*Observation",
+      "evidence": "docs/evidence/reconcile-linux-tests.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c ./cmd/atlas; nonroot WSL cli-linux.test -test.v=true -test.run=TestBoardRead",
+      "evidence": "docs/evidence/reconcile-linux-cli-tests.txt",
+      "exit_code": 0
+    }
+  ],
+  "initial_runs": [
+    {
+      "command": "go test -race -v -count=1 -p 1 ./... without ATLAS_TEST_IMAGE",
+      "evidence": "D:/OpenSource/reviews/atlas-board-reconcile/initial-go-with-four-image-skips.txt",
+      "sha256": "42602317b143994e35241b284d87f079711a89407f8a3b673c4ba051f153af24",
+      "result": "four image-gated tests skipped, not counted as passes; subsequently rerun with explicit immutable image"
+    },
+    {
+      "command": "first focused Node test run",
+      "result": "12 passed, 2 failed due to mock outputSchema missing the required object type; corrected fixture, then all 14 passed"
+    }
+  ],
+  "blockers": {
+    "parent_ci": "docs/evidence/reconcile-parent-ci.json",
+    "parents_unmerged": [
+      12,
+      13,
+      14
+    ],
+    "independent_review": "quota exhausted, no approval claimed",
+    "real_provider": "unverified; all API calls used loopback mocks"
+  },
+  "boundaries": {
+    "real_provider_calls": false,
+    "model_calls": false,
+    "global_config": false,
+    "deployment": false,
+    "billing_or_security_changes": false,
+    "merge": false
+  },
+  "package_evidence": "clean-head builds/native extraction reports retained under D:/OpenSource/reviews/atlas-board-reconcile",
+  "next": "restore CI/review stack, then audit remaining core acceptance gaps and reproducible benchmarks"
+}

@@ -1,5 +1,14 @@
 # Engineering decisions
 
+15. Board reconciliation records observations rather than promoting delivery.
+Pinned provider reads expose server IDs and actor/channel/text, not client post
+IDs. Therefore matches cannot identify which duplicate attempt committed, and
+bounded absence cannot justify resending. Preview/consent binds exact read scope
+and original metadata; only board_list/board_read are callable. A separate
+observation projection v1 preserves core/dispatch schemas and atomic metadata
+lineage. Reconciliation cannot authorize a write or integration. Latest 20
+observations are projected; earlier metadata events remain available for audit.
+
 14. External board delivery has a separate consent/state boundary. Generate only
 receipt metadata, bind the approval to exact canonical tool arguments, destination,
 connection, runtime schema and expiry, then atomically reserve before dispatch.

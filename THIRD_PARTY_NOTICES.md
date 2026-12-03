@@ -1,5 +1,10 @@
 # Third-party notices
 
+Read-only board reconciliation is original ATLAS implementation using the same
+pinned SDK 1.32.2 (MIT); no dependency or copied component is added. OpenCrawl
+v0.6.0 read schemas are external Apache-2.0 compatibility references. Existing
+licenses/notices remain required and retained; discovery is not a license audit.
+
 Board notification consent and the shared bounded transport use the existing
 MIT-licensed MCP SDK 1.32.2. All new workflow/state/test code is original ATLAS;
 no OpenCrawl implementation source is copied, and no dependency is added. The

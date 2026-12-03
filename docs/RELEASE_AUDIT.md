@@ -1,5 +1,11 @@
 # Release acceptance audit
 
+Reconciliation follow-up is stacked on #14/07956f9. Exact-query consent, bounded
+documented reads and sanitized transactional observations are implemented; all
+dispatch/receipt/landing fences remain unchanged. Evidence: reconcile-session.json.
+Current #14 CI started no jobs due to billing; independent review quota is
+exhausted. No authenticated provider or Section 20 readiness claim is made.
+
 Board-consent follow-up is stacked on #13/f2c90ec. Offline preview, discovered
 preparation, exact payload/visibility consent and fenced dispatch are implemented
 with ten real CLI/mock checks and a real Docker PASS -> mock ACK -> staging CAS

@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-11-27. Current integrated application source: private master
+Updated 2026-11-28. Current integrated application source: private master
 `4e98c4b19e75e97d6c4748f2d37bfbc655070e15`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
@@ -51,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/opencrawl-board-consent`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/opencrawl-board-reconcile`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -63,6 +63,34 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Read-only board reconciliation is implemented on a branch stacked on PR #14's
+  07956f9. Offline previews bind read arguments, publication, delivery state and
+  original connection metadata; --expect/--accept-read is required for networking.
+  Only discovered board_list/board_read with documented read-only capability are
+  callable. One bounded page or one numeric-ID read; no cursor/write fallback.
+  Exact actor/channel/text matching cannot distinguish identical prior attempts:
+  the provider does not return client post IDs through these read APIs.
+- Observation projection v1 retains metadata/IDs with integrity checks and
+  transactional idempotent events. Latest 20 observations per publication remain
+  queryable; metadata events preserve earlier lineage. Eligible explicit
+  publication deletion removes its observation projection. DISPATCHING and
+  OUTCOME_UNKNOWN remain fenced after every observation: no retry/deletion/land.
+  Reconciliation never changes delivery, receipts, verification or API contracts.
+- The real CLI/Git/SQLite mock workflow now has 16 checks, including committed
+  posts with lost responses, bounded list/ID matches, no-match and malicious text.
+  Image-enabled Go race: 16 packages/167 PASS lines, no skips/failures; vet,
+  99 Node tests, focused 14 adapters, native WSL observations/CLI, web export/
+  formatting and 237-package license audit pass. Docker control: actual compatible
+  PASS, mock ACK and exact staging CAS. Initial four image-absent Go skips were
+  retained separately and rerun with the explicit immutable image.
+  Full source/package results and exact
+  commands: docs/evidence/reconcile-session.json and
+  D:/OpenSource/reviews/atlas-board-reconcile. Real provider remains unverified.
+- #12/#13/#14 remain open/unmerged. Current #14 CI 46034806324 started no jobs
+  due to billing/spending; Copilot review quota is exhausted. No live provider,
+  model call, deployment, global config or billing/security change. Claude's
+  separate worktree and legacy client.mjs/board.mjs remain untouched.
 
 - Board receipt notifications are implemented on a branch stacked on PR #13's
   f2c90ec. Preview is offline; prepare performs schema discovery only; publish
@@ -314,13 +342,14 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 PR #10 is merged; its PR checks passed, but master and new branch CI must not be
 treated as validated while GitHub jobs are blocked by account billing/spending.
-PR #12's dependency import and #13's context slice remain unmerged. The board
-slice is stacked on #13 and must be integrated in order after normal CI/review.
+PR #12's dependency import, #13's context and #14's board publication remain
+unmerged. Reconciliation is stacked on #14; integrate in order after CI/review.
 The owner must resolve GitHub billing/spending before the matrix can execute;
 do not modify those settings automatically. Review/adapt Claude's separate #11
-against current architecture before integrating it. Next local slice: read-only
-reconciliation of ambiguous board dispatch against discovered provider reads,
-with matched evidence and no automatic retry, plus remaining release hardening.
+against current architecture before integrating it. Read-only reconciliation is
+implemented locally; ambiguous delivery still needs human/provider inspection.
+Next local slice: audit remaining core acceptance gaps and benchmark
+reproducibility, keeping automatic redispatch and state promotion absent.
 Live credentials and actual workspace writes require separate authorization.
 The master worktree's user changes, Claude's worktree and owner-only deployment
 remain untouched.

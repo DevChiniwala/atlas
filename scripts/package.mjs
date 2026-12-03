@@ -162,6 +162,7 @@ export function packageRelease(root = sourceRoot, { archiveHelper } = {}) {
       "adapters/opencrawl/context.mjs",
       "adapters/opencrawl/mcp-session.mjs",
       "adapters/opencrawl/board-publish.mjs",
+      "adapters/opencrawl/board-reconcile.mjs",
       "docs/licenses/inventory.json",
       "web/out/index.html",
     ])
