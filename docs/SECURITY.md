@@ -1,5 +1,12 @@
 # Security boundaries
 
+Legacy OpenCrawl notification/enrichment callbacks cannot use saved connection
+metadata as consent. They make no network requests and return no caller-provided
+payload, even when the endpoint advertises posting/search tools. Supported
+retrieval and publication require the existing query/destination-bound CLI
+preview/consent workflows. Removing the legacy sessions also removes their
+double-close paths. This does not verify remote provider identity or ACL behavior.
+
 Unsupported JSON fingerprint inputs yield a private error and no usable digest.
 Hash's empty sentinel cannot authorize approval or landing; existing valid JSON
 hash bytes are unchanged. Facts reject invalid/empty raw JSON and roll back the

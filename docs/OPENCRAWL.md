@@ -1,5 +1,15 @@
 # Optional OpenCrawl context
 
+The legacy JavaScript callbacks `postRisk`, `postVerification` and `enrichTask`
+are deprecated compatibility exports. They return local refusals, make no
+discovery/search/post requests, and return no task/scope/receipt payload. A saved
+successful discovery does not authorize a later callback to contact its endpoint.
+Earlier `enrichTask` callers must migrate to `atlas context preview` / `fetch`
+with exact-query sharing consent; notifications use `atlas board preview` /
+`prepare` / `publish`. These supported workflows retain their actual retrieval,
+publication and reconciliation behavior. The local `attachDecisions` helper is
+unchanged; its hints never authorize verification or landing.
+
 Core preflight/verification does not contact OpenCrawl. `atlas connect opencrawl ENDPOINT` performs an explicit MCP discovery probe. Supply any credential through `ATLAS_OPENCRAWL_TOKEN` in the process environment, not repository files or a command argument. Remote endpoints require HTTPS; explicit loopback HTTP is allowed for local testing. Credentials in URLs, query strings, fragments and redirects are refused before discovery. Only a successful discovery saves non-secret endpoint metadata in `<git-common-dir>/atlas/connections/opencrawl.json`, shared by linked worktrees. Credentials are never saved. Failed probes preserve the previous connection. `doctor --repo PATH` reports the selected repository's last discovery timestamp without printing its endpoint or probing the network.
 
 Legacy `.atlas/opencrawl.json` files are ignored. Reconnect explicitly to create private state, and remove any old file containing credentials from your repository/history and rotate those credentials. ATLAS does not silently rewrite existing history or delete legacy files. Local metadata is not a secure credential vault; secrets belong in the environment.

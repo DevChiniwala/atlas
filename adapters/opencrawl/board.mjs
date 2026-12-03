@@ -1,69 +1,22 @@
-import {connect} from './client.mjs';
 import {loadConfig} from './state.mjs';
 
-export async function postRisk(repoRoot, risks) {
+// Deprecated compatibility callbacks. A discovered endpoint is not consent to
+// transmit a task, inspect remote tools, or publish a notification. The supported
+// context and board CLI workflows bind consent to the exact query/destination.
+export async function postRisk(repoRoot, _risks) {
   const config = loadConfig(repoRoot);
   if (!config) return {posted: false, reason: 'opencrawl not connected'};
-  let client;
-  try {
-    client = await connect(config.endpoint, {token: process.env.ATLAS_OPENCRAWL_TOKEN, timeout: 10000});
-    const tools = client.capabilities.map(t => t.name);
-    const postTool = ['opencrawl_post_v1', 'opencrawl_post', 'post'].find(n => tools.includes(n));
-    if (!postTool) return {posted: false, reason: 'no post tool advertised'};
-    const payload = {
-      type: 'risk_alert',
-      risks: risks.map(r => ({scope: r.scope, agents: r.agents, operation: r.operation})),
-      posted_at: new Date().toISOString(),
-      trust_level: 'local',
-    };
-    await client.close();
-    return {posted: false, reason: 'board posting requires explicit authorization', payload};
-  } catch (e) {
-    return {posted: false, reason: e.message};
-  } finally {
-    await client?.close().catch(() => {});
-  }
+  return {posted: false, reason: 'board posting requires explicit authorization; use atlas board preview, prepare and publish'};
 }
 
-export async function postVerification(repoRoot, receipt) {
-  const config = loadConfig(repoRoot);
-  if (!config) return {posted: false, reason: 'opencrawl not connected'};
-  let client;
-  try {
-    client = await connect(config.endpoint, {token: process.env.ATLAS_OPENCRAWL_TOKEN, timeout: 10000});
-    const tools = client.capabilities.map(t => t.name);
-    const postTool = ['opencrawl_post_v1', 'opencrawl_post', 'post'].find(n => tools.includes(n));
-    if (!postTool) return {posted: false, reason: 'no post tool advertised'};
-    const payload = {
-      type: 'verification_result',
-      receipt_id: receipt.id,
-      verdict: receipt.verdict,
-      classification: receipt.report?.classification,
-      posted_at: new Date().toISOString(),
-      trust_level: 'local',
-    };
-    await client.close();
-    return {posted: false, reason: 'board posting requires explicit authorization', payload};
-  } catch (e) {
-    return {posted: false, reason: e.message};
-  } finally {
-    await client?.close().catch(() => {});
-  }
+export async function postVerification(repoRoot, _receipt) {
+  return postRisk(repoRoot);
 }
 
-export async function enrichTask(repoRoot, taskTitle) {
+export async function enrichTask(repoRoot, _taskTitle) {
   const config = loadConfig(repoRoot);
   if (!config) return {enriched: false, reason: 'opencrawl not connected'};
-  let client;
-  try {
-    client = await connect(config.endpoint, {token: process.env.ATLAS_OPENCRAWL_TOKEN, timeout: 10000});
-    const result = await client.search(taskTitle);
-    return {enriched: true, context: result};
-  } catch (e) {
-    return {enriched: false, reason: e.message};
-  } finally {
-    await client?.close().catch(() => {});
-  }
+  return {enriched: false, reason: 'context retrieval requires explicit sharing consent; use atlas context preview and fetch'};
 }
 
 export async function attachDecisions(repoRoot, contractPath, contractName, decisions) {

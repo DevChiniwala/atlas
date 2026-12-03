@@ -2,6 +2,17 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+Legacy callback retirement, 2026-12-03: retained installed MCP SDK 1.32.2 (MIT)
+and the existing OpenCrawl pin. No SDK or upstream implementation was copied.
+Rechecked the official [MCP 2025-11-25 tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+and [JSON Schema object/required semantics](https://json-schema.org/understanding-json-schema/reference/object#required).
+Tool arguments use the advertised input schema; optional properties may still
+be supplied. A real mock-client regression covers omitted/empty required lists.
+The proposed legacy query restriction is therefore not applied. Legacy board
+callbacks are now local refusals; they neither guess posting aliases nor open
+sessions. Supported explicit workflows retain their existing pinned mappings.
+License inventory and dependency pins are unchanged.
+
 MCP response hardening, 2026-12-03: inspected the installed pinned
 @modelcontextprotocol/sdk 1.32.2 CallToolResultSchema and stdio transport.
 structuredContent requires an object; tool execution failures belong in isError

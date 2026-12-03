@@ -28,7 +28,9 @@ Remote master was integrated without changing the original local master checkout
 (still 8a549ba with its existing work) or Claude's 9fbdee1 worktree. Do not reset
 those worktrees. PR #20 contains the integration bookkeeping only. The subsequent
 user-requested ledger/clock fixes are isolated on codex/ledger-clock-hardening,
-stacked on #20. No additional default-branch merge or deployment has occurred.
+stacked on #20. The next legacy-callback privacy slice is isolated on
+codex/legacy-opencrawl-consent, based on #21 head 7382929. No additional
+default-branch merge or deployment has occurred.
 
 Earlier records below describe their checkpoints, not the latest merge state.
 
@@ -76,7 +78,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/ledger-clock-hardening`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/legacy-opencrawl-consent`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -88,6 +90,30 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Checked #20/#21: both remain open. Latest #21 run 47152742056 completed
+  without starting any host test: GitHub again reports failed account payments
+  or spending-limit state. Billing/security settings were not changed or retried
+  blindly. The requested next slice is isolated on codex/legacy-opencrawl-consent,
+  based on #21 head 7382929. Claude's worktree is clean at its recorded 9fbdee1;
+  only this Codex worktree's legacy callback module is forward-adapted.
+- Deprecated legacy postRisk/postVerification/enrichTask callbacks as local
+  refusals with migration instructions and no caller payload. Three baseline
+  regressions reproduced unauthorized HTTP discovery; fixed calls make zero
+  network requests. This removes the duplicate close paths while preserving the
+  implemented context/board consent workflows. The optional query proposal was
+  not applied: a real successful client test confirms optional declared query
+  parameters are valid. Focused Windows/native WSL suites each pass 22 tests;
+  full Node suite passes 119. Full image-enabled Go race run passes 16 packages /
+  198 test and subtest results with zero failures/skips; vet, static export and
+  formatting pass. Rebuilt CLI context nine, board 16 and MCP seven checks pass;
+  browser 12, a11y nine and 237-component notice audit pass. Actual CLI demo
+  again records individually green inputs, combined FAIL/PASS and landing/stale
+  controls. Exact commands/hashes: docs/evidence/legacy-opencrawl-session.json.
+  A single fresh retry of #21's failed jobs was requested after the user's check;
+  attempt 2 again refused Linux/Windows before startup with billing annotations,
+  while macOS was still queued when captured. No settings changed or retry loop.
+  No live provider, credits, global configuration, master merge or deployment.
 
 - Forward-adapted the ledger/clock findings from #11 after the user requested
   this next slice. Only this isolated Codex worktree changed; Claude's checkout

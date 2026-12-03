@@ -1,5 +1,33 @@
 # Implementation status
 
+## Legacy OpenCrawl consent follow-up (isolated, not merged)
+
+Implemented: deprecated postRisk/postVerification/enrichTask compatibility
+callbacks return local refusals, make zero network requests and expose no caller
+payload. Existing explicit context/board CLI workflows remain the supported
+retrieval/publication implementation. No Go API, state schema, dependency or
+production low-level client change. Three new regressions failed before the
+fix; focused Windows and native WSL each pass 22 tests, full Node passes 119.
+Optional advertised query parameters remain supported by a positive client test.
+Exact completed commands/results: docs/evidence/legacy-opencrawl-session.json.
+
+Full local checks pass: 198 image-enabled Go race results across 16 packages,
+zero failures/skips; vet, static export/formatting; supported CLI context nine,
+board 16 and MCP seven; browser 12, accessibility smoke nine and notice audit
+237. A fresh actual container demo reproduces individual PASS and combined
+FAIL/PASS with stale/policy/landing controls. Clean-package checks and branch
+CI are separate; source test results are not described as signed release proof.
+
+Current external blocker: parent #21 latest CI 47152742056 was refused before
+any test started because of GitHub payments/spending state. No account settings
+were changed. This branch is based on 7382929 and has not been merged. Current
+branch CI/review and real authenticated provider/hosted QA remain separate gates.
+The two #11 regex performance cleanups are deferred without a performance claim.
+One fresh failed-job retry (attempt 2) was requested after checking that no
+previous test job started. Linux/Windows were again refused before startup with
+the same billing annotations; macOS was queued when recorded. No retry loop or
+account configuration change. Exact observation: legacy-opencrawl-parent-retry.json.
+
 ## Ledger/clock follow-up (isolated, not merged)
 
 Implemented: receipt input_shas retention during prune; transaction rollback on

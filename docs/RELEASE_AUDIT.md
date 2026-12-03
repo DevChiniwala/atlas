@@ -9,6 +9,16 @@ Historical audit prose is preserved in
 No release candidate is declared ready. LOCAL means checked locally; PARTIAL
 means a material portion is incomplete; BLOCKED means an external gate is absent.
 
+The subsequent codex/legacy-opencrawl-consent slice retires unused automatic
+callbacks that opened remote sessions without scoped consent. Local refusals
+replace those sessions; supported context/board workflows retain real consent
+checks. Three baseline regressions reproduce the old traffic; focused Windows
+and WSL each pass 22, full Node 119, Go race 198, browser 12/a11y nine and the
+explicit CLI mocks pass. Exact completed commands: legacy-opencrawl-session.json.
+This slice is not merged and does not establish real provider compatibility.
+Parent #21 was retried once on request; fresh Linux/Windows jobs were again
+refused by GitHub billing state before startup. No settings changed.
+
 Ledger/clock follow-up is isolated on codex/ledger-clock-hardening, stacked on
 bookkeeping PR #20. Local current-source evidence: ledger-clock-session.json
 (198 image-enabled Go race PASS results, 115 Node, native WSL, actual container

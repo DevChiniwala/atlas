@@ -49,9 +49,10 @@ test('enrichTask returns not-connected without config', async t => {
   assert.match(result.reason, /not connected/);
 });
 
-function mockMCP(t, {tools = [{name: 'opencrawl_search_v1', inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}}]} = {}) {
+function mockMCP(t, {calls = [], tools = [{name: 'opencrawl_search_v1', inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}}]} = {}) {
   return new Promise(resolve => {
     const server = http.createServer(async (req, res) => {
+      calls.push(req.method);
       if (req.method !== 'POST') { res.writeHead(405).end(); return; }
       let raw = ''; for await (const b of req) raw += b;
       const request = JSON.parse(raw);
@@ -69,7 +70,7 @@ function mockMCP(t, {tools = [{name: 'opencrawl_search_v1', inputSchema: {type: 
   });
 }
 
-test('postRisk with connected server returns authorization gate', async t => {
+test('postRisk with configured server returns authorization gate without a payload', async t => {
   const endpoint = await mockMCP(t, {tools: [
     {name: 'opencrawl_search_v1', inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}},
     {name: 'opencrawl_post_v1', inputSchema: {type: 'object', properties: {message: {type: 'string'}}, required: ['message']}},
@@ -79,12 +80,10 @@ test('postRisk with connected server returns authorization gate', async t => {
   const result = await postRisk(dir, [{scope: 'file:a.ts', agents: ['a', 'b'], operation: 'modify'}]);
   assert.equal(result.posted, false);
   assert.match(result.reason, /explicit authorization/);
-  assert.ok(result.payload);
-  assert.equal(result.payload.type, 'risk_alert');
-  assert.equal(result.payload.risks.length, 1);
+  assert.equal(result.payload, undefined);
 });
 
-test('postVerification with connected server returns authorization gate', async t => {
+test('postVerification with configured server returns authorization gate without a payload', async t => {
   const endpoint = await mockMCP(t, {tools: [
     {name: 'opencrawl_search_v1', inputSchema: {type: 'object', properties: {query: {type: 'string'}}, required: ['query']}},
     {name: 'opencrawl_post_v1', inputSchema: {type: 'object', properties: {message: {type: 'string'}}, required: ['message']}},
@@ -94,28 +93,26 @@ test('postVerification with connected server returns authorization gate', async 
   const result = await postVerification(dir, {id: 'r1', verdict: 'PASS', report: {classification: 'CLEAN_MERGE'}});
   assert.equal(result.posted, false);
   assert.match(result.reason, /explicit authorization/);
-  assert.ok(result.payload);
-  assert.equal(result.payload.type, 'verification_result');
-  assert.equal(result.payload.verdict, 'PASS');
+  assert.equal(result.payload, undefined);
 });
 
-test('enrichTask with connected server returns search context', async t => {
+test('enrichTask with configured server directs callers to explicit consent', async t => {
   const endpoint = await mockMCP(t);
   const dir = tmpRepo(t);
   writeConfig(dir, {endpoint, status: 'verified'});
   const result = await enrichTask(dir, 'Refactor auth module');
-  assert.equal(result.enriched, true);
-  assert.ok(result.context);
-  assert.equal(result.context.trust_level, 'untrusted');
+  assert.equal(result.enriched, false);
+  assert.equal(result.context, undefined);
+  assert.match(result.reason, /explicit sharing consent/);
 });
 
-test('postRisk with no post tool returns reason', async t => {
+test('postRisk cannot infer remote availability without authorization', async t => {
   const endpoint = await mockMCP(t);
   const dir = tmpRepo(t);
   writeConfig(dir, {endpoint, status: 'verified'});
   const result = await postRisk(dir, [{scope: 'file:a.ts', agents: ['a'], operation: 'modify'}]);
   assert.equal(result.posted, false);
-  assert.match(result.reason, /no post tool/);
+  assert.match(result.reason, /explicit authorization/);
 });
 
 test('attachDecisions returns prior decisions', async t => {
@@ -131,3 +128,23 @@ test('attachDecisions returns prior decisions', async t => {
   assert.equal(result.prior_decisions[0].stale, false);
   assert.equal(result.prior_decisions[1].stale, true);
 });
+
+// Compatibility callbacks have no task/query/destination-bound consent. Even
+// an earlier successful connection must not authorize discovery or retrieval.
+for (const [name, invoke] of [
+  ['postRisk', dir => postRisk(dir, [{scope: 'private-scope-canary', agents: ['private-agent-canary'], operation: 'modify'}])],
+  ['postVerification', dir => postVerification(dir, {id: 'private-receipt-canary', verdict: 'PASS', reason: 'private-reason-canary'})],
+  ['enrichTask', dir => enrichTask(dir, 'private-task-canary')],
+]) {
+  test(`legacy ${name} cannot contact a configured endpoint or echo input`, async t => {
+    const calls = [];
+    const endpoint = await mockMCP(t, {calls, tools: [{name: 'opencrawl_post_v1', inputSchema: {type: 'object'}}]});
+    const dir = tmpRepo(t);
+    writeConfig(dir, {endpoint, status: 'verified'});
+    const result = await invoke(dir);
+    assert.deepEqual(calls, [], 'legacy callback contacted the endpoint without scoped consent');
+    assert.ok(result.posted === false || result.enriched === false);
+    assert.match(result.reason, /explicit/);
+    assert.doesNotMatch(JSON.stringify(result), /private-.*-canary/);
+  });
+}
