@@ -1,0 +1,83 @@
+{
+  "tested_at": "2026-12-03T18:28:10.303Z",
+  "distribution": "Ubuntu-24.04",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "arch": "x64",
+  "node": "v22.23.4",
+  "uid": 1000,
+  "workspace": "/home/devch/oss-campaign/atlas-wsl-check.ubfTGG",
+  "package_sha256": "be97606b0b7a399bfe834bdc35d47c278ea9b68f86e59f5e823072544df49cfc",
+  "node_sha256": "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce",
+  "pnpm_sha256": "7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610",
+  "checks": [
+    "checksums verified",
+    "nonroot native WSL execution on Linux filesystem",
+    "production dependency install without lifecycle scripts",
+    "doctor analyzer available",
+    "Git-clean semantic conflict detected",
+    "compatible control detected",
+    "no required execution policy produces NOT_VERIFIED"
+  ],
+  "doctor": {
+    "agent_adapters": {
+      "claude": {
+        "observeToolCalls": true,
+        "canBlockPreWrite": false,
+        "canStreamEvents": true,
+        "supportsTaskIntent": false,
+        "supportsControlledExec": false
+      },
+      "codex": {
+        "observeToolCalls": true,
+        "canBlockPreWrite": false,
+        "canStreamEvents": true,
+        "supportsTaskIntent": false,
+        "supportsControlledExec": true
+      }
+    },
+    "analyzer_available": true,
+    "opencrawl": "repository unavailable",
+    "provider_authentication": "not probed",
+    "schema_version": "1",
+    "tools": [
+      {
+        "available": true,
+        "name": "git",
+        "path": "/usr/bin/git"
+      },
+      {
+        "available": true,
+        "name": "node",
+        "path": "/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tools/node-v22.23.4-linux-x64/bin/node"
+      },
+      {
+        "available": true,
+        "engine_available": true,
+        "engine_version": "29.3.1",
+        "name": "docker",
+        "path": "/usr/bin/docker"
+      },
+      {
+        "available": false,
+        "name": "claude"
+      },
+      {
+        "available": false,
+        "name": "codex"
+      }
+    ],
+    "verification": "NOT_VERIFIED"
+  },
+  "fixture_results": [
+    {
+      "classification": "CONTRACT_BREAK",
+      "verdict": "NOT_VERIFIED",
+      "tree": "e65b10b032a8b1b56172bb95f0fafc449e694e44"
+    },
+    {
+      "classification": "NO_DETECTED_CONFLICT",
+      "verdict": "NOT_VERIFIED",
+      "tree": "180c53312da81d7505cd61765e659a210e805e7e"
+    }
+  ]
+}

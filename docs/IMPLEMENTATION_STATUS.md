@@ -2,6 +2,13 @@
 
 ## Review closure on existing PR #22 (unmerged)
 
+Clean 13e78cd packages are verified locally: five checked archives; extracted
+Windows and nonroot WSL/Linux each pass CLI faults four, HTTP four and MCP seven.
+Linux bootstrap passes seven static/install checks with NOT_VERIFIED gates when
+no policy is supplied. Exact source/archive/helper hashes and command results:
+docs/evidence/review-closure-final.json. Other architectures are cross-built;
+no new native macOS/ARM claim or passing current GitHub CI is inferred.
+
 All 15 original #11 findings have current source dispositions in
 docs/reviews/2026-12-03-review-resolution.md. The two deferred regex cleanups are
 implemented, with unchanged API branch syntax and no speed claim. Additional

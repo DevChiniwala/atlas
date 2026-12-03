@@ -1,0 +1,174 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T18:30:08.468Z",
+  "functional_source_commit": "13e78cd720ba14c802f8213c08501ab0b0585154",
+  "source_dirty": false,
+  "pr": "https://github.com/DevChiniwala/atlas/pull/22",
+  "packages": [
+    {
+      "target": "linux/amd64",
+      "archive": "atlas-0.1.0-dev-linux-amd64.tar.gz",
+      "sha256": "be97606b0b7a399bfe834bdc35d47c278ea9b68f86e59f5e823072544df49cfc",
+      "size_bytes": 5838211
+    },
+    {
+      "target": "linux/arm64",
+      "archive": "atlas-0.1.0-dev-linux-arm64.tar.gz",
+      "sha256": "0805200dc2b2b50f529c9ba84468d67d0c885359e842e9ed35d2273b71bf03f7",
+      "size_bytes": 5386894
+    },
+    {
+      "target": "darwin/amd64",
+      "archive": "atlas-0.1.0-dev-darwin-amd64.tar.gz",
+      "sha256": "8e82b4aea7ff6c4d7fd7b51a496d8f7c1448cbace778e520590419823356f9c2",
+      "size_bytes": 5823381
+    },
+    {
+      "target": "darwin/arm64",
+      "archive": "atlas-0.1.0-dev-darwin-arm64.tar.gz",
+      "sha256": "2c93f2798fac0a257b7afe80594d5a14c7e1a18eee3dba84022c9b0c7ea0f81e",
+      "size_bytes": 5475937
+    },
+    {
+      "target": "windows/amd64",
+      "archive": "atlas-0.1.0-dev-windows-amd64.zip",
+      "sha256": "b0eb5e9f8235b093a0c99f4bbbc17436307bf71d9d657d43979b06c2593733b2",
+      "size_bytes": 6281638
+    }
+  ],
+  "native_runtime": {
+    "windows": {
+      "cli_scenarios": 4,
+      "http_checks": 4,
+      "mcp_checks": 7,
+      "binary_sha256": "2c9bfa1494329a3fabf42be829c71981fb6895a5e716904b4aca459f7c801a33"
+    },
+    "linux": {
+      "nonroot": true,
+      "cli_scenarios": 4,
+      "http_checks": 4,
+      "mcp_checks": 7,
+      "bootstrap_checks": 7
+    }
+  },
+  "commands": [
+    {
+      "command": "node scripts/build.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-clean-build.txt"
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-clean-provenance.txt"
+    },
+    {
+      "command": "node scripts/package.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-clean-packages.txt"
+    },
+    {
+      "command": "node D:/OpenSource/reviews/atlas-review-closure/windows-package.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-package-windows.json"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/repositories/atlas-codex-core/scripts/wsl-smoke.sh /mnt/d/OpenSource/repositories/atlas-codex-core/dist/packages/atlas-0.1.0-dev-linux-amd64.tar.gz be97606b0b7a399bfe834bdc35d47c278ea9b68f86e59f5e823072544df49cfc /mnt/d/OpenSource/toolchains/wsl-validation-node22/node-v22.23.4-linux-x64.tar.xz 1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce /mnt/d/OpenSource/toolchains/wsl-validation-pnpm/pnpm-10.33.2.tgz 7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610 /mnt/d/OpenSource/reviews/atlas-review-closure/linux-package.json",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-package-linux.json"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/reviews/atlas-review-closure/linux-package-check.sh /home/devch/oss-campaign/atlas-wsl-check.ubfTGG",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-package-linux-cli.json"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/evidence/review-closure-clean-build.txt",
+      "sha256": "00436b8a4af7f22d8fabb945215ead1320937982676837c3a4438e93eb9721c4"
+    },
+    {
+      "path": "docs/evidence/review-closure-clean-provenance.txt",
+      "sha256": "108d4c7c75eb8771732770e18fc1e7f18a9630fd899d16b73fdf917bb293fe3f"
+    },
+    {
+      "path": "docs/evidence/review-closure-clean-packages.txt",
+      "sha256": "b5a4daa5cf138ad001e12e782552b9617a6cc684d0ff829371461b9932be4d1c"
+    },
+    {
+      "path": "docs/evidence/review-closure-package-windows.json",
+      "sha256": "0fa4398471732766ddce0f36b5e8cdae1148337e90a8905a144414978b818439"
+    },
+    {
+      "path": "docs/evidence/review-closure-package-linux.json",
+      "sha256": "34e9220955479bfc576d878cefeb6c611a8b2b602fac556350b11d9566dabc4b"
+    },
+    {
+      "path": "docs/evidence/review-closure-package-linux-cli.json",
+      "sha256": "bc229e7d9daa6bf958a2d69f70160846487748661169c87684883f5adb560482"
+    },
+    {
+      "path": "docs/evidence/review-closure-package-linux-http.json",
+      "sha256": "30483c7f3d794d76939049a2b2aea1589cfab4a2699bd2a702a88ea218199ad6"
+    },
+    {
+      "path": "docs/evidence/review-closure-package-linux-mcp.json",
+      "sha256": "5b4569c46089079642ebd440aa22884a5cbf6d5d61f5c4e3acb3ef35b49df222"
+    }
+  ],
+  "external_helpers": [
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke.go",
+      "sha256": "7bed398e5b12fe11e8a1b6e1363453afb336286135d98a9c6dc2c17fe8a3afcf"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke.exe",
+      "sha256": "362b13ba08d5b360d401eb688e7945a0cd4474b159ec59f8a90993ceb287de84"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke-linux",
+      "sha256": "e0a0df5447c443f2c6dcc6b7c79b2400b8befd5a4909820f1f82cb2b3554eca2"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/windows-package.mjs",
+      "sha256": "1a32de59f52306cf2dfd7004b9a964c30ce68a636be9b883de514b219aef1655"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/windows-package.txt",
+      "sha256": "8d7a9dd9dc1f5cd1644e3691a012f433f1fecd34588524c5854826cdfb7e8d60"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/linux-package-check.sh",
+      "sha256": "79df454fad001aa4079be7cdd0cf0e715b49a519d63ce02c56277114833f9e29"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/linux-package-check.txt",
+      "sha256": "bc70ddda9a7170fc139f285115678419c4ba1dc47dddca87d24995788c61c958"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/linux-package-bootstrap.txt",
+      "sha256": "f1eded6498ffafbd59524aaf8c54a5502ca5e291e0ff4926e68b1cb612f8ffcd"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-api-recovery/api-http-smoke.go",
+      "sha256": "54d02d625f3204e7d0810039f197bd3a5fee3b1137d029937cb6180f24e029f7"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-api-recovery/api-http-smoke.exe",
+      "sha256": "3d20e39a087b158c50f03b31114eaa6ab720afe60d188410cbedb29f0ead7efa"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-api-recovery/api-http-smoke-linux",
+      "sha256": "647dc718d0e68aa094c862d9dae7ddadb5047d915213364eacf527a43da962e5"
+    }
+  ],
+  "limitations": [
+    "Native CLI/HTTP faults affect only owned temporary Git/SQLite fixtures. Device/control filenames are created only as Git objects, never host files.",
+    "Bootstrap static checks without execution policy remain NOT_VERIFIED. Real image execution evidence is recorded separately in review-closure-session.json.",
+    "Source and archives are tied to clean 13e78cd. Subsequent documentation/evidence does not change executable code.",
+    "Cross-built macOS/ARM artifacts have no added native runtime claim.",
+    "All original review findings have dispositions, not an exhaustive security certification, independent approval or passing current CI.",
+    "No default-branch merge, deployment, live provider operation, model credits, global config or billing/protection settings changed."
+  ]
+}

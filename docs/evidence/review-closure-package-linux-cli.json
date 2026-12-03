@@ -1,0 +1,221 @@
+{
+  "completed": true,
+  "cases": [
+    "missing-table: positive control, refusal without publication, storage recovery",
+    "invalid-expiry: positive control, refusal without publication, storage recovery",
+    "object-only unsupported filename 0: UNKNOWN / NOT_VERIFIED, unchanged HEAD",
+    "object-only unsupported filename 1: UNKNOWN / NOT_VERIFIED, unchanged HEAD"
+  ],
+  "commands": [
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "Initialized empty Git repository in /home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-746291419/.git/\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "[main (root-commit) 44a2e5e] fixture\n"
+    },
+    {
+      "phase": "init",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-746291419\",\"git_common_dir\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-746291419/.git\"}}\n"
+    },
+    {
+      "phase": "task",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"Y4WWRW3W5AUXSEMIO3LJ55VVRG\"}\n"
+    },
+    {
+      "phase": "positive-control",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"EMWURQH7W55WD3Z2TMRETUNBLH\"}\n"
+    },
+    {
+      "phase": "missing-table-denial",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "output": "{\"error\":\"claim lookup unavailable; intent was not published\",\"exit_code\":4,\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "recovered",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"GXRJWIUKUE5PCZBV4X45IDGU2R\"}\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "Initialized empty Git repository in /home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3988649332/.git/\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "[main (root-commit) 44a2e5e] fixture\n"
+    },
+    {
+      "phase": "init",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3988649332\",\"git_common_dir\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3988649332/.git\"}}\n"
+    },
+    {
+      "phase": "task",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"LWQRAVWDY6FOY6NHSO676L3JJH\"}\n"
+    },
+    {
+      "phase": "positive-control",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"W2UR33EFJ33JOUI3N6FLH7AL6Y\"}\n"
+    },
+    {
+      "phase": "invalid-expiry-denial",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "output": "{\"error\":\"claim lookup unavailable; intent was not published\",\"exit_code\":4,\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "recovered",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"UDQ3AYBPLDCQ3IRJPPYD3Z5CAZ\"}\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "Initialized empty Git repository in /home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3342366230/.git/\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "[main (root-commit) 44a2e5e] fixture\n"
+    },
+    {
+      "phase": "init",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3342366230\",\"git_common_dir\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3342366230/.git\"}}\n"
+    },
+    {
+      "phase": "base",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "44a2e5e48ed01391683415b25c230c54034f22fa\n"
+    },
+    {
+      "phase": "blob",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "7c96aa8ead65dbb7e29a42404acc05aa1c340e8a\n"
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "065e6e8c7ecac31bcfc395e63a3d6f2dfda5dcaf\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "e5aa6cb9fbea93ecabb1544af1762b3aad96ad65\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "2b12d59f54ac9c2415aea6281a43f34562bedd65\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "70f09ef40ed5cdd29f40ff7d1f40df3392c38f77\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "portable-path",
+      "exit_code": 3,
+      "expected_exit": 3,
+      "output": "{\"base_sha\":\"44a2e5e48ed01391683415b25c230c54034f22fa\",\"candidate_tree_oid\":\"b5c188e5394391cd26f4d91c2bf4cd9dbfb8ad48\",\"classification\":\"UNKNOWN\",\"evidence\":null,\"gate\":\"NOT_VERIFIED\",\"input_shas\":[\"e5aa6cb9fbea93ecabb1544af1762b3aad96ad65\",\"70f09ef40ed5cdd29f40ff7d1f40df3392c38f77\"],\"reason\":\"unsupported path: COM¹.ts\",\"refs\":[\"refs/heads/unsupported/left0\",\"refs/heads/supported/right0\"],\"repository\":{\"root\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3342366230\",\"git_common_dir\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3342366230/.git\"},\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "unchanged HEAD",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "44a2e5e48ed01391683415b25c230c54034f22fa\n"
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "a81a303ee43a0fff575241765944db4acd571cb9\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "3cda6e807485bd4b7a55059a6d96b9e92053d738\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "2b12d59f54ac9c2415aea6281a43f34562bedd65\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "70f09ef40ed5cdd29f40ff7d1f40df3392c38f77\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "portable-path",
+      "exit_code": 3,
+      "expected_exit": 3,
+      "output": "{\"base_sha\":\"44a2e5e48ed01391683415b25c230c54034f22fa\",\"candidate_tree_oid\":\"c8a3c4e6c55f441e1b5c6eb3de2edbacea340114\",\"classification\":\"UNKNOWN\",\"evidence\":null,\"gate\":\"NOT_VERIFIED\",\"input_shas\":[\"3cda6e807485bd4b7a55059a6d96b9e92053d738\",\"70f09ef40ed5cdd29f40ff7d1f40df3392c38f77\"],\"reason\":\"unsupported path: invalid�.ts\",\"refs\":[\"refs/heads/unsupported/left1\",\"refs/heads/supported/right1\"],\"repository\":{\"root\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3342366230\",\"git_common_dir\":\"/home/devch/oss-campaign/atlas-wsl-check.ubfTGG/tmp/atlas-closure-cli-3342366230/.git\"},\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "unchanged HEAD",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "44a2e5e48ed01391683415b25c230c54034f22fa\n"
+    }
+  ]
+}

@@ -18,6 +18,11 @@ controls. Exact current-source evidence: review-closure-session.json. These
 fixes are unmerged. Current CI/review still cannot be inferred from local runs:
 the single fresh #22 retry was again refused before startup by GitHub billing
 state, and Copilot reports insufficient review quota. No settings changed.
+Clean 13e78cd package validation also passes: five verified archives; native
+Windows and WSL/Linux each complete CLI faults four / HTTP four / MCP seven.
+These real temporary-repository/SQLite scenarios are distinct from synthetic
+gate fixtures and bootstrap NOT_VERIFIED results. Final source/archive/helper
+hashes and exact commands: review-closure-final.json. No merge or deployment.
 
 The subsequent codex/legacy-opencrawl-consent slice retires unused automatic
 callbacks that opened remote sessions without scoped consent. Local refusals

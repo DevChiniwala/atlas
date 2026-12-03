@@ -1,0 +1,311 @@
+{
+  "source_commit": "13e78cd720ba14c802f8213c08501ab0b0585154",
+  "source_dirty": false,
+  "archive": "atlas-0.1.0-dev-windows-amd64.zip",
+  "sha256": "b0eb5e9f8235b093a0c99f4bbbc17436307bf71d9d657d43979b06c2593733b2",
+  "completed": true,
+  "commands": [
+    {
+      "command": "tar",
+      "args": [
+        "-xf",
+        "D:/OpenSource/repositories/atlas-codex-core/dist/packages/atlas-0.1.0-dev-windows-amd64.zip",
+        "-C",
+        "D:\\OpenSource\\temp\\windows\\atlas-closure-package-PFZVrz"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke.exe",
+      "args": [
+        "D:\\OpenSource\\temp\\windows\\atlas-closure-package-PFZVrz/bin/atlas.exe",
+        "D:/OpenSource/reviews/atlas-review-closure/package-windows-cli.json"
+      ],
+      "exit_code": 0,
+      "stdout": "Native CLI fault scenarios passed: 4\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:/OpenSource/reviews/atlas-api-recovery/api-http-smoke.exe",
+      "args": [
+        "D:\\OpenSource\\temp\\windows\\atlas-closure-package-PFZVrz/bin/atlas.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"cases\":[\"native loopback server\",\"actual authenticated task\",\"malformed receipt private HTTP 500\",\"invalid task private HTTP 500\"],\"checks\":4,\"completed\":true,\"fault_injection\":\"owned temporary SQLite ledger only\",\"startup_token_recorded\":false}\n",
+      "stderr": ""
+    },
+    {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "pnpm install --prod --frozen-lockfile --ignore-scripts --offline"
+      ],
+      "exit_code": 0,
+      "stdout": "Lockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +93\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 93, reused 93, downloaded 0, added 89\nProgress: resolved 93, reused 93, downloaded 0, added 91\nProgress: resolved 93, reused 93, downloaded 0, added 93, done\n\ndependencies:\n+ @modelcontextprotocol/sdk 1.32.2\n+ typescript 6.0.3\n\ndevDependencies: skipped\n\nDone in 2.7s using pnpm v10.33.2\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/mcp-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_version\":\"1\",\"checks\":7,\"completed\":true,\"cases\":[\"actual atlas mcp entrypoint, stdio discovery and execution annotation\",\"actual CLI object status\",\"offline static analysis does not grant verification\",\"missing approved policy cannot become PASS\",\"prefixed invalid branch components refused before execution\",\"actual incompatible child executable returns a private error\",\"server responds after a child failure\"],\"provider_calls\":false,\"container_checks_run\":false}\n",
+      "stderr": "Switched to a new branch 'agent/a'\nSwitched to a new branch 'agent/b'\n"
+    }
+  ],
+  "binary_sha256": "2c9bfa1494329a3fabf42be829c71981fb6895a5e716904b4aca459f7c801a33",
+  "cli": {
+    "completed": true,
+    "cases": [
+      "missing-table: positive control, refusal without publication, storage recovery",
+      "invalid-expiry: positive control, refusal without publication, storage recovery",
+      "object-only unsupported filename 0: UNKNOWN / NOT_VERIFIED, unchanged HEAD",
+      "object-only unsupported filename 1: UNKNOWN / NOT_VERIFIED, unchanged HEAD"
+    ],
+    "commands": [
+      {
+        "phase": "fixture",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "Initialized empty Git repository in D:/OpenSource/temp/windows/atlas-closure-cli-3835052811/.git/\n"
+      },
+      {
+        "phase": "fixture",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "[main (root-commit) f269d5a] fixture\n"
+      },
+      {
+        "phase": "init",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-3835052811\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-3835052811\\\\.git\"}}\n"
+      },
+      {
+        "phase": "task",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"id\":\"IU6RRS6PFRFBPJMOJBIAOD2ECE\"}\n"
+      },
+      {
+        "phase": "positive-control",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"id\":\"NMMGONC7YJQ7E6PLIR6JC4JMR7\"}\n"
+      },
+      {
+        "phase": "missing-table-denial",
+        "exit_code": 4,
+        "expected_exit": 4,
+        "output": "{\"error\":\"claim lookup unavailable; intent was not published\",\"exit_code\":4,\"schema_version\":\"1\"}\n"
+      },
+      {
+        "phase": "recovered",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"id\":\"674X56YMDNWQ4UXEWFWJIKA27A\"}\n"
+      },
+      {
+        "phase": "fixture",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "Initialized empty Git repository in D:/OpenSource/temp/windows/atlas-closure-cli-3410934114/.git/\n"
+      },
+      {
+        "phase": "fixture",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "[main (root-commit) 38ee5ea] fixture\n"
+      },
+      {
+        "phase": "init",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-3410934114\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-3410934114\\\\.git\"}}\n"
+      },
+      {
+        "phase": "task",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"id\":\"FGRBYCUQHRSXK26F7EKNRMRPDO\"}\n"
+      },
+      {
+        "phase": "positive-control",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"id\":\"HN6O3NIVHKNSEISPVAWVKDUW2I\"}\n"
+      },
+      {
+        "phase": "invalid-expiry-denial",
+        "exit_code": 4,
+        "expected_exit": 4,
+        "output": "{\"error\":\"claim lookup unavailable; intent was not published\",\"exit_code\":4,\"schema_version\":\"1\"}\n"
+      },
+      {
+        "phase": "recovered",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"id\":\"HBIIYJJN3TITODUGPJDKTS74NR\"}\n"
+      },
+      {
+        "phase": "fixture",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "Initialized empty Git repository in D:/OpenSource/temp/windows/atlas-closure-cli-3282539711/.git/\n"
+      },
+      {
+        "phase": "fixture",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "[main (root-commit) 1929a3b] fixture\n"
+      },
+      {
+        "phase": "init",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-3282539711\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-3282539711\\\\.git\"}}\n"
+      },
+      {
+        "phase": "base",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "1929a3bd755fb3244605003ee51e954ccdbc4fd7\n"
+      },
+      {
+        "phase": "blob",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "7c96aa8ead65dbb7e29a42404acc05aa1c340e8a\n"
+      },
+      {
+        "phase": "tree",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "065e6e8c7ecac31bcfc395e63a3d6f2dfda5dcaf\n"
+      },
+      {
+        "phase": "commit",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "7812973aad57a8ea66849e6ce3d92c95bf081fdf\n"
+      },
+      {
+        "phase": "branch",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": ""
+      },
+      {
+        "phase": "tree",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "2b12d59f54ac9c2415aea6281a43f34562bedd65\n"
+      },
+      {
+        "phase": "commit",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "5f1790c1094103c29df44319019780b6a8aaa3c1\n"
+      },
+      {
+        "phase": "branch",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": ""
+      },
+      {
+        "phase": "portable-path",
+        "exit_code": 3,
+        "expected_exit": 3,
+        "output": "{\"base_sha\":\"1929a3bd755fb3244605003ee51e954ccdbc4fd7\",\"candidate_tree_oid\":\"b5c188e5394391cd26f4d91c2bf4cd9dbfb8ad48\",\"classification\":\"UNKNOWN\",\"evidence\":null,\"gate\":\"NOT_VERIFIED\",\"input_shas\":[\"7812973aad57a8ea66849e6ce3d92c95bf081fdf\",\"5f1790c1094103c29df44319019780b6a8aaa3c1\"],\"reason\":\"unsupported path: COM¹.ts\",\"refs\":[\"refs/heads/unsupported/left0\",\"refs/heads/supported/right0\"],\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-3282539711\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-3282539711\\\\.git\"},\"schema_version\":\"1\"}\n"
+      },
+      {
+        "phase": "unchanged HEAD",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "1929a3bd755fb3244605003ee51e954ccdbc4fd7\n"
+      },
+      {
+        "phase": "tree",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "a81a303ee43a0fff575241765944db4acd571cb9\n"
+      },
+      {
+        "phase": "commit",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "33de70ae68e3af61bddb51a81cb269b1268d9024\n"
+      },
+      {
+        "phase": "branch",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": ""
+      },
+      {
+        "phase": "tree",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "2b12d59f54ac9c2415aea6281a43f34562bedd65\n"
+      },
+      {
+        "phase": "commit",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "6cbcf1b6b58ac2137d2563a0ce8406af63d2b4ca\n"
+      },
+      {
+        "phase": "branch",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": ""
+      },
+      {
+        "phase": "portable-path",
+        "exit_code": 3,
+        "expected_exit": 3,
+        "output": "{\"base_sha\":\"1929a3bd755fb3244605003ee51e954ccdbc4fd7\",\"candidate_tree_oid\":\"c8a3c4e6c55f441e1b5c6eb3de2edbacea340114\",\"classification\":\"UNKNOWN\",\"evidence\":null,\"gate\":\"NOT_VERIFIED\",\"input_shas\":[\"33de70ae68e3af61bddb51a81cb269b1268d9024\",\"6cbcf1b6b58ac2137d2563a0ce8406af63d2b4ca\"],\"reason\":\"unsupported path: invalid�.ts\",\"refs\":[\"refs/heads/unsupported/left1\",\"refs/heads/supported/right1\"],\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-3282539711\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-3282539711\\\\.git\"},\"schema_version\":\"1\"}\n"
+      },
+      {
+        "phase": "unchanged HEAD",
+        "exit_code": 0,
+        "expected_exit": 0,
+        "output": "1929a3bd755fb3244605003ee51e954ccdbc4fd7\n"
+      }
+    ]
+  },
+  "http": {
+    "cases": [
+      "native loopback server",
+      "actual authenticated task",
+      "malformed receipt private HTTP 500",
+      "invalid task private HTTP 500"
+    ],
+    "checks": 4,
+    "completed": true,
+    "fault_injection": "owned temporary SQLite ledger only",
+    "startup_token_recorded": false
+  },
+  "mcp": {
+    "schema_version": "1",
+    "checks": 7,
+    "completed": true,
+    "cases": [
+      "actual atlas mcp entrypoint, stdio discovery and execution annotation",
+      "actual CLI object status",
+      "offline static analysis does not grant verification",
+      "missing approved policy cannot become PASS",
+      "prefixed invalid branch components refused before execution",
+      "actual incompatible child executable returns a private error",
+      "server responds after a child failure"
+    ],
+    "provider_calls": false,
+    "container_checks_run": false
+  }
+}

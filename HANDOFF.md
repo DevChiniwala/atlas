@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-03. Current integrated application source: private master
+Updated 2026-12-04. Current integrated application source: private master
 `60c2914ceef1be40d0f14dbd0e365fde83d68512`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
@@ -90,6 +90,19 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Review-closure packages at clean source 13e78cd pass all five cross-builds,
+  provenance and archive checksums. Extracted Windows and nonroot WSL/Linux each
+  pass four real CLI claim/path fault scenarios, four HTTP fault checks and seven
+  MCP entrypoint checks. Claim refusal/recovery uses owned temporary SQLite
+  ledgers; unsupported filenames exist only in Git objects, never host devices.
+  Linux bootstrap additionally passes seven static/install checks, retaining
+  NOT_VERIFIED gates without policy. Exact native commands, source/archive/helper
+  hashes: docs/evidence/review-closure-final.json. The subsequent bookkeeping
+  commit changes no executable source. All 15 original findings have current
+  dispositions; the fresh CI billing refusal and independent review remain
+  external gates before normal integration of #20/#21/#22. No master merge,
+  deployment, live provider/model call or billing/protection change occurred.
 
 - The user's "do all and resolve all the fixes" expands existing PR #22 instead
   of creating another feature branch/PR. All 15 original #11 findings now have
