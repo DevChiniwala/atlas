@@ -18,10 +18,23 @@ landing. MCP seven, mocked context nine and mocked board 16 checks pass; all
 docs/evidence/ledger-clock-session.json. No live provider, remote context or
 deployment is exercised.
 
-Remaining: clean-head packages and this branch's current CI/review; reconcile
-legacy OpenCrawl findings with Claude separately; clean-checkout packaging and
-independent review remain distinct release gates. PR #20 records integration;
-this follow-up is stacked on it. No additional master merge is implied.
+Clean functional source 53307f9 produces five checked archives with clean Git
+provenance. Extracted Windows passes all 15 package workflow checks, including
+actual approved-image variants. Extracted nonroot WSL/Linux passes bootstrap
+seven, MCP seven, HTTP four and a real image-enabled conflict/control demo.
+Candidate trees match across native packages. Exact final records/commands and
+archive hashes: docs/evidence/ledger-clock-final.json. Cross-built macOS/ARM
+archives have no additional native runtime claim in this batch.
+
+Remaining: current branch CI and independent review; reconcile legacy OpenCrawl
+findings with Claude separately. PR #20 records integration; this follow-up is
+stacked on it. No additional master merge is implied.
+
+External CI blocker: PR #21 functional head 53307f9 run 47149902575 has no
+started jobs. GitHub annotations identify failed payments/spending-limit state;
+no account settings were changed. Post-merge master 60c2914 run 47142228428
+subsequently passed all three hosts. This distinction is preserved in final
+package/CI evidence; the branch is not described as CI-green.
 
 ## Approved integration of #12–#19
 
@@ -30,7 +43,8 @@ user approved normal merges. Linux/macOS/Windows PR CI passed for every head;
 each actual merge tree equals its tested source tree. Final tree
 35668a68e60c7731bd04f2816dd4ca2632084536 equals API head 2095c6b. Exact commits,
 parents, head preconditions and CI jobs: docs/evidence/stack-integration.json.
-Post-merge CI 47142228428 is a separate live check, not inferred from PR results.
+Post-merge CI 47142228428 subsequently passed all three hosts; its exact final
+jobs/steps are in ledger-clock-master-ci-final.json, separate from PR results.
 A fresh clean-source binary and doctor completed; no-image offline conflict and
 compatible-control smoke passes with truthful NOT_VERIFIED gates while local
 Docker Desktop is unavailable. No image execution is claimed for that smoke.

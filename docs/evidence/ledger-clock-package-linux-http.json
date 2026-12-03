@@ -1,0 +1,1 @@
+{"cases":["native loopback server","actual authenticated task","malformed receipt private HTTP 500","invalid task private HTTP 500"],"checks":4,"completed":true,"fault_injection":"owned temporary SQLite ledger only","startup_token_recorded":false}

@@ -2,7 +2,8 @@
 
 Updated 2026-12-03 after approved integration of #12–#19 into master 60c2914.
 Its application tree exactly matches tested API head 2095c6b. All eight source
-heads passed Linux/macOS/Windows CI. Post-merge master CI is tracked separately.
+heads passed Linux/macOS/Windows CI. Post-merge master run 47142228428 also
+passed all three hosts; exact final steps: ledger-clock-master-ci-final.json.
 Historical audit prose is preserved in
 [the prior checkpoint](handoffs/2026-11-28-pre-release-benchmark-audit.md).
 No release candidate is declared ready. LOCAL means checked locally; PARTIAL
@@ -15,6 +16,17 @@ demo and browser/a11y checks). Retention, fingerprint-error handling, approval
 validation, clock sampling and meaningful tampering regressions are fixed there;
 master 60c2914 does not yet contain them. No independent approval or additional
 master merge is implied. Legacy OpenCrawl findings remain separate work.
+
+Current external blocker: #21 functional head 53307f9 CI 47149902575 was
+refused before any job started (GitHub payments/spending-limit annotations).
+Local test/package success cannot replace that current-source CI/review gate.
+No billing, protection or deployment setting was changed.
+
+Clean 53307f9 package validation is complete locally: five checked archives;
+15 Windows package checks; nonroot WSL bootstrap/MCP/HTTP and approved-image
+demo, with identical candidate trees across native default fixtures. Exact
+commands/hashes and runtime scope: ledger-clock-final.json. macOS/ARM artifacts
+are cross-built here; native runtime coverage is not inferred from compilation.
 
 | Section 20 criterion | Current evidence and remaining requirement | State |
 |---|---|---|
@@ -32,7 +44,7 @@ master merge is implied. Legacy OpenCrawl findings remain separate work.
 | Offline OpenCrawl mock and honest real status | Context, publication and read-only reconciliation CLI/mock suites; real authenticated endpoint/ACL behavior unverified. | LOCAL (mock) |
 | No default sensitive history transmission | Metadata-only adapters; explicit hash/scope/visibility opt-ins; token ingress/response tests. No live provider calls in this audit. | LOCAL |
 | Truthful mobile/desktop website/dashboard | Static export, 12 Go-server browser checks and nine a11y smoke checks; hosted authenticated visual QA unverified, owner-only preview remains older fa97894. | PARTIAL |
-| Core/adversarial current-source CI published | #19 run 47036354364 passed all three hosts at 2095c6b; every #12–#18 source head is also green. All actual integrated trees match those tested heads. Post-merge master run 47142228428 remains a separate live check. Remaining #11 findings are not implied fixed. | SOURCE PASS |
+| Core/adversarial current-source CI published | #19 run 47036354364 and post-merge master 47142228428 passed all three hosts; every #12–#18 source head is also green. All actual integrated trees match those tested heads. Ledger/clock #21 is a subsequent isolated source: its CI did not start because of GitHub billing/spending state. Local results are recorded separately. | MASTER PASS / FOLLOW-UP BLOCKED |
 | Reproducible raw benchmarks without fake claims | v2 measures Git/path baselines, compiler oracles, static decisions and opt-in actual receipts; unknowns/invalid baselines and omitted experiments explicit. Full results/commands: benchmark-session.json. | LOCAL |
 | Retained licenses/notices | Pinned 237-component inventory, package audit and missing-notice refusal tests. No new dependency or copied upstream implementation in benchmark follow-up. | LOCAL |
 | README/status/handoff match implementation | Current canonical audit replaces stale board/CI claims; history remains separate. Exact changed files, commands and hashes in benchmark-session.json. | LOCAL |
@@ -50,8 +62,8 @@ The benchmark does not establish real-agent productivity, production precision,
 OpenCrawl effectiveness, field reliability or a performance advantage. Follow the
 [benchmark guide](BENCHMARKS.md) to reproduce observations and their limitations.
 
-Next: confirm post-merge master CI and the isolated ledger/clock branch CI,
-review its clean-head packages, then reconcile remaining legacy OpenCrawl work
+Next: restore the isolated ledger/clock branch CI after the external account
+block is resolved, review its clean-head packages, then reconcile legacy OpenCrawl work
 with Claude. Keep publication/signing and live-provider operations explicit.
 
 Policy-read follow-up, 2026-12-02: Load now uses root-relative handles, rejects

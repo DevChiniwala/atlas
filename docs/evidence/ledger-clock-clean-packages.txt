@@ -1,0 +1,6 @@
+Packaged atlas-0.1.0-dev-linux-amd64.tar.gz
+Packaged atlas-0.1.0-dev-linux-arm64.tar.gz
+Packaged atlas-0.1.0-dev-darwin-amd64.tar.gz
+Packaged atlas-0.1.0-dev-darwin-arm64.tar.gz
+Packaged atlas-0.1.0-dev-windows-amd64.zip
+5 verified packages created with notices and SHA256SUMS.

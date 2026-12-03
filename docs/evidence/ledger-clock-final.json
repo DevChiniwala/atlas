@@ -1,0 +1,180 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T16:36:05.107Z",
+  "functional_source_commit": "53307f91916ed3394f16de87bc43946ead02ad9f",
+  "source_dirty": false,
+  "branch": "codex/ledger-clock-hardening",
+  "pr": "https://github.com/DevChiniwala/atlas/pull/21",
+  "packages": [
+    {
+      "target": "linux/amd64",
+      "archive": "atlas-0.1.0-dev-linux-amd64.tar.gz",
+      "sha256": "bd420d598894db262bc8734642677e07bcabda7849f81a2868db174b80b95741",
+      "size_bytes": 5834785
+    },
+    {
+      "target": "linux/arm64",
+      "archive": "atlas-0.1.0-dev-linux-arm64.tar.gz",
+      "sha256": "78295dd72233a76c9aff5d853488c16dac66ca90476d560c5c8c8bf279050ffd",
+      "size_bytes": 5388973
+    },
+    {
+      "target": "darwin/amd64",
+      "archive": "atlas-0.1.0-dev-darwin-amd64.tar.gz",
+      "sha256": "885ab891e2d4fb7f3970ed766f5ab823f01cc6f549bbe18f38775e884181986b",
+      "size_bytes": 5819179
+    },
+    {
+      "target": "darwin/arm64",
+      "archive": "atlas-0.1.0-dev-darwin-arm64.tar.gz",
+      "sha256": "2d9272a5dd2f60b57a57a163b4f20f74215511e1456fcb00b3b8fadf819a79fa",
+      "size_bytes": 5474013
+    },
+    {
+      "target": "windows/amd64",
+      "archive": "atlas-0.1.0-dev-windows-amd64.zip",
+      "sha256": "585597a896a4a97763b7c64e6b773f77d8cbb779287cc3ec4b84d4e93add76e5",
+      "size_bytes": 6281101
+    }
+  ],
+  "commands": [
+    {
+      "command": "node scripts/build.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-clean-build.txt"
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-clean-provenance.txt"
+    },
+    {
+      "command": "node scripts/package.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-clean-packages.txt"
+    },
+    {
+      "command": "ATLAS_PACKAGE_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 node scripts/package-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/package-smoke-windows-amd64.json"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/repositories/atlas-codex-core/scripts/wsl-smoke.sh /mnt/d/OpenSource/repositories/atlas-codex-core/dist/packages/atlas-0.1.0-dev-linux-amd64.tar.gz bd420d598894db262bc8734642677e07bcabda7849f81a2868db174b80b95741 /mnt/d/OpenSource/toolchains/wsl-validation-node22/node-v22.23.4-linux-x64.tar.xz 1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce /mnt/d/OpenSource/toolchains/wsl-validation-pnpm/pnpm-10.33.2.tgz 7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610 /mnt/d/OpenSource/reviews/atlas-ledger-clock/linux-package.json",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-package-linux.json"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/reviews/atlas-ledger-clock/linux-entrypoints.sh /home/devch/oss-campaign/atlas-wsl-check.KddhEx",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-package-linux-demo.json",
+      "notes": "MCP seven, HTTP four and actual approved-image CLI demo against the extracted Linux archive. Workspace checked against strict native fixture pattern."
+    }
+  ],
+  "native_runtime": {
+    "windows": {
+      "package_checks": 15,
+      "commands": 12,
+      "actual_image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9"
+    },
+    "linux": {
+      "nonroot": true,
+      "bootstrap_checks": 7,
+      "mcp": 7,
+      "http": 4,
+      "actual_image": "sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9",
+      "candidate_trees_match_windows": true
+    }
+  },
+  "master_ci": {
+    "commit": "60c2914ceef1be40d0f14dbd0e365fde83d68512",
+    "run": 47142228428,
+    "conclusion": "success",
+    "all_three_hosts_pass": true
+  },
+  "branch_ci": {
+    "head": "53307f91916ed3394f16de87bc43946ead02ad9f",
+    "run": 47149902575,
+    "conclusion": "failure",
+    "test_jobs_started": false,
+    "reason": "GitHub payments/spending-limit annotation; no CI test execution. Billing settings unchanged."
+  },
+  "evidence": [
+    {
+      "path": "docs/evidence/ledger-clock-clean-build.txt",
+      "sha256": "00436b8a4af7f22d8fabb945215ead1320937982676837c3a4438e93eb9721c4"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-clean-provenance.txt",
+      "sha256": "108d4c7c75eb8771732770e18fc1e7f18a9630fd899d16b73fdf917bb293fe3f"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-clean-packages.txt",
+      "sha256": "b5a4daa5cf138ad001e12e782552b9617a6cc684d0ff829371461b9932be4d1c"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-native-package.txt",
+      "sha256": "eb424dd5ffcb561b5723d00b78f14207965dbe921991d7c5da191dc2920ab206"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-package-linux.json",
+      "sha256": "21c857a214770b0b7f5f80f8dd3d7af8a7d2d4e8d9f1d9d3fc1a403928e0eb87"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-package-linux-mcp.json",
+      "sha256": "5b4569c46089079642ebd440aa22884a5cbf6d5d61f5c4e3acb3ef35b49df222"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-package-linux-http.json",
+      "sha256": "30483c7f3d794d76939049a2b2aea1589cfab4a2699bd2a702a88ea218199ad6"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-package-linux-demo.json",
+      "sha256": "205e736238d6fca9047f9cb9394de0f8ebae9447ecce9c5fc82d19a623a9c982"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-master-ci-final.json",
+      "sha256": "91c2d0f30d98566192b76f242b784e581ed5d169efab20d2a9e15badd62694b6"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-ci-blocked.json",
+      "sha256": "0995a847a31a0c7454bbe5bf1d3699c0ab2b62f8298b599e720be4c1d806c484"
+    },
+    {
+      "path": "docs/evidence/package-smoke-windows-amd64.json",
+      "sha256": "e2683ba76258109e8f58538221793843553cadf8ed81df6a89ab5894a220ba23"
+    }
+  ],
+  "external_evidence": [
+    {
+      "path": "D:/OpenSource/reviews/atlas-ledger-clock/linux-tests.ps1",
+      "sha256": "6a44d3bc452362f9abdb0cc68850aae77c21c8f08e7a829343655c1240d668fe"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-ledger-clock/linux-entrypoints.sh",
+      "sha256": "2663bebacce39a01287d92b551e162101b34b74bee40eb9334d4c2071ca6e4a2"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-ledger-clock/linux-entrypoints.txt",
+      "sha256": "a99da9646919597298a5ed9734f86d0f27edab8c903217b4c02b7e7e3b2ddd5c"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-ledger-clock/linux-package-bootstrap.txt",
+      "sha256": "3f96a2cfbd22fd90223971835bfcb7301d3bddee3308817b55b42de0239b74d1"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-ledger-clock/write-evidence.mjs",
+      "sha256": "432236adaafa7980eda99de0e5b1a72f49fdefb487adc4fa891ba6b30ec839d5"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-ledger-clock/record-final.mjs",
+      "sha256": "33f81b1e82ceb29cf4325465ba681107f461de0cd4e4279a0b039c9a7bf7f741"
+    }
+  ],
+  "limitations": [
+    "Cross-build success is not native macOS or ARM runtime evidence. Native runtime here covers Windows amd64 and nonroot WSL/Linux amd64.",
+    "Approved-image receipts are real container execution; synthetic gate fixtures in the separate unit run are not.",
+    "No independent review, default-branch merge, deployment, live provider/OpenCrawl call, signing or billing/security setting change.",
+    "This record is a subsequent documentation/evidence-only commit; executable source and package provenance remain tied to 53307f9.",
+    "CI on the functional source was blocked before any job started; local checks do not replace current GitHub CI."
+  ]
+}

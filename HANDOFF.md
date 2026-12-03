@@ -16,8 +16,9 @@ API head 2095c6b. Exact heads, parents, commits and CI job evidence:
 docs/evidence/stack-integration.json. No direct/force push, protection bypass,
 branch deletion, deployment or repository setting change.
 
-Post-merge run 47142228428 is separate from PR CI; consult its live result and
-the recorded snapshot rather than inferring it passed. The fresh local binary
+Post-merge run 47142228428 passed Linux, macOS and Windows. Its final job/step
+record is in docs/evidence/ledger-clock-master-ci-final.json; the older snapshot
+remains historical. The fresh integrated local binary
 records vcs.revision=60c2914 and vcs.modified=false. Doctor completed; Docker
 Desktop was unavailable, so the explicit offline demo produced CONTRACT_BREAK
 and NO_DETECTED_CONFLICT with NOT_VERIFIED gates. No host fallback. Earlier
@@ -106,7 +107,28 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   MCP seven, mocked context nine and mocked board 16 checks pass; notice audit
   finds all 237 components covered. Commands, hashes and limits:
   docs/evidence/ledger-clock-session.json. Synthetic gate controls are not
-  execution receipts. Clean-head packaging and this branch's CI remain separate.
+  execution receipts. Clean-head packaging and this branch's CI are recorded
+  separately in docs/evidence/ledger-clock-final.json.
+
+- Opened PR #21 at functional source 53307f9, stacked on bookkeeping #20.
+  GitHub run 47149902575 did not start any test job: all three host annotations
+  report failed account payments or the spending limit. No billing/security
+  setting changed. Local checks are not a passing GitHub matrix. Master run
+  47142228428 completed successfully on all three hosts while local clean-head
+  package checks continued. No merge, hosted update or independent approval.
+
+- Clean functional commit 53307f9 builds all five targets and produces five
+  checksum-verified archives with notices; build provenance reports no dirty
+  source. Extracted Windows passes the full 15-check package workflow (actual
+  approved-image demo variants, dependency imports, MCP and mocked connectors).
+  Extracted nonroot WSL/Linux passes bootstrap seven, MCP seven, real HTTP four
+  and the image-enabled CLI demo. Both native packages produce identical
+  candidate trees for the default conflict/control fixtures. macOS/ARM archives
+  are cross-built, not claimed natively exercised in this batch. Final evidence
+  and exact source/archive hashes: docs/evidence/ledger-clock-final.json.
+  Subsequent bookkeeping changes no executable source. Next: resolve GitHub's
+  account-level CI block, rerun the current branch, obtain review of #20/#21 and
+  reconcile legacy OpenCrawl findings with Claude. No automatic master merge.
 
 - Integrated #12–#19 with expected-head GitHub merges and explicit user approval.
   Before each merge, checked the current master and candidate tree against the
