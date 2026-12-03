@@ -1,5 +1,22 @@
 # Implementation status
 
+## Approved integration of #12–#19
+
+All eight requested heads are merged into private master 60c2914 after the
+user approved normal merges. Linux/macOS/Windows PR CI passed for every head;
+each actual merge tree equals its tested source tree. Final tree
+35668a68e60c7731bd04f2816dd4ca2632084536 equals API head 2095c6b. Exact commits,
+parents, head preconditions and CI jobs: docs/evidence/stack-integration.json.
+Post-merge CI 47142228428 is a separate live check, not inferred from PR results.
+A fresh clean-source binary and doctor completed; no-image offline conflict and
+compatible-control smoke passes with truthful NOT_VERIFIED gates while local
+Docker Desktop is unavailable. No image execution is claimed for that smoke.
+No code/runtime behavior changed in this bookkeeping branch. Original/Claude
+worktrees, global credentials/settings, private audience and hosted preview were
+preserved. Remaining #11 ledger/legacy adapter/clock work and live-provider/
+authenticated hosted QA are still explicit. A release candidate is not declared.
+Earlier sections below retain the source-specific implementation checkpoints.
+
 ## API failure recovery (codex/api-failure-recovery)
 
 Implemented: verification-worker panic recovery with private failure status and
