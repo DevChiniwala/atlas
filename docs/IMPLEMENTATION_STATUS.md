@@ -1,21 +1,50 @@
 # Implementation status
 
-## Public beta preparation (unmerged)
+## Public source candidate; beta preparation (unmerged)
+
+The audited source candidate is public as of 2026-12-04. Master remains 60c2914;
+PRs #20–#23 are not merged. Private vulnerability reporting, dependency alerts,
+secret scanning and push protection are enabled. Master requires a PR, resolved
+conversations and up-to-date Linux/macOS/Windows checks bound to GitHub Actions;
+admins are included and force pushes/deletions are refused. The solo-owner rule
+requires zero independent approvals; this is not an independent review approval.
+Add the new security job to required checks after the older PR stack integrates.
+Exact observed configuration: docs/evidence/public-source-settings.json.
+
+Publication audit completed before visibility changed: all reachable local/remote
+and fetched PR history, 23 PRs' collaboration text, 481 retained Actions artifacts,
+119 retained workflow logs and 11 tracked screenshots. Of 600 retained items,
+574 scanned clear and 26 contained 67 reviewed canonical symbol-hash fragments;
+zero unresolved findings. Five negative/positive classifier controls and real
+generic/vendor credential-detection controls passed. The source exception remains
+limited to complete typed symbol hashes. Raw archives/reports remain private;
+docs/evidence/publication-audit-summary.json records hashes and scope. This is
+not a security certification. Six subsequent CI runs had no started job steps.
+
+Clean source 302698b passes with Go 1.27.4 / Node 22.23.5: Go tests/vet, 126
+Node tests, static export, five clean-provenance archives, licenses and all 15
+extracted Windows package assertions with the approved image below. No required
+checks were skipped. Exact command output: docs/evidence/clean-release-check.json.
+Fresh browser checks pass 30 layout/interaction checks from 320px to 3840px in
+both themes, 12 live/fixture web checks, nine accessibility smoke checks, public
+token-discard/loopback controls, 32 axe route/theme/tab combinations with zero
+violations, and local publication metadata/notices. Axe incomplete checks remain
+explicit; this is not WCAG certification. No hosted/public-site QA is inferred.
 
 Runtime follow-up: verified official security patches Go 1.27.4 / Node 22.23.5;
 active requirements, go.mod, CI and both Docker base digests are updated. Fresh
 upgraded-runtime Go race passes 205 results in 16 packages with no failures/skips;
 Node passes 123 and the static export builds. Verifier immutable ID:
 8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7.
-Upgraded-runtime clean archives, final CI and release execution remain pending.
+Upgraded-runtime clean archives now pass; final CI and release execution remain pending.
 Clean edcfafa passes five archives and 15 Windows package checks in the old
 environment. Its complete image sequence takes about 826 seconds here; a first
 600-second harness timeout is retained privately. The 1200-second parent budget
 keeps all individual command/check limits and records their actual durations.
 
 Target: v0.1.0-beta.1, public source candidate first, then CI-gated packages and
-the existing Sites website. Repository visibility and hosting remain unchanged
-until the complete privacy/history/artifact audit passes. No beta release is
+the existing Sites website. Repository visibility changed only after the complete
+privacy/history/artifact audit passed; hosting is unchanged. No beta release is
 claimed. The backend API and receipt schema are unchanged.
 
 Implemented: patched cross-spawn 7.1.0 override/lock/notices; loopback-only dashboard
@@ -34,7 +63,7 @@ sites. Npm dependency audit reports zero advisories after the patch; govulncheck
 1.10.0 exits zero. Notice inventory covers 237 installed components. Local all-ref
 Gitleaks scan is clear after the typed symbol-hash false-positive exception, with
 a positive credential-detection control. Retained Actions artifacts/logs are still
-being audited; source scanning alone does not clear publication.
+fully audited as described above; source scanning alone did not clear publication.
 
 Pending: exact clean-source archives, final release workflow runtime/attestation
 execution, current GitHub CI/review and normal integration of the outstanding

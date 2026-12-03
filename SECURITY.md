@@ -4,11 +4,12 @@ This is an unreleased beta candidate. Read [the threat model](docs/SECURITY.md)
 before executing repository checks. Never put credentials, private source or
 exploitable details in public issues.
 
-Before source publication, contact the owner through an existing trusted private
-channel. GitHub private vulnerability reporting must be enabled and its owner
-notifications checked before the public beta launches. Once enabled, use
+GitHub private vulnerability reporting is enabled for this public source candidate.
+Use
 [Report a vulnerability](https://github.com/DevChiniwala/atlas/security/advisories/new)
-on the repository's Security page. If that route is unavailable, do not substitute
+on the repository's Security page. Owner notification delivery still needs an
+owner-side check before the beta launches. If that route is unavailable, use an
+existing trusted private channel and do not substitute
 a public issue. No reporting email address or independent security certification
 is claimed.
 

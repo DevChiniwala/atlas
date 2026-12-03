@@ -1,5 +1,15 @@
 # Engineering decisions
 
+25. Public-source access follows the completed history/artifact/privacy audit;
+beta packages and Site publication remain separately gated. Protect master with
+strict GitHub-Actions-bound checks, mandatory PRs and conversation resolution,
+including administrators, without force pushes or deletion. This single-owner
+repository has no independent GitHub approver configured: approval count zero
+does not imply independent review. Preserve that limitation rather than issuing
+self-approval or bypassing a required check. Initially require the three checks
+present on the existing PR stack; add the new security check after those PRs
+integrate. Do not weaken protection to unblock a failed or stale check.
+
 24. The first public target is v0.1.0-beta.1. Publish an audited, unannounced source
 candidate before relying on public CI; tag and announce only after the exact
 integrated source passes. Runtime packages still require Node/pnpm. Public static

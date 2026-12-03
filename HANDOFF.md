@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-04. Current integrated application source: private master
+Updated 2026-12-04. Current integrated application source: public candidate master
 `60c2914ceef1be40d0f14dbd0e365fde83d68512`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
@@ -97,6 +97,30 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+2026-12-04 public-source checkpoint (not a beta release): after auditing all
+600 retained Actions items (481 artifacts / 119 log archives), reachable/fetched
+PR history, collaboration text and 11 screenshots, the authorized unannounced
+source candidate is public. No unresolved credential findings; 67 canonical
+symbol-hash fragment false positives were checked against original archive bytes.
+Private raw evidence is under D:/OpenSource/reviews/atlas-public-beta-2026-12-04.
+The committed summary contains only scope/counts/hashes. GitHub private reporting,
+dependency alerts, secret scanning/push protection are enabled. Master now requires
+up-to-date three-platform Actions checks, PRs and resolved conversations including
+admins; no force/deletion. Solo-owner approval count zero is not review approval.
+
+Clean source 302698b passes patched Go 1.27.4 / Node 22.23.5 build/tests/vet,
+126 Node tests, static export with downloadable dependency/bundled notices,
+five archives and 15 native Windows package assertions with actual Docker checks.
+Image: sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7.
+Browser checks pass V2 30, web 12, accessibility smoke nine, 32 axe combinations
+and public-origin credential refusal/loopback controls. See clean-release-check,
+public-source-settings and publication-audit-summary evidence. No release,
+attestation, global agent install, paid call or Site deployment is implied.
+The outstanding #20–#23 stack still needs current public CI, review and normal
+integration; afterwards require its new security job on master. Do not bypass
+checks or change billing. Real provider compatibility and owner notification
+delivery remain unverified. Preserve the original and Claude worktrees.
 
 - Runtime audit updates active requirements, go.mod, CI and Docker base digests
   to official security patches Go 1.27.4 / Node 22.23.5. Both Windows SDK archives

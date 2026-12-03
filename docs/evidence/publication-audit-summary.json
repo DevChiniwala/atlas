@@ -1,0 +1,56 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T23:28:50.412Z",
+  "repository": "DevChiniwala/atlas",
+  "scope": "Reachable Git/PR history, retained Actions artifacts/logs, collaboration text, and tracked product screenshots; not a security certification",
+  "retained_original_items": 600,
+  "artifacts": 481,
+  "original_runs": 119,
+  "new_unstarted_runs": [
+    {
+      "run_id": 47224980563,
+      "status": "NO_JOB_STARTED",
+      "jobs": 4
+    },
+    {
+      "run_id": 47224970820,
+      "status": "NO_JOB_STARTED",
+      "jobs": 4
+    },
+    {
+      "run_id": 47213354485,
+      "status": "NO_JOB_STARTED",
+      "jobs": 4
+    },
+    {
+      "run_id": 47213345344,
+      "status": "NO_JOB_STARTED",
+      "jobs": 4
+    },
+    {
+      "run_id": 47211114367,
+      "status": "NO_JOB_STARTED",
+      "jobs": 4
+    },
+    {
+      "run_id": 47210987729,
+      "status": "NO_JOB_STARTED",
+      "jobs": 4
+    }
+  ],
+  "scanner_clear": 574,
+  "reviewed_artifacts": 26,
+  "canonical_symbol_hash_fragments": 67,
+  "unresolved_findings": 0,
+  "pull_requests_text_scanned": 23,
+  "tracked_screenshots_reviewed": 11,
+  "source_history_findings": 0,
+  "collaboration_text_findings": 0,
+  "scanner": "gitleaks 8.30.1",
+  "source_scan_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "retained_audit_sha256": "524c6f9ae23a069c1d507229be6044db55cd5c7dc4e9bd055ee871126a6ddfcb",
+  "classifier_source_sha256": "9d1fba23da683487e0afb278a65505e73f3d818c0c3bbda8e7ee3181f9ede7b8",
+  "classifier_negative_controls": 5,
+  "raw_records": "Retained privately; no credentials or source archives included in this summary",
+  "publicity": "unannounced source candidate only; beta packages/site remain gated"
+}

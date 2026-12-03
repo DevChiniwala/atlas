@@ -1,5 +1,21 @@
 # Release acceptance audit
 
+2026-12-04 source-publication checkpoint: the source candidate is public after
+all 600 retained Actions items, fetched PR/source history, collaboration text and
+tracked screenshots were reviewed, with zero unresolved credential findings.
+Private raw records stay outside this repository. Summary and configuration:
+publication-audit-summary.json and public-source-settings.json. Master is now
+protected by strict PR/CI requirements including administrators; no merge,
+published beta or Site deployment has occurred. Independent review is not claimed.
+
+Clean 302698b on patched Go 1.27.4 / Node 22.23.5 passes tests/vet, 126 Node
+tests, the static export, five archives, notice audit and 15 native Windows
+package assertions including real Docker execution. Browser coverage now passes
+30 V2 checks (320px–3840px, both themes), 12 web/nine accessibility checks,
+public-origin credential controls and 32 axe combinations. Required current
+GitHub CI, integration, actual release/attestation and anonymous hosted QA remain.
+Earlier entries below describe historical checkpoints and do not override this.
+
 Public-beta preparation (2026-12-04) is unmerged on codex/public-beta-readiness.
 The npm audit newly identified GHSA-ghv9-86vm-4v8m in cross-spawn 7.0.6; patched
 7.1.0 is pinned and the fresh audit is clear. This did not demonstrate an ATLAS

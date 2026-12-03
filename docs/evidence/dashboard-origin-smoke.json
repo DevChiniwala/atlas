@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "browser": "158.0.8127.89",
+  "simulated_origins": true,
+  "checks": [
+    {
+      "origin": "https://atlas.example.invalid",
+      "status": "PASS",
+      "api_requests": 0
+    },
+    {
+      "origin": "http://atlas.example.invalid",
+      "status": "PASS",
+      "api_requests": 0
+    },
+    {
+      "origin": "https://127.0.0.1.example.invalid",
+      "status": "PASS",
+      "api_requests": 0
+    },
+    {
+      "origin": "https://localhost.example.invalid",
+      "status": "PASS",
+      "api_requests": 0
+    },
+    {
+      "origin": "loopback",
+      "status": "PASS",
+      "refresh_and_disconnect": true
+    }
+  ]
+}
