@@ -134,26 +134,47 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 	s.mu.Unlock()
 	w.WriteHeader(202)
 	json.NewEncoder(w).Encode(response)
-	go func() {
-		defer cancel()
+	go s.runVerificationJob(ctx, job, func() (verification.Receipt, error) {
 		c, e := gitops.Prepare(ctx, s.Repo, request.Left, request.Right)
-		var receipt verification.Receipt
-		if e == nil {
-			defer c.Close()
-			receipt, e = verification.Verify(ctx, c, p, s.Store, "refs/heads/atlas/staging")
-		}
-		s.mu.Lock()
-		defer s.mu.Unlock()
-		job.State = "completed"
 		if e != nil {
+			return verification.Receipt{}, e
+		}
+		defer c.Close()
+		return verification.Verify(ctx, c, p, s.Store, "refs/heads/atlas/staging")
+	})
+	return true
+}
+
+func (s *Server) runVerificationJob(ctx context.Context, job *Job, run func() (verification.Receipt, error)) {
+	defer func() {
+		if recover() != nil {
+			s.mu.Lock()
 			job.State = "failed"
 			job.Error = "verification unavailable; inspect CLI diagnostics"
-		} else {
-			job.Receipt = &receipt
+			job.Receipt = nil
+			if ctx.Err() != nil {
+				job.State = "cancelled"
+			}
+			s.mu.Unlock()
 		}
-		if ctx.Err() != nil {
-			job.State = "cancelled"
-		}
+		// Sample cancellation before this cleanup, so a worker panic remains a
+		// failed job rather than being mistaken for our own context cancellation.
+		job.cancel()
 	}()
-	return true
+	receipt, e := run()
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	job.Receipt = nil
+	job.Error = ""
+	if ctx.Err() != nil {
+		job.State = "cancelled"
+		return
+	}
+	if e != nil {
+		job.State = "failed"
+		job.Error = "verification unavailable; inspect CLI diagnostics"
+		return
+	}
+	job.State = "completed"
+	job.Receipt = &receipt
 }

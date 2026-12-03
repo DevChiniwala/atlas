@@ -1,5 +1,28 @@
 # Implementation status
 
+## API failure recovery (codex/api-failure-recovery)
+
+Implemented: verification-worker panic recovery with private failure status and
+context cleanup; cancelled jobs withhold results. Shared row reads check Scan,
+Rows.Err and JSON validity, discard partial results and close their connection.
+Existing routes and successful response shapes remain unchanged, including []
+for empty lists. Worker lifecycle stubs are explicitly unpersisted; they do not
+establish successful container verification. Real SQLite regression fixtures
+prove an error after a readable first row and HTTP 500 without partial/private
+data. Focused Windows race and native Linux/WSL tests pass.
+Exact full checks/source hashes are in docs/evidence/api-session.json after
+execution. The initial full run hit the stopped Docker engine and was retained
+before the approved-image rerun; no host fallback was used.
+Healthy-engine full rerun passes 16 Go race packages with 183 test/subtest PASS
+results, zero failures/skips; vet and CLI build pass. Against that new server,
+browser 12, a11y nine and actual stdio MCP seven pass; license audit retains all
+237 notices. JavaScript is unchanged from #18's 115-test matrix, not rerun and
+relabeled locally. Native Linux/WSL passes all 12 new test/subtest cases.
+Parent #18 CI 47005982383 and current retries for #12–#15 passed all three OSes;
+#16/#17 were already green. All remain unmerged. Current API branch matrix and
+independent review remain separate. No new dependency, provider call, deployment,
+global preference, billing/security or protected-main change.
+
 ## MCP response hardening (codex/mcp-response-hardening)
 
 Implemented: object-only structured CLI reports; private isError responses for

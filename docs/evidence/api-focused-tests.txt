@@ -1,0 +1,60 @@
+=== RUN   TestVerificationWorkerPanicRecovery
+--- PASS: TestVerificationWorkerPanicRecovery (0.00s)
+=== RUN   TestVerificationWorkerFailureAndCancellation
+=== RUN   TestVerificationWorkerFailureAndCancellation/error
+=== RUN   TestVerificationWorkerFailureAndCancellation/cancelled-result
+=== RUN   TestVerificationWorkerFailureAndCancellation/cancelled-panic
+=== RUN   TestVerificationWorkerFailureAndCancellation/deadline
+--- PASS: TestVerificationWorkerFailureAndCancellation (0.00s)
+    --- PASS: TestVerificationWorkerFailureAndCancellation/error (0.00s)
+    --- PASS: TestVerificationWorkerFailureAndCancellation/cancelled-result (0.00s)
+    --- PASS: TestVerificationWorkerFailureAndCancellation/cancelled-panic (0.00s)
+    --- PASS: TestVerificationWorkerFailureAndCancellation/deadline (0.00s)
+=== RUN   TestJSONRowsRefusePartialResults
+=== RUN   TestJSONRowsRefusePartialResults/scan
+=== RUN   TestJSONRowsRefusePartialResults/iteration
+=== RUN   TestJSONRowsRefusePartialResults/malformed
+--- PASS: TestJSONRowsRefusePartialResults (0.02s)
+    --- PASS: TestJSONRowsRefusePartialResults/scan (0.01s)
+    --- PASS: TestJSONRowsRefusePartialResults/iteration (0.01s)
+    --- PASS: TestJSONRowsRefusePartialResults/malformed (0.01s)
+=== RUN   TestAPIReadFailureDoesNotPublishPartialData
+--- PASS: TestAPIReadFailureDoesNotPublishPartialData (0.14s)
+=== RUN   TestResourceResponseArraysPreserved
+--- PASS: TestResourceResponseArraysPreserved (0.14s)
+=== RUN   TestAPIJobUsesSharedReceiptGraphProjection
+--- PASS: TestAPIJobUsesSharedReceiptGraphProjection (10.86s)
+=== RUN   TestInspectionPolicyAndBranches
+--- PASS: TestInspectionPolicyAndBranches (0.80s)
+=== RUN   TestInspectionReceipts
+--- PASS: TestInspectionReceipts (0.13s)
+=== RUN   TestVerificationRequestBoundaries
+=== RUN   TestVerificationRequestBoundaries/unauthenticated
+=== RUN   TestVerificationRequestBoundaries/no_consent
+=== RUN   TestVerificationRequestBoundaries/argument_injection
+=== RUN   TestVerificationRequestBoundaries/unknown_field
+=== RUN   TestVerificationRequestBoundaries/trailing_JSON
+=== RUN   TestVerificationRequestBoundaries/oversized
+=== RUN   TestVerificationRequestBoundaries/missing_policy
+--- PASS: TestVerificationRequestBoundaries (0.17s)
+    --- PASS: TestVerificationRequestBoundaries/unauthenticated (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/no_consent (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/argument_injection (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/unknown_field (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/trailing_JSON (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/oversized (0.00s)
+    --- PASS: TestVerificationRequestBoundaries/missing_policy (0.00s)
+=== RUN   TestCancellationRequiresAuthorization
+--- PASS: TestCancellationRequiresAuthorization (0.00s)
+=== RUN   TestDashboardPortRemainsLoopback
+--- PASS: TestDashboardPortRemainsLoopback (0.00s)
+=== RUN   TestEmbeddingProtectionOnEveryResponse
+--- PASS: TestEmbeddingProtectionOnEveryResponse (0.00s)
+=== RUN   TestLocalAuthorization
+--- PASS: TestLocalAuthorization (0.17s)
+=== RUN   TestResourceScopedRoutes
+--- PASS: TestResourceScopedRoutes (0.13s)
+=== RUN   TestLocalRateLimit
+--- PASS: TestLocalRateLimit (0.00s)
+PASS
+ok  	github.com/DevChiniwala/atlas/internal/api	17.517s

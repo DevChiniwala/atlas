@@ -1,5 +1,12 @@
 # Security boundaries
 
+API verification worker panics become private failed jobs and cancel their
+context; cancelled jobs expose no returned receipt. Lifecycle unit stubs are not
+persisted execution evidence. Ledger list responses check scanning, iteration
+and JSON validity before writing a response; failures discard partial data and
+return a private error. This is not a guarantee against process OOM, kernel
+failure or a filesystem snapshot across multiple independent queries.
+
 Policy configuration is read through root-relative directory/file handles with a
 64 KiB plus one-byte overflow budget. Observed symlinks/reparse points, special
 files and identity/metadata changes are refused. Unix opening is nonblocking to
