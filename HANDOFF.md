@@ -91,6 +91,31 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+- The user's "do all and resolve all the fixes" expands existing PR #22 instead
+  of creating another feature branch/PR. All 15 original #11 findings now have
+  current fixed/superseded/false-positive dispositions in
+  docs/reviews/2026-12-03-review-resolution.md. Both deferred regex cleanups are
+  implemented; the dependency device matcher is precompiled as well. There is
+  no measured speed claim and no blanket security/independent-review approval.
+- Closure also fixes two confirmed adjacent gaps. Intent claim Query/Scan errors
+  previously published as though no claim existed. A typed private refusal now
+  preserves history and maps to CLI exit 4; recovery and ordinary no-claim exit 0
+  are tested. Portable snapshot/import names now reject documented device
+  aliases, including spaces before extensions; snapshots reject control/DEL and
+  invalid UTF-8 names. Git-object tests never create reserved host filenames.
+  The previous clean 93412be binary passed positive controls but returned exit 0
+  after a fixture's claims table was removed. That negative control and the fixed
+  native CLI scenarios are retained in D:/OpenSource/reviews/atlas-review-closure.
+  Full final race run passes 205 test/subtest results in 16 packages, no failures
+  or skips; vet, 119 Node tests and 20 native WSL regression results pass.
+  Exact current-source commands/hashes: docs/evidence/review-closure-session.json.
+- A single failed-job retry of #22's prior head f373d37 was requested for this
+  continuation. Run 47167503634 attempt 2 again refused all three hosts before
+  startup with payments/spending-limit annotations. No account settings changed.
+  Review discussions on #11/#21/#22 contain only Copilot insufficient-quota
+  notices; they are not approval. Source closure is separate from current CI,
+  normal integration of #20/#21/#22, real-provider testing and hosted QA.
+
 - Checked #20/#21: both remain open. Latest #21 run 47152742056 completed
   without starting any host test: GitHub again reports failed account payments
   or spending-limit state. Billing/security settings were not changed or retried

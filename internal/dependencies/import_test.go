@@ -21,6 +21,19 @@ func write(t *testing.T, root, file, text string) {
 		t.Fatal(e)
 	}
 }
+
+func TestImportPathRejectsDeviceAliases(t *testing.T) {
+	for _, name := range []string{"COM¹.d.ts", "LPT².json", "dir/COM³.d.ts", "CONIN$.d.ts", "CONOUT$.json", "NUL .d.ts", "COM¹ .d.ts", "COM0.d.ts", "LPT0.json"} {
+		if validPath(name) {
+			t.Errorf("dependency import accepted device-like name %q", name)
+		}
+	}
+	for _, name := range []string{"COM10.d.ts", "COM¹x.d.ts", "src/type¹.d.ts", "类型.d.ts"} {
+		if !validPath(name) {
+			t.Errorf("dependency import rejected supported name %q", name)
+		}
+	}
+}
 func fixture(t *testing.T) (string, Plan) {
 	t.Helper()
 	repo := t.TempDir()

@@ -2,6 +2,16 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+Portable-path closure, 2026-12-03: verified Microsoft's
+[file naming rules](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file),
+including the documented superscript COM/LPT aliases and reserved control range.
+Inspected the installed Go 1.27.1 filepath Windows implementation for handling
+spaces before extensions; ATLAS uses a conservative portable rejection policy
+across OS versions, not a claim that every Windows version handles every name
+identically. Git snapshots also reject DEL and invalid UTF-8 as an ATLAS policy.
+No upstream implementation was copied, dependency added or performance result
+invented. Actual Git-object tests avoid creating device-named host files.
+
 Legacy callback retirement, 2026-12-03: retained installed MCP SDK 1.32.2 (MIT)
 and the existing OpenCrawl pin. No SDK or upstream implementation was copied.
 Rechecked the official [MCP 2025-11-25 tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)

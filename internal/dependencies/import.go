@@ -61,6 +61,7 @@ type Report struct {
 var namePattern = regexp.MustCompile(`^(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$`)
 var versionPattern = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$`)
 var hashPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
+var windowsDevicePattern = regexp.MustCompile(`^(COM|LPT)[0-9¹²³]$`)
 
 func hash(b []byte) string   { s := sha256.Sum256(b); return hex.EncodeToString(s[:]) }
 func invalid(s string) error { return errors.New("dependency import: " + s) }
@@ -88,8 +89,8 @@ func validPath(s string) bool {
 				return false
 			}
 		}
-		base := strings.ToUpper(strings.SplitN(p, ".", 2)[0])
-		if base == "CON" || base == "PRN" || base == "AUX" || base == "NUL" || regexp.MustCompile(`^(COM|LPT)[0-9]$`).MatchString(base) {
+		base := strings.ToUpper(strings.TrimRight(strings.SplitN(p, ".", 2)[0], " "))
+		if base == "CON" || base == "PRN" || base == "AUX" || base == "NUL" || base == "CONIN$" || base == "CONOUT$" || windowsDevicePattern.MatchString(base) {
 			return false
 		}
 	}

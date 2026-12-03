@@ -11,6 +11,8 @@ import (
 	"time"
 )
 
+var ErrClaimLookupUnavailable = errors.New("claim lookup unavailable; intent was not published")
+
 type Service struct {
 	Store *ledger.Store
 	Now   func() time.Time
@@ -59,6 +61,9 @@ func (s Service) Intent(task, agent, scope, operation, base string) (string, err
 	defer tx.Rollback()
 	var claim Claim
 	claimErr := tx.QueryRow("SELECT scope,agent,epoch,expires_ms,state FROM claims WHERE scope=?", scope).Scan(&claim.Scope, &claim.Agent, &claim.Epoch, &claim.Expires, &claim.State)
+	if claimErr != nil && !errors.Is(claimErr, sql.ErrNoRows) {
+		return "", ErrClaimLookupUnavailable
+	}
 	if claimErr == nil && claim.State == "active" && claim.Expires > nowMs && claim.Agent != agent {
 		return "", fmt.Errorf("scope %q held by %s; acquire or wait for lease expiry before publishing intent", scope, claim.Agent)
 	}

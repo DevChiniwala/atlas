@@ -1,0 +1,221 @@
+{
+  "completed": true,
+  "cases": [
+    "missing-table: positive control, refusal without publication, storage recovery",
+    "invalid-expiry: positive control, refusal without publication, storage recovery",
+    "object-only unsupported filename 0: UNKNOWN / NOT_VERIFIED, unchanged HEAD",
+    "object-only unsupported filename 1: UNKNOWN / NOT_VERIFIED, unchanged HEAD"
+  ],
+  "commands": [
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "Initialized empty Git repository in D:/OpenSource/temp/windows/atlas-closure-cli-3944072649/.git/\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "[main (root-commit) 7b03c26] fixture\n"
+    },
+    {
+      "phase": "init",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-3944072649\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-3944072649\\\\.git\"}}\n"
+    },
+    {
+      "phase": "task",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"2WZCYS4ZMPDJYWCJ6K5GQRILX7\"}\n"
+    },
+    {
+      "phase": "positive-control",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"IYOOAB4KTNJX7WWQEM5VSDHLAG\"}\n"
+    },
+    {
+      "phase": "missing-table-denial",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "output": "{\"error\":\"claim lookup unavailable; intent was not published\",\"exit_code\":4,\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "recovered",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"R26E6UMRZI5URPN6L7AWCJGIVO\"}\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "Initialized empty Git repository in D:/OpenSource/temp/windows/atlas-closure-cli-574480960/.git/\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "[main (root-commit) d8de273] fixture\n"
+    },
+    {
+      "phase": "init",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-574480960\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-574480960\\\\.git\"}}\n"
+    },
+    {
+      "phase": "task",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"AGQSJWMLTIHVICMQYVYGKNY7II\"}\n"
+    },
+    {
+      "phase": "positive-control",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"2XKPANVQA6MQWPXMVDCM4FZJ3N\"}\n"
+    },
+    {
+      "phase": "invalid-expiry-denial",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "output": "{\"error\":\"claim lookup unavailable; intent was not published\",\"exit_code\":4,\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "recovered",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"id\":\"G6OG3MK3BMWDLXYCJM5TGKBSZT\"}\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "Initialized empty Git repository in D:/OpenSource/temp/windows/atlas-closure-cli-1222525514/.git/\n"
+    },
+    {
+      "phase": "fixture",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "[main (root-commit) d8de273] fixture\n"
+    },
+    {
+      "phase": "init",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "{\"execution_approved\":false,\"initialized\":true,\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-1222525514\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-1222525514\\\\.git\"}}\n"
+    },
+    {
+      "phase": "base",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "d8de2732420e43dc49e529b3c91badb41e545f92\n"
+    },
+    {
+      "phase": "blob",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "7c96aa8ead65dbb7e29a42404acc05aa1c340e8a\n"
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "065e6e8c7ecac31bcfc395e63a3d6f2dfda5dcaf\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "c136baf3d8437852cd62e75991678de06d0e40bb\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "2b12d59f54ac9c2415aea6281a43f34562bedd65\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "631b8ed9d8752f1eba9162ff3a1b8b945fb42ffa\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "portable-path",
+      "exit_code": 3,
+      "expected_exit": 3,
+      "output": "{\"base_sha\":\"d8de2732420e43dc49e529b3c91badb41e545f92\",\"candidate_tree_oid\":\"b5c188e5394391cd26f4d91c2bf4cd9dbfb8ad48\",\"classification\":\"UNKNOWN\",\"evidence\":null,\"gate\":\"NOT_VERIFIED\",\"input_shas\":[\"c136baf3d8437852cd62e75991678de06d0e40bb\",\"631b8ed9d8752f1eba9162ff3a1b8b945fb42ffa\"],\"reason\":\"unsupported path: COM¹.ts\",\"refs\":[\"refs/heads/unsupported/left0\",\"refs/heads/supported/right0\"],\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-1222525514\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-1222525514\\\\.git\"},\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "unchanged HEAD",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "d8de2732420e43dc49e529b3c91badb41e545f92\n"
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "a81a303ee43a0fff575241765944db4acd571cb9\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "d06dc06260a1469ff033f49e76dac1b3c8bd0853\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "tree",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "2b12d59f54ac9c2415aea6281a43f34562bedd65\n"
+    },
+    {
+      "phase": "commit",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "4d24a1e0350a886ebc82ae243c2b7096b560c8e5\n"
+    },
+    {
+      "phase": "branch",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": ""
+    },
+    {
+      "phase": "portable-path",
+      "exit_code": 3,
+      "expected_exit": 3,
+      "output": "{\"base_sha\":\"d8de2732420e43dc49e529b3c91badb41e545f92\",\"candidate_tree_oid\":\"c8a3c4e6c55f441e1b5c6eb3de2edbacea340114\",\"classification\":\"UNKNOWN\",\"evidence\":null,\"gate\":\"NOT_VERIFIED\",\"input_shas\":[\"d06dc06260a1469ff033f49e76dac1b3c8bd0853\",\"4d24a1e0350a886ebc82ae243c2b7096b560c8e5\"],\"reason\":\"unsupported path: invalid�.ts\",\"refs\":[\"refs/heads/unsupported/left1\",\"refs/heads/supported/right1\"],\"repository\":{\"root\":\"D:/OpenSource/temp/windows/atlas-closure-cli-1222525514\",\"git_common_dir\":\"D:\\\\OpenSource\\\\temp\\\\windows\\\\atlas-closure-cli-1222525514\\\\.git\"},\"schema_version\":\"1\"}\n"
+    },
+    {
+      "phase": "unchanged HEAD",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "output": "d8de2732420e43dc49e529b3c91badb41e545f92\n"
+    }
+  ]
+}

@@ -9,6 +9,16 @@ Historical audit prose is preserved in
 No release candidate is declared ready. LOCAL means checked locally; PARTIAL
 means a material portion is incomplete; BLOCKED means an external gate is absent.
 
+Review closure extends existing #22: all 15 #11 findings have explicit current
+dispositions in reviews/2026-12-03-review-resolution.md. The remaining regex
+cleanups are implemented; new regressions also close claim-read publication and
+portable-name gaps. Final local Go race 205 / Node 119 / native WSL 20 pass;
+the old binary negative control isolates the real claim bug after healthy
+controls. Exact current-source evidence: review-closure-session.json. These
+fixes are unmerged. Current CI/review still cannot be inferred from local runs:
+the single fresh #22 retry was again refused before startup by GitHub billing
+state, and Copilot reports insufficient review quota. No settings changed.
+
 The subsequent codex/legacy-opencrawl-consent slice retires unused automatic
 callbacks that opened remote sessions without scoped consent. Local refusals
 replace those sessions; supported context/board workflows retain real consent

@@ -1,5 +1,26 @@
 # Implementation status
 
+## Review closure on existing PR #22 (unmerged)
+
+All 15 original #11 findings have current source dispositions in
+docs/reviews/2026-12-03-review-resolution.md. The two deferred regex cleanups are
+implemented, with unchanged API branch syntax and no speed claim. Additional
+confirmed fixes: fail closed on claim Query/Scan failures with private typed
+error/CLI exit 4; reject missing portable-name aliases and unsupported filename
+bytes. Success schemas, normal publication and ordinary Unicode paths remain.
+
+Final source validation: 16 image-enabled Go race packages / 205 PASS results,
+zero failures/skips; vet; 119 Node tests; 20 native WSL regression results; old
+binary negative control plus four actual fixed CLI scenarios. Exact commands,
+raw evidence and source hashes: docs/evidence/review-closure-session.json.
+The source changes extend existing #22 on its codex branch, not master.
+
+External gates persist: one fresh #22 retry (47167503634 attempt 2) was refused
+before any host job started because of GitHub payments/spending state. Copilot
+review quota is unavailable; no approval is claimed. No billing/protection,
+global configuration, default-branch merge, live provider call or deployment.
+Current source CI, review and normal integration remain required.
+
 ## Legacy OpenCrawl consent follow-up (isolated, not merged)
 
 Implemented: deprecated postRisk/postVerification/enrichTask compatibility

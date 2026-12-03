@@ -1,0 +1,733 @@
+
+> atlas-workspace@ test D:\OpenSource\repositories\atlas-codex-core
+> node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs benchmarks/*.test.mjs scripts/scenario.test.mjs scripts/package.test.mjs scripts/licenses.test.mjs scripts/publication.test.mjs scripts/next.test.mjs
+
+TAP version 13
+# Subtest: MCP accepts object reports from successful and expected negative CLI exits
+ok 1 - MCP accepts object reports from successful and expected negative CLI exits
+  ---
+  duration_ms: 2.9621
+  type: 'test'
+  ...
+# Subtest: MCP refuses malformed and nonobject JSON without returning raw process output
+ok 2 - MCP refuses malformed and nonobject JSON without returning raw process output
+  ---
+  duration_ms: 3.2348
+  type: 'test'
+  ...
+# Subtest: MCP execution failures never become reports even when stdout claims PASS
+ok 3 - MCP execution failures never become reports even when stdout claims PASS
+  ---
+  duration_ms: 0.6589
+  type: 'test'
+  ...
+# Subtest: MCP branch arguments reject dot components, options and extra fields
+ok 4 - MCP branch arguments reject dot components, options and extra fields
+  ---
+  duration_ms: 0.7538
+  type: 'test'
+  ...
+# Subtest: real stdio server exposes tools including guarded verify and rejects argument injection
+ok 5 - real stdio server exposes tools including guarded verify and rejects argument injection
+  ---
+  duration_ms: 2200.4222
+  type: 'test'
+  ...
+# Subtest: stdio server reports child failure, rejects prefixed dot paths and remains responsive
+ok 6 - stdio server reports child failure, rejects prefixed dot paths and remains responsive
+  ---
+  duration_ms: 1182.2613
+  type: 'test'
+  ...
+# Subtest: preparation discovers schemas without invoking board tools
+ok 7 - preparation discovers schemas without invoking board tools
+  ---
+  duration_ms: 231.3426
+  type: 'test'
+  ...
+# Subtest: explicit publish sends one exact payload, without mentions/follows/presence
+ok 8 - explicit publish sends one exact payload, without mentions/follows/presence
+  ---
+  duration_ms: 90.3207
+  type: 'test'
+  ...
+# Subtest: visibility/hash/expiry consent is checked before any network call
+ok 9 - visibility/hash/expiry consent is checked before any network call
+  ---
+  duration_ms: 8.2353
+  type: 'test'
+  ...
+# Subtest: schema drift, unsupported schemas and ambiguous tool names never post
+ok 10 - schema drift, unsupported schemas and ambiguous tool names never post
+  ---
+  duration_ms: 239.8707
+  type: 'test'
+  ...
+# Subtest: ambiguous post responses, timeout and remote errors are never retried
+ok 11 - ambiguous post responses, timeout and remote errors are never retried
+  ---
+  duration_ms: 267.4815
+  type: 'test'
+  ...
+# Subtest: credentials, arbitrary extra arguments and system channels are refused
+ok 12 - credentials, arbitrary extra arguments and system channels are refused
+  ---
+  duration_ms: 5.2197
+  type: 'test'
+  ...
+# Subtest: auth denial and unsupported endpoints degrade before board dispatch
+ok 13 - auth denial and unsupported endpoints degrade before board dispatch
+  ---
+  duration_ms: 30.9327
+  type: 'test'
+  ...
+# Subtest: bounded list and explicit ID reads compare exact records without write tools
+ok 14 - bounded list and explicit ID reads compare exact records without write tools
+  ---
+  duration_ms: 301.7262
+  type: 'test'
+  ...
+# Subtest: read consent, payload and argument hash are required before networking
+ok 15 - read consent, payload and argument hash are required before networking
+  ---
+  duration_ms: 6.7006
+  type: 'test'
+  ...
+# Subtest: absent and duplicate exact records are observations, never proof of absence or delivery
+ok 16 - absent and duplicate exact records are observations, never proof of absence or delivery
+  ---
+  duration_ms: 158.1299
+  type: 'test'
+  ...
+# Subtest: schema references, required unknown fields, misleading hints and duplicate names refuse reads
+ok 17 - schema references, required unknown fields, misleading hints and duplicate names refuse reads
+  ---
+  duration_ms: 265.8108
+  type: 'test'
+  ...
+# Subtest: malformed, excessive, duplicate or mismatched ID records fail closed
+ok 18 - malformed, excessive, duplicate or mismatched ID records fail closed
+  ---
+  duration_ms: 172.5635
+  type: 'test'
+  ...
+# Subtest: authentication, rate limits, lost replies and timeouts never retry or fall back to writes
+ok 19 - authentication, rate limits, lost replies and timeouts never retry or fall back to writes
+  ---
+  duration_ms: 152.2364
+  type: 'test'
+  ...
+# Subtest: credential metadata and unsafe endpoints cannot leak into observations
+ok 20 - credential metadata and unsafe endpoints cannot leak into observations
+  ---
+  duration_ms: 69.5684
+  type: 'test'
+  ...
+# Subtest: postRisk returns not-connected when no config
+ok 21 - postRisk returns not-connected when no config
+  ---
+  duration_ms: 632.0498
+  type: 'test'
+  ...
+# Subtest: postRisk returns not-connected when status is unverified
+ok 22 - postRisk returns not-connected when status is unverified
+  ---
+  duration_ms: 469.3964
+  type: 'test'
+  ...
+# Subtest: postVerification returns not-connected without config
+ok 23 - postVerification returns not-connected without config
+  ---
+  duration_ms: 383.63
+  type: 'test'
+  ...
+# Subtest: enrichTask returns not-connected without config
+ok 24 - enrichTask returns not-connected without config
+  ---
+  duration_ms: 280.7619
+  type: 'test'
+  ...
+# Subtest: postRisk with configured server returns authorization gate without a payload
+ok 25 - postRisk with configured server returns authorization gate without a payload
+  ---
+  duration_ms: 296.9592
+  type: 'test'
+  ...
+# Subtest: postVerification with configured server returns authorization gate without a payload
+ok 26 - postVerification with configured server returns authorization gate without a payload
+  ---
+  duration_ms: 185.218
+  type: 'test'
+  ...
+# Subtest: enrichTask with configured server directs callers to explicit consent
+ok 27 - enrichTask with configured server directs callers to explicit consent
+  ---
+  duration_ms: 423.9537
+  type: 'test'
+  ...
+# Subtest: postRisk cannot infer remote availability without authorization
+ok 28 - postRisk cannot infer remote availability without authorization
+  ---
+  duration_ms: 321.0072
+  type: 'test'
+  ...
+# Subtest: attachDecisions returns prior decisions
+ok 29 - attachDecisions returns prior decisions
+  ---
+  duration_ms: 489.5763
+  type: 'test'
+  ...
+# Subtest: legacy postRisk cannot contact a configured endpoint or echo input
+ok 30 - legacy postRisk cannot contact a configured endpoint or echo input
+  ---
+  duration_ms: 290.3602
+  type: 'test'
+  ...
+# Subtest: legacy postVerification cannot contact a configured endpoint or echo input
+ok 31 - legacy postVerification cannot contact a configured endpoint or echo input
+  ---
+  duration_ms: 200.3427
+  type: 'test'
+  ...
+# Subtest: legacy enrichTask cannot contact a configured endpoint or echo input
+ok 32 - legacy enrichTask cannot contact a configured endpoint or echo input
+  ---
+  duration_ms: 303.4489
+  type: 'test'
+  ...
+# Subtest: discovers schema, treats malicious memory as data, redacts secrets
+ok 33 - discovers schema, treats malicious memory as data, redacts secrets
+  ---
+  duration_ms: 285.9312
+  type: 'test'
+  ...
+# Subtest: schema variation is refused instead of guessed
+ok 34 - schema variation is refused instead of guessed
+  ---
+  duration_ms: 36.4757
+  type: 'test'
+  ...
+# Subtest: an advertised optional query accepts an explicitly supplied query
+ok 35 - an advertised optional query accepts an explicitly supplied query
+  ---
+  duration_ms: 84.7286
+  type: 'test'
+  ...
+# Subtest: auth denial degrades without revealing token
+ok 36 - auth denial degrades without revealing token
+  ---
+  duration_ms: 29.0847
+  type: 'test'
+  ...
+# Subtest: insecure remote endpoint rejected
+ok 37 - insecure remote endpoint rejected
+  ---
+  duration_ms: 0.5064
+  type: 'test'
+  ...
+# Subtest: rate limit remains non-authoritative
+ok 38 - rate limit remains non-authoritative
+  ---
+  duration_ms: 9.3519
+  type: 'test'
+  ...
+# Subtest: repeated discovery cursor is bounded
+ok 39 - repeated discovery cursor is bounded
+  ---
+  duration_ms: 30.5297
+  type: 'test'
+  ...
+# Subtest: delayed replies time out
+ok 40 - delayed replies time out
+  ---
+  duration_ms: 61.6564
+  type: 'test'
+  ...
+# Subtest: oversized content is rejected before evidence retention
+ok 41 - oversized content is rejected before evidence retention
+  ---
+  duration_ms: 50.8868
+  type: 'test'
+  ...
+# Subtest: known credentials echoed without labels are removed from evidence and discovery
+ok 42 - known credentials echoed without labels are removed from evidence and discovery
+  ---
+  duration_ms: 38.6721
+  type: 'test'
+  ...
+# Subtest: runtime discovery retrieves bounded untrusted evidence with IDs/provenance and no writes
+ok 43 - runtime discovery retrieves bounded untrusted evidence with IDs/provenance and no writes
+  ---
+  duration_ms: 204.8188
+  type: 'test'
+  ...
+# Subtest: all documented search aliases work with structured and legacy JSON text
+ok 44 - all documented search aliases work with structured and legacy JSON text
+  ---
+  duration_ms: 112.8042
+  type: 'test'
+  ...
+# Subtest: schemas are checked before tools/call, without compiling remote patterns or references
+ok 45 - schemas are checked before tools/call, without compiling remote patterns or references
+  ---
+  duration_ms: 180.2421
+  type: 'test'
+  ...
+# Subtest: partial/unknown coverage and truncation never masquerade as complete context
+ok 46 - partial/unknown coverage and truncation never masquerade as complete context
+  ---
+  duration_ms: 164.7911
+  type: 'test'
+  ...
+# Subtest: malformed, empty, auth-denied, rate-limited, delayed and oversized responses degrade
+ok 47 - malformed, empty, auth-denied, rate-limited, delayed and oversized responses degrade
+  ---
+  duration_ms: 179.0617
+  type: 'test'
+  ...
+# Subtest: cursor loops, absent search tools and ambiguous aliases do not invoke remote tools
+ok 48 - cursor loops, absent search tools and ambiguous aliases do not invoke remote tools
+  ---
+  duration_ms: 123.5082
+  type: 'test'
+  ...
+# Subtest: known credentials are stripped before stdout and unsafe requests fail before network
+ok 49 - known credentials are stripped before stdout and unsafe requests fail before network
+  ---
+  duration_ms: 54.1061
+  type: 'test'
+  ...
+# Subtest: redirects and remote event streams are refused without following secondary URLs
+ok 50 - redirects and remote event streams are refused without following secondary URLs
+  ---
+  duration_ms: 51.527
+  type: 'test'
+  ...
+# Subtest: credential-bearing endpoints are rejected without disclosure
+ok 51 - credential-bearing endpoints are rejected without disclosure
+  ---
+  duration_ms: 2.4149
+  type: 'test'
+  ...
+# Subtest: private connector state is shared by linked worktrees; legacy tracked state ignored
+ok 52 - private connector state is shared by linked worktrees; legacy tracked state ignored
+  ---
+  duration_ms: 1566.5731
+  type: 'test'
+  ...
+# Subtest: snapshot config/type packages expose a Git-clean conflict and compatible control with versioned evidence
+ok 53 - snapshot config/type packages expose a Git-clean conflict and compatible control with versioned evidence
+  ---
+  duration_ms: 13857.0206
+  type: 'test'
+  ...
+# Subtest: dependency fingerprints change for changed bytes even when the declared version is unchanged
+ok 54 - dependency fingerprints change for changed bytes even when the declared version is unchanged
+  ---
+  duration_ms: 4042.0059
+  type: 'test'
+  ...
+# Subtest: package inheritance, ambient type roots and module exports agree with native pinned tsc
+ok 55 - package inheritance, ambient type roots and module exports agree with native pinned tsc
+  ---
+  duration_ms: 3191.4817
+  type: 'test'
+  ...
+# Subtest: untracked host dependencies, JS config payloads and escaping selections cannot supply evidence
+ok 56 - untracked host dependencies, JS config payloads and escaping selections cannot supply evidence
+  ---
+  duration_ms: 6577.0233
+  type: 'test'
+  ...
+# Subtest: missing/invalid package identity and manifest/context budget exhaustion are explicit unknowns
+ok 57 - missing/invalid package identity and manifest/context budget exhaustion are explicit unknowns
+  ---
+  duration_ms: 9613.2839
+  type: 'test'
+  ...
+# Subtest: same package name/version with differing declarations is UNKNOWN; identical copies remain usable
+ok 58 - same package name/version with differing declarations is UNKNOWN; identical copies remain usable
+  ---
+  duration_ms: 2415.8656
+  type: 'test'
+  ...
+# Subtest: explicit wildcard ambient types stay snapshot-only and manifest-only stubs do not invent packages
+ok 59 - explicit wildcard ambient types stay snapshot-only and manifest-only stubs do not invent packages
+  ---
+  duration_ms: 2354.005
+  type: 'test'
+  ...
+# Subtest: referenced projects resolve snapshot packages with per-project provenance
+ok 60 - referenced projects resolve snapshot packages with per-project provenance
+  ---
+  duration_ms: 1214.8313
+  type: 'test'
+  ...
+# Subtest: a typed subpath cannot conceal an untyped import from the same package
+ok 61 - a typed subpath cannot conceal an untyped import from the same package
+  ---
+  duration_ms: 4942.2956
+  type: 'test'
+  ...
+# Subtest: local inheritance and aliases expose a Git-clean contract break; compatible control passes
+ok 62 - local inheritance and aliases expose a Git-clean contract break; compatible control passes
+  ---
+  duration_ms: 13786.1288
+  type: 'test'
+  ...
+# Subtest: file selection and inherited relative paths agree with the pinned compiler on disk
+ok 63 - file selection and inherited relative paths agree with the pinned compiler on disk
+  ---
+  duration_ms: 1518.6014
+  type: 'test'
+  ...
+# Subtest: files/include override inheritance; excluded files still typecheck when imported
+ok 64 - files/include override inheritance; excluded files still typecheck when imported
+  ---
+  duration_ms: 1241.4736
+  type: 'test'
+  ...
+# Subtest: multiple local bases use rightmost settings and child overrides
+ok 65 - multiple local bases use rightmost settings and child overrides
+  ---
+  duration_ms: 1212.6925
+  type: 'test'
+  ...
+# Subtest: empty, malformed, missing, cyclic and external configurations cannot claim compatibility
+ok 66 - empty, malformed, missing, cyclic and external configurations cannot claim compatibility
+  ---
+  duration_ms: 38811.0986
+  type: 'test'
+  ...
+# Subtest: config resolution never reads host configuration or executes JavaScript
+ok 67 - config resolution never reads host configuration or executes JavaScript
+  ---
+  duration_ms: 2679.1814
+  type: 'test'
+  ...
+# Subtest: configuration budgets fail closed and fingerprints change with configuration
+ok 68 - configuration budgets fail closed and fingerprints change with configuration
+  ---
+  duration_ms: 3287.7238
+  type: 'test'
+  ...
+# Subtest: traceResolution remains machine-readable JSON over the worker channel
+ok 69 - traceResolution remains machine-readable JSON over the worker channel
+  ---
+  duration_ms: 4931.9279
+  type: 'test'
+  ...
+# Subtest: dropping previously analyzed source is UNKNOWN, not evidence of contract deletion
+ok 70 - dropping previously analyzed source is UNKNOWN, not evidence of contract deletion
+  ---
+  duration_ms: 7418.897
+  type: 'test'
+  ...
+# Subtest: referenced branches pass separately; cross-project contract break has original-source evidence
+ok 71 - referenced branches pass separately; cross-project contract break has original-source evidence
+  ---
+  duration_ms: 11811.905
+  type: 'test'
+  ...
+# Subtest: compatible referenced API evolution passes without trusting tracked stale declarations
+ok 72 - compatible referenced API evolution passes without trusting tracked stale declarations
+  ---
+  duration_ms: 16443.5435
+  type: 'test'
+  ...
+# Subtest: per-project options and custom config filenames match a fresh native tsc build
+ok 73 - per-project options and custom config filenames match a fresh native tsc build
+  ---
+  duration_ms: 9073.2449
+  type: 'test'
+  ...
+# Subtest: dropping a referenced consumer cannot establish coverage or delete its contracts
+ok 74 - dropping a referenced consumer cannot establish coverage or delete its contracts
+  ---
+  duration_ms: 5955.0982
+  type: 'test'
+  ...
+# Subtest: invalid reference graphs, unsupported settings and escaping outputs fail closed
+ok 75 - invalid reference graphs, unsupported settings and escaping outputs fail closed
+  ---
+  duration_ms: 1660.7521
+  type: 'test'
+  ...
+# Subtest: unavailable reference and output paths never read or write a host project
+ok 76 - unavailable reference and output paths never read or write a host project
+  ---
+  duration_ms: 6.5457
+  type: 'test'
+  ...
+# Subtest: oversized generated declarations are UNKNOWN with bounded retained output
+ok 77 - oversized generated declarations are UNKNOWN with bounded retained output
+  ---
+  duration_ms: 1844.9564
+  type: 'test'
+  ...
+# Subtest: ambiguous overload lineage is explicit uncertainty instead of a fabricated source edge
+ok 78 - ambiguous overload lineage is explicit uncertainty instead of a fabricated source edge
+  ---
+  duration_ms: 1737.8672
+  type: 'test'
+  ...
+# Subtest: reference tracing stays on the JSON channel and baseline failure limits attribution
+ok 79 - reference tracing stays on the JSON channel and baseline failure limits attribution
+  ---
+  duration_ms: 15769.671
+  type: 'test'
+  ...
+# Subtest: two individually green branches have a Git-clean cross-file contract break
+ok 80 - two individually green branches have a Git-clean cross-file contract break
+  ---
+  duration_ms: 8270.1472
+  type: 'test'
+  ...
+# Subtest: backward compatible addition does not produce a conflict
+ok 81 - backward compatible addition does not produce a conflict
+  ---
+  duration_ms: 5230.5869
+  type: 'test'
+  ...
+# Subtest: missing dependency cannot yield a clean result
+ok 82 - missing dependency cannot yield a clean result
+  ---
+  duration_ms: 5145.0811
+  type: 'test'
+  ...
+# Subtest: unsupported configuration is explicit
+ok 83 - unsupported configuration is explicit
+  ---
+  duration_ms: 5535.6579
+  type: 'test'
+  ...
+# Subtest: references identify exact enclosing declarations and module scope deterministically
+ok 84 - references identify exact enclosing declarations and module scope deterministically
+  ---
+  duration_ms: 2330.8615
+  type: 'test'
+  ...
+# Subtest: retained full corpus binds actual measured paths/oracles/receipts and recomputable metrics
+ok 85 - retained full corpus binds actual measured paths/oracles/receipts and recomputable metrics
+  ---
+  duration_ms: 52.3015
+  type: 'test'
+  ...
+# Subtest: versioned corpus covers positive controls and abstentions with unique stable IDs
+ok 86 - versioned corpus covers positive controls and abstentions with unique stable IDs
+  ---
+  duration_ms: 1.3615
+  type: 'test'
+  ...
+# Subtest: NUL path parsing measures overlap without breaking spaces, newlines or Unicode
+ok 87 - NUL path parsing measures overlap without breaking spaces, newlines or Unicode
+  ---
+  duration_ms: 2.022
+  type: 'test'
+  ...
+# Subtest: unknowns remain abstentions in coverage and recall; invalid baselines are excluded
+ok 88 - unknowns remain abstentions in coverage and recall; invalid baselines are excluded
+  ---
+  duration_ms: 0.5149
+  type: 'test'
+  ...
+# Subtest: nearest-rank latency quantiles handle empty and invalid samples explicitly
+ok 89 - nearest-rank latency quantiles handle empty and invalid samples explicitly
+  ---
+  duration_ms: 6.618
+  type: 'test'
+  ...
+# Subtest: strict compiler oracle validates independent generated files and combined mismatch
+ok 90 - strict compiler oracle validates independent generated files and combined mismatch
+  ---
+  duration_ms: 9638.6684
+  type: 'test'
+  ...
+# Subtest: PASS summaries require the tested image/tree/inputs and every required check
+ok 91 - PASS summaries require the tested image/tree/inputs and every required check
+  ---
+  duration_ms: 3.7481
+  type: 'test'
+  ...
+# Subtest: CLI arguments refuse unknown/duplicate options and excessive repetitions
+ok 92 - CLI arguments refuse unknown/duplicate options and excessive repetitions
+  ---
+  duration_ms: 1.4889
+  type: 'test'
+  ...
+# Subtest: an extracted runtime inside another repository cannot inherit its source provenance
+ok 93 - an extracted runtime inside another repository cannot inherit its source provenance
+  ---
+  duration_ms: 3122.6848
+  type: 'test'
+  ...
+# Subtest: actual CLI read previews and observations conform without delivery or gate authority
+ok 94 - actual CLI read previews and observations conform without delivery or gate authority
+  ---
+  duration_ms: 29.5508
+  type: 'test'
+  ...
+# Subtest: actual local board CLI records satisfy the versioned protocol without gate authority
+ok 95 - actual local board CLI records satisfy the versioned protocol without gate authority
+  ---
+  duration_ms: 35.5383
+  type: 'test'
+  ...
+# Subtest: actual CLI context capture validates with untrusted evidence only
+ok 96 - actual CLI context capture validates with untrusted evidence only
+  ---
+  duration_ms: 47.1049
+  type: 'test'
+  ...
+# Subtest: dependency import plans reject executable selections and unknown fields
+ok 97 - dependency import plans reject executable selections and unknown fields
+  ---
+  duration_ms: 15.9654
+  type: 'test'
+  ...
+# Subtest: recorded CLI import reports satisfy the versioned schema
+ok 98 - recorded CLI import reports satisfy the versioned schema
+  ---
+  duration_ms: 13.8561
+  type: 'test'
+  ...
+# Subtest: actual recorded container receipts satisfy versioned protocol
+ok 99 - actual recorded container receipts satisfy versioned protocol
+  ---
+  duration_ms: 4.8161
+  type: 'test'
+  ...
+# Subtest: current exact-input receipts retain protocol compatibility and execution proof
+ok 100 - current exact-input receipts retain protocol compatibility and execution proof
+  ---
+  duration_ms: 1.8574
+  type: 'test'
+  ...
+# Subtest: protocol refuses passing receipts with absent or incomplete checks
+ok 101 - protocol refuses passing receipts with absent or incomplete checks
+  ---
+  duration_ms: 2.1579
+  type: 'test'
+  ...
+# Subtest: policy shape rejects mutable images and missing checks
+ok 102 - policy shape rejects mutable images and missing checks
+  ---
+  duration_ms: 5.37
+  type: 'test'
+  ...
+# Subtest: graph entity schemas validate correct shapes and reject invalid ones
+ok 103 - graph entity schemas validate correct shapes and reject invalid ones
+  ---
+  duration_ms: 51.4834
+  type: 'test'
+  ...
+# Subtest: pinned libvips omission retains exact upstream/GNU texts and published README
+ok 104 - pinned libvips omission retains exact upstream/GNU texts and published README
+  ---
+  duration_ms: 58.8693
+  type: 'test'
+  ...
+# Subtest: other package/version/license cannot use the supplement
+ok 105 - other package/version/license cannot use the supplement
+  ---
+  duration_ms: 27.4402
+  type: 'test'
+  ...
+# Subtest: missing canonical notice fails instead of accepting incomplete evidence
+ok 106 - missing canonical notice fails instead of accepting incomplete evidence
+  ---
+  duration_ms: 9.3633
+  type: 'test'
+  ...
+# Subtest: build/dev disable telemetry in the child without mutating parent preferences
+ok 107 - build/dev disable telemetry in the child without mutating parent preferences
+  ---
+  duration_ms: 14.7326
+  type: 'test'
+  ...
+# Subtest: exit, spawn errors and interruption propagate while signal handlers are removed
+ok 108 - exit, spawn errors and interruption propagate while signal handlers are removed
+  ---
+  duration_ms: 7.1385
+  type: 'test'
+  ...
+# Packaged atlas-0.1.0-test-linux-amd64.tar.gz
+# Packaged atlas-0.1.0-test-linux-arm64.tar.gz
+# Packaged atlas-0.1.0-test-darwin-amd64.tar.gz
+# Packaged atlas-0.1.0-test-darwin-arm64.tar.gz
+# Packaged atlas-0.1.0-test-windows-amd64.zip
+# Subtest: five target-correct archives retain notices and matching checksums
+ok 109 - five target-correct archives retain notices and matching checksums
+  ---
+  duration_ms: 2138.655
+  type: 'test'
+  ...
+# Subtest: packaging fails closed for missing binary, checksum tampering, partial manifest and missing notices
+ok 110 - packaging fails closed for missing binary, checksum tampering, partial manifest and missing notices
+  ---
+  duration_ms: 6558.693
+  type: 'test'
+  ...
+# Subtest: unsafe version cannot escape package directory
+ok 111 - unsafe version cannot escape package directory
+  ---
+  duration_ms: 350.1593
+  type: 'test'
+  ...
+# Subtest: concurrent packager cannot overwrite active output metadata
+ok 112 - concurrent packager cannot overwrite active output metadata
+  ---
+  duration_ms: 355.9415
+  type: 'test'
+  ...
+# Subtest: local builds have no public origin
+ok 113 - local builds have no public origin
+  ---
+  duration_ms: 1.5187
+  type: 'test'
+  ...
+# Subtest: public origin rejects local hosts and secret-bearing or path-bearing URLs without echoing secrets
+ok 114 - public origin rejects local hosts and secret-bearing or path-bearing URLs without echoing secrets
+  ---
+  duration_ms: 1.7826
+  type: 'test'
+  ...
+# Subtest: public canonicals and social URLs cover only known public routes
+ok 115 - public canonicals and social URLs cover only known public routes
+  ---
+  duration_ms: 2.5457
+  type: 'test'
+  ...
+# Subtest: unconfigured publication never invents canonical links
+ok 116 - unconfigured publication never invents canonical links
+  ---
+  duration_ms: 1.3061
+  type: 'test'
+  ...
+# Subtest: only a matching passing sample receipt permits eligibility
+ok 117 - only a matching passing sample receipt permits eligibility
+  ---
+  duration_ms: 1.707
+  type: 'test'
+  ...
+# Subtest: repair invalidates previous receipt; replay resets all authorization evidence
+ok 118 - repair invalidates previous receipt; replay resets all authorization evidence
+  ---
+  duration_ms: 0.4259
+  type: 'test'
+  ...
+# Subtest: playback stops at the final scene and paused ticks do nothing
+ok 119 - playback stops at the final scene and paused ticks do nothing
+  ---
+  duration_ms: 0.7241
+  type: 'test'
+  ...
+1..119
+# tests 119
+# suites 0
+# pass 119
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75836.7767

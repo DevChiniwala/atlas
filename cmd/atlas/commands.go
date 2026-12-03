@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"github.com/DevChiniwala/atlas/internal/agents"
 	"github.com/DevChiniwala/atlas/internal/api"
@@ -603,6 +604,9 @@ func coordinate(ctx context.Context, r gitops.Repository, s *ledger.Store, pos [
 		}
 		id, e := service.Intent(pos[2], pos[3], pos[4], pos[5], strings.TrimSpace(string(head)))
 		if e != nil {
+			if errors.Is(e, coordination.ErrClaimLookupUnavailable) {
+				return failure(e, 4)
+			}
 			return failure(e, 2)
 		}
 		output(map[string]string{"id": id})

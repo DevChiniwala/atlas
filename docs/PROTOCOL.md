@@ -1,5 +1,10 @@
 # Protocol version 1
 
+`intent publish` returns exit 4 when claim storage cannot be queried/scanned;
+no intent or successful publication ID is created. Ordinary no-claim publication
+retains exit 0, invalid operations retain exit 2, and existing lease-holder rules
+are unchanged. Success JSON and state schema versions are unchanged.
+
 ## Board notifications
 
 `board reconcile ID [--message-id NUMBER]` is an offline read preview. Execution
