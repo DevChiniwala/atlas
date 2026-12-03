@@ -27,6 +27,17 @@ One fresh failed-job retry (attempt 2) was requested after checking that no
 previous test job started. Linux/Windows were again refused before startup with
 the same billing annotations; macOS was queued when recorded. No retry loop or
 account configuration change. Exact observation: legacy-opencrawl-parent-retry.json.
+The final retry snapshot confirms macOS was also refused before startup, with
+the same billing annotation. All three jobs are unstarted failures, not failed
+application tests. See legacy-opencrawl-parent-retry-final.json.
+
+Clean-package checks completed at 93412be: five verified archives; extracted
+Windows and nonroot WSL/Linux each pass callback 22, MCP seven, context nine and
+board 16 mock checks. Production modules are byte-bound to the tested source;
+only the test files were overlaid. Linux bootstrap passes seven checks with
+NOT_VERIFIED static gates. Exact archive/module hashes and command outputs:
+docs/evidence/legacy-opencrawl-final.json. Real-provider compatibility, current
+branch GitHub CI and independent review remain unverified. No merge/deployment.
 
 ## Ledger/clock follow-up (isolated, not merged)
 

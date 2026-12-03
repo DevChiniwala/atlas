@@ -18,6 +18,12 @@ explicit CLI mocks pass. Exact completed commands: legacy-opencrawl-session.json
 This slice is not merged and does not establish real provider compatibility.
 Parent #21 was retried once on request; fresh Linux/Windows jobs were again
 refused by GitHub billing state before startup. No settings changed.
+The final retry snapshot confirms all three hosts were refused. Clean 93412be
+packages pass five archive checks plus callback 22 / MCP seven / context nine /
+board 16 tests on extracted Windows and nonroot WSL/Linux. These are native
+mock-provider checks, not real-provider approval or macOS/ARM execution proof.
+Exact package/CI records: legacy-opencrawl-final.json. The new slice remains
+stacked on #21 and unmerged; local success does not clear the CI/review gate.
 
 Ledger/clock follow-up is isolated on codex/ledger-clock-hardening, stacked on
 bookkeeping PR #20. Local current-source evidence: ledger-clock-session.json

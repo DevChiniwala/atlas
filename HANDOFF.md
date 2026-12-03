@@ -114,6 +114,19 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   attempt 2 again refused Linux/Windows before startup with billing annotations,
   while macOS was still queued when captured. No settings changed or retry loop.
   No live provider, credits, global configuration, master merge or deployment.
+- Clean 93412be package follow-up: five cross-builds/archives pass provenance and
+  checksums. Extracted Windows and nonroot WSL/Linux each pass callback 22,
+  actual MCP seven, explicit context nine and board/reconciliation 16 mock
+  checks. Production modules were compared with the tested source before
+  copying only the two test files into the extracted packages. Linux bootstrap
+  also passes seven static/install checks with truthful NOT_VERIFIED gates.
+  Exact source/archive/module hashes and commands: legacy-opencrawl-final.json.
+  The #21 retry subsequently refused macOS as well; all three fresh jobs ended
+  without startup, confirmed by their billing annotations. Remaining gates:
+  resolve the external CI block, review the unmerged #20/#21 and this stacked
+  slice, then authorized normal integration. Live provider and hosted QA remain
+  unverified. Regex precompilation is deferred, without a correctness/performance
+  claim. No executable source changed in the subsequent evidence-only update.
 
 - Forward-adapted the ledger/clock findings from #11 after the user requested
   this next slice. Only this isolated Codex worktree changed; Claude's checkout
