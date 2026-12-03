@@ -1,0 +1,191 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T04:33:04.948Z",
+  "source_base": "2ef573c541a5ee27ffd81585f6567cbd1ade5097",
+  "branch": "codex/api-failure-recovery",
+  "source_dirty": true,
+  "hash_semantics": "Working-tree bytes; Git may normalize line endings. Manifest excludes itself.",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "e1df57fc72413d0e45e4bd8bb68c215720fb6dc056e9f2e8d0e404981f04fec5"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "196cd4b19e360495a3d4946eeda708c87f01e7f752866e4db8045ce496b997ff"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "8a7648bb5e92871927da526acff8cc2359a841e9531fca68ad5596f61aa38683"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "a49b2932931dd9bddae71f9168f4f22c59b6061c9c71173f64d51039b76ec3d4"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "115f514c635c6c5477e27e9182cf085a94f96ea5d02d3f335f5b1a27ccc94151"
+    },
+    {
+      "path": "docs/STATE_MACHINE.md",
+      "sha256": "96e6a9856e18f4f4463418d6b7828fe978c0a17987ffc3d286857c6ff1a61dc4"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "3128f8a759739e6ece8381c861ed60482f800c6018254b0ad2a977fadebb530e"
+    },
+    {
+      "path": "docs/evidence/api-focused-tests.txt",
+      "sha256": "cd7dc5358f08ecd35518639d57d7b096af54e1afd21171480c0fcbec3790218a"
+    },
+    {
+      "path": "docs/evidence/api-go-tests.txt",
+      "sha256": "07cf9d4bd7d637f106abe8599f2c39ad588e66d60f8ed07b5f4a19114b46ae0e"
+    },
+    {
+      "path": "docs/evidence/api-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/api-linux-tests.txt",
+      "sha256": "0c8d4e56e95a575da03c1d054fa254e812fe4760de4e40fd8897faae95365192"
+    },
+    {
+      "path": "docs/evidence/api-mcp-smoke.json",
+      "sha256": "5b4569c46089079642ebd440aa22884a5cbf6d5d61f5c4e3acb3ef35b49df222"
+    },
+    {
+      "path": "docs/evidence/api-parent-ci.json",
+      "sha256": "54a91a6f06718fd7884f988878bdd1002f93cb860c3a9ddabf53648504b09d7f"
+    },
+    {
+      "path": "docs/evidence/api-vet.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "751adc0fa82d631f8de594b1825eb5972f15b6f383f651b4ee260669bd0432da"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "820f713354cd7620d9c53f59b2e3cc3e09ba326f4ae39463b78da738a3e5fdac"
+    },
+    {
+      "path": "docs/reviews/2026-12-03-claude-pr11.md",
+      "sha256": "af98ba69e570ecfeee0ddd6a6ba7dcae501ee8756250e184f8cd1b8475a7b055"
+    },
+    {
+      "path": "internal/api/failure_test.go",
+      "sha256": "ca3d6c3a40dab718c50479d6978337569c22170d2811646d7f4b00d0c49b4bb0"
+    },
+    {
+      "path": "internal/api/jobs.go",
+      "sha256": "198508fb4b68cff297d1e5324665bb8fa71cbf698c60afa1cbba1be871243c74"
+    },
+    {
+      "path": "internal/api/query.go",
+      "sha256": "a8a6a9b73361dee1b5a7886fe83eef09aaaa3996dbad8f9e052697552f6a539f"
+    },
+    {
+      "path": "internal/api/server.go",
+      "sha256": "10714c192b4169ae3df94e286f7901a755b41376a1939474ea0f5ef31378f741"
+    }
+  ],
+  "counts": {
+    "packages": 16,
+    "pass": 183,
+    "fail": 0,
+    "skip": 0,
+    "focused": 29,
+    "linux": 12
+  },
+  "commands": [
+    {
+      "command": "go test -race -v -count=1 ./internal/api",
+      "exit_code": 0,
+      "evidence": "docs/evidence/api-focused-tests.txt",
+      "notes": "Windows race; real SQLite partial-read error fixtures, unpersisted worker lifecycle callbacks and HTTP route/array preservation."
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 go test -race -v -count=1 -p 1 ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/api-go-tests.txt",
+      "notes": "Successful full healthy-engine rerun. Explicit local immutable image; no host fallback."
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/api-vet.txt"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "exit_code": 0,
+      "evidence": null,
+      "notes": "Completed before browser/MCP checks."
+    },
+    {
+      "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o D:/OpenSource/reviews/atlas-api-recovery/api-linux.test ./internal/api; wsl.exe -d Ubuntu-24.04 --user devch --exec env TMPDIR=/home/devch/oss-campaign /mnt/d/OpenSource/reviews/atlas-api-recovery/api-linux.test -test.v -test.run=TestVerificationWorker|TestJSONRows|TestAPIReadFailure|TestResourceResponseArrays",
+      "exit_code": 0,
+      "evidence": "docs/evidence/api-linux-tests.txt",
+      "notes": "Native Linux/WSL non-race execution of 12 new test/subtest cases."
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/web-smoke.json",
+      "notes": "12 checks against the rebuilt API/CLI; zero page errors."
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "notes": "Nine smoke checks, not a formal certification."
+    },
+    {
+      "command": "node scripts/mcp-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/api-mcp-smoke.json",
+      "notes": "Seven actual launcher/stdio/CLI checks; no container checks in this specific smoke."
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/api-license-audit.txt",
+      "notes": "237 components; no missing notices or new dependency."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "evidence": null
+    }
+  ],
+  "go_binary_sha256": "b2083ba92ad45886f676bff289c3d73c42e80ad85e7ed024d5485d2d3b7090f8",
+  "parent_ci": {
+    "evidence": "docs/evidence/api-parent-ci.json",
+    "mcp_head": "2ef573c541a5ee27ffd81585f6567cbd1ade5097",
+    "mcp_run": 47005982383,
+    "all_three_hosts_pass": true,
+    "previously_unstarted_runs_retried": [
+      45946395707,
+      45951543531,
+      46034806324,
+      46051869388
+    ],
+    "node": {
+      "tests": 115,
+      "scope": "Unchanged JS from the verified MCP parent; not relabeled as a new local Node run."
+    }
+  },
+  "unsuccessful_attempt": {
+    "path": "D:/OpenSource/reviews/atlas-api-recovery/initial-go-docker-unavailable.txt",
+    "sha256": "5b3c29ee111f4ce8a23fdf1ec6d51a6851de71da9065b98c9a2d16e986f648c0",
+    "reason": "Docker Desktop was stopped and its Linux pipe absent; image tests failed with NOT_VERIFIED, not host execution. Started existing desktop engine, verified 29.3.1 and existing approved image ID, then the full rerun passed."
+  },
+  "limitations": [
+    "Worker lifecycle callback receipts are unpersisted test stubs, not accepted execution proof.",
+    "Rows materialize complete query results, not one filesystem/database snapshot across all endpoints.",
+    "No process-OOM, kernel-failure or arbitrary hostile host guarantee.",
+    "Clean-head archives/native package/current API CI evidence follows the source commit outside the repository.",
+    "Reserved ledger/legacy OpenCrawl review fixes remain unmodified; no independent review approval, default-branch merge, live provider/model operation or deployment."
+  ]
+}

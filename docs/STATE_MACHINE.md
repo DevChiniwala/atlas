@@ -1,5 +1,11 @@
 # State transitions
 
+API jobs keep execution lifecycle separate from verification verdict. A worker
+panic transitions running -> failed with a private error and no returned receipt;
+context cleanup releases the worker slot. Cancellation transitions to cancelled
+and withholds callback results. A completed job can still carry NOT_VERIFIED or
+FAIL. In-memory lifecycle tests do not create persistent accepted receipts.
+
 Reconciliation has no delivery transition. Dispatched publication -> offline
 query preview -> explicit read consent -> MATCH_OBSERVED/NO_MATCH_OBSERVED/
 AMBIGUOUS/UNAVAILABLE observation. Concurrent metadata/state changes discard the

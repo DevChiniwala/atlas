@@ -51,7 +51,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/mcp-response-hardening`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/api-failure-recovery`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -63,6 +63,32 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- PR #18 head 2ef573c passes Linux/macOS/Windows CI 47005982383. Its five clean
+  archives include the MCP command boundary and smoke script. Native extracted
+  Windows and nonroot WSL each pass all seven actual atlas mcp entrypoint checks.
+  Preview/head trees match 4f2158ddd815c870492e0077865a0f6b12dab352; exact records:
+  D:/OpenSource/reviews/atlas-mcp-hardening/final-session.json.
+- Retried only the failed #12–#15 CI jobs after confirming old annotations said
+  no job started because of billing/spending. Current attempts all passed on
+  Linux/macOS/Windows: #12 45946395707, #13 45951543531, #14 46034806324,
+  #15 46051869388. #16–#18 are also green. No billing/security/ref change and
+  no merge occurred. Exact current job records accompany the API session.
+- API workers now catch panics, release their context and leave a private failed
+  job without a receipt. Cancellation withholds a returned receipt. Shared JSON
+  row reads fail closed on scanning, iteration or malformed JSON instead of
+  returning partial data. Routes and successful response keys/arrays are unchanged.
+  Windows race and native WSL regressions cover real SQLite errors after a valid
+  first row, malformed receipt HTTP 500, worker panic/recovery and cancellation.
+  Lifecycle callback stubs are not persisted receipts or execution proof.
+  Exact final command/results follow in docs/evidence/api-session.json. The first
+  full image run found the Docker engine stopped; its failed output is preserved
+  separately before starting the existing engine and rerunning. No host fallback.
+  Healthy-engine full rerun: 16 Go race packages, 183 test/subtest PASS results,
+  zero failures/skips; vet and rebuilt CLI pass. New-server browser workflow 12,
+  accessibility smoke nine, real MCP entrypoint seven and 237-component notice
+  audit pass. Source JS is unchanged from #18's 115-test green matrix; it is not
+  relabeled as a new local Node run. Clean-head packages/current API CI follow.
 
 - Policy PR #17 head 1758421 passes Linux/macOS/Windows CI 46950733203. All five
   clean-head archives have checked SHA256 values; extracted Windows and nonroot
@@ -443,15 +469,16 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-PR #10 is merged. #12–#17 remain unmerged; integrate in order only after current
+PR #10 is merged. #12–#18 remain unmerged; integrate in order only after current
 checks/review. #16 final CI passed at 38cef8b after Git-native root detection;
 1150920 normalization was insufficient. #17 CI 46950733203 passed at 1758421.
-This branch adds MCP response hardening on #17 and needs its own current checks.
+MCP #18 CI 47005982383 passed at 2ef573c; #12–#15 retries now pass too. This branch
+adds API failure recovery on #18 and needs its own current checks/review.
 Do not modify billing/security automatically. Review/adapt Claude's separate #11
 against current architecture before integrating it. Read-only reconciliation is
 implemented; ambiguous delivery still needs human/provider inspection. Next:
-finish the MCP matrix/review, then address API job recovery and fail-closed query
-handling identified in #11 before repeating clean-checkout release checks,
+finish the API matrix/review, coordinate remaining #11 ledger/legacy adapter
+ownership and intent timestamp/testing fixes, then repeat clean-checkout release checks,
 keeping automatic redispatch and state promotion absent.
 Live credentials and actual workspace writes require separate authorization.
 The master worktree's user changes, Claude's worktree and owner-only deployment

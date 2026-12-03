@@ -1,5 +1,13 @@
 # Engineering decisions
 
+20. HTTP ledger lists are materialized and validated before publishing a response.
+Scan/iteration/malformed-JSON errors discard partial results. A worker panic is
+an unsuccessful job with no exposed receipt, not a process-level crash or
+permanent running slot. Decide cancellation before context cleanup and withhold
+cancelled results. Private lifecycle callbacks make these cases testable without
+inventing accepted execution evidence; the production callback remains the real
+Git/verification engine.
+
 19. Local MCP tool failures return fixed isError messages, not raw unexpected
 process output or parser exceptions. Only object JSON reports may populate
 structuredContent. Exit 1/3 domain reports retain their semantics; unexpected
