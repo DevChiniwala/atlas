@@ -2,6 +2,12 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+MCP response hardening, 2026-12-03: inspected the installed pinned
+@modelcontextprotocol/sdk 1.32.2 CallToolResultSchema and stdio transport.
+structuredContent requires an object; tool execution failures belong in isError
+results. Existing public Client/Server/stdio interfaces are retained. No SDK
+source copied or integration API invented; no dependency/version changed.
+
 Policy reader, 2026-12-02: inspected installed Go 1.27.1 os.Root/OpenRoot/Lstat/
 OpenFile and Windows/Unix implementation behavior, plus the official
 [Root API](https://pkg.go.dev/os@go1.27.1#Root) and

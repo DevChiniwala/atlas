@@ -1,5 +1,25 @@
 # Implementation status
 
+## MCP response hardening (codex/mcp-response-hardening)
+
+Implemented: object-only structured CLI reports; private isError responses for
+malformed output, unexpected exits, unavailable executables and bounded-process
+failures; early rejection of prefixed dot/empty branch components. Expected
+conflict/NOT_VERIFIED exit reports remain structured domain results. All three
+tool names and the Go verification/landing authority are unchanged.
+Six focused MCP tests, 115 full Node tests and seven actual stdio/CLI smoke checks
+pass locally. The smoke runs in source CI and extracted packages, including a
+real NOT_VERIFIED receipt without approved checks and child-failure recovery.
+The 12 browser workflow checks, nine accessibility smoke checks and 237-component
+license audit also pass; no missing notice or dependency change.
+Malformed-output/timeout cases use disclosed injected executor tests, not real
+provider runs. No new dependency. Exact final files/commands are recorded in
+docs/evidence/mcp-session.json; package/current-branch CI follows the source commit.
+Claude #11 compatibility was reviewed; remaining API/ledger/coordination work
+is explicit in docs/reviews/2026-12-03-claude-pr11.md. This is not a release-ready
+claim. Parent #17 CI 46950733203 passed Linux/macOS/Windows at 1758421; parent
+packages passed native Windows/WSL container controls. The stack remains unmerged.
+
 ## Bounded policy reads (codex/bounded-policy-reader)
 
 Implemented: 64 KiB policy bounds before unbounded allocation; root-relative
@@ -18,8 +38,11 @@ attestations. Unsupported platforms refuse opening rather than falling back.
 Current parent #16 CI executes again; its prior Windows casing failure was
 fixed fully by Git-native root detection at 38cef8b; the intermediate 1150920
 normalization did not resolve the runner failure. Final parent CI 46845256802
-passed all three hosts. This policy branch still needs its own current matrix
-and review. #12–#16 remain unmerged. No deployment, global
+passed all three hosts. Policy PR #17 CI 46950733203 also passed all three hosts
+at 1758421; independent review remains separate. Clean-head five-target archives
+and native Windows/WSL approved-image controls are recorded in
+D:/OpenSource/reviews/atlas-policy-reader/final-session.json. #12–#17 remain
+unmerged. No deployment, global
 preferences, billing/protection changes, provider call or model credits used.
 Local regression: 16 image-enabled Go race packages, 171 test/subtest PASS lines,
 zero skips/failures; vet; 110 Node tests and static export/formatting pass. The

@@ -1,5 +1,13 @@
 # Agent adapters
 
+The local MCP server exposes status, preflight and policy-gated verify. CLI
+reports must be JSON objects; malformed output and unexpected child failures
+return a fixed `isError` result without raw stdout/stderr. Expected conflict and
+NOT_VERIFIED reports remain structured results. Early branch validation rejects
+dot/empty components; Git still resolves authoritative refs. Run
+`node scripts/mcp-smoke.mjs` after building bin/atlas to check actual stdio/CLI
+behavior offline. This creates its own temporary repository and calls no provider.
+
 The core does not require Claude or Codex. `atlas agents list` reports declared capabilities; `doctor` checks executable availability without probing provider authentication or making model calls.
 
 Claude supports SessionStart, PreToolUse, PostToolUse, PostToolUseFailure and Stop metadata ingestion according to the official hook documentation linked in research/upstreams.md. `atlas agents install claude` prints a dry-run settings merge. Add `--apply` to write only repo-local `.claude/settings.local.json`. `atlas agents uninstall claude --apply` removes only ATLAS-owned handlers. Existing unrelated permissions and hooks are preserved. No global settings are changed. Hooks observe; this adapter does not claim pre-write blocking or an unbypassable security boundary.

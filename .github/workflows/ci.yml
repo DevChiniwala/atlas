@@ -25,6 +25,7 @@ jobs:
       - run: go vet ./...
       - run: go build -o bin/atlas${{ runner.os == 'Windows' && '.exe' || '' }} ./cmd/atlas
       - run: pnpm test
+      - run: node scripts/mcp-smoke.mjs
       - run: node scripts/context-smoke.mjs
       - run: node scripts/board-smoke.mjs
       - run: node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration

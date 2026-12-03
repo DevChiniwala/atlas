@@ -46,6 +46,7 @@ function fixture() {
     "benchmarks/fixtures.mjs",
     "benchmarks/metrics.mjs",
     "scripts/demo.mjs",
+    "scripts/mcp-smoke.mjs",
     "scripts/context-smoke.mjs",
     "scripts/board-smoke.mjs",
     "scripts/verifier.Dockerfile",
@@ -59,6 +60,7 @@ function fixture() {
     "analyzers/typescript/solution.mjs",
     "analyzers/typescript/context.mjs",
     "adapters/mcp/server.mjs",
+    "adapters/mcp/command.mjs",
     "adapters/opencrawl/client.mjs",
     "adapters/opencrawl/context.mjs",
     "adapters/opencrawl/mcp-session.mjs",
@@ -175,6 +177,8 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     "missing-solution-loader",
     "missing-dependency-context",
     "missing-mcp-session",
+    "missing-mcp-command",
+    "missing-mcp-server",
     "missing-board-adapter",
     "missing-board-reconciliation",
     "missing-benchmark-metrics",
@@ -183,6 +187,8 @@ test("packaging fails closed for missing binary, checksum tampering, partial man
     if (condition === "missing-project-loader")
       fs.unlinkSync(path.join(root, "analyzers/typescript/project.mjs"));
     if (condition === "missing-mcp-session")fs.unlinkSync(path.join(root,"adapters/opencrawl/mcp-session.mjs"));
+    if (condition === "missing-mcp-command")fs.unlinkSync(path.join(root,"adapters/mcp/command.mjs"));
+    if (condition === "missing-mcp-server")fs.unlinkSync(path.join(root,"adapters/mcp/server.mjs"));
     if (condition === "missing-board-adapter")fs.unlinkSync(path.join(root,"adapters/opencrawl/board-publish.mjs"));
     if (condition === "missing-board-reconciliation")fs.unlinkSync(path.join(root,"adapters/opencrawl/board-reconcile.mjs"));
     if (condition === "missing-benchmark-metrics")fs.unlinkSync(path.join(root,"benchmarks/metrics.mjs"));

@@ -1,0 +1,227 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T00:44:54.230Z",
+  "source_base": "175842131e0a644927c0550dbc5da01c9ed17a33",
+  "source_dirty": true,
+  "branch": "codex/mcp-response-hardening",
+  "hash_semantics": "Working-tree bytes; Git may normalize CRLF to LF. This manifest excludes itself.",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "0c18e96ee365309bd4fd7026d77a735fda937ba910257eb53163ace7e06adb08"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "c2b7db557c610214caa1145c1aeb21fbc02c77f5d7d817312d45f18df4802b56"
+    },
+    {
+      "path": "adapters/mcp/command.mjs",
+      "sha256": "86906323830f5b1b2314249ed7f1276597f7e5fc8462260fc476f905ddca3610"
+    },
+    {
+      "path": "adapters/mcp/command.test.mjs",
+      "sha256": "7a1974701ad17ca3b4206456a11d770ef13dffa6ec53d595c8c0086bde7bf626"
+    },
+    {
+      "path": "adapters/mcp/server.mjs",
+      "sha256": "8173ae2da0dd39d94b7cb7f675933f376700f73623fd1968a41f976a1f294304"
+    },
+    {
+      "path": "adapters/mcp/server.test.mjs",
+      "sha256": "af27381985be76fdf283765d0174edb892baa5c753597436b8238c573d7ebe6f"
+    },
+    {
+      "path": "docs/AGENT_ADAPTERS.md",
+      "sha256": "13e723deb46292949080089ac7ea674fcd52dfe757d38ec30fe80aead104222e"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "91fdcc7dc9247041693992671f76fdb468a7a5092bfb9be1884ce5236ba42545"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "160863d18ca30014f60724668e2a6dc744ae794173a028d2c1807e0952969818"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "5ad7484a04e5c4815b0854675cc331121caece99c98634721d5b953468fd6cce"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "07c8826d978c251fc73b4f6ab72a978f033b717e5cc52f4ca2ae5f604bf3b902"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "d799c5a5fd5284b933060320748d929c648535ec210b20e85f5b528d5d17e1a1"
+    },
+    {
+      "path": "docs/evidence/mcp-focused-tests.txt",
+      "sha256": "ce6d0805c57129c3fb833b0383a93ddd7ec3307ff60e6bb224c8c20d6f7e4381"
+    },
+    {
+      "path": "docs/evidence/mcp-format.txt",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": "docs/evidence/mcp-license-audit.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/mcp-node-tests.txt",
+      "sha256": "5fbcf4b193602fb4dc39b6c91b3e105ce86bcc883cc89fbd5a759fe68893b8c7"
+    },
+    {
+      "path": "docs/evidence/mcp-parent-ci.json",
+      "sha256": "ff6d21e751df6afacbc92a3d9048838658c115ba5d12595bd12548cef32a18dd"
+    },
+    {
+      "path": "docs/evidence/mcp-smoke.json",
+      "sha256": "d16bcf7825486fa3af2a62418302cabe1f28dcf8060c9c9b8c8aa4b5641eddd6"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "aa7599b46571f10455ee522bb75fd7cd303f91a22843f94d6be92aa427c648a9"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "44372530b4978389a3587089372029e9d61d9bff9b242ec77e97f4768df963bd"
+    },
+    {
+      "path": "docs/reviews/2026-12-03-claude-pr11.md",
+      "sha256": "78b3923cc14faa44ef343f36a3452b68d1f7af5d7a6429ee0ec2f7d999ad4d2e"
+    },
+    {
+      "path": "scripts/mcp-smoke.mjs",
+      "sha256": "c9b52a19aaa82e3563c6f342f433d019645ed43c9b66405f2d90d9d38455ed45"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "a197454740ec1847f2602a049899a04c8581839f17ab703553d68160d34cfbb7"
+    },
+    {
+      "path": "scripts/package.mjs",
+      "sha256": "c0d23f48ef67856d1a8f7edddd83c3ec75d620651ff2974e1c7f85df9fbae9bf"
+    },
+    {
+      "path": "scripts/package.test.mjs",
+      "sha256": "9ad024be548db0bd970a25cf5ba72a376efa6ca87e10783d89b6610dceeb4f4b"
+    }
+  ],
+  "commands": [
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/mcp-node-tests.txt",
+      "notes": "115 tests, zero failures/skips. Later smoke-only fixture corrections and formatting are covered by the actual seven-check rerun."
+    },
+    {
+      "command": "node --test adapters/mcp/*.test.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/mcp-focused-tests.txt",
+      "notes": "Six test functions: injected executor boundaries and actual stdio processes."
+    },
+    {
+      "command": "node scripts/mcp-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/mcp-smoke.json",
+      "notes": "Actual atlas mcp launcher, two distinct committed branches, status/preflight, NOT_VERIFIED without approved policy, invalid refs and process failure/recovery. No container execution."
+    },
+    {
+      "command": "pnpm exec prettier --check adapters/mcp/command.mjs adapters/mcp/command.test.mjs adapters/mcp/server.mjs adapters/mcp/server.test.mjs scripts/mcp-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/mcp-format.txt"
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/mcp-license-audit.txt",
+      "notes": "237 components, no missing notices."
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/web-smoke.json",
+      "notes": "12 checks and no page errors."
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "notes": "Nine smoke checks."
+    },
+    {
+      "command": "node --check scripts/package-smoke.mjs",
+      "exit_code": 0,
+      "evidence": null
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "evidence": null
+    }
+  ],
+  "parent_backend_evidence": {
+    "head": "175842131e0a644927c0550dbc5da01c9ed17a33",
+    "go_sources_changed": false,
+    "race_packages": 16,
+    "test_subtest_pass": 171,
+    "skipped": 0,
+    "failed": 0,
+    "ci_run": 46950733203,
+    "ci_hosts": [
+      {
+        "name": "test (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "name": "test (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "name": "test (macos-latest)",
+        "conclusion": "success"
+      }
+    ],
+    "scope": "Go code unchanged; race/vet and container evidence are from the verified policy parent, not rerun and relabeled for this JS-only slice.",
+    "source_evidence": "docs/evidence/policy-session.json",
+    "native_archive_evidence": "D:/OpenSource/reviews/atlas-policy-reader/final-session.json"
+  },
+  "mock_disclosures": [
+    "Malformed-output, expected-negative exit, timeout/overflow and missing-executable boundaries use injected executor unit tests.",
+    "Actual stdio tests use the real Go CLI and an actual incompatible Node executable; no provider call or synthetic accepted receipt."
+  ],
+  "retained_unsuccessful_attempts": [
+    {
+      "path": "D:/OpenSource/reviews/atlas-mcp-hardening/initial-git-devnull-path.txt",
+      "sha256": "f5735762b86c867a0b53f06d9ef41480196673da51cdafcb6ec550269d9487e5",
+      "reason": "Smoke used Node Windows device path for Git config; corrected to Git-compatible NUL."
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-mcp-hardening/initial-uninitialized-fixture.txt",
+      "sha256": "ef4342d0e1383db4dbc09a339a5284cce44bbaefd659eea39bb03863ddfbb7e4",
+      "reason": "Early smoke fixture had identical branches and no init; CLI refusal was correct."
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-mcp-hardening/initial-identical-branches.txt",
+      "sha256": "fb86ffb8def10a4cb9db07c02e7693daaf59be8cdd9368e0c8ff82a514d07f98",
+      "reason": "Initialized fixture still used identical branches; corrected to distinct commits, keeping the CLI distinct-branch rule intact."
+    }
+  ],
+  "review": {
+    "pr": 11,
+    "head": "9fbdee1564327eeed22d27a4eeca63e2fe724f17",
+    "record": "docs/reviews/2026-12-03-claude-pr11.md",
+    "independent_approval": false,
+    "remaining": [
+      "API worker panic recovery",
+      "Fail-closed API query iteration/scanning",
+      "Current input_shas retention in prune and Hash error design, coordinated with Claude",
+      "Intent timestamp consistency and test improvements"
+    ]
+  },
+  "limitations": [
+    "New clean-head package/runtime and CI results will be recorded outside the repository after committing source.",
+    "No independent review approval is claimed; Copilot quota is unavailable.",
+    "Protected-main integration, provider/model operations, real OpenCrawl, deployment and signing remain separate."
+  ]
+}
