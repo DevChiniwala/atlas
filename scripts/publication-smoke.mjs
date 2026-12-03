@@ -70,6 +70,10 @@ assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
 assert.equal(image.readUInt32BE(16), 1200);
 assert.equal(image.readUInt32BE(20), 630);
 checks.push("social image is an actual 1200 by 630 PNG");
+const notices = read("third-party-notices.txt");
+assert.ok(notices.includes("ATLAS LICENSE") && notices.includes("ATLAS ATTRIBUTION"));
+assert.ok(notices.includes("Next.js ") && notices.includes("bundled component / dist/compiled/"));
+checks.push("public export retains application, dependency and Next.js bundled notices");
 assert.deepEqual(attributes(dashboard, "meta", "name", "robots", "content"), [
   "noindex, nofollow",
 ]);

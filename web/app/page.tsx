@@ -229,6 +229,7 @@ export default function Home() {
         <b>atlas / AI AGENT INFRASTRUCTURE</b>
         <a href="/docs/">Documentation</a>
         <a href="https://github.com/DevChiniwala/atlas">GitHub</a>
+        <a href="/third-party-notices.txt">Third-party notices</a>
       </footer>
     </>
   );

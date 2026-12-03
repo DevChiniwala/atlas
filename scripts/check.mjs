@@ -30,6 +30,7 @@ const commands = [
       "scripts/licenses.test.mjs",
       "scripts/publication.test.mjs",
       "scripts/release.test.mjs",
+      "scripts/web-notices.test.mjs",
     ],
   ],
   ["node", [path.join(root, "web/node_modules/next/dist/bin/next"), "build"]],
