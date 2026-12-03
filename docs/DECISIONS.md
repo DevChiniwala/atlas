@@ -1,5 +1,14 @@
 # Engineering decisions
 
+24. The first public target is v0.1.0-beta.1. Publish an audited, unannounced source
+candidate before relying on public CI; tag and announce only after the exact
+integrated source passes. Runtime packages still require Node/pnpm. Public static
+dashboards ignore auth tokens and cannot enter live mode; loopback API authority
+remains in Go. Published download links require an explicit build flag and exact
+versioned assets. A tag must equal the declared version and current remote master,
+with a clean checkout. Local checks, static metadata and cross-compilation do not
+constitute a release, provider verification or native runtime evidence.
+
 23. A failed claim lookup is not evidence that no lease exists. Return a private
 typed error and abort intent publication; map it to environment exit 4 without
 leaking corrupt field values. Preserve no-claim and recovery behavior. Precompile

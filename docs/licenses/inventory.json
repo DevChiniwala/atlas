@@ -497,10 +497,10 @@
   },
   {
     "name": "cross-spawn",
-    "version": "7.0.6",
+    "version": "7.1.0",
     "license": "MIT",
     "notices": [
-      "cross-spawn-7.0.6-LICENSE"
+      "cross-spawn-7.1.0-LICENSE"
     ]
   },
   {

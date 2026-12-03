@@ -78,7 +78,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/legacy-opencrawl-consent`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/public-beta-readiness`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -90,6 +90,31 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Public-beta preparation is isolated on `codex/public-beta-readiness`, based on
+  7504979, without modifying the original or Claude worktrees. cross-spawn is
+  pinned to patched 7.1.0; notices remain intact. Hosted dashboard origins discard
+  fragment/saved tokens and issue no authenticated API requests. A real browser
+  regression failed on the previous export, then passed four intercepted public
+  origins and a loopback refresh/disconnect control. No remote host is contacted
+  by that regression and no real credential is used.
+- Added a publication-gated Downloads page, correct relative executable commands,
+  PNG exports of the existing SVG brand assets, versioned beta asset links,
+  release source fencing and inventory-derived CycloneDX output. The tag workflow
+  requires the full reusable CI first and refuses an undeclared/stale tag, moving
+  remote master or dirty source. No beta tag, release, merge or deployment exists
+  from this batch. CI Actions are SHA-pinned; security scans, bounded retention,
+  job timeouts and Dependabot configuration are implemented locally.
+- Current local checks: image-enabled Go race 16 packages / 205 PASS results,
+  zero failures/skips; Node 123; vet; static export; browser 12 and accessibility
+  smoke nine. Actual candidate demo remains CONTRACT_BREAK/FAIL and compatible
+  PASS. Npm audit now reports zero advisories; govulncheck 1.10.0 exits zero.
+  Gitleaks 8.30.1 local all-ref history scan is clear after the narrowly matched
+  deterministic symbol-SHA exception; a nearby generated credential is still
+  detected/redacted by a positive-control test. This is not a guarantee of no
+  secrets. Retained GitHub artifact/log audit, clean packages, current CI and
+  final review remain gates. Private raw records are under the D: review area;
+  publication summaries must contain no credentials or private payloads.
 
 - Review-closure packages at clean source 13e78cd pass all five cross-builds,
   provenance and archive checksums. Extracted Windows and nonroot WSL/Linux each

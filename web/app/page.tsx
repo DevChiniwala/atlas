@@ -228,9 +228,7 @@ export default function Home() {
       <footer>
         <b>atlas / AI AGENT INFRASTRUCTURE</b>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/DevChiniwala/atlas">
-          GitHub / private repository
-        </a>
+        <a href="https://github.com/DevChiniwala/atlas">GitHub</a>
       </footer>
     </>
   );

@@ -2,6 +2,21 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+Public-beta preparation, 2026-12-04: verified the upstream
+[cross-spawn advisory](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)
+and [7.1.0 release](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0).
+The existing MCP SDK 1.32.2 accepts ^7.0.5; the root override pins patched MIT
+7.1.0 without an SDK interface change. Updated unchanged notices are retained.
+Npm rates this advisory critical while upstream rates it high; affected Windows
+batch-file paths are described upstream, not claimed demonstrated in ATLAS.
+Verified official govulncheck 1.10.0 and Gitleaks 8.30.1 documentation/releases;
+scanner archives are checked against official release SHA256 values. These tools
+are not bundled as product runtime code. Official Action refs were resolved to
+commit SHAs. Attest Build Provenance 4.2.2's versioned action.yml confirms
+subject-path and its pinned nested action. The CycloneDX 1.6 JSON reference defines
+the inventory output; its scope includes installed build/test components and
+excludes OS/container completeness. No upstream implementation was copied.
+
 Portable-path closure, 2026-12-03: verified Microsoft's
 [file naming rules](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file),
 including the documented superscript COM/LPT aliases and reserved control range.

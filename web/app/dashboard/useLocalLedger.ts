@@ -154,17 +154,27 @@ const graphValid = (value: unknown): boolean => {
 };
 export function useLocalLedger() {
   const [token, setToken] = useState(""),
-    [initialized, setInitialized] = useState(false);
+    [initialized, setInitialized] = useState(false),
+    [localConnectionAllowed, setLocalConnectionAllowed] = useState(false);
   useEffect(() => {
-    const fragment = new URLSearchParams(location.hash.slice(1)).get("token");
+    const allowed =
+      ["http:", "https:"].includes(location.protocol) &&
+      ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+    const params = new URLSearchParams(location.hash.slice(1));
+    const fragment = params.get("token");
+    // Remove even an empty token before rendering either mode. Hosted exports
+    // must never retain a local credential or send it to their own /api routes.
+    if (params.has("token"))
+      history.replaceState(null, "", location.pathname + location.search);
     let saved = "";
     try {
-      saved = sessionStorage.getItem("atlas-token") || "";
-      if (fragment) sessionStorage.setItem("atlas-token", fragment);
+      if (allowed) {
+        saved = sessionStorage.getItem("atlas-token") || "";
+        if (fragment) sessionStorage.setItem("atlas-token", fragment);
+      } else sessionStorage.removeItem("atlas-token");
     } catch {}
-    if (fragment)
-      history.replaceState(null, "", location.pathname + location.search);
-    setToken(fragment || saved);
+    setToken(allowed ? fragment || saved : "");
+    setLocalConnectionAllowed(allowed);
     setInitialized(true);
   }, []);
   return {
@@ -176,6 +186,7 @@ export function useLocalLedger() {
       setToken("");
     },
     initialized,
+    localConnectionAllowed,
     state: useProjection("/api/v1/state", token, fixture, 5000, stateValid),
     graph: useProjection(
       "/api/v1/graph",

@@ -17,6 +17,7 @@ export default function Dashboard() {
     token,
     disconnect,
     initialized,
+    localConnectionAllowed,
     state: ledger,
     graph,
   } = useLocalLedger();
@@ -37,6 +38,12 @@ export default function Dashboard() {
           <span>{live ? "Polling every 5 seconds" : "Simulated display"}</span>
         </div>
         <h1>{tab}</h1>
+        {initialized && !localConnectionAllowed && (
+          <p className="notice">
+            Public demo only. Local API credentials are ignored here. Open the
+            private loopback URL printed by <code>atlas open</code> to connect.
+          </p>
+        )}
         {live && (
           <div className="notice">
             <span>

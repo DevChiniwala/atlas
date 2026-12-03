@@ -2,6 +2,7 @@
   "/",
   "/demo/",
   "/docs/",
+  "/downloads/",
   "/integrations/",
   "/benchmarks/",
   ...[
@@ -17,7 +18,7 @@ export const socialMetadata = {
   title: "atlas — One verified result",
   description:
     "An open-source integration control plane for parallel coding agents.",
-  images: ["/og.svg"],
+  images: ["/og.png"],
 };
 export function publicationOrigin(value = process.env.ATLAS_PUBLIC_ORIGIN) {
   if (!value?.trim()) return null;

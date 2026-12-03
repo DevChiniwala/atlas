@@ -1,5 +1,10 @@
 # Third-party notices
 
+Public-beta security preparation (2026-12-04): the existing MIT-licensed
+cross-spawn transitive dependency is pinned to 7.1.0. Its unchanged license is
+retained in docs/licenses and the regenerated inventory. No upstream source was
+copied or rebranded. The MCP SDK remains pinned to 1.32.2.
+
 The bounded policy reader is original ATLAS implementation using the existing
 Go standard library. Public Root/file APIs were inspected, not copied. No new
 dependency or upstream implementation source was added; existing notices remain.

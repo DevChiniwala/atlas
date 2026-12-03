@@ -1,5 +1,16 @@
 # Release acceptance audit
 
+Public-beta preparation (2026-12-04) is unmerged on codex/public-beta-readiness.
+The npm audit newly identified GHSA-ghv9-86vm-4v8m in cross-spawn 7.0.6; patched
+7.1.0 is pinned and the fresh audit is clear. This did not demonstrate an ATLAS
+exploit. Hosted dashboard token handling is now loopback-only, covered by real
+browser negative/positive controls. Local checks pass Go race 205/16 packages,
+Node 123, vet, static export, actual Docker demo, browser 12/a11y nine. The release
+workflow and downloads are preparation, not a published beta. Retained GitHub
+logs/artifacts, final clean packages, current CI, review, repository protection and
+hosted public QA remain launch gates. Historical checkpoints below are not
+current release approval.
+
 Updated 2026-12-03 after approved integration of #12–#19 into master 60c2914.
 Its application tree exactly matches tested API head 2095c6b. All eight source
 heads passed Linux/macOS/Windows CI. Post-merge master run 47142228428 also

@@ -1,5 +1,36 @@
 # Implementation status
 
+## Public beta preparation (unmerged)
+
+Target: v0.1.0-beta.1, public source candidate first, then CI-gated packages and
+the existing Sites website. Repository visibility and hosting remain unchanged
+until the complete privacy/history/artifact audit passes. No beta release is
+claimed. The backend API and receipt schema are unchanged.
+
+Implemented: patched cross-spawn 7.1.0 override/lock/notices; loopback-only dashboard
+authentication; public fixture mode discards credentials and sends no API traffic;
+publication-gated downloads; version-pinned asset URLs; real PNG social/favicons;
+correct getting-started commands; SHA-pinned CI/security checks; release source
+preconditions; reusable CI before tag publication; inventory-derived SBOM and
+draft-first prerelease workflow without asset overwrite.
+
+Local verification: 205 image-enabled Go race PASS results in 16 packages, zero
+failures/skips; 123 Node tests; vet; static build; 12 real browser checks; nine
+accessibility smoke checks; actual combined Docker FAIL/PASS fixtures. New browser
+origin regression passes four public-looking hosts with zero API calls and a
+loopback refresh/disconnect control. These intercepted origins are not deployed
+sites. Npm dependency audit reports zero advisories after the patch; govulncheck
+1.10.0 exits zero. Notice inventory covers 237 installed components. Local all-ref
+Gitleaks scan is clear after the typed symbol-hash false-positive exception, with
+a positive credential-detection control. Retained Actions artifacts/logs are still
+being audited; source scanning alone does not clear publication.
+
+Pending: exact clean-source archives, final release workflow runtime/attestation
+execution, current GitHub CI/review and normal integration of the outstanding
+stack. Public website/anonymous hosted QA and private vulnerability reporting are
+not enabled. Real provider compatibility remains unverified. No external message,
+model call, paid setting change, protected-ref update or cloud deployment occurred.
+
 ## Review closure on existing PR #22 (unmerged)
 
 Clean 13e78cd packages are verified locally: five checked archives; extracted
