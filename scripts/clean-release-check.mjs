@@ -95,7 +95,10 @@ try {
   run(process.execPath, ["scripts/package.mjs"], checkout);
   env.ATLAS_PACKAGE_OFFLINE =
     process.env.ATLAS_AUDIT_OFFLINE === "1" ? "1" : "0";
-  run(process.execPath, ["scripts/package-smoke.mjs"], checkout, 600000);
+  // Each child retains its own execution deadline. The image-enabled sequence
+  // includes five independent full demo variants, not one verification run.
+  run(process.execPath, ["scripts/package-smoke.mjs"], checkout,
+    env.ATLAS_PACKAGE_TEST_IMAGE ? 1200000 : 600000);
   passed = true;
 } finally {
   const report = {

@@ -34,6 +34,8 @@ if (image) {
   env.ATLAS_BOARD_TEST_IMAGE = image;
 }
 function run(command, args, cwd, timeout = 180000) {
+  const started = Date.now();
+  console.log(`Package check ${commands.length + 1}: ${path.basename(command)} ${args[0] || ""}`);
   const result = spawnSync(command, args, {
     cwd,
     env,
@@ -45,6 +47,8 @@ function run(command, args, cwd, timeout = 180000) {
   commands.push({
     command,
     args,
+    started_at: new Date(started).toISOString(),
+    duration_ms: Date.now() - started,
     exit_code: result.status,
     stdout: result.stdout,
     stderr: result.stderr,
@@ -55,6 +59,7 @@ function run(command, args, cwd, timeout = 180000) {
     0,
     `${command} failed: ${result.stderr || result.error?.message}`,
   );
+  console.log(`Package check ${commands.length}: exit ${result.status} (${Date.now() - started} ms)`);
   return result.stdout;
 }
 try {
