@@ -1,11 +1,34 @@
 # ATLAS coordination handoff
 
 Updated 2026-12-03. Current integrated application source: private master
-`4e98c4b19e75e97d6c4748f2d37bfbc655070e15`. Owner-only hosted preview remains
+`60c2914ceef1be40d0f14dbd0e365fde83d68512`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
+
+The user's "yes do it" approved normal in-order merges of #12–#19 at their
+requested heads after current CI passed, including base retargeting. All eight
+are merged into private master. Every source head passed Linux/macOS/Windows;
+every resulting merge tree equals that PR's tested head tree. Final master
+60c2914 has tree 35668a68e60c7731bd04f2816dd4ca2632084536, identical to tested
+API head 2095c6b. Exact heads, parents, commits and CI job evidence:
+docs/evidence/stack-integration.json. No direct/force push, protection bypass,
+branch deletion, deployment or repository setting change.
+
+Post-merge run 47142228428 is separate from PR CI; consult its live result and
+the recorded snapshot rather than inferring it passed. The fresh local binary
+records vcs.revision=60c2914 and vcs.modified=false. Doctor completed; Docker
+Desktop was unavailable, so the explicit offline demo produced CONTRACT_BREAK
+and NO_DETECTED_CONFLICT with NOT_VERIFIED gates. No host fallback. Earlier
+approved-image execution evidence remains tied to the tested source commits.
+
+Remote master was integrated without changing the original local master checkout
+(still 8a549ba with its existing work) or Claude's 9fbdee1 worktree. Do not reset
+those worktrees. This integration-record branch contains bookkeeping only and
+does not imply authorization for an additional default-branch merge.
+
+Earlier records below describe their checkpoints, not the latest merge state.
 
 PR #10 merged normally after "do it" authorized the proposed integration and
 dependency-import milestone. Expected head 7c7bc1d, merge 4e98c4b; identical
@@ -51,7 +74,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/api-failure-recovery`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/stack-integration-record`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -63,6 +86,14 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Integrated #12–#19 with expected-head GitHub merges and explicit user approval.
+  Before each merge, checked the current master and candidate tree against the
+  passing source head. Independently checked all eight final trees and both
+  merge parents. Fetch authentication interrupted #18 preflight; no merge followed
+  until an explicitly scoped DevChiniwala helper restored read access. No global
+  credentials changed or secrets printed. Evidence and logs remain under
+  D:/OpenSource/reviews/atlas-stack-integration.
 
 - PR #18 head 2ef573c passes Linux/macOS/Windows CI 47005982383. Its five clean
   archives include the MCP command boundary and smoke script. Native extracted
@@ -469,15 +500,14 @@ not replaced. No model calls, real OpenCrawl calls or global agent changes.
 
 ## Remaining work and next action
 
-PR #10 is merged. #12–#18 remain unmerged; integrate in order only after current
-checks/review. #16 final CI passed at 38cef8b after Git-native root detection;
-1150920 normalization was insufficient. #17 CI 46950733203 passed at 1758421.
-MCP #18 CI 47005982383 passed at 2ef573c; #12–#15 retries now pass too. This branch
-adds API failure recovery on #18 and needs its own current checks/review.
+PRs #12–#19 are merged, final application master 60c2914. All eight source heads
+passed all three CI platforms; #19 run 47036354364 passed at 2095c6b. Post-merge
+master run 47142228428 is tracked separately. This branch records integration
+evidence only; do not treat the earlier approvals as blanket merge permission.
 Do not modify billing/security automatically. Review/adapt Claude's separate #11
 against current architecture before integrating it. Read-only reconciliation is
 implemented; ambiguous delivery still needs human/provider inspection. Next:
-finish the API matrix/review, coordinate remaining #11 ledger/legacy adapter
+check post-merge master CI, coordinate remaining #11 ledger/legacy adapter
 ownership and intent timestamp/testing fixes, then repeat clean-checkout release checks,
 keeping automatic redispatch and state promotion absent.
 Live credentials and actual workspace writes require separate authorization.

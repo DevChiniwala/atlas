@@ -1,0 +1,1043 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T16:01:19.742Z",
+  "authorization": {
+    "user_reply": "yes do it",
+    "scope": "Normal ordered merges of current PR #12–#19 heads after passing current CI; base retargeting permitted; no protection bypass or deployment."
+  },
+  "initial_master": "4e98c4b19e75e97d6c4748f2d37bfbc655070e15",
+  "final_master": "60c2914ceef1be40d0f14dbd0e365fde83d68512",
+  "tested_head": "2095c6b1d58ddf3d8cdd62180b464771c5cc5577",
+  "integrated_tree": "35668a68e60c7731bd04f2816dd4ca2632084536",
+  "tested_tree": "35668a68e60c7731bd04f2816dd4ca2632084536",
+  "all_trees_match": true,
+  "merges": [
+    {
+      "number": 12,
+      "url": "https://github.com/DevChiniwala/atlas/pull/12",
+      "head": "df15e5ec2f16d3e8033f7f617fe42be442d26e89",
+      "old_master": "4e98c4b19e75e97d6c4748f2d37bfbc655070e15",
+      "merge_commit": "c578bfa18bcfeb37ef38f9c0ed0043f7e642efbf",
+      "tested_tree": "38cf3123f22a89c5d183eb23701dcb1d0e0f9a90",
+      "merged_tree": "38cf3123f22a89c5d183eb23701dcb1d0e0f9a90",
+      "tree_equal": true,
+      "parents": [
+        "4e98c4b19e75e97d6c4748f2d37bfbc655070e15",
+        "df15e5ec2f16d3e8033f7f617fe42be442d26e89"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 45946395707,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/45946395707",
+        "jobs": [
+          {
+            "id": 143913470959,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913471134,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913471217,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "url": "https://github.com/DevChiniwala/atlas/pull/13",
+      "head": "f2c90ec3f822e2cbfa3387f29e685b2fe5168f10",
+      "old_master": "c578bfa18bcfeb37ef38f9c0ed0043f7e642efbf",
+      "merge_commit": "f601608713fc0808008a39cdf4e50587f5190024",
+      "tested_tree": "01d12dbef5c7fe216b2f293b27e40eb8953f3bd2",
+      "merged_tree": "01d12dbef5c7fe216b2f293b27e40eb8953f3bd2",
+      "tree_equal": true,
+      "parents": [
+        "c578bfa18bcfeb37ef38f9c0ed0043f7e642efbf",
+        "f2c90ec3f822e2cbfa3387f29e685b2fe5168f10"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 45951543531,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/45951543531",
+        "jobs": [
+          {
+            "id": 143913489245,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913489701,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913489825,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "url": "https://github.com/DevChiniwala/atlas/pull/14",
+      "head": "07956f9ad0a0aea3778255042d273b30d8c85d9c",
+      "old_master": "f601608713fc0808008a39cdf4e50587f5190024",
+      "merge_commit": "dc2d9887a334686a1c8a0c4753a0dcd9855ebd64",
+      "tested_tree": "8190d91fea796cff743b86108579bfc03949051b",
+      "merged_tree": "8190d91fea796cff743b86108579bfc03949051b",
+      "tree_equal": true,
+      "parents": [
+        "f601608713fc0808008a39cdf4e50587f5190024",
+        "07956f9ad0a0aea3778255042d273b30d8c85d9c"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 46034806324,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/46034806324",
+        "jobs": [
+          {
+            "id": 143913510276,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913510693,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913510714,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "url": "https://github.com/DevChiniwala/atlas/pull/15",
+      "head": "0d09c47932e76d0152ea41da04bbd448b003209f",
+      "old_master": "dc2d9887a334686a1c8a0c4753a0dcd9855ebd64",
+      "merge_commit": "af0b54cfad42bdff8c783cb0f69cc3a011251079",
+      "tested_tree": "729228a8d1ab736baaa32589583b6deb0cb3ac26",
+      "merged_tree": "729228a8d1ab736baaa32589583b6deb0cb3ac26",
+      "tree_equal": true,
+      "parents": [
+        "dc2d9887a334686a1c8a0c4753a0dcd9855ebd64",
+        "0d09c47932e76d0152ea41da04bbd448b003209f"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 46051869388,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/46051869388",
+        "jobs": [
+          {
+            "id": 143913534368,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913534653,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143913534696,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "url": "https://github.com/DevChiniwala/atlas/pull/16",
+      "head": "38cef8bd89b10f4916aedff9f7d663cb0ede83dd",
+      "old_master": "af0b54cfad42bdff8c783cb0f69cc3a011251079",
+      "merge_commit": "1fccfaa622770ad486f2620a4c6c38fedd25110b",
+      "tested_tree": "d74b46685cfdb3ba64a1ae5539ce2b2133699be9",
+      "merged_tree": "d74b46685cfdb3ba64a1ae5539ce2b2133699be9",
+      "tree_equal": true,
+      "parents": [
+        "af0b54cfad42bdff8c783cb0f69cc3a011251079",
+        "38cef8bd89b10f4916aedff9f7d663cb0ede83dd"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 46845256802,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/46845256802",
+        "jobs": [
+          {
+            "id": 143335786141,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143335786432,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143335786664,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "url": "https://github.com/DevChiniwala/atlas/pull/17",
+      "head": "175842131e0a644927c0550dbc5da01c9ed17a33",
+      "old_master": "1fccfaa622770ad486f2620a4c6c38fedd25110b",
+      "merge_commit": "11b37a69611ce83900f21785ab21914963c759d4",
+      "tested_tree": "f722f1a2691542ad20aedbe4a7214fd6887e29a7",
+      "merged_tree": "f722f1a2691542ad20aedbe4a7214fd6887e29a7",
+      "tree_equal": true,
+      "parents": [
+        "1fccfaa622770ad486f2620a4c6c38fedd25110b",
+        "175842131e0a644927c0550dbc5da01c9ed17a33"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 46950733203,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/46950733203",
+        "jobs": [
+          {
+            "id": 143710868659,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143710869127,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143710869160,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "number": 18,
+      "url": "https://github.com/DevChiniwala/atlas/pull/18",
+      "head": "2ef573c541a5ee27ffd81585f6567cbd1ade5097",
+      "old_master": "11b37a69611ce83900f21785ab21914963c759d4",
+      "merge_commit": "3a3dd1402cbc8b213e3e122257f943b26a9b7b28",
+      "tested_tree": "4f2158ddd815c870492e0077865a0f6b12dab352",
+      "merged_tree": "4f2158ddd815c870492e0077865a0f6b12dab352",
+      "tree_equal": true,
+      "parents": [
+        "11b37a69611ce83900f21785ab21914963c759d4",
+        "2ef573c541a5ee27ffd81585f6567cbd1ade5097"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 47005982383,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/47005982383",
+        "jobs": [
+          {
+            "id": 143911112447,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143911112499,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143911113814,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "url": "https://github.com/DevChiniwala/atlas/pull/19",
+      "head": "2095c6b1d58ddf3d8cdd62180b464771c5cc5577",
+      "old_master": "3a3dd1402cbc8b213e3e122257f943b26a9b7b28",
+      "merge_commit": "60c2914ceef1be40d0f14dbd0e365fde83d68512",
+      "tested_tree": "35668a68e60c7731bd04f2816dd4ca2632084536",
+      "merged_tree": "35668a68e60c7731bd04f2816dd4ca2632084536",
+      "tree_equal": true,
+      "parents": [
+        "3a3dd1402cbc8b213e3e122257f943b26a9b7b28",
+        "2095c6b1d58ddf3d8cdd62180b464771c5cc5577"
+      ],
+      "method": "normal GitHub merge with expected head",
+      "ci": {
+        "run_id": 47036354364,
+        "url": "https://github.com/DevChiniwala/atlas/actions/runs/47036354364",
+        "jobs": [
+          {
+            "id": 144013413721,
+            "name": "test (ubuntu-24.04)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 144013414140,
+            "name": "test (macos-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 144013414142,
+            "name": "test (windows-latest)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    }
+  ],
+  "post_merge_ci": {
+    "run_id": 47142228428,
+    "url": "https://github.com/DevChiniwala/atlas/actions/runs/47142228428",
+    "snapshot": {
+      "recorded_at": "2026-12-03T16:00:50.045Z",
+      "head": "60c2914ceef1be40d0f14dbd0e365fde83d68512",
+      "run_id": 47142228428,
+      "jobs": [
+        {
+          "id": 144380555015,
+          "name": "test (macos-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run npm install --global pnpm@10.33.2",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run go test -race ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run go vet ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run go build -o bin/atlas ./cmd/atlas",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run pnpm test",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run node scripts/mcp-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Run node scripts/context-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Run node scripts/board-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Run node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Run pnpm format:web:check",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Run pnpm --filter @atlas/web build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Run node scripts/build.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Run node scripts/check-build-provenance.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Run node scripts/licenses.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Run node scripts/package.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Run node scripts/package-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Run node scripts/publication-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Run set -euo pipefail",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 23
+            },
+            {
+              "name": "Run pnpm exec playwright install --with-deps chromium firefox webkit",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 24
+            },
+            {
+              "name": "Run node scripts/dashboard-inspection-smoke.mjs",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 25
+            },
+            {
+              "name": "Test public static-export metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 54
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 55
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 56
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 57
+            }
+          ]
+        },
+        {
+          "id": 144380555489,
+          "name": "test (ubuntu-24.04)",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run npm install --global pnpm@10.33.2",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run go test -race ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run go vet ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run go build -o bin/atlas ./cmd/atlas",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run pnpm test",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run node scripts/mcp-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Run node scripts/context-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Run node scripts/board-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Run node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Run pnpm format:web:check",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Run pnpm --filter @atlas/web build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Run node scripts/build.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Run node scripts/check-build-provenance.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Run node scripts/licenses.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Run node scripts/package.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Run node scripts/package-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Run node scripts/publication-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Run set -euo pipefail",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 23
+            },
+            {
+              "name": "Run pnpm exec playwright install --with-deps chromium firefox webkit",
+              "status": "pending",
+              "conclusion": null,
+              "number": 24
+            },
+            {
+              "name": "Run node scripts/dashboard-inspection-smoke.mjs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 25
+            },
+            {
+              "name": "Test public static-export metadata",
+              "status": "pending",
+              "conclusion": null,
+              "number": 26
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 54
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "pending",
+              "conclusion": null,
+              "number": 55
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 56
+            }
+          ]
+        },
+        {
+          "id": 144380555762,
+          "name": "test (windows-latest)",
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-go@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run npm install --global pnpm@10.33.2",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile --ignore-scripts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run go test -race ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run go vet ./...",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Run go build -o bin/atlas.exe ./cmd/atlas",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Run pnpm test",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Run node scripts/mcp-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Run node scripts/context-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Run node scripts/board-smoke.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Run node benchmarks/run.mjs --cases rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Run pnpm format:web:check",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Run pnpm --filter @atlas/web build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Run node scripts/build.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Run node scripts/check-build-provenance.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Run node scripts/licenses.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Run node scripts/package.mjs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Run node scripts/package-smoke.mjs",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 21
+            },
+            {
+              "name": "Run node scripts/publication-smoke.mjs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 22
+            },
+            {
+              "name": "Run set -euo pipefail",
+              "status": "pending",
+              "conclusion": null,
+              "number": 23
+            },
+            {
+              "name": "Run pnpm exec playwright install --with-deps chromium firefox webkit",
+              "status": "pending",
+              "conclusion": null,
+              "number": 24
+            },
+            {
+              "name": "Run node scripts/dashboard-inspection-smoke.mjs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 25
+            },
+            {
+              "name": "Test public static-export metadata",
+              "status": "pending",
+              "conclusion": null,
+              "number": 26
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 54
+            },
+            {
+              "name": "Post Run actions/setup-go@v5",
+              "status": "pending",
+              "conclusion": null,
+              "number": 55
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "pending",
+              "conclusion": null,
+              "number": 56
+            }
+          ]
+        }
+      ],
+      "observed_conclusion": "in_progress"
+    },
+    "scope": "PR CI passes are confirmed. Live post-merge result is separate and not inferred from them."
+  },
+  "worktrees": {
+    "original_head": "8a549ba7aed335881c0395d4252b4eea788376db",
+    "claude_head": "9fbdee1564327eeed22d27a4eeca63e2fe724f17",
+    "policy": "No checkout/reset/stash or file write in either worktree. Local master remains older; origin/master alone was fetched."
+  },
+  "repository": {
+    "private": true,
+    "default_branch": "master",
+    "protected_at_read": false,
+    "settings_changed": false,
+    "head_branches_deleted": false,
+    "direct_or_force_push_to_master": false
+  },
+  "authentication": {
+    "interruption": "Fetch before #18 stopped on authentication; no merge followed until Git proof succeeded.",
+    "resolution": "Runtime-scoped DevChiniwala token and gh credential helper after checking account identity; no global credential changes or token output."
+  },
+  "prior_evidence": [
+    "docs/evidence/api-session.json",
+    "docs/evidence/mcp-session.json",
+    "docs/evidence/policy-session.json"
+  ],
+  "local_smoke": {
+    "scope": "Clean final integrated commit built before documentation edits. Doctor completed; Docker Desktop was unavailable. Explicit no-image offline demo passes with two NOT_VERIFIED gates; no image execution or host fallback is claimed for this post-merge smoke.",
+    "build_log": "D:/OpenSource/reviews/atlas-stack-integration/post-merge-build.txt",
+    "build_sha256": "c1e34fe8b03e6981ee4b15878e815ab861b07b55a7bdb150f4b979b2a1623ef0",
+    "demo_file": "docs/evidence/stack-demo-static.json",
+    "demo_sha256": "0fac97c99d84233466126eccc3baad8fb9e9584ddf607e4875736211f6daeb4f",
+    "outcomes": [
+      {
+        "classification": "CONTRACT_BREAK",
+        "gate": "NOT_VERIFIED",
+        "individual_diagnostics": {
+          "left": 0,
+          "right": 0
+        }
+      },
+      {
+        "classification": "NO_DETECTED_CONFLICT",
+        "gate": "NOT_VERIFIED",
+        "individual_diagnostics": {
+          "left": 0,
+          "right": 0
+        }
+      }
+    ],
+    "build_file": "docs/evidence/stack-build.txt",
+    "canonical_build_sha256": "75c768aa746a20b64fd4762531b17f7c536afeaf2c81696c5a812bf8941ae757",
+    "doctor_file": "docs/evidence/stack-doctor.json",
+    "doctor_sha256": "65994dc4029495e04fe17171e58672063856dab99da74224344da9818a922dc4",
+    "browser": {
+      "file": "docs/evidence/web-smoke.json",
+      "checks": 12,
+      "page_errors": []
+    },
+    "accessibility": {
+      "file": "docs/evidence/a11y-smoke.json",
+      "checks": 9
+    }
+  },
+  "limitations": [
+    "Human approval authorizes the merges; no independent engineering review is claimed. Copilot quota was unavailable.",
+    "Remaining Claude #11 ledger/legacy adapter/intent-clock work is still tracked, not silently marked complete.",
+    "No deployment, provider/model/OpenCrawl operation, public-audience or billing/security change.",
+    "Local Git/JSON evidence is not an identity signature or distributed consensus proof."
+  ],
+  "bookkeeping_runtime_code_changed": false,
+  "commands": [
+    {
+      "command": "GitHub merge_pull_request for #12–#19, merge_method=merge, expected_head_sha bound to each recorded head",
+      "result": "all eight merged; exact parents and trees independently checked with Git"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "exit_code": 0,
+      "scope": "clean integrated 60c2914 before documentation edits"
+    },
+    {
+      "command": "go version -m bin/atlas.exe",
+      "exit_code": 0,
+      "evidence": "docs/evidence/stack-build.txt"
+    },
+    {
+      "command": "bin/atlas.exe doctor",
+      "exit_code": 0,
+      "evidence": "docs/evidence/stack-doctor.json",
+      "scope": "optional Docker unavailable; no provider authentication inferred"
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE unset; ATLAS_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-stack-integration/post-merge-demo-static.json node scripts/demo.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/stack-demo-static.json"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "checks": 12,
+      "evidence": "docs/evidence/web-smoke.json"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "checks": 9,
+      "evidence": "docs/evidence/a11y-smoke.json"
+    },
+    {
+      "command": "node D:/OpenSource/reviews/atlas-stack-integration/write-evidence.mjs",
+      "result": "all eight merge parents/trees, CI statuses, JSON evidence, UI counts and no runtime-code diff asserted"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ]
+}
