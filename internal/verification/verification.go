@@ -236,7 +236,7 @@ func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, i
 	if len(receipt.Report.Refs) != 2 || len(receipt.Report.Heads) != 2 {
 		return "", errors.New("malformed receipt inputs")
 	}
-	if receipt.Hash != receipt.Digest() || receipt.Verdict != "PASS" || receipt.Target != target || receipt.Report.Repository.Common != r.Common || receipt.PolicyHash != ledger.Hash(p) || !s.Approved(receipt.PolicyHash) {
+	if !ledger.ValidHash(receipt.Hash) || receipt.Hash != receipt.Digest() || receipt.Verdict != "PASS" || receipt.Target != target || receipt.Report.Repository.Common != r.Common || receipt.PolicyHash != ledger.Hash(p) || !s.Approved(receipt.PolicyHash) {
 		return "", errors.New("receipt is invalid, unaccepted, or policy/repository/target changed")
 	}
 	if e := p.Validate(); e != nil {

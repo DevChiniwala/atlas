@@ -1,5 +1,17 @@
 # Engineering decisions
 
+21. Preserve valid JSON fingerprint bytes and introduce HashChecked at generic
+persistence boundaries. Unsupported values return a private error, not a panic
+or SHA256 of failed encoding. Hash's empty sentinel is invalid: approval lookup
+and landing reject it explicitly. Current callers hash typed strings/slices,
+policies, receipts, or decoded JSON evidence; board normalization already guards
+its own errors. Facts must additionally validate the stored RawMessage bytes,
+because nil marshals to null but is empty when converted directly to a string.
+Retain current receipt input_shas via json_each with text-only entries, avoiding
+SQL NULL poisoning in orphan cleanup. No schema migration or hash version change
+is required. Sample intent time once; sample lease time once after acquiring the
+existing write serialization and reuse it for expiry, clock fencing and audit.
+
 20. HTTP ledger lists are materialized and validated before publishing a response.
 Scan/iteration/malformed-JSON errors discard partial results. A worker panic is
 an unsuccessful job with no exposed receipt, not a process-level crash or

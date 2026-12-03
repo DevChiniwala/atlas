@@ -48,8 +48,9 @@ func (s Service) Intent(task, agent, scope, operation, base string) (string, err
 	default:
 		return "", errors.New("operation must be add, modify, remove or replace")
 	}
-	now := s.now().UTC().Format(time.RFC3339Nano)
-	nowMs := s.now().UnixMilli()
+	instant := s.now()
+	now := instant.UTC().Format(time.RFC3339Nano)
+	nowMs := instant.UnixMilli()
 	id := rand.Text()
 	tx, e := s.Store.DB.Begin()
 	if e != nil {
@@ -81,7 +82,8 @@ func (s Service) Lease(action, agent, scope string, epoch int64, ttl int) (Claim
 	if _, e = tx.Exec("UPDATE coordinator_clock SET last_ms=last_ms WHERE id=1"); e != nil {
 		return c, e
 	}
-	now := s.now().UnixMilli()
+	instant := s.now()
+	now := instant.UnixMilli()
 	var last int64
 	if e = tx.QueryRow("SELECT last_ms FROM coordinator_clock WHERE id=1").Scan(&last); e != nil {
 		return c, e
@@ -130,7 +132,7 @@ func (s Service) Lease(action, agent, scope string, epoch int64, ttl int) (Claim
 		return c, e
 	}
 	payload, _ := json.Marshal(c)
-	_, e = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?)", ledger.Hash([]string{action, string(payload), fmt.Sprint(now)}), "claim."+action, string(payload), s.now().UTC().Format(time.RFC3339Nano))
+	_, e = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?)", ledger.Hash([]string{action, string(payload), fmt.Sprint(now)}), "claim."+action, string(payload), instant.UTC().Format(time.RFC3339Nano))
 	if e != nil {
 		return c, e
 	}

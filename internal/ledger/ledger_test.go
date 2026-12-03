@@ -22,7 +22,8 @@ func TestDurabilityAndIdempotency(t *testing.T) {
 	if n != 1 {
 		t.Fatal(n)
 	}
-	if e = s.Approve("abc"); e != nil {
+	policyHash := Hash("durability-test-policy")
+	if e = s.Approve(policyHash); e != nil {
 		t.Fatal(e)
 	}
 	if e = s.Receipt("receipt", map[string]string{"gate": "NOT_VERIFIED"}); e != nil {
@@ -38,7 +39,7 @@ func TestDurabilityAndIdempotency(t *testing.T) {
 	if e = s.ReadReceipt("receipt", &v); e != nil || v["gate"] != "NOT_VERIFIED" {
 		t.Fatal(e, v)
 	}
-	if !s.Approved("abc") {
+	if !s.Approved(policyHash) {
 		t.Fatal("approval lost")
 	}
 	if e = s.Facts("sha", "symbol", []json.RawMessage{json.RawMessage(`{"name":"A"}`)}); e != nil {

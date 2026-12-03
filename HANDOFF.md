@@ -25,8 +25,9 @@ approved-image execution evidence remains tied to the tested source commits.
 
 Remote master was integrated without changing the original local master checkout
 (still 8a549ba with its existing work) or Claude's 9fbdee1 worktree. Do not reset
-those worktrees. This integration-record branch contains bookkeeping only and
-does not imply authorization for an additional default-branch merge.
+those worktrees. PR #20 contains the integration bookkeeping only. The subsequent
+user-requested ledger/clock fixes are isolated on codex/ledger-clock-hardening,
+stacked on #20. No additional default-branch merge or deployment has occurred.
 
 Earlier records below describe their checkpoints, not the latest merge state.
 
@@ -74,7 +75,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/stack-integration-record`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/ledger-clock-hardening`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -86,6 +87,26 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Forward-adapted the ledger/clock findings from #11 after the user requested
+  this next slice. Only this isolated Codex worktree changed; Claude's checkout
+  and legacy OpenCrawl modules remain untouched. Prune now retains all current
+  receipt input_shas plus base/candidate facts. Invalid JSON facts roll back the
+  whole batch. HashChecked returns a private error; Hash has an invalid empty
+  sentinel instead of a usable SHA256 of failed encoding. Approvals and landing
+  reject malformed fingerprints; valid JSON hashes remain unchanged. Intent and
+  lease audit timestamps use one instant each, preserving the serialized lease
+  clock/fencing behavior. Six reproduced baseline failures and focused Windows
+  race/native WSL regressions are retained under
+  D:/OpenSource/reviews/atlas-ledger-clock. Full image-enabled Go race run:
+  16 packages / 198 test and subtest PASS results, zero failures/skips; vet,
+  115 Node tests, static export/formatting, 12 browser and nine a11y checks pass.
+  Actual CLI demo: four individual PASS receipts, incompatible combined FAIL,
+  compatible combined PASS, stale/changed-policy refusal and staging landing.
+  MCP seven, mocked context nine and mocked board 16 checks pass; notice audit
+  finds all 237 components covered. Commands, hashes and limits:
+  docs/evidence/ledger-clock-session.json. Synthetic gate controls are not
+  execution receipts. Clean-head packaging and this branch's CI remain separate.
 
 - Integrated #12–#19 with expected-head GitHub merges and explicit user approval.
   Before each merge, checked the current master and candidate tree against the
@@ -132,7 +153,8 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   docs/reviews/2026-12-03-claude-pr11.md. Do not cherry-pick the patch wholesale:
   graph/container implementations were replaced; its prune paths do not match
   current input_shas; skipping scan errors would retain partial-success responses.
-  Claude-owned ledger/legacy OpenCrawl files remain untouched.
+  The ledger was untouched at that checkpoint. The current requested isolated
+  follow-up adapts it; legacy OpenCrawl files and Claude's worktree remain untouched.
 - MCP response handling now requires an object JSON report, returns private
   structured errors on malformed output or process failures, and rejects prefixed
   dot/empty branch components early. Tool names and approved CLI gate are unchanged.

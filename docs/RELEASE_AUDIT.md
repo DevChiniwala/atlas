@@ -8,6 +8,14 @@ Historical audit prose is preserved in
 No release candidate is declared ready. LOCAL means checked locally; PARTIAL
 means a material portion is incomplete; BLOCKED means an external gate is absent.
 
+Ledger/clock follow-up is isolated on codex/ledger-clock-hardening, stacked on
+bookkeeping PR #20. Local current-source evidence: ledger-clock-session.json
+(198 image-enabled Go race PASS results, 115 Node, native WSL, actual container
+demo and browser/a11y checks). Retention, fingerprint-error handling, approval
+validation, clock sampling and meaningful tampering regressions are fixed there;
+master 60c2914 does not yet contain them. No independent approval or additional
+master merge is implied. Legacy OpenCrawl findings remain separate work.
+
 | Section 20 criterion | Current evidence and remaining requirement | State |
 |---|---|---|
 | Clone/build documented commands | Clean-head packages/provenance and native Windows/WSL extraction in reconcile-session.json and PR #15; current package checks accompany this batch. Private clone requires repository access. | LOCAL |
@@ -42,9 +50,9 @@ The benchmark does not establish real-agent productivity, production precision,
 OpenCrawl effectiveness, field reliability or a performance advantage. Follow the
 [benchmark guide](BENCHMARKS.md) to reproduce observations and their limitations.
 
-Next: confirm post-merge master CI, coordinate the remaining #11 ledger issues
-without overwriting Claude's work, then repeat clean-checkout
-release checks. Keep publication/signing and live-provider operations explicit.
+Next: confirm post-merge master CI and the isolated ledger/clock branch CI,
+review its clean-head packages, then reconcile remaining legacy OpenCrawl work
+with Claude. Keep publication/signing and live-provider operations explicit.
 
 Policy-read follow-up, 2026-12-02: Load now uses root-relative handles, rejects
 observed links/reparse/special files, checks identities/metadata and caps reads

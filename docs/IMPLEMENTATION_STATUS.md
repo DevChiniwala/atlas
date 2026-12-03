@@ -1,5 +1,28 @@
 # Implementation status
 
+## Ledger/clock follow-up (isolated, not merged)
+
+Implemented: receipt input_shas retention during prune; transaction rollback on
+malformed facts/receipt metadata; private checked JSON fingerprints; invalid
+approval/fingerprint refusal; one clock snapshot per intent/lease operation.
+Valid receipt/policy hash bytes, schema v4 and CLI/REST/MCP formats are unchanged.
+Six baseline regression tests failed before the fixes and pass afterward.
+Focused Windows race and native WSL checks pass, including an otherwise valid
+synthetic tampering control. Those fixtures do not prove container execution.
+Full local regression passes: 16 image-enabled Go race packages, 198 PASS results
+and zero skips/failures; vet, 115 Node tests, static export/formatting, 12 browser
+and nine a11y checks. Actual CLI demo records four individually passing container
+receipts, incompatible combined FAIL and compatible combined PASS with staging
+landing. MCP seven, mocked context nine and mocked board 16 checks pass; all
+237 dependency notices are present. Exact commands/results:
+docs/evidence/ledger-clock-session.json. No live provider, remote context or
+deployment is exercised.
+
+Remaining: clean-head packages and this branch's current CI/review; reconcile
+legacy OpenCrawl findings with Claude separately; clean-checkout packaging and
+independent review remain distinct release gates. PR #20 records integration;
+this follow-up is stacked on it. No additional master merge is implied.
+
 ## Approved integration of #12–#19
 
 All eight requested heads are merged into private master 60c2914 after the

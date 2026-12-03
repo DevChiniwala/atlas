@@ -1,5 +1,15 @@
 # Security boundaries
 
+Unsupported JSON fingerprint inputs yield a private error and no usable digest.
+Hash's empty sentinel cannot authorize approval or landing; existing valid JSON
+hash bytes are unchanged. Facts reject invalid/empty raw JSON and roll back the
+entire write batch. Pruning preserves current receipt inputs/base/candidate and
+critical events, aborting atomically on malformed receipt JSON. Intent timestamps
+and lease expiry/audit timestamps use a single sampled instant per operation;
+lease clock-rollback fencing and SQLite write serialization remain in force.
+These are local integrity checks, not signatures, authenticated agent identities
+or protection against an unrestricted same-OS-user database writer.
+
 API verification worker panics become private failed jobs and cancel their
 context; cancelled jobs expose no returned receipt. Lifecycle unit stubs are not
 persisted execution evidence. Ledger list responses check scanning, iteration
