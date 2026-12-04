@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: postRisk returns not-connected when no config
+ok 1 - postRisk returns not-connected when no config
+  ---
+  duration_ms: 24.086798
+  type: 'test'
+  ...
+# Subtest: postRisk returns not-connected when status is unverified
+ok 2 - postRisk returns not-connected when status is unverified
+  ---
+  duration_ms: 20.530535
+  type: 'test'
+  ...
+# Subtest: postVerification returns not-connected without config
+ok 3 - postVerification returns not-connected without config
+  ---
+  duration_ms: 18.500696
+  type: 'test'
+  ...
+# Subtest: enrichTask returns not-connected without config
+ok 4 - enrichTask returns not-connected without config
+  ---
+  duration_ms: 29.544176
+  type: 'test'
+  ...
+# Subtest: postRisk with configured server returns authorization gate without a payload
+ok 5 - postRisk with configured server returns authorization gate without a payload
+  ---
+  duration_ms: 34.487039
+  type: 'test'
+  ...
+# Subtest: postVerification with configured server returns authorization gate without a payload
+ok 6 - postVerification with configured server returns authorization gate without a payload
+  ---
+  duration_ms: 22.717108
+  type: 'test'
+  ...
+# Subtest: enrichTask with configured server directs callers to explicit consent
+ok 7 - enrichTask with configured server directs callers to explicit consent
+  ---
+  duration_ms: 23.513002
+  type: 'test'
+  ...
+# Subtest: postRisk cannot infer remote availability without authorization
+ok 8 - postRisk cannot infer remote availability without authorization
+  ---
+  duration_ms: 19.51789
+  type: 'test'
+  ...
+# Subtest: attachDecisions returns prior decisions
+ok 9 - attachDecisions returns prior decisions
+  ---
+  duration_ms: 20.797953
+  type: 'test'
+  ...
+# Subtest: legacy postRisk cannot contact a configured endpoint or echo input
+ok 10 - legacy postRisk cannot contact a configured endpoint or echo input
+  ---
+  duration_ms: 23.910225
+  type: 'test'
+  ...
+# Subtest: legacy postVerification cannot contact a configured endpoint or echo input
+ok 11 - legacy postVerification cannot contact a configured endpoint or echo input
+  ---
+  duration_ms: 27.170847
+  type: 'test'
+  ...
+# Subtest: legacy enrichTask cannot contact a configured endpoint or echo input
+ok 12 - legacy enrichTask cannot contact a configured endpoint or echo input
+  ---
+  duration_ms: 20.131193
+  type: 'test'
+  ...
+# Subtest: discovers schema, treats malicious memory as data, redacts secrets
+ok 13 - discovers schema, treats malicious memory as data, redacts secrets
+  ---
+  duration_ms: 77.992833
+  type: 'test'
+  ...
+# Subtest: schema variation is refused instead of guessed
+ok 14 - schema variation is refused instead of guessed
+  ---
+  duration_ms: 31.574569
+  type: 'test'
+  ...
+# Subtest: an advertised optional query accepts an explicitly supplied query
+ok 15 - an advertised optional query accepts an explicitly supplied query
+  ---
+  duration_ms: 38.120073
+  type: 'test'
+  ...
+# Subtest: auth denial degrades without revealing token
+ok 16 - auth denial degrades without revealing token
+  ---
+  duration_ms: 7.117255
+  type: 'test'
+  ...
+# Subtest: insecure remote endpoint rejected
+ok 17 - insecure remote endpoint rejected
+  ---
+  duration_ms: 0.422528
+  type: 'test'
+  ...
+# Subtest: rate limit remains non-authoritative
+ok 18 - rate limit remains non-authoritative
+  ---
+  duration_ms: 7.537428
+  type: 'test'
+  ...
+# Subtest: repeated discovery cursor is bounded
+ok 19 - repeated discovery cursor is bounded
+  ---
+  duration_ms: 18.792141
+  type: 'test'
+  ...
+# Subtest: delayed replies time out
+ok 20 - delayed replies time out
+  ---
+  duration_ms: 33.965828
+  type: 'test'
+  ...
+# Subtest: oversized content is rejected before evidence retention
+ok 21 - oversized content is rejected before evidence retention
+  ---
+  duration_ms: 28.413091
+  type: 'test'
+  ...
+# Subtest: known credentials echoed without labels are removed from evidence and discovery
+ok 22 - known credentials echoed without labels are removed from evidence and discovery
+  ---
+  duration_ms: 20.795527
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 763.102229

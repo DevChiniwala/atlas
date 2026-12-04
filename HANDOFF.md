@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-03. Current integrated application source: private master
+Updated 2026-12-04. Current integrated application source: private master
 `60c2914ceef1be40d0f14dbd0e365fde83d68512`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
@@ -28,7 +28,9 @@ Remote master was integrated without changing the original local master checkout
 (still 8a549ba with its existing work) or Claude's 9fbdee1 worktree. Do not reset
 those worktrees. PR #20 contains the integration bookkeeping only. The subsequent
 user-requested ledger/clock fixes are isolated on codex/ledger-clock-hardening,
-stacked on #20. No additional default-branch merge or deployment has occurred.
+stacked on #20. The next legacy-callback privacy slice is isolated on
+codex/legacy-opencrawl-consent, based on #21 head 7382929. No additional
+default-branch merge or deployment has occurred.
 
 Earlier records below describe their checkpoints, not the latest merge state.
 
@@ -76,7 +78,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/ledger-clock-hardening`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/legacy-opencrawl-consent`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -88,6 +90,81 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Review-closure packages at clean source 13e78cd pass all five cross-builds,
+  provenance and archive checksums. Extracted Windows and nonroot WSL/Linux each
+  pass four real CLI claim/path fault scenarios, four HTTP fault checks and seven
+  MCP entrypoint checks. Claim refusal/recovery uses owned temporary SQLite
+  ledgers; unsupported filenames exist only in Git objects, never host devices.
+  Linux bootstrap additionally passes seven static/install checks, retaining
+  NOT_VERIFIED gates without policy. Exact native commands, source/archive/helper
+  hashes: docs/evidence/review-closure-final.json. The subsequent bookkeeping
+  commit changes no executable source. All 15 original findings have current
+  dispositions; the fresh CI billing refusal and independent review remain
+  external gates before normal integration of #20/#21/#22. No master merge,
+  deployment, live provider/model call or billing/protection change occurred.
+
+- The user's "do all and resolve all the fixes" expands existing PR #22 instead
+  of creating another feature branch/PR. All 15 original #11 findings now have
+  current fixed/superseded/false-positive dispositions in
+  docs/reviews/2026-12-03-review-resolution.md. Both deferred regex cleanups are
+  implemented; the dependency device matcher is precompiled as well. There is
+  no measured speed claim and no blanket security/independent-review approval.
+- Closure also fixes two confirmed adjacent gaps. Intent claim Query/Scan errors
+  previously published as though no claim existed. A typed private refusal now
+  preserves history and maps to CLI exit 4; recovery and ordinary no-claim exit 0
+  are tested. Portable snapshot/import names now reject documented device
+  aliases, including spaces before extensions; snapshots reject control/DEL and
+  invalid UTF-8 names. Git-object tests never create reserved host filenames.
+  The previous clean 93412be binary passed positive controls but returned exit 0
+  after a fixture's claims table was removed. That negative control and the fixed
+  native CLI scenarios are retained in D:/OpenSource/reviews/atlas-review-closure.
+  Full final race run passes 205 test/subtest results in 16 packages, no failures
+  or skips; vet, 119 Node tests and 20 native WSL regression results pass.
+  Exact current-source commands/hashes: docs/evidence/review-closure-session.json.
+- A single failed-job retry of #22's prior head f373d37 was requested for this
+  continuation. Run 47167503634 attempt 2 again refused all three hosts before
+  startup with payments/spending-limit annotations. No account settings changed.
+  Review discussions on #11/#21/#22 contain only Copilot insufficient-quota
+  notices; they are not approval. Source closure is separate from current CI,
+  normal integration of #20/#21/#22, real-provider testing and hosted QA.
+
+- Checked #20/#21: both remain open. Latest #21 run 47152742056 completed
+  without starting any host test: GitHub again reports failed account payments
+  or spending-limit state. Billing/security settings were not changed or retried
+  blindly. The requested next slice is isolated on codex/legacy-opencrawl-consent,
+  based on #21 head 7382929. Claude's worktree is clean at its recorded 9fbdee1;
+  only this Codex worktree's legacy callback module is forward-adapted.
+- Deprecated legacy postRisk/postVerification/enrichTask callbacks as local
+  refusals with migration instructions and no caller payload. Three baseline
+  regressions reproduced unauthorized HTTP discovery; fixed calls make zero
+  network requests. This removes the duplicate close paths while preserving the
+  implemented context/board consent workflows. The optional query proposal was
+  not applied: a real successful client test confirms optional declared query
+  parameters are valid. Focused Windows/native WSL suites each pass 22 tests;
+  full Node suite passes 119. Full image-enabled Go race run passes 16 packages /
+  198 test and subtest results with zero failures/skips; vet, static export and
+  formatting pass. Rebuilt CLI context nine, board 16 and MCP seven checks pass;
+  browser 12, a11y nine and 237-component notice audit pass. Actual CLI demo
+  again records individually green inputs, combined FAIL/PASS and landing/stale
+  controls. Exact commands/hashes: docs/evidence/legacy-opencrawl-session.json.
+  A single fresh retry of #21's failed jobs was requested after the user's check;
+  attempt 2 again refused Linux/Windows before startup with billing annotations,
+  while macOS was still queued when captured. No settings changed or retry loop.
+  No live provider, credits, global configuration, master merge or deployment.
+- Clean 93412be package follow-up: five cross-builds/archives pass provenance and
+  checksums. Extracted Windows and nonroot WSL/Linux each pass callback 22,
+  actual MCP seven, explicit context nine and board/reconciliation 16 mock
+  checks. Production modules were compared with the tested source before
+  copying only the two test files into the extracted packages. Linux bootstrap
+  also passes seven static/install checks with truthful NOT_VERIFIED gates.
+  Exact source/archive/module hashes and commands: legacy-opencrawl-final.json.
+  The #21 retry subsequently refused macOS as well; all three fresh jobs ended
+  without startup, confirmed by their billing annotations. Remaining gates:
+  resolve the external CI block, review the unmerged #20/#21 and this stacked
+  slice, then authorized normal integration. Live provider and hosted QA remain
+  unverified. Regex precompilation is deferred, without a correctness/performance
+  claim. No executable source changed in the subsequent evidence-only update.
 
 - Forward-adapted the ledger/clock findings from #11 after the user requested
   this next slice. Only this isolated Codex worktree changed; Claude's checkout

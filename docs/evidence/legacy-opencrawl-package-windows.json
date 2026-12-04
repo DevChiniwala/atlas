@@ -1,0 +1,113 @@
+{
+  "source_commit": "93412beef07354a29cba05d82642e84d7114b5b0",
+  "source_dirty": false,
+  "archive": "atlas-0.1.0-dev-windows-amd64.zip",
+  "sha256": "3bc5247694c3b5df8b0266e290b0c6a2bcfb0f4b34365c7fa847481eaaa8739f",
+  "completed": true,
+  "production_files": [
+    {
+      "path": "adapters/opencrawl/board.mjs",
+      "sha256": "7a9a534994db9fdf4be80a62961da4f23eedf54d4719a9b10d3fe5b8701a3432"
+    },
+    {
+      "path": "adapters/opencrawl/client.mjs",
+      "sha256": "b728083bea6c0ef76a2fae8ebc0d6b1c2067f380abdab72f603ee4d992bdac49"
+    },
+    {
+      "path": "adapters/opencrawl/state.mjs",
+      "sha256": "5c5f02f472ea605c689980ddd7ae76b84c2df0e8582c2a5072428fa60dc5b389"
+    }
+  ],
+  "commands": [
+    {
+      "command": "tar",
+      "args": [
+        "-xf",
+        "D:/OpenSource/repositories/atlas-codex-core/dist/packages/atlas-0.1.0-dev-windows-amd64.zip",
+        "-C",
+        "D:\\OpenSource\\temp\\windows\\atlas-legacy-package-DyegnW"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "pnpm install --prod --frozen-lockfile --ignore-scripts --offline"
+      ],
+      "exit_code": 0,
+      "stdout": "Lockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +93\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 93, reused 93, downloaded 0, added 89\nProgress: resolved 93, reused 93, downloaded 0, added 92\nProgress: resolved 93, reused 93, downloaded 0, added 93, done\n\ndependencies:\n+ @modelcontextprotocol/sdk 1.32.2\n+ typescript 6.0.3\n\ndevDependencies: skipped\n\nDone in 2.6s using pnpm v10.33.2\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "--test",
+        "adapters/opencrawl/board.test.mjs",
+        "adapters/opencrawl/client.test.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "TAP version 13\n# Subtest: postRisk returns not-connected when no config\nok 1 - postRisk returns not-connected when no config\n  ---\n  duration_ms: 143.8059\n  type: 'test'\n  ...\n# Subtest: postRisk returns not-connected when status is unverified\nok 2 - postRisk returns not-connected when status is unverified\n  ---\n  duration_ms: 143.0839\n  type: 'test'\n  ...\n# Subtest: postVerification returns not-connected without config\nok 3 - postVerification returns not-connected without config\n  ---\n  duration_ms: 126.4105\n  type: 'test'\n  ...\n# Subtest: enrichTask returns not-connected without config\nok 4 - enrichTask returns not-connected without config\n  ---\n  duration_ms: 124.4797\n  type: 'test'\n  ...\n# Subtest: postRisk with configured server returns authorization gate without a payload\nok 5 - postRisk with configured server returns authorization gate without a payload\n  ---\n  duration_ms: 155.6572\n  type: 'test'\n  ...\n# Subtest: postVerification with configured server returns authorization gate without a payload\nok 6 - postVerification with configured server returns authorization gate without a payload\n  ---\n  duration_ms: 149.2961\n  type: 'test'\n  ...\n# Subtest: enrichTask with configured server directs callers to explicit consent\nok 7 - enrichTask with configured server directs callers to explicit consent\n  ---\n  duration_ms: 138.1515\n  type: 'test'\n  ...\n# Subtest: postRisk cannot infer remote availability without authorization\nok 8 - postRisk cannot infer remote availability without authorization\n  ---\n  duration_ms: 131.4088\n  type: 'test'\n  ...\n# Subtest: attachDecisions returns prior decisions\nok 9 - attachDecisions returns prior decisions\n  ---\n  duration_ms: 129.196\n  type: 'test'\n  ...\n# Subtest: legacy postRisk cannot contact a configured endpoint or echo input\nok 10 - legacy postRisk cannot contact a configured endpoint or echo input\n  ---\n  duration_ms: 129.8103\n  type: 'test'\n  ...\n# Subtest: legacy postVerification cannot contact a configured endpoint or echo input\nok 11 - legacy postVerification cannot contact a configured endpoint or echo input\n  ---\n  duration_ms: 128.1689\n  type: 'test'\n  ...\n# Subtest: legacy enrichTask cannot contact a configured endpoint or echo input\nok 12 - legacy enrichTask cannot contact a configured endpoint or echo input\n  ---\n  duration_ms: 131.719\n  type: 'test'\n  ...\n# Subtest: discovers schema, treats malicious memory as data, redacts secrets\nok 13 - discovers schema, treats malicious memory as data, redacts secrets\n  ---\n  duration_ms: 107.3259\n  type: 'test'\n  ...\n# Subtest: schema variation is refused instead of guessed\nok 14 - schema variation is refused instead of guessed\n  ---\n  duration_ms: 27.7064\n  type: 'test'\n  ...\n# Subtest: an advertised optional query accepts an explicitly supplied query\nok 15 - an advertised optional query accepts an explicitly supplied query\n  ---\n  duration_ms: 42.1155\n  type: 'test'\n  ...\n# Subtest: auth denial degrades without revealing token\nok 16 - auth denial degrades without revealing token\n  ---\n  duration_ms: 9.8647\n  type: 'test'\n  ...\n# Subtest: insecure remote endpoint rejected\nok 17 - insecure remote endpoint rejected\n  ---\n  duration_ms: 0.3596\n  type: 'test'\n  ...\n# Subtest: rate limit remains non-authoritative\nok 18 - rate limit remains non-authoritative\n  ---\n  duration_ms: 6.9518\n  type: 'test'\n  ...\n# Subtest: repeated discovery cursor is bounded\nok 19 - repeated discovery cursor is bounded\n  ---\n  duration_ms: 22.2852\n  type: 'test'\n  ...\n# Subtest: delayed replies time out\nok 20 - delayed replies time out\n  ---\n  duration_ms: 47.0632\n  type: 'test'\n  ...\n# Subtest: oversized content is rejected before evidence retention\nok 21 - oversized content is rejected before evidence retention\n  ---\n  duration_ms: 25.1397\n  type: 'test'\n  ...\n# Subtest: known credentials echoed without labels are removed from evidence and discovery\nok 22 - known credentials echoed without labels are removed from evidence and discovery\n  ---\n  duration_ms: 15.1796\n  type: 'test'\n  ...\n1..22\n# tests 22\n# suites 0\n# pass 22\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2307.8345\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/mcp-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema_version\":\"1\",\"checks\":7,\"completed\":true,\"cases\":[\"actual atlas mcp entrypoint, stdio discovery and execution annotation\",\"actual CLI object status\",\"offline static analysis does not grant verification\",\"missing approved policy cannot become PASS\",\"prefixed invalid branch components refused before execution\",\"actual incompatible child executable returns a private error\",\"server responds after a child failure\"],\"provider_calls\":false,\"container_checks_run\":false}\n",
+      "stderr": "Switched to a new branch 'agent/a'\nSwitched to a new branch 'agent/b'\n"
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/context-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"checks\":9,\"classification\":\"CONTRACT_BREAK\",\"verdict\":\"NOT_VERIFIED\",\"context\":\"mock_verified_live_unverified\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-nov10\\node-v22.23.4-win-x64\\node.exe",
+      "args": [
+        "scripts/board-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"checks\":16,\"acknowledged\":\"ACKNOWLEDGED\",\"ambiguous\":\"OUTCOME_UNKNOWN\",\"gate\":\"NOT_VERIFIED\"}\n",
+      "stderr": ""
+    }
+  ],
+  "mcp": {
+    "schema_version": "1",
+    "checks": 7,
+    "completed": true,
+    "cases": [
+      "actual atlas mcp entrypoint, stdio discovery and execution annotation",
+      "actual CLI object status",
+      "offline static analysis does not grant verification",
+      "missing approved policy cannot become PASS",
+      "prefixed invalid branch components refused before execution",
+      "actual incompatible child executable returns a private error",
+      "server responds after a child failure"
+    ],
+    "provider_calls": false,
+    "container_checks_run": false
+  },
+  "context": {
+    "checks": 9,
+    "classification": "CONTRACT_BREAK",
+    "verdict": "NOT_VERIFIED",
+    "context": "mock_verified_live_unverified"
+  },
+  "board": {
+    "checks": 16,
+    "acknowledged": "ACKNOWLEDGED",
+    "ambiguous": "OUTCOME_UNKNOWN",
+    "gate": "NOT_VERIFIED"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T17:46:57.071Z",
+  "branch": "codex/legacy-opencrawl-consent",
+  "source_base": "738292916f61ff757b1b8825dec0d9291b24e1fb",
+  "source_dirty": true,
+  "pr_base": "codex/ledger-clock-hardening",
+  "hash_semantics": "Working-tree bytes; text evidence is normalized to UTF-8/LF, original raw logs retained externally. Manifest excludes itself.",
+  "counts": {
+    "go_packages": 16,
+    "go_pass": 198,
+    "go_fail": 0,
+    "go_skip": 0,
+    "node": 119,
+    "focused": 22,
+    "linux": 22,
+    "baseline_fail": 3,
+    "baseline_optional_query_pass": 1
+  },
+  "commands": [
+    {
+      "command": "node --test --test-name-pattern='legacy .* cannot|advertised optional query' adapters/opencrawl/board.test.mjs adapters/opencrawl/client.test.mjs",
+      "exit_code": 1,
+      "evidence": "docs/evidence/legacy-opencrawl-baseline-red.txt",
+      "notes": "Expected-red before production changes; three real HTTP regressions and one compatible optional-query control."
+    },
+    {
+      "command": "node --test adapters/opencrawl/board.test.mjs adapters/opencrawl/client.test.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-focused-tests.txt",
+      "notes": "22 Windows tests; real loopback HTTP request counters."
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/reviews/atlas-legacy-opencrawl/linux-focused.sh /home/devch/oss-campaign/atlas-wsl-check.KddhEx",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-linux-tests.txt",
+      "notes": "Actual tools-root argument is recorded by the parent ledger-clock/linux-package.json; native workspace is retained in the output. Five source files were byte-compared before tests."
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 go test -race -v -count=1 -p 1 ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-go-tests.txt",
+      "notes": "Real container tests; no skipped image cases or host fallback."
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-vet.txt"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-build.txt"
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-node-tests.txt"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-format.txt"
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-web-build.txt"
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 ATLAS_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-legacy-opencrawl/demo.json node scripts/demo.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-demo.json",
+      "notes": "Actual individual and combined container receipts, stale/policy refusals and staging landing in owned generated repos."
+    },
+    {
+      "command": "ATLAS_CONTEXT_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-legacy-opencrawl/context-smoke.json node scripts/context-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-context.json",
+      "notes": "Nine positive/negative current CLI context checks, entirely local MCP mock."
+    },
+    {
+      "command": "ATLAS_BOARD_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-legacy-opencrawl/board-smoke.json node scripts/board-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-board.json",
+      "notes": "16 current CLI board/reconciliation checks; no real provider."
+    },
+    {
+      "command": "node scripts/mcp-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-mcp.txt",
+      "notes": "Seven actual CLI/stdio checks."
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=D:/OpenSource/reviews/atlas-legacy-opencrawl/demo.json node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/web-smoke.json",
+      "notes": "12 checks against rebuilt Go server; no page errors."
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=D:/OpenSource/reviews/atlas-legacy-opencrawl/demo.json node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "notes": "Nine smoke checks, not certification."
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-licenses.txt"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "evidence": null
+    },
+    {
+      "command": "gh run rerun 47152742056 --failed --repo DevChiniwala/atlas",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-parent-retry.json",
+      "notes": "One requested failed-job retry, scoped DevChiniwala authentication, no account settings changed. Request accepted; Linux/Windows test jobs were subsequently refused before startup, not passing CI."
+    }
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "75a2d61dccd1f28d88a8b31624c104826c1a2c3d6e95a353fcb58a0a148938e7"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "ce728524671388e63e6c431f2170295d5cd03229f722972742750b7556244126"
+    },
+    {
+      "path": "adapters/opencrawl/board.mjs",
+      "sha256": "7a9a534994db9fdf4be80a62961da4f23eedf54d4719a9b10d3fe5b8701a3432"
+    },
+    {
+      "path": "adapters/opencrawl/board.test.mjs",
+      "sha256": "f177d24d08e8749c05cccd90bc1be7711db84c3cf859420bce220d689887ad21"
+    },
+    {
+      "path": "adapters/opencrawl/client.test.mjs",
+      "sha256": "02482640c3095f598489da90e2939ca080315eb12f8ca13e6e3bbf9cbce46659"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "75dd548e7d502e8b75265d66aa2692a3ec94d7bb953a4fa04b54e80403e60c0d"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "c6de7512351d7137dff8c7ae6f9f68f8170a72fbd7f257a24f680c07065c2062"
+    },
+    {
+      "path": "docs/OPENCRAWL.md",
+      "sha256": "bea6552f55225d1cc53dc002ed833bb2c7478aee4cda6926999b16a33a67268e"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "2703e22d397fa0936e54d691c27d6d45cfb34758a7d7c896948a1000d8ccfc3f"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "931b1090ef8c819c81a1c65ce7f235af908a1574fb56dd8a9f6bc79767eea435"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "e257cab23fcb951c36406765835aac942171e5cde0a77e1a49c88b9b33583ab3"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "f3212fc07bf128f2ba3d0934c59b887016002f84914d5ffb4569ff83ae18adbe"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-baseline-red.txt",
+      "sha256": "f7e8eb1bd479f00dca86332466e2530ec181b9b5500bba2159622178f6e5aff8"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-board.json",
+      "sha256": "e0c394b70577dc81130272d7a148e012aaa2e125ab530c387cc24fb14854d89f"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-build.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-context.json",
+      "sha256": "611764b3e10737360b6fce359279bbb7e3e916da6b4adb6072fbcfa5f1323d83"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-demo.json",
+      "sha256": "406baf3a4f71261f71fb10557dd1e96269e2cb4f02d4643a17fdd292fdbe1e2d"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-focused-tests.txt",
+      "sha256": "6fd6eca1170721209d41ea7848c49b61d07c346e4644ae73b5f2aafde09cb8c6"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-format.txt",
+      "sha256": "de5a194e05aaaf4fc7cef1ce8cf868ab6dca56360515863ba5df3902d8593da9"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-go-tests.txt",
+      "sha256": "c01d2f72709e3da2c1e44c8f14afce409572e8ff3374f377b07a51c2a64a9b56"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-licenses.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-linux-tests.txt",
+      "sha256": "61bd336d4d4e44ceefd7f0c08a59177d3f59bcdfe4637c8cb9b47be1258999b9"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-mcp.txt",
+      "sha256": "79759a7903fa8bd631d5f2f0fbdd1212ab5c12c7e717996ddc5b27e9cdc9fcbf"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-node-tests.txt",
+      "sha256": "e489c9b306527bf01001f154f7d69a7eb39fcf948d0f9472763830394ec1e04f"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-parent-ci.json",
+      "sha256": "6148b506fce9234e984b9790977ee446ed67c5d5e5b3c628363a2aa1d29466d7"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-parent-retry.json",
+      "sha256": "822f99cd42cebaf8a6281f334d3ddf23c85b6b18ded43f3c4ac67e62bf16bd8c"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-vet.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-web-build.txt",
+      "sha256": "3c8eff86cc83cf8056dcbcb1ad3f411824a2516c94342eb62984f5e280b99e99"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "2737b06f0d13554c0af79abfd749f4cfe40eb825439995abff0814c4920bb4e7"
+    },
+    {
+      "path": "docs/evidence/website-desktop.png",
+      "sha256": "222ecb9371c62bd3e76546f2fe0814bdfde145cd810a707359503742fa97c9a6"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "99565730797c940eafadc4b5b456d645c2b6ae64a0a9f97ee4c2fc69f4befa3b"
+    },
+    {
+      "path": "docs/reviews/2026-12-03-claude-pr11.md",
+      "sha256": "c6fb0e6ee8edfe613dcccfd7f6c8c096112eebe5916dbaf1126d7c654496340e"
+    }
+  ],
+  "go_binary_sha256": "15076dc01e8f8fec298f8d52a2ef7ead4c4a92f649a4274b65aacdd2c175a9d7",
+  "native_wrapper": {
+    "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/linux-focused.sh",
+    "sha256": "77813df43d6a45e56ebd621c70573771671d3db1b939a54f3f6e1e88d854ae2b",
+    "tools_workspace": "/home/devch/oss-campaign/atlas-wsl-check.KddhEx"
+  },
+  "limitations": [
+    "Legacy callbacks are deprecated/refused, not an implemented automatic enrichment or notification feature.",
+    "Supported context/board flows are mock-verified; real provider authentication, ACLs and capture remain unverified.",
+    "No production low-level client/schema, Go API, database, dependency or executable Go source change.",
+    "Current branch CI and clean-commit package validation are separate follow-up evidence; parent account refusal is not a failed application test.",
+    "No independent review, default-branch merge, deployment, global config, paid model call or live provider operation."
+  ]
+}

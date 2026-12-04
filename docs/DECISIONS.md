@@ -1,5 +1,24 @@
 # Engineering decisions
 
+23. A failed claim lookup is not evidence that no lease exists. Return a private
+typed error and abort intent publication; map it to environment exit 4 without
+leaking corrupt field values. Preserve no-claim and recovery behavior. Precompile
+the unchanged API branch pattern and the portable device patterns. Close the confirmed
+portable-name gaps using a conservative cross-platform policy; keep positive
+Unicode/name cases and exercise unsafe names as Git objects, never host devices.
+The original review has explicit fixed/superseded/false-positive dispositions;
+source closure is not a CI result, independent approval or merge authorization.
+
+22. Retire legacy automatic OpenCrawl callbacks instead of repairing their
+unnecessary remote session lifecycle. Successful endpoint discovery is not
+consent to transmit a task or contact a server on a later notification. Preserve
+the old export names as local refusals with explicit migration instructions;
+do not return pseudo-publication payloads or invent an override flag. Keep the
+implemented context/board consent workflows and low-level explicit search client.
+An optional advertised query property still accepts an explicitly supplied query;
+requiring it to appear in `required` would reject valid schemas. No dependency,
+Go API/CLI schema, database migration or remote tool mapping changes.
+
 21. Preserve valid JSON fingerprint bytes and introduce HashChecked at generic
 persistence boundaries. Unsupported values return a private error, not a panic
 or SHA256 of failed encoding. Hash's empty sentinel is invalid: approval lookup

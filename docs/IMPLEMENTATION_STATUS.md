@@ -1,5 +1,72 @@
 # Implementation status
 
+## Review closure on existing PR #22 (unmerged)
+
+Clean 13e78cd packages are verified locally: five checked archives; extracted
+Windows and nonroot WSL/Linux each pass CLI faults four, HTTP four and MCP seven.
+Linux bootstrap passes seven static/install checks with NOT_VERIFIED gates when
+no policy is supplied. Exact source/archive/helper hashes and command results:
+docs/evidence/review-closure-final.json. Other architectures are cross-built;
+no new native macOS/ARM claim or passing current GitHub CI is inferred.
+
+All 15 original #11 findings have current source dispositions in
+docs/reviews/2026-12-03-review-resolution.md. The two deferred regex cleanups are
+implemented, with unchanged API branch syntax and no speed claim. Additional
+confirmed fixes: fail closed on claim Query/Scan failures with private typed
+error/CLI exit 4; reject missing portable-name aliases and unsupported filename
+bytes. Success schemas, normal publication and ordinary Unicode paths remain.
+
+Final source validation: 16 image-enabled Go race packages / 205 PASS results,
+zero failures/skips; vet; 119 Node tests; 20 native WSL regression results; old
+binary negative control plus four actual fixed CLI scenarios. Exact commands,
+raw evidence and source hashes: docs/evidence/review-closure-session.json.
+The source changes extend existing #22 on its codex branch, not master.
+
+External gates persist: one fresh #22 retry (47167503634 attempt 2) was refused
+before any host job started because of GitHub payments/spending state. Copilot
+review quota is unavailable; no approval is claimed. No billing/protection,
+global configuration, default-branch merge, live provider call or deployment.
+Current source CI, review and normal integration remain required.
+
+## Legacy OpenCrawl consent follow-up (isolated, not merged)
+
+Implemented: deprecated postRisk/postVerification/enrichTask compatibility
+callbacks return local refusals, make zero network requests and expose no caller
+payload. Existing explicit context/board CLI workflows remain the supported
+retrieval/publication implementation. No Go API, state schema, dependency or
+production low-level client change. Three new regressions failed before the
+fix; focused Windows and native WSL each pass 22 tests, full Node passes 119.
+Optional advertised query parameters remain supported by a positive client test.
+Exact completed commands/results: docs/evidence/legacy-opencrawl-session.json.
+
+Full local checks pass: 198 image-enabled Go race results across 16 packages,
+zero failures/skips; vet, static export/formatting; supported CLI context nine,
+board 16 and MCP seven; browser 12, accessibility smoke nine and notice audit
+237. A fresh actual container demo reproduces individual PASS and combined
+FAIL/PASS with stale/policy/landing controls. Clean-package checks and branch
+CI are separate; source test results are not described as signed release proof.
+
+Current external blocker: parent #21 latest CI 47152742056 was refused before
+any test started because of GitHub payments/spending state. No account settings
+were changed. This branch is based on 7382929 and has not been merged. Current
+branch CI/review and real authenticated provider/hosted QA remain separate gates.
+The two #11 regex performance cleanups are deferred without a performance claim.
+One fresh failed-job retry (attempt 2) was requested after checking that no
+previous test job started. Linux/Windows were again refused before startup with
+the same billing annotations; macOS was queued when recorded. No retry loop or
+account configuration change. Exact observation: legacy-opencrawl-parent-retry.json.
+The final retry snapshot confirms macOS was also refused before startup, with
+the same billing annotation. All three jobs are unstarted failures, not failed
+application tests. See legacy-opencrawl-parent-retry-final.json.
+
+Clean-package checks completed at 93412be: five verified archives; extracted
+Windows and nonroot WSL/Linux each pass callback 22, MCP seven, context nine and
+board 16 mock checks. Production modules are byte-bound to the tested source;
+only the test files were overlaid. Linux bootstrap passes seven checks with
+NOT_VERIFIED static gates. Exact archive/module hashes and command outputs:
+docs/evidence/legacy-opencrawl-final.json. Real-provider compatibility, current
+branch GitHub CI and independent review remain unverified. No merge/deployment.
+
 ## Ledger/clock follow-up (isolated, not merged)
 
 Implemented: receipt input_shas retention during prune; transaction rollback on

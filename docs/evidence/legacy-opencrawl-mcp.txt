@@ -1,0 +1,9 @@
+node : Switched to a new branch 'agent/a'
+At line:10 char:1
++ node scripts/mcp-smoke.mjs *> D:\OpenSource\reviews\atlas-legacy-open ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to a new branch 'agent/a':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Switched to a new branch 'agent/b'
+{"schema_version":"1","checks":7,"completed":true,"cases":["actual atlas mcp entrypoint, stdio discovery and execution annotation","actual CLI object status","offline static analysis does not grant verification","missing approved policy cannot become PASS","prefixed invalid branch components refused before execution","actual incompatible child executable returns a private error","server responds after a child failure"],"provider_calls":false,"container_checks_run":false}

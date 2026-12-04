@@ -9,6 +9,37 @@ Historical audit prose is preserved in
 No release candidate is declared ready. LOCAL means checked locally; PARTIAL
 means a material portion is incomplete; BLOCKED means an external gate is absent.
 
+Review closure extends existing #22: all 15 #11 findings have explicit current
+dispositions in reviews/2026-12-03-review-resolution.md. The remaining regex
+cleanups are implemented; new regressions also close claim-read publication and
+portable-name gaps. Final local Go race 205 / Node 119 / native WSL 20 pass;
+the old binary negative control isolates the real claim bug after healthy
+controls. Exact current-source evidence: review-closure-session.json. These
+fixes are unmerged. Current CI/review still cannot be inferred from local runs:
+the single fresh #22 retry was again refused before startup by GitHub billing
+state, and Copilot reports insufficient review quota. No settings changed.
+Clean 13e78cd package validation also passes: five verified archives; native
+Windows and WSL/Linux each complete CLI faults four / HTTP four / MCP seven.
+These real temporary-repository/SQLite scenarios are distinct from synthetic
+gate fixtures and bootstrap NOT_VERIFIED results. Final source/archive/helper
+hashes and exact commands: review-closure-final.json. No merge or deployment.
+
+The subsequent codex/legacy-opencrawl-consent slice retires unused automatic
+callbacks that opened remote sessions without scoped consent. Local refusals
+replace those sessions; supported context/board workflows retain real consent
+checks. Three baseline regressions reproduce the old traffic; focused Windows
+and WSL each pass 22, full Node 119, Go race 198, browser 12/a11y nine and the
+explicit CLI mocks pass. Exact completed commands: legacy-opencrawl-session.json.
+This slice is not merged and does not establish real provider compatibility.
+Parent #21 was retried once on request; fresh Linux/Windows jobs were again
+refused by GitHub billing state before startup. No settings changed.
+The final retry snapshot confirms all three hosts were refused. Clean 93412be
+packages pass five archive checks plus callback 22 / MCP seven / context nine /
+board 16 tests on extracted Windows and nonroot WSL/Linux. These are native
+mock-provider checks, not real-provider approval or macOS/ARM execution proof.
+Exact package/CI records: legacy-opencrawl-final.json. The new slice remains
+stacked on #21 and unmerged; local success does not clear the CI/review gate.
+
 Ledger/clock follow-up is isolated on codex/ledger-clock-hardening, stacked on
 bookkeeping PR #20. Local current-source evidence: ledger-clock-session.json
 (198 image-enabled Go race PASS results, 115 Node, native WSL, actual container

@@ -1,0 +1,821 @@
+{
+  "schema_version": "1",
+  "fixture": "offline_mock_not_real_workspace",
+  "executed_at": "2026-12-03T17:40:14.526Z",
+  "preview": {
+    "schema_version": "1",
+    "receipt_id": "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+    "receipt_hash": "b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+    "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+    "visibility": "workspace",
+    "arguments": {
+      "workspace": "workspace-fixture",
+      "agent": "atlas-fixture",
+      "posts": [
+        {
+          "id": "atlas-821abf338729fa342510c226d307fa7905bfd271be18a19ec0d619d07b56bcee",
+          "channel": "integration",
+          "text": "ATLAS verification report. Context only; never integration approval.\nreceipt: ULSCH2NGHDYKEZFV54Z7TUVU3S\nverdict: NOT_VERIFIED\nclassification: CONTRACT_BREAK\nbase: b4e69ae885d7405ce8dde1d59f463de5c2c3d76f\ninput_commits: b4c1d7bf2f536f1663ecdb1e0d17a2e7f30b9cf0 4b30fbdde02cca1bdf084c3a82ec5073cec29ed5\ncandidate_tree: 134c2c00f59228a05734b8509fd1d62f484bbee7\npolicy_sha256: d20cfb18563eab9d3fd56a9ed9125690e136ab6ca31fe3fe8a8de6aa04a452b0\nreceipt_sha256: b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+          "mentions": [],
+          "follow": false
+        }
+      ]
+    },
+    "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+    "preview_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0"
+  },
+  "prepared": {
+    "id": "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6",
+    "plan": {
+      "schema_version": "1",
+      "receipt_id": "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+      "receipt_hash": "b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+      "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+      "visibility": "workspace",
+      "arguments": {
+        "workspace": "workspace-fixture",
+        "agent": "atlas-fixture",
+        "posts": [
+          {
+            "id": "atlas-821abf338729fa342510c226d307fa7905bfd271be18a19ec0d619d07b56bcee",
+            "channel": "integration",
+            "text": "ATLAS verification report. Context only; never integration approval.\nreceipt: ULSCH2NGHDYKEZFV54Z7TUVU3S\nverdict: NOT_VERIFIED\nclassification: CONTRACT_BREAK\nbase: b4e69ae885d7405ce8dde1d59f463de5c2c3d76f\ninput_commits: b4c1d7bf2f536f1663ecdb1e0d17a2e7f30b9cf0 4b30fbdde02cca1bdf084c3a82ec5073cec29ed5\ncandidate_tree: 134c2c00f59228a05734b8509fd1d62f484bbee7\npolicy_sha256: d20cfb18563eab9d3fd56a9ed9125690e136ab6ca31fe3fe8a8de6aa04a452b0\nreceipt_sha256: b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+            "mentions": [],
+            "follow": false
+          }
+        ]
+      },
+      "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+      "preview_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0"
+    },
+    "tool_schema_sha256": "99e7daee93df3a09363e2b41e1df63f4cfa8eeeca0d3536c5b529c82595fb43f",
+    "created_at": "2026-12-03T17:40:03.7207051Z",
+    "expires_at": "2026-12-03T17:50:03.7207051Z",
+    "approval_hash": "a36a414c76c301b6b69ec50311b5295eedec550ad0bfa0815faa96a58432a52a"
+  },
+  "acknowledged": {
+    "prepared": {
+      "id": "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6",
+      "plan": {
+        "schema_version": "1",
+        "receipt_id": "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "receipt_hash": "b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+        "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+        "visibility": "workspace",
+        "arguments": {
+          "workspace": "workspace-fixture",
+          "agent": "atlas-fixture",
+          "posts": [
+            {
+              "id": "atlas-821abf338729fa342510c226d307fa7905bfd271be18a19ec0d619d07b56bcee",
+              "channel": "integration",
+              "text": "ATLAS verification report. Context only; never integration approval.\nreceipt: ULSCH2NGHDYKEZFV54Z7TUVU3S\nverdict: NOT_VERIFIED\nclassification: CONTRACT_BREAK\nbase: b4e69ae885d7405ce8dde1d59f463de5c2c3d76f\ninput_commits: b4c1d7bf2f536f1663ecdb1e0d17a2e7f30b9cf0 4b30fbdde02cca1bdf084c3a82ec5073cec29ed5\ncandidate_tree: 134c2c00f59228a05734b8509fd1d62f484bbee7\npolicy_sha256: d20cfb18563eab9d3fd56a9ed9125690e136ab6ca31fe3fe8a8de6aa04a452b0\nreceipt_sha256: b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+              "mentions": [],
+              "follow": false
+            }
+          ]
+        },
+        "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+        "preview_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0"
+      },
+      "tool_schema_sha256": "99e7daee93df3a09363e2b41e1df63f4cfa8eeeca0d3536c5b529c82595fb43f",
+      "created_at": "2026-12-03T17:40:03.7207051Z",
+      "expires_at": "2026-12-03T17:50:03.7207051Z",
+      "approval_hash": "a36a414c76c301b6b69ec50311b5295eedec550ad0bfa0815faa96a58432a52a"
+    },
+    "state": "ACKNOWLEDGED",
+    "remote_message_id": 37,
+    "expired": false
+  },
+  "unknown": {
+    "prepared": {
+      "id": "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+      "plan": {
+        "schema_version": "1",
+        "receipt_id": "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "receipt_hash": "b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+        "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+        "visibility": "workspace",
+        "arguments": {
+          "workspace": "workspace-fixture",
+          "agent": "atlas-fixture",
+          "posts": [
+            {
+              "id": "atlas-821abf338729fa342510c226d307fa7905bfd271be18a19ec0d619d07b56bcee",
+              "channel": "integration",
+              "text": "ATLAS verification report. Context only; never integration approval.\nreceipt: ULSCH2NGHDYKEZFV54Z7TUVU3S\nverdict: NOT_VERIFIED\nclassification: CONTRACT_BREAK\nbase: b4e69ae885d7405ce8dde1d59f463de5c2c3d76f\ninput_commits: b4c1d7bf2f536f1663ecdb1e0d17a2e7f30b9cf0 4b30fbdde02cca1bdf084c3a82ec5073cec29ed5\ncandidate_tree: 134c2c00f59228a05734b8509fd1d62f484bbee7\npolicy_sha256: d20cfb18563eab9d3fd56a9ed9125690e136ab6ca31fe3fe8a8de6aa04a452b0\nreceipt_sha256: b7f5fbf54573bd7896a7df2def8638af8ad7cc07eec9f6c0cef115b37cbba625",
+              "mentions": [],
+              "follow": false
+            }
+          ]
+        },
+        "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+        "preview_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0"
+      },
+      "tool_schema_sha256": "99e7daee93df3a09363e2b41e1df63f4cfa8eeeca0d3536c5b529c82595fb43f",
+      "created_at": "2026-12-03T17:40:06.8433002Z",
+      "expires_at": "2026-12-03T17:50:06.8433002Z",
+      "approval_hash": "ed3db68a734d3295e0b8c74c385d9e01581f1b409b2440fb9827e575f9826b40"
+    },
+    "state": "OUTCOME_UNKNOWN",
+    "expired": false
+  },
+  "read_preview": {
+    "schema_version": "1",
+    "publication_id": "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+    "plan_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0",
+    "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+    "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+    "delivery_state": "OUTCOME_UNKNOWN",
+    "tool_name": "board_list",
+    "arguments": {
+      "workspace": "workspace-fixture",
+      "channels": [
+        "integration"
+      ],
+      "from": [
+        "atlas-fixture"
+      ],
+      "limit": 20,
+      "order": "newest",
+      "select": [
+        "id",
+        "from",
+        "channel",
+        "text"
+      ]
+    },
+    "preview_hash": "afb64bcfdf2a90aa4709a52408cd3380e98ba942f54fbe80357bca7d0923ee5a"
+  },
+  "observations": [
+    {
+      "schema_version": "1",
+      "id": "4ad930cd900829b49d04e60ccff1fa56ef1ae2c7d422789c0ec03b8cf03c424b",
+      "preview": {
+        "schema_version": "1",
+        "publication_id": "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "plan_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0",
+        "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+        "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+        "delivery_state": "OUTCOME_UNKNOWN",
+        "tool_name": "board_list",
+        "arguments": {
+          "workspace": "workspace-fixture",
+          "channels": [
+            "integration"
+          ],
+          "from": [
+            "atlas-fixture"
+          ],
+          "limit": 20,
+          "order": "newest",
+          "select": [
+            "id",
+            "from",
+            "channel",
+            "text"
+          ]
+        },
+        "preview_hash": "afb64bcfdf2a90aa4709a52408cd3380e98ba942f54fbe80357bca7d0923ee5a"
+      },
+      "status": "NO_MATCH_OBSERVED",
+      "matching_message_ids": [],
+      "scanned_count": 1,
+      "partial": true,
+      "tool_schema_sha256": "cefa2e9bb8c97535af810e4c69740077209ff72a4c3a2c47c2748cc8308d1f51",
+      "recorded_at": "2026-12-03T17:40:11.746860900Z",
+      "trust_level": "untrusted"
+    },
+    {
+      "schema_version": "1",
+      "id": "48c94297d04cc9356c5c85dd7cbcf5f64503f1926faacfb39b372a93948c6ef3",
+      "preview": {
+        "schema_version": "1",
+        "publication_id": "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "plan_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0",
+        "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+        "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+        "delivery_state": "OUTCOME_UNKNOWN",
+        "tool_name": "board_list",
+        "arguments": {
+          "workspace": "workspace-fixture",
+          "channels": [
+            "integration"
+          ],
+          "from": [
+            "atlas-fixture"
+          ],
+          "limit": 20,
+          "order": "newest",
+          "select": [
+            "id",
+            "from",
+            "channel",
+            "text"
+          ]
+        },
+        "preview_hash": "afb64bcfdf2a90aa4709a52408cd3380e98ba942f54fbe80357bca7d0923ee5a"
+      },
+      "status": "NO_MATCH_OBSERVED",
+      "matching_message_ids": [],
+      "scanned_count": 0,
+      "partial": true,
+      "tool_schema_sha256": "cefa2e9bb8c97535af810e4c69740077209ff72a4c3a2c47c2748cc8308d1f51",
+      "recorded_at": "2026-12-03T17:40:11.065187400Z",
+      "trust_level": "untrusted"
+    },
+    {
+      "schema_version": "1",
+      "id": "315ce28e80601e8fdae78900993a280bc732238833ac115b8a99a2344ae615f1",
+      "preview": {
+        "schema_version": "1",
+        "publication_id": "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "plan_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0",
+        "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+        "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+        "delivery_state": "OUTCOME_UNKNOWN",
+        "tool_name": "board_read",
+        "arguments": {
+          "workspace": "workspace-fixture",
+          "ids": [
+            37
+          ],
+          "select": [
+            "id",
+            "from",
+            "channel",
+            "text"
+          ]
+        },
+        "preview_hash": "7659fa81bbc524f61c6b6ae96dd0f672c7172eecbb9e8a4765435b566f811b75"
+      },
+      "status": "MATCH_OBSERVED",
+      "matching_message_ids": [
+        37
+      ],
+      "scanned_count": 1,
+      "partial": false,
+      "tool_schema_sha256": "cefa2e9bb8c97535af810e4c69740077209ff72a4c3a2c47c2748cc8308d1f51",
+      "recorded_at": "2026-12-03T17:40:10.418752900Z",
+      "trust_level": "untrusted"
+    },
+    {
+      "schema_version": "1",
+      "id": "df5bb51d525b6adea47b9c1445d29ebc2b961849af8c1fe093c4ad4625ccd735",
+      "preview": {
+        "schema_version": "1",
+        "publication_id": "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "plan_hash": "b04aaa041db4d02998098399e8eebb664c5c9f3f9d489e9b80d9590d007331c0",
+        "payload_sha256": "ecf59121a37faa5d244d888fb3694e70d919ce2dc177676e347457d8a45305e4",
+        "connection_fingerprint": "31b4a4154a123239c0ed7735e925cddf309210acb5d1ea85c0e08afd3f95e397",
+        "delivery_state": "OUTCOME_UNKNOWN",
+        "tool_name": "board_list",
+        "arguments": {
+          "workspace": "workspace-fixture",
+          "channels": [
+            "integration"
+          ],
+          "from": [
+            "atlas-fixture"
+          ],
+          "limit": 20,
+          "order": "newest",
+          "select": [
+            "id",
+            "from",
+            "channel",
+            "text"
+          ]
+        },
+        "preview_hash": "afb64bcfdf2a90aa4709a52408cd3380e98ba942f54fbe80357bca7d0923ee5a"
+      },
+      "status": "MATCH_OBSERVED",
+      "matching_message_ids": [
+        37
+      ],
+      "scanned_count": 1,
+      "partial": true,
+      "tool_schema_sha256": "cefa2e9bb8c97535af810e4c69740077209ff72a4c3a2c47c2748cc8308d1f51",
+      "recorded_at": "2026-12-03T17:40:09.498184400Z",
+      "trust_level": "untrusted"
+    }
+  ],
+  "receipt_verdict": "NOT_VERIFIED",
+  "checks": [
+    "offline receipt-only preview",
+    "metadata preparation without posts",
+    "visibility/hash consent before dispatch",
+    "one exact payload without mentions/follows",
+    "duplicate dispatch refused",
+    "board ACK cannot authorize landing",
+    "ambiguous dispatch retained without retry",
+    "unresolved status cannot be deleted",
+    "schema drift blocks post",
+    "explicit local deletion",
+    "offline reconciliation preview and hash consent",
+    "bounded list matches without a write or state change",
+    "numeric-ID read matches exact record",
+    "no match remains partial and fenced",
+    "malicious remote text never retained or executed",
+    "observation history and unchanged landing denial"
+  ],
+  "tools_called": [
+    "board_post",
+    "board_post",
+    "board_list",
+    "board_read",
+    "board_list",
+    "board_list"
+  ],
+  "commands": [
+    {
+      "command": "git",
+      "args": [
+        "init",
+        "-b",
+        "main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "git",
+      "args": [
+        "add",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "base"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "agent/a"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-am",
+        "producer"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "agent/b",
+        "main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "git",
+      "args": [
+        "commit",
+        "-am",
+        "consumer"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "init"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "verify",
+        "agent/a",
+        "agent/b"
+      ],
+      "exit_code": 3
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "connect",
+        "opencrawl",
+        "http://127.0.0.1:61978/mcp"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "preview",
+        "--receipt",
+        "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "--workspace",
+        "workspace-fixture",
+        "--channel",
+        "integration",
+        "--agent",
+        "atlas-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "prepare",
+        "--receipt",
+        "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "--workspace",
+        "workspace-fixture",
+        "--channel",
+        "integration",
+        "--agent",
+        "atlas-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6",
+        "--expect",
+        "a36a414c76c301b6b69ec50311b5295eedec550ad0bfa0815faa96a58432a52a"
+      ],
+      "exit_code": 2
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6",
+        "--expect",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--accept-workspace-visibility"
+      ],
+      "exit_code": 2
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6",
+        "--expect",
+        "a36a414c76c301b6b69ec50311b5295eedec550ad0bfa0815faa96a58432a52a",
+        "--accept-workspace-visibility"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6",
+        "--expect",
+        "a36a414c76c301b6b69ec50311b5295eedec550ad0bfa0815faa96a58432a52a",
+        "--accept-workspace-visibility"
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "land",
+        "--receipt",
+        "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "--target",
+        "refs/heads/atlas/staging"
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "prepare",
+        "--receipt",
+        "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "--workspace",
+        "workspace-fixture",
+        "--channel",
+        "integration",
+        "--agent",
+        "atlas-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--expect",
+        "ed3db68a734d3295e0b8c74c385d9e01581f1b409b2440fb9827e575f9826b40",
+        "--accept-workspace-visibility"
+      ],
+      "exit_code": 3
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--expect",
+        "ed3db68a734d3295e0b8c74c385d9e01581f1b409b2440fb9827e575f9826b40",
+        "--accept-workspace-visibility"
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "forget",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--apply"
+      ],
+      "exit_code": 2
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "reconcile",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "reconcile",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--expect",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--accept-read"
+      ],
+      "exit_code": 2
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "reconcile",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--expect",
+        "afb64bcfdf2a90aa4709a52408cd3380e98ba942f54fbe80357bca7d0923ee5a",
+        "--accept-read"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "status",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "reconcile",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--message-id",
+        "37"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "reconcile",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--message-id",
+        "37",
+        "--expect",
+        "7659fa81bbc524f61c6b6ae96dd0f672c7172eecbb9e8a4765435b566f811b75",
+        "--accept-read"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "reconcile",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--expect",
+        "afb64bcfdf2a90aa4709a52408cd3380e98ba942f54fbe80357bca7d0923ee5a",
+        "--accept-read"
+      ],
+      "exit_code": 3
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "reconcile",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--expect",
+        "afb64bcfdf2a90aa4709a52408cd3380e98ba942f54fbe80357bca7d0923ee5a",
+        "--accept-read"
+      ],
+      "exit_code": 3
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "observations",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "1d47ce425fca310a5bbb6d857149d66e3aeb0dc3cede7df676fef518be87cc9c",
+        "--expect",
+        "ed3db68a734d3295e0b8c74c385d9e01581f1b409b2440fb9827e575f9826b40",
+        "--accept-workspace-visibility"
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "land",
+        "--receipt",
+        "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "--target",
+        "refs/heads/atlas/staging"
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "prepare",
+        "--receipt",
+        "ULSCH2NGHDYKEZFV54Z7TUVU3S",
+        "--workspace",
+        "workspace-fixture",
+        "--channel",
+        "integration",
+        "--agent",
+        "atlas-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "publish",
+        "25eec37089e57580d7fbaccd81aac33bddcc1abb11735712ab00e7200f1daf8c",
+        "--expect",
+        "cdbee3830c74e5ab011c19ceb0f3c2f2627c3e8d1f2989d80b0801e1d05a855a",
+        "--accept-workspace-visibility"
+      ],
+      "exit_code": 3
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "status",
+        "25eec37089e57580d7fbaccd81aac33bddcc1abb11735712ab00e7200f1daf8c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "forget",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "status",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "forget",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6",
+        "--apply"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "atlas.exe",
+      "args": [
+        "--repo",
+        "D:\\OpenSource\\temp\\windows\\atlas-board-VK9RXM",
+        "board",
+        "status",
+        "56b31165cdbb47fd4edc69c73cdac87190a775d86cde0e999a8b4e4fef0d16c6"
+      ],
+      "exit_code": 2
+    }
+  ]
+}

@@ -15,6 +15,8 @@ import (
 	"time"
 )
 
+var branchPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$`)
+
 type Job struct {
 	ID      string                `json:"id"`
 	State   string                `json:"state"`
@@ -74,8 +76,7 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 		http.Error(w, "extra JSON", 400)
 		return true
 	}
-	branch := regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$`)
-	if !branch.MatchString(request.Left) || !branch.MatchString(request.Right) {
+	if !branchPattern.MatchString(request.Left) || !branchPattern.MatchString(request.Right) {
 		http.Error(w, "invalid branches", 400)
 		return true
 	}

@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-03T17:42:57.837Z",
+  "head": "738292916f61ff757b1b8825dec0d9291b24e1fb",
+  "run": 47152742056,
+  "result": {
+    "jobs": [
+      {
+        "id": 144418362433,
+        "name": "test (macos-latest)",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 47152742056,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144418362660,
+        "name": "test (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 47152742056,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 144418362822,
+        "name": "test (windows-latest)",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 47152742056,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "annotation_observed": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+  "settings_changed": false
+}

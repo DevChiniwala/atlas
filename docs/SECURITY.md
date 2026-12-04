@@ -1,5 +1,24 @@
 # Security boundaries
 
+Intent publication distinguishes an absent claim from unavailable/corrupt claim
+storage. Query/Scan failures return a fixed typed error, publish no intent and
+preserve prior versions; the CLI reports environment exit 4. Raw SQLite field
+values are not returned by this failure path. Lease claims remain local advisory
+coordination; this change does not add identity authentication or replace landing.
+
+Portable snapshots reject reserved device aliases, control/DEL characters and
+invalid UTF-8 before analysis/materialization. Dependency import rejects device
+aliases as well, including the console-handle names. These conservative checks
+cover the tested names and do not certify every filesystem namespace or OS alias.
+Regression fixtures construct Git objects without creating device-named files.
+
+Legacy OpenCrawl notification/enrichment callbacks cannot use saved connection
+metadata as consent. They make no network requests and return no caller-provided
+payload, even when the endpoint advertises posting/search tools. Supported
+retrieval and publication require the existing query/destination-bound CLI
+preview/consent workflows. Removing the legacy sessions also removes their
+double-close paths. This does not verify remote provider identity or ACL behavior.
+
 Unsupported JSON fingerprint inputs yield a private error and no usable digest.
 Hash's empty sentinel cannot authorize approval or landing; existing valid JSON
 hash bytes are unchanged. Facts reject invalid/empty raw JSON and roll back the

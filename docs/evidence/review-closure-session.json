@@ -1,0 +1,340 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T18:24:58.681Z",
+  "branch": "codex/legacy-opencrawl-consent",
+  "pr": "https://github.com/DevChiniwala/atlas/pull/22",
+  "source_base": "f373d37c85ab25d631554d5928ce9f0d6c4bf744",
+  "source_dirty": true,
+  "hash_semantics": "Working-tree bytes; text evidence normalized to UTF-8/LF with original raw logs retained externally. Manifest excludes itself.",
+  "counts": {
+    "packages": 16,
+    "go_pass": 205,
+    "go_fail": 0,
+    "go_skip": 0,
+    "node": 119,
+    "linux": 20
+  },
+  "commands": [
+    {
+      "command": "go test -v -count=1 ./internal/coordination -run TestIntentClaimReadFailuresDoNotPublish",
+      "exit_code": 1,
+      "evidence": "docs/evidence/review-closure-claim-baseline-red.txt",
+      "notes": "Expected-red before claim fix; query and Scan failures both allowed publication."
+    },
+    {
+      "command": "go test -v -count=1 ./internal/gitops ./internal/dependencies -run 'TestPortablePathDevice|TestSnapshotRejectsDevice|TestImportPathRejects'",
+      "exit_code": 1,
+      "evidence": "docs/evidence/review-closure-path-baseline-red.txt",
+      "notes": "Expected-red before portable alias/control/encoding fix."
+    },
+    {
+      "command": "go test -v -count=1 ./internal/gitops ./internal/dependencies -run 'TestPortablePathDevice|TestSnapshotRejectsDevice|TestImportPathRejects'",
+      "exit_code": 1,
+      "evidence": "docs/evidence/review-closure-space-baseline-red.txt",
+      "notes": "Additional expected-red for spaces before device-name extensions; then fixed and included in the final full/native runs."
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 go test -race -v -count=1 -p 1 ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-go-tests.txt",
+      "notes": "Final source including all path cases; actual approved-image tests, no skips/failures or host fallback."
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-vet.txt"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-build.txt"
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-node-tests.txt"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-format.txt"
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-web-build.txt"
+    },
+    {
+      "command": "D:/OpenSource/reviews/atlas-review-closure/linux-tests.ps1",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-linux-tests.txt",
+      "notes": "Five cross-compiled test binaries, native nonroot WSL execution. No Linux race claim."
+    },
+    {
+      "command": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke.exe D:/OpenSource/repositories/atlas-codex-core/bin/atlas.exe D:/OpenSource/reviews/atlas-review-closure/current-cli-final.json",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-cli.json",
+      "notes": "Actual CLI, real temporary SQLite faults, recovery and Git-object-only unsafe filenames."
+    },
+    {
+      "command": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke.exe D:/OpenSource/reviews/atlas-review-closure/baseline-934.exe D:/OpenSource/reviews/atlas-review-closure/baseline-negative.json",
+      "exit_code": 1,
+      "evidence": "docs/evidence/review-closure-baseline-negative.json",
+      "notes": "Expected old-binary failure after healthy positive controls. Source and binary SHA are retained; no unrelated setup failure."
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 ATLAS_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-review-closure/demo-final.json node scripts/demo.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-demo.json",
+      "notes": "Real individual/container combined receipts, stale/policy refusal and staging landing."
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=D:/OpenSource/reviews/atlas-review-closure/demo-final.json node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/web-smoke.json"
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=D:/OpenSource/reviews/atlas-review-closure/demo-final.json node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/a11y-smoke.json"
+    },
+    {
+      "command": "node scripts/mcp-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-mcp.txt"
+    },
+    {
+      "command": "ATLAS_CONTEXT_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-review-closure/context-smoke.json node scripts/context-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-context.json",
+      "notes": "Nine mock-provider checks."
+    },
+    {
+      "command": "ATLAS_BOARD_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-review-closure/board-smoke.json node scripts/board-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-board.json",
+      "notes": "16 mock-provider checks."
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/review-closure-licenses.txt"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "evidence": null
+    }
+  ],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "7acee6e827670beddd05aaddf6bb7e178ddf005a63b82b9f4c7ac849958c552e"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "719985a466641a887581afd34a988792b6fa62e136c0c14d4ef032d68894be79"
+    },
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "df4ebd52b548df128480bec64fd1330777be2852251676d3b86a21397690de56"
+    },
+    {
+      "path": "cmd/atlas/intent_test.go",
+      "sha256": "6b5d36c2265136baa0cea45b5d8eacf62f95a561a8f18a14b5b6d98ba8ea92f0"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "ecddd0d0e0d3fd3c471fa3e56455b89633d929ceafe9ca6170b3b498321cbe62"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "795589a3d57bed03481300e5f21e2b66a35762e6cd048af91895b2fc7302d973"
+    },
+    {
+      "path": "docs/PROTOCOL.md",
+      "sha256": "cff1c1f418e2a0aba912448d8a323a51ec80bd7c75ca5d2c9c13a5b14dc6a41c"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "061a6d594d27ff3e3d31d4ab1993aecafce7e9c324b820719316de7a4335ce26"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "5fb30a8183c128fb0b84611a96ec88bc47c2862507c40f474b0defcee26358c6"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "7576921936c8e12da0e57ccc5acfa96a843f0449ec853715ad460e96d9f01f4d"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "422d15d907a168eef1fd73d196430f855107110155d5a82840e54307b9a8350f"
+    },
+    {
+      "path": "docs/evidence/review-closure-baseline-artifact.json",
+      "sha256": "5845be9081516f7cedf825f01f223c50e9b4dde21ad84d7d13edfbf7b83404c3"
+    },
+    {
+      "path": "docs/evidence/review-closure-baseline-negative.json",
+      "sha256": "1b32ad3b67d7fa6cced46ca5622f11bf8a3c4d0d596ce9d50d0b135809f77ae6"
+    },
+    {
+      "path": "docs/evidence/review-closure-board.json",
+      "sha256": "73a0ddc09d00b206383ec6f903a91525f1a4a00db14db215b8196beff53cb115"
+    },
+    {
+      "path": "docs/evidence/review-closure-build.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/review-closure-ci-retry.json",
+      "sha256": "e7f616036f6198427c594b040019766be66d17fcd636cbcc758d217768696a9e"
+    },
+    {
+      "path": "docs/evidence/review-closure-claim-baseline-red.txt",
+      "sha256": "78a6b2519aadc770ef11cf4dc78cb541cbf62ee537d2ba130b1f4c921ba862f0"
+    },
+    {
+      "path": "docs/evidence/review-closure-cli.json",
+      "sha256": "aa21245c35b9d9fece743f15f95d416a0ad0876fae8fa5bb4c854ff6bf9029bc"
+    },
+    {
+      "path": "docs/evidence/review-closure-context.json",
+      "sha256": "10e8d573c0c1ce6ff1723694cd30751670c1b600b17c57e017144bb8ea5edbd6"
+    },
+    {
+      "path": "docs/evidence/review-closure-demo.json",
+      "sha256": "50070d3e5245f0312cfc05fe9500b947e7280a194a487270ddf8946f413a6ee7"
+    },
+    {
+      "path": "docs/evidence/review-closure-format.txt",
+      "sha256": "de5a194e05aaaf4fc7cef1ce8cf868ab6dca56360515863ba5df3902d8593da9"
+    },
+    {
+      "path": "docs/evidence/review-closure-go-tests.txt",
+      "sha256": "8e508a92a57d22087269d265536702312353ca177092910aa83964da5c761cff"
+    },
+    {
+      "path": "docs/evidence/review-closure-licenses.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/review-closure-linux-tests.txt",
+      "sha256": "4934e9edd64bd07c3984a1e8486f7a695e054ad49f769d1863cd9c82cef6b499"
+    },
+    {
+      "path": "docs/evidence/review-closure-mcp.txt",
+      "sha256": "15539dd8bcf4fe5cd193b481d7e10344b470f71b16f1f3dca79c7c5fa391f700"
+    },
+    {
+      "path": "docs/evidence/review-closure-node-tests.txt",
+      "sha256": "f5de6f265396946d8d1358418875672449e9219a5f3f4247b600b69927484b07"
+    },
+    {
+      "path": "docs/evidence/review-closure-path-baseline-red.txt",
+      "sha256": "925ce8ce325470a9275070b615f47b756399d932aa45d83973e68464be2fa698"
+    },
+    {
+      "path": "docs/evidence/review-closure-review-state.json",
+      "sha256": "1112072318ae494af30ceaa7663090dc58792892d6bb4b9124f12cf418e64041"
+    },
+    {
+      "path": "docs/evidence/review-closure-space-baseline-red.txt",
+      "sha256": "8b9edb9e553aa764fb97691b94dc5302d779b66c0781a2055fea3d1518c1c70f"
+    },
+    {
+      "path": "docs/evidence/review-closure-vet.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/review-closure-web-build.txt",
+      "sha256": "5f470c655eb0bc6d87b535b36147b221f30747c1541b9edf2714ba224695037f"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "e4864cbf37079f5b7794fc7b6e8bda7d078ccf4eb99ee84f3bd2c4056f0f128d"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "4684ebea3ee4474a8463e6de5c0f4426230411fce8a9a4d29dc84b8992a0aaec"
+    },
+    {
+      "path": "docs/reviews/2026-12-03-claude-pr11.md",
+      "sha256": "92ffc39999deeb7dd3ba4751e6a7f9452b8babaa043be26fd543a719436ef809"
+    },
+    {
+      "path": "docs/reviews/2026-12-03-review-resolution.md",
+      "sha256": "d3b4713f4bda58d7fb6478f288037ba56c4389ff7e0ae2e9e9ba3a0433f9b9b2"
+    },
+    {
+      "path": "internal/api/jobs.go",
+      "sha256": "f315ad1926129c8cf98ac8dee647882428a1ca833f06f115bc044a570676dd69"
+    },
+    {
+      "path": "internal/coordination/coordination.go",
+      "sha256": "176472b3c810a53de03477f2715d59b909e4bae75d92feb5c11e73cf49666249"
+    },
+    {
+      "path": "internal/coordination/read_failure_test.go",
+      "sha256": "5bbee072c2813c22491fe0554c21cabd5985c1bec00909222c32e4c3149fef70"
+    },
+    {
+      "path": "internal/dependencies/import.go",
+      "sha256": "b0021ca6edf8b3f86e9a3f5bc500237d97b2972832bdb0562d1eb9d950c85a82"
+    },
+    {
+      "path": "internal/dependencies/import_test.go",
+      "sha256": "690fbb6b0a504bd8d02e7da301a289a098e56ae4159735741eaece6a07351914"
+    },
+    {
+      "path": "internal/gitops/git.go",
+      "sha256": "b404a2d50cc2a4b2a94d9a51ad751c762c2f07ef68dab32fd6756e92ef0d5d8b"
+    },
+    {
+      "path": "internal/gitops/paths_test.go",
+      "sha256": "c29b6ebee6784f17a749bcb28920329191d33ef88c373698f54a7a8c494cdb84"
+    }
+  ],
+  "go_binary_sha256": "3172cdf67c86251a032ad3ed98f680575a0d35111eca659da498375a7420a70e",
+  "baseline": {
+    "source_commit": "93412beef07354a29cba05d82642e84d7114b5b0",
+    "source_dirty": false,
+    "sha256": "9d70916e3575d4cbe8c5175f815741e3bf81e5e889e26891b72b3e8354333cdd"
+  },
+  "external_helpers": [
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke.go",
+      "sha256": "7bed398e5b12fe11e8a1b6e1363453afb336286135d98a9c6dc2c17fe8a3afcf"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke.exe",
+      "sha256": "362b13ba08d5b360d401eb688e7945a0cd4474b159ec59f8a90993ceb287de84"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/cli-smoke-linux",
+      "sha256": "e0a0df5447c443f2c6dcc6b7c79b2400b8befd5a4909820f1f82cb2b3554eca2"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-review-closure/linux-tests.ps1",
+      "sha256": "3381d8c6b91f31149241bb9810d0cf6005908ccd47dd58aedf6cc7f1c743c34c"
+    }
+  ],
+  "review_dispositions": "docs/reviews/2026-12-03-review-resolution.md",
+  "ci": {
+    "head": "f373d37c85ab25d631554d5928ce9f0d6c4bf744",
+    "run": 47167503634,
+    "attempt": 2,
+    "all_three_jobs_unstarted": true,
+    "reason": "GitHub payments/spending-limit annotations",
+    "settings_changed": false,
+    "evidence": "docs/evidence/review-closure-ci-retry.json"
+  },
+  "limitations": [
+    "All 15 original findings have explicit fixed/superseded/false-positive dispositions; this is not an exhaustive security certification or independent approval.",
+    "Claims remain local advisory coordination; private read failure handling does not authenticate agents or replace landing gates.",
+    "Portable guards are conservative cross-platform policy, not certification of all OS namespace aliases. No unsafe host filename was created.",
+    "Lifecycle/synthetic gate fixtures are distinct from real image execution receipts. Real OpenCrawl/provider/hosted QA remain unverified.",
+    "Clean-commit packages and current-head GitHub CI are separate follow-up evidence; no default-branch merge, deployment, global config or paid model call."
+  ]
+}

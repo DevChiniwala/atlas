@@ -1,0 +1,194 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T17:51:51.701Z",
+  "functional_source_commit": "93412beef07354a29cba05d82642e84d7114b5b0",
+  "source_dirty": false,
+  "packages": [
+    {
+      "target": "linux/amd64",
+      "archive": "atlas-0.1.0-dev-linux-amd64.tar.gz",
+      "sha256": "a31ef514277edac6125af6fbdab8975f858e32e144151556d9a4bc9216aa46ce",
+      "size_bytes": 5836973
+    },
+    {
+      "target": "linux/arm64",
+      "archive": "atlas-0.1.0-dev-linux-arm64.tar.gz",
+      "sha256": "79f46b1d4eeee6f3112fe1329238371e45b2ba9ce06efc93270aa4c55ba90cf5",
+      "size_bytes": 5385668
+    },
+    {
+      "target": "darwin/amd64",
+      "archive": "atlas-0.1.0-dev-darwin-amd64.tar.gz",
+      "sha256": "775541779ce080c2e6365f286669e1c99594bfe943ded1112b077273f84145ed",
+      "size_bytes": 5822147
+    },
+    {
+      "target": "darwin/arm64",
+      "archive": "atlas-0.1.0-dev-darwin-arm64.tar.gz",
+      "sha256": "6e8ede92370324b23454b69a9f72534952d2c9256da3429ddea7a6938a2dd6cf",
+      "size_bytes": 5474983
+    },
+    {
+      "target": "windows/amd64",
+      "archive": "atlas-0.1.0-dev-windows-amd64.zip",
+      "sha256": "3bc5247694c3b5df8b0266e290b0c6a2bcfb0f4b34365c7fa847481eaaa8739f",
+      "size_bytes": 6281245
+    }
+  ],
+  "native_runtime": {
+    "windows": {
+      "callbacks": 22,
+      "mcp": 7,
+      "context": 9,
+      "board": 16,
+      "production_module_hashes": [
+        {
+          "path": "adapters/opencrawl/board.mjs",
+          "sha256": "7a9a534994db9fdf4be80a62961da4f23eedf54d4719a9b10d3fe5b8701a3432"
+        },
+        {
+          "path": "adapters/opencrawl/client.mjs",
+          "sha256": "b728083bea6c0ef76a2fae8ebc0d6b1c2067f380abdab72f603ee4d992bdac49"
+        },
+        {
+          "path": "adapters/opencrawl/state.mjs",
+          "sha256": "5c5f02f472ea605c689980ddd7ae76b84c2df0e8582c2a5072428fa60dc5b389"
+        }
+      ]
+    },
+    "linux": {
+      "nonroot": true,
+      "bootstrap": 7,
+      "callbacks": 22,
+      "mcp": 7,
+      "context": 9,
+      "board": 16,
+      "production_modules_byte_compared": true
+    }
+  },
+  "commands": [
+    {
+      "command": "node scripts/build.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-clean-build.txt"
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-clean-provenance.txt"
+    },
+    {
+      "command": "node scripts/package.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-clean-packages.txt"
+    },
+    {
+      "command": "node D:/OpenSource/reviews/atlas-legacy-opencrawl/windows-package.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-package-windows.json",
+      "notes": "Production modules are from the checked archive; only the two test files are copied separately. Offline production install, native request counters and current CLI mock workflows."
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/repositories/atlas-codex-core/scripts/wsl-smoke.sh /mnt/d/OpenSource/repositories/atlas-codex-core/dist/packages/atlas-0.1.0-dev-linux-amd64.tar.gz a31ef514277edac6125af6fbdab8975f858e32e144151556d9a4bc9216aa46ce /mnt/d/OpenSource/toolchains/wsl-validation-node22/node-v22.23.4-linux-x64.tar.xz 1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce /mnt/d/OpenSource/toolchains/wsl-validation-pnpm/pnpm-10.33.2.tgz 7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610 /mnt/d/OpenSource/reviews/atlas-legacy-opencrawl/linux-package.json",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-package-linux.json"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 --user devch --exec bash /mnt/d/OpenSource/reviews/atlas-legacy-opencrawl/linux-package-check.sh /home/devch/oss-campaign/atlas-wsl-check.R1W8o7",
+      "exit_code": 0,
+      "evidence": "docs/evidence/legacy-opencrawl-package-linux-tests.txt",
+      "notes": "Byte-compared production modules remain from archive; two test files copied separately. Native callback and supported CLI mock checks."
+    }
+  ],
+  "parent_ci": {
+    "head": "738292916f61ff757b1b8825dec0d9291b24e1fb",
+    "run": 47152742056,
+    "attempt": 2,
+    "all_three_jobs_refused_before_start": true,
+    "settings_changed": false,
+    "evidence": "docs/evidence/legacy-opencrawl-parent-retry-final.json"
+  },
+  "evidence": [
+    {
+      "path": "docs/evidence/legacy-opencrawl-clean-build.txt",
+      "sha256": "00436b8a4af7f22d8fabb945215ead1320937982676837c3a4438e93eb9721c4"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-clean-provenance.txt",
+      "sha256": "108d4c7c75eb8771732770e18fc1e7f18a9630fd899d16b73fdf917bb293fe3f"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-clean-packages.txt",
+      "sha256": "b5a4daa5cf138ad001e12e782552b9617a6cc684d0ff829371461b9932be4d1c"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-package-windows.json",
+      "sha256": "8779ed840170bd8b7ef0a0bd0f202ce575fc2dfdcf9a1274876199438cf48b9b"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-package-linux.json",
+      "sha256": "e3fde6d8ed1906ec3886926d84f39e0048b2aa1b88a27aa666f247dff198e08b"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-package-linux-tests.txt",
+      "sha256": "fa22256b55b6fa7cd341bce48f9b8ea6335699e6a19f5a1f6b9131fa719d798d"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-package-linux-mcp.json",
+      "sha256": "5b4569c46089079642ebd440aa22884a5cbf6d5d61f5c4e3acb3ef35b49df222"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-package-linux-context.json",
+      "sha256": "661a93890f7b5d94491253d1900c54aa78ab2127dc9fd75ed5181f35e6af63af"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-package-linux-board.json",
+      "sha256": "58ecd8c4d16cd87ab7683b90613af80cf31e2e0d734b2e3f111a928252f42468"
+    },
+    {
+      "path": "docs/evidence/legacy-opencrawl-parent-retry-final.json",
+      "sha256": "7215b3ea8293c5f6ba6628e7a6f4b92205c527a33204dc9f183bcfd20d12493c"
+    }
+  ],
+  "external_helpers": [
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/windows-package.mjs",
+      "sha256": "965eba517513dee45502dd6119b1efc68a30dbad310db02349b932253f94da25"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/windows-package.txt",
+      "sha256": "6fe92f76d7b811b395cc6a7dd46b73b0d849f8b839f5250fcfe2bf1397d019e5"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/linux-package-check.sh",
+      "sha256": "d9d2bc49bd2f6e7386811f355d2d3dec0a74efcebbaaa719866876cce9528df9"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/linux-package-check.txt",
+      "sha256": "2b70aefacf8c8e585845551d8621d97d9bc8295efa01b1ff6de05b3bd98354fb"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/linux-package-bootstrap.txt",
+      "sha256": "098968611f21713805a79a0db0a5715b8e4640a24e4cbfd8abc02224c811a143"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/linux-focused.sh",
+      "sha256": "77813df43d6a45e56ebd621c70573771671d3db1b939a54f3f6e1e88d854ae2b"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/record-session.mjs",
+      "sha256": "e6b0cddd14ba2dff63c15138a23647bb60acf27ac44c137c48b9d6605d1bb023"
+    },
+    {
+      "path": "D:/OpenSource/reviews/atlas-legacy-opencrawl/record-final.mjs",
+      "sha256": "8dd22773e79e79465ff88b8aa03fd7b9976ea662f30731f580235b4b0f9019d3"
+    }
+  ],
+  "limitations": [
+    "Native package checks exercise the retired compatibility callbacks and real CLI consent paths against local MCP mocks. They do not verify real OpenCrawl credentials or workspace ACLs.",
+    "Package bootstrap static checks remain NOT_VERIFIED without execution policy. Actual image-enabled engine receipts are separately recorded in legacy-opencrawl-session.json.",
+    "Source and archives are pinned to clean 93412be; subsequent documentation/evidence changes do not change runtime modules.",
+    "macOS/ARM archives are cross-built without additional native runtime claims.",
+    "No default-branch merge, deployment, independent review approval, global configuration, billing change or paid model call."
+  ]
+}

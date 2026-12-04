@@ -1,0 +1,105 @@
+{
+  "recorded_at": "2026-12-03T18:20:18.216Z",
+  "reviews": [
+    {
+      "pr": 11,
+      "result": {
+        "comments": [
+          {
+            "url": "https://github.com/DevChiniwala/atlas/pull/11#pullrequestreview-6083649372",
+            "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.",
+            "user": {
+              "login": "copilot-pull-request-reviewer[bot]",
+              "name": "copilot-pull-request-reviewer[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+              "id": 175728472
+            },
+            "id": 6083649372,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-11-27T04:54:57Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.</p>"
+          }
+        ],
+        "url": "https://github.com/DevChiniwala/atlas/pull/11",
+        "title": "DevChiniwala/atlas PR #11 comments",
+        "display_url": "https://github.com/DevChiniwala/atlas/pull/11",
+        "display_title": "DevChiniwala/atlas PR #11 comments"
+      }
+    },
+    {
+      "pr": 21,
+      "result": {
+        "comments": [
+          {
+            "url": "https://github.com/DevChiniwala/atlas/pull/21#pullrequestreview-6173841209",
+            "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.",
+            "user": {
+              "login": "copilot-pull-request-reviewer[bot]",
+              "name": "copilot-pull-request-reviewer[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+              "id": 175728472
+            },
+            "id": 6173841209,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T16:23:07Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.</p>"
+          }
+        ],
+        "url": "https://github.com/DevChiniwala/atlas/pull/21",
+        "title": "DevChiniwala/atlas PR #21 comments",
+        "display_url": "https://github.com/DevChiniwala/atlas/pull/21",
+        "display_title": "DevChiniwala/atlas PR #21 comments"
+      }
+    },
+    {
+      "pr": 22,
+      "result": {
+        "comments": [
+          {
+            "url": "https://github.com/DevChiniwala/atlas/pull/22#pullrequestreview-6175381923",
+            "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.",
+            "user": {
+              "login": "copilot-pull-request-reviewer[bot]",
+              "name": "copilot-pull-request-reviewer[bot]",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/in/946600?v=4",
+              "id": 175728472
+            },
+            "id": 6175381923,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T17:53:22Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.</p>"
+          }
+        ],
+        "url": "https://github.com/DevChiniwala/atlas/pull/22",
+        "title": "DevChiniwala/atlas PR #22 comments",
+        "display_url": "https://github.com/DevChiniwala/atlas/pull/22",
+        "display_title": "DevChiniwala/atlas PR #22 comments"
+      }
+    }
+  ],
+  "note": "All fetched discussion timelines contain only insufficient Copilot quota notices; no independent approval is claimed."
+}

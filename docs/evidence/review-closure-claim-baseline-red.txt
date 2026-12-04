@@ -1,0 +1,11 @@
+=== RUN   TestIntentClaimReadFailuresDoNotPublish
+=== RUN   TestIntentClaimReadFailuresDoNotPublish/missing-table
+    read_failure_test.go:43: claim read failure allowed intent publication
+=== RUN   TestIntentClaimReadFailuresDoNotPublish/invalid-expiry
+    read_failure_test.go:43: claim read failure allowed intent publication
+--- FAIL: TestIntentClaimReadFailuresDoNotPublish (0.04s)
+    --- FAIL: TestIntentClaimReadFailuresDoNotPublish/missing-table (0.02s)
+    --- FAIL: TestIntentClaimReadFailuresDoNotPublish/invalid-expiry (0.02s)
+FAIL
+FAIL	github.com/DevChiniwala/atlas/internal/coordination	1.398s
+FAIL
