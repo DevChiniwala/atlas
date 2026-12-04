@@ -2,6 +2,16 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+## Hosted response headers — 2026-12-04
+
+Verified [Cloudflare Workers static-asset headers](https://developers.cloudflare.com/workers/static-assets/headers/)
+(updated 2026-11-12). `_headers` applies to the supported asset integration, not
+Worker-generated responses. The installed Sites reference/API exposes static
+directory configuration without a documented custom-header field. Therefore it
+does not establish `_headers` support in this host. Actual public response headers
+were measured and their absence recorded in beta-hosted-smoke.json; no unverified
+hosting API/configuration or new dependency was introduced.
+
 Runtime audit, 2026-12-04: official [Node index](https://nodejs.org/dist/index.json)
 identifies 22.23.5 as the current 22 LTS security release; its
 [release notes](https://nodejs.org/en/blog/release/v22.23.5) describe HTTP/2/TLS fixes.

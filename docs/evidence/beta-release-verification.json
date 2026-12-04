@@ -1,0 +1,106 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T17:46:32.923Z",
+  "tag": "v0.1.0-beta.1",
+  "source_commit": "dd0e5cdd89164aebbe5439adc984664d5adc9604",
+  "tag_object": "74d17878dcfbc393646090d843bb17b1e3653d53",
+  "release": {
+    "id": 469506563,
+    "url": "https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1",
+    "published_at": "2026-12-04T17:42:57Z",
+    "prerelease": true,
+    "draft": false
+  },
+  "assets": [
+    {
+      "id": 833265115,
+      "name": "atlas-0.1.0-beta.1-darwin-amd64.tar.gz",
+      "bytes": 6021317,
+      "sha256": "6a2a6b9e3827d2c4ade358421d1e520bf9373216b81a71547e1be0359489c35b",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/atlas-0.1.0-beta.1-darwin-amd64.tar.gz",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    },
+    {
+      "id": 833265118,
+      "name": "atlas-0.1.0-beta.1-darwin-arm64.tar.gz",
+      "bytes": 5672577,
+      "sha256": "8ababf7887f5b856556d707d19740a58c96084371702469a365d572a1ec648b2",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/atlas-0.1.0-beta.1-darwin-arm64.tar.gz",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    },
+    {
+      "id": 833265106,
+      "name": "atlas-0.1.0-beta.1-linux-amd64.tar.gz",
+      "bytes": 6037182,
+      "sha256": "86ec994e128d9f6cad577f95ac9452b33c9169f09a9c40445ca0725fa47e41b7",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/atlas-0.1.0-beta.1-linux-amd64.tar.gz",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    },
+    {
+      "id": 833265112,
+      "name": "atlas-0.1.0-beta.1-linux-arm64.tar.gz",
+      "bytes": 5587874,
+      "sha256": "9da200c9d7a0ffcdc03a4c7fd04212ff25a74d82b0a18fbe605726c3410de839",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/atlas-0.1.0-beta.1-linux-arm64.tar.gz",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    },
+    {
+      "id": 833265163,
+      "name": "atlas-0.1.0-beta.1-windows-amd64.zip",
+      "bytes": 6504036,
+      "sha256": "a2616229ee989f0301c9827861f37c62b191071d12e5938290ebb7ebf2ab7f4e",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/atlas-0.1.0-beta.1-windows-amd64.zip",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    },
+    {
+      "id": 833265183,
+      "name": "manifest.json",
+      "bytes": 103681,
+      "sha256": "8f13117c7ee0e76c1abea0b9e1c57d1fc01b35713a47581ef8fae9cbebf92ce6",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/manifest.json",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    },
+    {
+      "id": 833265182,
+      "name": "sbom.cdx.json",
+      "bytes": 58001,
+      "sha256": "24e6b6507362455b2a4a53b18e7d6f40613e96398093329093050a207508a54f",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/sbom.cdx.json",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    },
+    {
+      "id": 833265114,
+      "name": "SHA256SUMS",
+      "bytes": 521,
+      "sha256": "f71071bf57f28650a99ba46fac5dababad8e51d66c2ff29272607c1f507d2414",
+      "url": "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.1/SHA256SUMS",
+      "anonymous_http": 200,
+      "attestation_verified": true,
+      "attestation_records": 1
+    }
+  ],
+  "checksums": "All five archive entries match SHA256SUMS and manifest.json",
+  "provenance_policy": {
+    "repository": "DevChiniwala/atlas",
+    "workflow": "DevChiniwala/atlas/.github/workflows/release.yml",
+    "source_ref": "refs/tags/v0.1.0-beta.1",
+    "source_digest": "dd0e5cdd89164aebbe5439adc984664d5adc9604",
+    "predicate": "https://slsa.dev/provenance/v1"
+  },
+  "reproduction": "gh attestation verify <asset> --repo DevChiniwala/atlas --signer-workflow DevChiniwala/atlas/.github/workflows/release.yml --source-ref refs/tags/v0.1.0-beta.1 --source-digest dd0e5cdd89164aebbe5439adc984664d5adc9604 --format json",
+  "scope": "Actual published prerelease, anonymous asset downloads and cryptographic provenance verification. Not a security certification or claim that every cross-built archive ran on its target."
+}

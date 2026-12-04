@@ -1,0 +1,147 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T18:24:45.298Z",
+  "release_source": "dd0e5cdd89164aebbe5439adc984664d5adc9604",
+  "release_tag": "v0.1.0-beta.1",
+  "release_url": "https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1",
+  "website_url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "site_source": "23429b9abc35477787fe2488cd35752f19bc001b",
+  "implemented_files": [
+    "CHANGELOG.md",
+    "HANDOFF.md",
+    "README.md",
+    "docs/BETA_RELEASE_RUNBOOK.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/RELEASE_AUDIT.md",
+    "docs/ROADMAP.md",
+    "docs/SECURITY.md",
+    "docs/WEBSITE_DEPLOYMENT.md",
+    "docs/evidence/beta-hosted-smoke.json",
+    "docs/evidence/beta-launch-session.json",
+    "docs/evidence/beta-owner-notification-check.json",
+    "docs/evidence/beta-published-windows-runtime.json",
+    "docs/evidence/beta-release-ci-artifact-proof.json",
+    "docs/evidence/beta-release-ci-final.json",
+    "docs/evidence/beta-release-sbom.json",
+    "docs/evidence/beta-release-verification.json",
+    "docs/evidence/beta-site-desktop.png",
+    "docs/evidence/beta-site-light.png",
+    "docs/evidence/beta-site-mobile.png",
+    "docs/evidence/beta-site-package.json",
+    "docs/evidence/beta-site-publication.json",
+    "docs/evidence/beta-site-static-copy.json",
+    "docs/research/upstreams.md",
+    "scripts/hosted-smoke.mjs"
+  ],
+  "commands": [
+    {
+      "command": "go test -race ./...; go vet ./...; pnpm test; package/provenance/license checks; Docker and browser integration phases",
+      "scope": "Actual beta workflow 47382432229, all four platform/security jobs plus publisher PASS",
+      "evidence": "beta-release-ci-final.json"
+    },
+    {
+      "command": "node scripts/package-smoke.mjs",
+      "scope": "Actual published Windows ZIP, unmodified tagged script, 15 native static checks PASS; source/helper hashes retained",
+      "evidence": "beta-published-windows-runtime.json"
+    },
+    {
+      "command": "gh attestation verify <each asset> --repo DevChiniwala/atlas --signer-workflow DevChiniwala/atlas/.github/workflows/release.yml --source-ref refs/tags/v0.1.0-beta.1 --source-digest dd0e5cdd89164aebbe5439adc984664d5adc9604 --format json",
+      "scope": "8 actual downloaded assets PASS",
+      "evidence": "beta-release-verification.json"
+    },
+    {
+      "command": "CycloneDX 1.6 Draft7Validator with pinned local schema registry",
+      "scope": "Actual published 238-component SBOM PASS; separate local Windows candidate237",
+      "evidence": "beta-release-sbom.json"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "scope": "Publication-enabled actual-origin export:18 PASS"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "scope": "Approved-image fixture, final publication-enabled export:12 PASS"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "scope": "Final publication-enabled export:9 PASS"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs; node scripts/dashboard-origin-smoke.mjs",
+      "scope": "30 responsive checks,4 intercepted public origins with0 API calls and loopback refresh/disconnect PASS"
+    },
+    {
+      "command": "node scripts/hosted-smoke.mjs",
+      "scope": "Actual anonymous live Site:12 routes, metadata/404/notices, themes/mobile, downloads, dashboard6tabs/token discard/0API/0pageErrors PASS",
+      "evidence": "beta-hosted-smoke.json"
+    },
+    {
+      "command": "gitleaks dir web/out --config .gitleaks.toml --redact=100 --no-banner",
+      "scope": "Final static output: no findings"
+    },
+    {
+      "command": "git diff --check; JSON/source/phase assertions; Gitleaks all-ref history scan",
+      "scope": "Launch branch checks; final exact commit/CI are separate from the beta tag"
+    }
+  ],
+  "ci_artifact_audit": {
+    "artifacts": 4,
+    "phase_reports": 10,
+    "fixtures": 24,
+    "expectations_met": true,
+    "docker_pass": 28,
+    "docker_skipped": 0,
+    "docker_failed": 0,
+    "individual_verdicts": [
+      [
+        "PASS",
+        "PASS"
+      ],
+      [
+        "PASS",
+        "PASS"
+      ]
+    ],
+    "combined_verdicts": [
+      "FAIL",
+      "PASS"
+    ],
+    "browser": {
+      "web": 12,
+      "a11y_smoke": 9,
+      "v2": 30,
+      "axe": 32,
+      "violations": 0,
+      "incomplete_checks": "Retained in raw axe report; not WCAG certification"
+    }
+  },
+  "retained_failures": [
+    {
+      "case": "Private600s package wrapper timeout",
+      "resolution": "Existing1200s budget passed in655810ms, unchanged per-test limits",
+      "product_checks_weakened": false
+    },
+    {
+      "case": "Local web smoke used static-only unapproved fixture",
+      "resolution": "API correctly refused; approved immutable-image fixture generated, unchanged smoke tests PASS",
+      "product_checks_weakened": false
+    }
+  ],
+  "remaining": {
+    "managed_host_headers": [
+      "strict-transport-security absent on actual host",
+      "content-security-policy absent on actual host",
+      "x-content-type-options absent on actual host",
+      "referrer-policy absent on actual host",
+      "permissions-policy absent on actual host"
+    ],
+    "authenticated_providers": "UNVERIFIED; offline mocks pass",
+    "other_published_architectures": "Cross-built unless native execution explicitly recorded",
+    "real_agent_productivity": "UNMEASURED"
+  },
+  "owner_monitoring_confirmed": true,
+  "paid_model_calls": 0,
+  "original_worktrees_preserved": true,
+  "protected_main_bypass": false,
+  "scope": "Actual early beta launch evidence. No production security certification or unsupported native/provider claim."
+}

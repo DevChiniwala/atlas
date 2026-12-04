@@ -1,6 +1,51 @@
 # Implementation status
 
-## Current: public core integrated; beta publication blocked
+## Current: public beta and website verified
+
+Protected master dd0e5cd includes normal #32 integration. Its exact head 33cb0f5
+passed all four jobs in 47261984418; the actual merge tree matches. Post-merge
+master CI 47271066735 independently passed all four jobs. The notification
+configuration was checked and the owner confirmed the destination is monitored.
+The original absence of confirmation below is historical.
+
+The actual annotated v0.1.0-beta.1 tag points to dd0e5cd. Release workflow
+47382432229 passed all four checks and publisher. Release 469506563 is public:
+all eight assets downloaded anonymously, five archive checksums matched and all
+eight attestations verified against the exact repository/workflow/tag/source.
+The published 238-component SBOM validates against CycloneDX 1.6. Earlier local
+Windows candidates had 237 components; those records are not substituted for the
+published artifacts. The actual published Windows ZIP passes all 15 native static
+package checks; beta-published-windows-runtime.json retains its exact archive and
+tagged test-script hashes. Other published cross-builds are not silently promoted
+to native-tested status.
+
+The final publication-enabled static build passes metadata 18/web 12/a11y nine;
+V2 30, credential isolation and secret scanning pass. Site source 23429b9 contains
+97 copied/hash-checked static files and the preserved hosting identity. Updated
+version 2 deployed privately before public access was enabled. Actual anonymous
+hosted QA passes 12 routes, metadata/crawlers/notices/404, both themes/mobile,
+download links and public dashboard token discard with zero API requests/errors.
+`node scripts/hosted-smoke.mjs` reproduces these explicitly online checks.
+
+Tag CI artifacts were downloaded and checked against their digests, source,
+freshness and original report hashes: ten phase reports, 24 benchmark expectations,
+28 Docker verification PASS/zero skips/failures, browser 12/9/30/32. Evidence:
+beta-release-ci-artifact-proof.json, beta-site-publication.json, beta-hosted-smoke.json.
+
+- **Completed/tested:** the offline core and protected integration, actual beta
+  publication/provenance, published Windows native package, updated public Site
+  and anonymous hosted workflow checks.
+- **Partial/unverified:** authenticated providers/OpenCrawl, actual native runs
+  of other published cross-builds, real-agent effectiveness and production uptime.
+- **Hosting limitation:** actual responses lack HSTS/CSP/nosniff/Referrer-Policy/
+  Permissions-Policy. Available Sites controls do not document custom headers;
+  no unverified setting or replatforming is claimed. Local API protection is separate.
+- **Next:** integrate this launch record through required CI; then native target
+  and provider trials, user feedback and supported hosting-header hardening.
+
+No paid model calls, global agent installs or production security certification.
+
+### Earlier integrated-core checkpoint (historical)
 
 Protected master is 7565159 after normal #20–#23 merges. #23's exact head
 2a25b35 passed Linux/macOS/Windows and security in 47253087560; its actual merge

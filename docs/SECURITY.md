@@ -1,5 +1,19 @@
 # Security boundaries
 
+## Public beta hosting boundary
+
+The marketing website serves public static content and labeled fixtures. It does
+not host the Go API or upload local project state. Actual anonymous checks confirm
+that its dashboard clears synthetic stored/fragment tokens and makes zero API
+requests. Publication/provenance verifies build origin; it does not certify security.
+
+On 2026-12-04 the actual host omitted HSTS, Content-Security-Policy,
+X-Content-Type-Options, Referrer-Policy and Permissions-Policy. These are observed
+hardening gaps. Available Sites controls do not document a custom response-header
+setting; generic Cloudflare asset rules are not proof of support in this host.
+Local Go-server security headers are a separate boundary and must not be used as
+evidence for the public website. See beta-hosted-smoke.json and WEBSITE_DEPLOYMENT.md.
+
 Intent publication distinguishes an absent claim from unavailable/corrupt claim
 storage. Query/Scan failures return a fixed typed error, publish no intent and
 preserve prior versions; the CLI reports environment exit 4. Raw SQLite field

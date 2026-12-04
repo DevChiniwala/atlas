@@ -1,0 +1,96 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T18:13:02.454Z",
+  "completed": true,
+  "origin": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "source_tag": "v0.1.0-beta.1",
+  "anonymous": true,
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 29928
+    },
+    {
+      "route": "/demo/",
+      "status": 200,
+      "bytes": 15359
+    },
+    {
+      "route": "/docs/",
+      "status": 200,
+      "bytes": 29977
+    },
+    {
+      "route": "/downloads/",
+      "status": 200,
+      "bytes": 21601
+    },
+    {
+      "route": "/integrations/",
+      "status": 200,
+      "bytes": 15520
+    },
+    {
+      "route": "/benchmarks/",
+      "status": 200,
+      "bytes": 17647
+    },
+    {
+      "route": "/docs/getting-started/",
+      "status": 200,
+      "bytes": 18074
+    },
+    {
+      "route": "/docs/concepts/",
+      "status": 200,
+      "bytes": 16873
+    },
+    {
+      "route": "/docs/cli/",
+      "status": 200,
+      "bytes": 17291
+    },
+    {
+      "route": "/docs/integrations/",
+      "status": 200,
+      "bytes": 16678
+    },
+    {
+      "route": "/docs/opencrawl/",
+      "status": 200,
+      "bytes": 16482
+    },
+    {
+      "route": "/docs/security/",
+      "status": 200,
+      "bytes": 16807
+    }
+  ],
+  "checks": [
+    "12 public routes, metadata, sitemap, robots, notices and real 404",
+    "truthfully simulated incompatible integration toggle",
+    "both themes from 320px to 3840px",
+    "mobile navigation and Escape",
+    "five exact published beta download links",
+    "public dashboard clears synthetic tokens, has no API requests and renders all six tabs"
+  ],
+  "page_errors": [],
+  "api_requests": [],
+  "observed_headers": {
+    "strict-transport-security": null,
+    "content-security-policy": null,
+    "x-content-type-options": null,
+    "referrer-policy": null,
+    "permissions-policy": null,
+    "server": "cloudflare"
+  },
+  "header_limitations": [
+    "strict-transport-security absent on actual host",
+    "content-security-policy absent on actual host",
+    "x-content-type-options absent on actual host",
+    "referrer-policy absent on actual host",
+    "permissions-policy absent on actual host"
+  ],
+  "scope": "Actual anonymous hosted HTTP/browser QA after public cutover. Synthetic dashboard tokens only. Header absence is recorded, not a security certification."
+}

@@ -1,15 +1,20 @@
 # Beta release runbook
 
-Target: `v0.1.0-beta.1`. This is an execution checklist for maintainers, not a
-claim that the release or public website exists. Current results belong in
-IMPLEMENTATION_STATUS.md and docs/evidence; historical results are not substitutes
-for the final integrated source checks.
+Published version: [`v0.1.0-beta.1`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1),
+source dd0e5cd. Workflow 47382432229 and all eight downloaded asset attestations
+passed; exact evidence is in beta-release-verification.json and beta-release-sbom.json.
+The updated website is public as version 2 from source 23429b9; private deployment
+preceded public access. Anonymous hosted QA passed. Exact records:
+beta-site-publication.json and beta-hosted-smoke.json. This runbook preserves the
+execution procedure; historical results are not substitutes for current checks.
 
 ## Current owner check
 
 GitHub private vulnerability reporting is enabled. On 2026-12-04 the owner
-reported that notification delivery had **not been checked**. Confirm that reports
-will reach a monitored GitHub notification destination before publishing the beta.
+confirmed **"Yes, I monitor it"** for the existing default notification destination.
+Watching/custom email settings were inspected as DevChiniwala, and the ATLAS
+Custom Security alerts subscription was saved and verified after reload. This
+configuration/monitoring gate is cleared. Actual delivery of a report was not tested.
 Do not create a fabricated vulnerability report or put sensitive material in an
 issue to test this. GitHub's [repository reporting guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
 describes the supported reporting route. This owner-side check cannot be inferred
@@ -27,9 +32,9 @@ submission. Do not record an email address or private inbox content in evidence.
 
 Use only DevChiniwala, a `codex/*` branch and a separate worktree. Preserve the
 original master and Claude checkouts. Integrate #20, #21, #22 and #23 normally,
-checking the expected head and current base before each merge. #20–#23 are merged
-normally into 7565159 with matching tested/merged trees. Integration bookkeeping
-remains separate; inspect its current PR/check state rather than assuming done.
+checking the expected head and current base before each merge. #20–#23 and #32 are
+merged normally into dd0e5cd with matching tested/merged trees. #32 PR and post-merge
+CI passed all four jobs. Any subsequent source change still requires its own checks.
 
 Master protection includes administrators, mandatory PRs, resolved conversations
 and up-to-date platform checks bound to the GitHub Actions app. Force updates
@@ -56,7 +61,9 @@ remote master, all tracked source is clean, and the declared version in
 web/release.mjs is unchanged. Inspect any existing tag/release before proceeding;
 never replace either.
 
-Create the annotated `v0.1.0-beta.1` tag at that exact commit, then run:
+The annotated `v0.1.0-beta.1` tag already exists at dd0e5cd (object
+74d17878dcfbc393646090d843bb17b1e3653d53). Do not recreate or replace it. The
+commands used after the clean-source check were:
 
 ```sh
 node scripts/release-verify.mjs v0.1.0-beta.1
@@ -121,3 +128,15 @@ the public dashboard's noindex policy.
 Record source/tag/release/attestation IDs, Site source/archive/version IDs, actual
 URLs and QA evidence. Update HANDOFF.md, IMPLEMENTATION_STATUS.md and RELEASE_AUDIT.md.
 Do not announce launch readiness while an owner check or required gate is absent.
+
+For this beta, repeat actual anonymous website checks with:
+
+```sh
+node scripts/hosted-smoke.mjs
+```
+
+This is an explicitly online test of the canonical Site, separate from offline
+core tests. It uses synthetic dashboard tokens, makes no privileged API call and
+writes reports/screenshots under ignored `dist/`. Chrome is the default browser;
+use the existing `ATLAS_BROWSER_CHANNEL=bundled` convention with installed
+Playwright Chromium if needed. Header gaps are recorded rather than reported fixed.

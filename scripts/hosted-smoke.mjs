@@ -1,0 +1,218 @@
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+import { chromium } from "@playwright/test";
+import { betaTag, betaVersion, targets } from "../web/release.mjs";
+const root = path.resolve(import.meta.dirname, "..");
+const dist = path.join(root, "dist");
+fs.mkdirSync(dist, { recursive: true });
+assert.equal(fs.lstatSync(dist).isSymbolicLink(), false);
+const origin = "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site";
+const directory = path.join(dist, "hosted-smoke");
+fs.mkdirSync(directory, { recursive: true });
+assert.equal(fs.lstatSync(directory).isSymbolicLink(), false);
+const routes = [
+  "/",
+  "/demo/",
+  "/docs/",
+  "/downloads/",
+  "/integrations/",
+  "/benchmarks/",
+  "/docs/getting-started/",
+  "/docs/concepts/",
+  "/docs/cli/",
+  "/docs/integrations/",
+  "/docs/opencrawl/",
+  "/docs/security/",
+];
+const results = [],
+  checks = [],
+  errors = [],
+  api = [];
+let completed = false,
+  browser,
+  headers;
+try {
+  for (const route of routes) {
+    const res = await fetch(origin + route, {
+      redirect: "manual",
+      signal: AbortSignal.timeout(30000),
+    });
+    assert.equal(res.status, 200, route + " anonymous HTTP");
+    const body = await res.text();
+    assert.ok(
+      body.includes(`rel="canonical" href="${origin + route}"`),
+      route + " canonical",
+    );
+    assert.ok(body.includes(`${origin}/og.png`), route + " social image");
+    if (route === "/") headers = Object.fromEntries(res.headers.entries());
+    results.push({ route, status: res.status, bytes: Buffer.byteLength(body) });
+  }
+  const robots = await fetch(origin + "/robots.txt"),
+    sitemap = await fetch(origin + "/sitemap.xml"),
+    notice = await fetch(origin + "/third-party-notices.txt");
+  assert.equal(robots.status, 200);
+  assert.equal(sitemap.status, 200);
+  assert.equal(notice.status, 200);
+  assert.ok((await notice.text()).length > 10000);
+  const sitemapText = await sitemap.text();
+  assert.equal((sitemapText.match(/<loc>/g) || []).length, 12);
+  assert.ok(!sitemapText.includes("/dashboard/"));
+  assert.ok((await robots.text()).includes(origin + "/sitemap.xml"));
+  const missing = await fetch(origin + "/_atlas_missing_beta_route_0943", {
+    redirect: "manual",
+  });
+  assert.equal(missing.status, 404);
+  checks.push(
+    "12 public routes, metadata, sitemap, robots, notices and real 404",
+  );
+  browser = await chromium.launch({
+    ...(process.env.ATLAS_BROWSER_CHANNEL === "bundled"
+      ? {}
+      : { channel: process.env.ATLAS_BROWSER_CHANNEL || "chrome" }),
+    headless: true,
+  });
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "reduce",
+  });
+  await context.route("**/api/**", (route) => {
+    api.push(route.request().url());
+    return route.fulfill({ status: 401, body: "" });
+  });
+  const page = await context.newPage();
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(origin + "/");
+  await page
+    .getByRole("heading", {
+      name: "Run parallel coding agents without breaking main.",
+    })
+    .waitFor();
+  await page
+    .getByRole("button", { name: "Without ATLAS", exact: true })
+    .click();
+  await page.getByText("Failure found after combining").waitFor();
+  await page.getByRole("button", { name: "With ATLAS", exact: true }).click();
+  await page.getByText("Integration blocked", { exact: false }).waitFor();
+  checks.push("truthfully simulated incompatible integration toggle");
+  for (const theme of ["dark", "light"]) {
+    await page.evaluate((t) => {
+      localStorage.setItem("atlas-theme", t);
+      document.documentElement.dataset.theme = t;
+    }, theme);
+    for (const width of [320, 390, 768, 1440, 3840]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        `${theme} ${width} overflow`,
+      );
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForFunction(() => scrollY === 0);
+    await page.screenshot({
+      path: path.join(directory, `home-${theme}.png`),
+      fullPage: true,
+    });
+  }
+  checks.push("both themes from 320px to 3840px");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.getByRole("dialog", { name: "Site navigation" }).waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(
+    await page.getByRole("dialog", { name: "Site navigation" }).isVisible(),
+    false,
+  );
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForFunction(() => scrollY === 0);
+  await page.screenshot({
+    path: path.join(directory, "home-mobile.png"),
+    fullPage: true,
+  });
+  checks.push("mobile navigation and Escape");
+  await page.goto(origin + "/downloads/");
+  for (const [target, , ext] of targets)
+    assert.ok(
+      (await page
+        .locator(
+          `a[href="https://github.com/DevChiniwala/atlas/releases/download/${betaTag}/atlas-${betaVersion}-${target}.${ext}"]`,
+        )
+        .count()) > 0,
+    );
+  checks.push("five exact published beta download links");
+  await context.addInitScript(() =>
+    sessionStorage.setItem("atlas-token", "hosted_fixture_token"),
+  );
+  await page.goto(origin + "/dashboard/#token=hosted_fragment_fixture_token");
+  await page.getByText("Fixture mode.", { exact: false }).waitFor();
+  await page.getByText("Public demo only.", { exact: false }).waitFor();
+  assert.equal(await page.evaluate(() => location.hash), "");
+  assert.equal(
+    await page.evaluate(() => sessionStorage.getItem("atlas-token")),
+    null,
+  );
+  const directive = await page
+    .locator('meta[name="robots"]')
+    .getAttribute("content");
+  assert.ok(/noindex/.test(directive));
+  for (const tab of [
+    "Overview",
+    "Runs",
+    "Conflicts",
+    "Graph",
+    "Verification",
+    "Settings",
+  ])
+    await page.getByRole("button", { name: tab, exact: false }).click();
+  assert.ok(
+    !(await page.locator("body").innerText()).includes("fixture_token"),
+  );
+  assert.deepEqual(api, []);
+  assert.deepEqual(errors, []);
+  await page.screenshot({
+    path: path.join(directory, "dashboard-fixture.png"),
+    fullPage: true,
+  });
+  checks.push(
+    "public dashboard clears synthetic tokens, has no API requests and renders all six tabs",
+  );
+  completed = true;
+} finally {
+  await browser?.close();
+  const selectedHeaders = {};
+  for (const name of [
+    "strict-transport-security",
+    "content-security-policy",
+    "x-content-type-options",
+    "referrer-policy",
+    "permissions-policy",
+    "server",
+  ])
+    selectedHeaders[name] = headers?.[name] ?? null;
+  const result = {
+    schema_version: "1",
+    recorded_at: new Date().toISOString(),
+    completed,
+    origin,
+    source_tag: betaTag,
+    anonymous: true,
+    routes: results,
+    checks,
+    page_errors: errors,
+    api_requests: api,
+    observed_headers: selectedHeaders,
+    header_limitations: Object.entries(selectedHeaders)
+      .filter(([k, v]) => v === null && k !== "server")
+      .map(([k]) => k + " absent on actual host"),
+    scope:
+      "Actual anonymous hosted HTTP/browser QA after public cutover. Synthetic dashboard tokens only. Header absence is recorded, not a security certification.",
+  };
+  fs.writeFileSync(
+    path.join(dist, "hosted-smoke.json"),
+    JSON.stringify(result, null, 2) + "\n",
+  );
+  console.log(JSON.stringify(result));
+}
