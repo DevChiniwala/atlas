@@ -1,18 +1,28 @@
 # Static website deployment
 
 The marketing site is a Next.js static export. The Go API and project data stay
-on the user's machine. Source and v0.1.0-beta.1 packages are public. The updated
-export is pushed as Site source 23429b9abc35477787fe2488cd35752f19bc001b;
-97 static files match the validated output hashes. The existing Site remains
-owner-only version 1 until the updated private deployment and public cutover:
-https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site. No custom domain.
+on the user's machine. Source and v0.1.0-beta.1 packages are public. Site version 2
+is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site, from
+source 23429b9abc35477787fe2488cd35752f19bc001b. All 97 copied static files match
+the validated output hashes. The updated version deployed privately and its
+source was checked before public access; the older preview was never made public.
 
 The final build uses the literal Site origin and ATLAS_RELEASE_PUBLISHED=1 only
 after eight anonymous release downloads/checksums/attestations passed. Metadata
 18, web 12, accessibility nine, V2 30 and hosted credential-isolation controls pass
 locally. The source helper preserves identity and packages static output only;
-no engine, project ledger, session or credential is copied. Actual hosting headers,
-anonymous route behavior and final deployment/version IDs remain to be checked.
+no engine, project ledger, session or credential is copied. Actual anonymous
+hosted checks pass all 12 public routes, metadata, crawler files, notices, real
+404s, both themes/mobile, simulation controls, five release links and public
+dashboard credential clearing/zero API requests. See beta-site-publication.json
+and beta-hosted-smoke.json; rerun with `node scripts/hosted-smoke.mjs`.
+
+Actual host responses omit HSTS, CSP, X-Content-Type-Options, Referrer-Policy and
+Permissions-Policy. Available Sites configuration does not document a custom-header
+field. [Cloudflare's `_headers` documentation](https://developers.cloudflare.com/workers/static-assets/headers/)
+applies to its static-asset integration and explicitly excludes Worker-generated
+responses; that does not establish support in Sites. No unverified setting was
+deployed. This remains a hosting hardening item, separate from local Go API headers.
 
 For the local dashboard and development packages, leave `ATLAS_PUBLIC_ORIGIN`
 unset. The export then has no public canonical links, tells crawlers not to index
@@ -69,6 +79,30 @@ CI validates both modes independently, creating development packages before its
 public-metadata test build. Evidence records contain exported-file hashes and
 explicitly report that no deployment occurred.
 
+
+## Local verification fixture
+
+The local live-dashboard smoke test starts a real verification job, so it needs
+a valid, explicitly approved image policy. A static-only demo deliberately has
+an incomplete policy and is correctly refused before any job starts. After the
+README build and explicit verifier-image build, use this PowerShell setup:
+
+```powershell
+New-Item -ItemType Directory -Path dist -Force | Out-Null
+$env:ATLAS_TEST_IMAGE = docker image inspect atlas-verifier:dev --format '{{.Id}}'
+$env:ATLAS_EVIDENCE_FILE = 'dist/web-demo.json'
+node scripts/demo.mjs
+Remove-Item Env:ATLAS_TEST_IMAGE
+Remove-Item Env:ATLAS_EVIDENCE_FILE
+$env:ATLAS_DEMO_EVIDENCE = 'dist/web-demo.json'
+node scripts/web-smoke.mjs
+node scripts/a11y-smoke.mjs
+```
+
+Only a successfully generated approved-image fixture is suitable for those job
+checks. If Docker is unavailable, static/responsive checks still work; do not
+report the live verification flow as passed. The anonymous hosted test is separate
+and needs no local engine or policy: `node scripts/hosted-smoke.mjs`.
 
 ## Earlier private hosted preview (historical version 1)
 

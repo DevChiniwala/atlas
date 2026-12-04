@@ -3,8 +3,10 @@
 Published version: [`v0.1.0-beta.1`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1),
 source dd0e5cd. Workflow 47382432229 and all eight downloaded asset attestations
 passed; exact evidence is in beta-release-verification.json and beta-release-sbom.json.
-The website update/anonymous hosted QA is still pending. This runbook preserves
-the execution procedure; historical results are not substitutes for current checks.
+The updated website is public as version 2 from source 23429b9; private deployment
+preceded public access. Anonymous hosted QA passed. Exact records:
+beta-site-publication.json and beta-hosted-smoke.json. This runbook preserves the
+execution procedure; historical results are not substitutes for current checks.
 
 ## Current owner check
 
@@ -126,3 +128,15 @@ the public dashboard's noindex policy.
 Record source/tag/release/attestation IDs, Site source/archive/version IDs, actual
 URLs and QA evidence. Update HANDOFF.md, IMPLEMENTATION_STATUS.md and RELEASE_AUDIT.md.
 Do not announce launch readiness while an owner check or required gate is absent.
+
+For this beta, repeat actual anonymous website checks with:
+
+```sh
+node scripts/hosted-smoke.mjs
+```
+
+This is an explicitly online test of the canonical Site, separate from offline
+core tests. It uses synthetic dashboard tokens, makes no privileged API call and
+writes reports/screenshots under ignored `dist/`. Chrome is the default browser;
+use the existing `ATLAS_BROWSER_CHANNEL=bundled` convention with installed
+Playwright Chromium if needed. Header gaps are recorded rather than reported fixed.

@@ -1,6 +1,6 @@
 # Implementation status
 
-## Current: beta published; website publication pending
+## Current: public beta and website verified
 
 Protected master dd0e5cd includes normal #32 integration. Its exact head 33cb0f5
 passed all four jobs in 47261984418; the actual merge tree matches. Post-merge
@@ -21,9 +21,29 @@ to native-tested status.
 
 The final publication-enabled static build passes metadata 18/web 12/a11y nine;
 V2 30, credential isolation and secret scanning pass. Site source 23429b9 contains
-97 copied/hash-checked static files and the preserved hosting identity. The updated
-Site is not yet deployed/public; anonymous hosted QA remains pending. Real providers
-remain unverified; no paid model calls were needed for this beta.
+97 copied/hash-checked static files and the preserved hosting identity. Updated
+version 2 deployed privately before public access was enabled. Actual anonymous
+hosted QA passes 12 routes, metadata/crawlers/notices/404, both themes/mobile,
+download links and public dashboard token discard with zero API requests/errors.
+`node scripts/hosted-smoke.mjs` reproduces these explicitly online checks.
+
+Tag CI artifacts were downloaded and checked against their digests, source,
+freshness and original report hashes: ten phase reports, 24 benchmark expectations,
+28 Docker verification PASS/zero skips/failures, browser 12/9/30/32. Evidence:
+beta-release-ci-artifact-proof.json, beta-site-publication.json, beta-hosted-smoke.json.
+
+- **Completed/tested:** the offline core and protected integration, actual beta
+  publication/provenance, published Windows native package, updated public Site
+  and anonymous hosted workflow checks.
+- **Partial/unverified:** authenticated providers/OpenCrawl, actual native runs
+  of other published cross-builds, real-agent effectiveness and production uptime.
+- **Hosting limitation:** actual responses lack HSTS/CSP/nosniff/Referrer-Policy/
+  Permissions-Policy. Available Sites controls do not document custom headers;
+  no unverified setting or replatforming is claimed. Local API protection is separate.
+- **Next:** integrate this launch record through required CI; then native target
+  and provider trials, user feedback and supported hosting-header hardening.
+
+No paid model calls, global agent installs or production security certification.
 
 ### Earlier integrated-core checkpoint (historical)
 

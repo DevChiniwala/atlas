@@ -1,0 +1,130 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T18:10:27.922Z",
+  "run_id": 47382432229,
+  "source_commit": "dd0e5cdd89164aebbe5439adc984664d5adc9604",
+  "tested_tree": "ac1f5cb252fc4a4146e97573a85746eaa5024fef",
+  "verified_artifacts": [
+    {
+      "id": 15869578018,
+      "label": "linux",
+      "digest": "92b57fa2355ba11f9c78600c64aabe4e8820b5c8eeab6f99414c5b5349f28917"
+    },
+    {
+      "id": 15866445386,
+      "label": "macos",
+      "digest": "8b4d1d3e190348bf20ff836f594cb0c1f431e8f3c24ff0529902cceff4423283"
+    },
+    {
+      "id": 15867480353,
+      "label": "windows",
+      "digest": "f7631dc1657a178b0bfdb50b04560970666856e2e0d4ac6457c8832bd5055f70"
+    },
+    {
+      "id": 15868083281,
+      "label": "linux-full",
+      "digest": "b4095edf98cebbfccbf67f14f5785e288ce44e0134e1588eb70356fa1f00e29f"
+    }
+  ],
+  "phase_reports": {
+    "linux": [
+      {
+        "phase": "docker-package",
+        "platform": "linux",
+        "arch": "x64",
+        "checks": 15,
+        "original_report_sha256": "67d6bd23744a61384614ae6f6a87ac29b91e6b32567ea6ea6c6310bfac8077c3"
+      },
+      {
+        "phase": "native-package",
+        "platform": "linux",
+        "arch": "x64",
+        "checks": 15,
+        "original_report_sha256": "15a068bb51758b09ed277af802d34838ce246daa485c12103875d7c0ed95d153"
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18,
+        "original_report_sha256": "a951e1a0d0e7398f4e269887dc4afecdd634d0c32c67d27ef5edd002de6602f7"
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18,
+        "original_report_sha256": "500c3a8309bf372c07b40f214fc4462aa423121ce9d25798114754c1baf7497f"
+      }
+    ],
+    "windows": [
+      {
+        "phase": "native-package",
+        "platform": "win32",
+        "arch": "x64",
+        "checks": 15,
+        "original_report_sha256": "375f9710f4451117f2063a6d8f652a0d2c3dad703f9e95bd48eadceaac5fa73c"
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18,
+        "original_report_sha256": "876159bc0fe5074494d83d484278224e19283f67c6a41fefe7fd83dd965e1a05"
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18,
+        "original_report_sha256": "bba1789a38e4b6c86083f6182fdc0c1f73083a7d2c7f7614232adadc094f0287"
+      }
+    ],
+    "macos": [
+      {
+        "phase": "native-package",
+        "platform": "darwin",
+        "arch": "arm64",
+        "checks": 15,
+        "original_report_sha256": "92166404bb0bb2f4a84c399374267aca26f12412ac46b324bd8e499891ccd127"
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18,
+        "original_report_sha256": "b7b59bbef0a06945232e864637ee6340239e434a5f36f1ab81dce65cdfc17954"
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18,
+        "original_report_sha256": "1ffe819109714808f49a8402a7bbcbee62c906787cbbc5bdab923c2c1f72cbe9"
+      }
+    ]
+  },
+  "benchmark": {
+    "fixtures": 24,
+    "expectations_met": true,
+    "gate_statuses": {
+      "PASS": 11,
+      "FAIL": 12,
+      "NOT_VERIFIED": 1
+    }
+  },
+  "demo": {
+    "image": "sha256:e17e3d7b645eb4025e3a5a7ae5b8db294d3c03a2a6eba0435ff6f80fe5ebfde0",
+    "individual_verdicts": [
+      [
+        "PASS",
+        "PASS"
+      ],
+      [
+        "PASS",
+        "PASS"
+      ]
+    ],
+    "combined_verdicts": [
+      "FAIL",
+      "PASS"
+    ]
+  },
+  "browser": {
+    "web": 12,
+    "a11y_smoke": 9,
+    "v2": 30,
+    "axe": 32,
+    "violations": 0,
+    "incomplete_checks": "Retained in raw axe report; not WCAG certification"
+  },
+  "scope": "Actual beta-tag CI artifact digest, source, original-report hash, phase and freshness verification. No beta release, attestation or hosted-site result."
+}

@@ -2,8 +2,9 @@
 
 Updated 2026-12-04. Current beta source: protected master
 `dd0e5cdd89164aebbe5439adc984664d5adc9604`, tagged `v0.1.0-beta.1`.
-The beta is published and its eight assets/provenance are verified. Owner-only hosted preview remains
-the earlier fa97894 static version; no deployment changed during core work.
+The beta and updated website are public. All eight release assets/provenance and
+anonymous hosted functionality are verified. Site version 2 uses static source
+23429b9abc35477787fe2488cd35752f19bc001b; the older preview was never made public.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
@@ -104,6 +105,31 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+Public website checkpoint: the updated private deployment succeeded, its saved
+version/source were checked, then access changed to public. Site version 2 and
+deployment/access timestamps are in beta-site-publication.json. Anonymous HTTP
+and browser checks pass for all 12 public routes, metadata, sitemap/robots/notices,
+real 404, both themes at 320–3840px, mobile navigation, demo toggle and all five
+published download links. The dashboard clears synthetic stored/fragment tokens,
+renders all six tabs and makes zero API requests. No page errors. Reproduce with
+`node scripts/hosted-smoke.mjs`; this explicitly online test is outside core tests.
+Actual hosted screenshots and results are in beta-site-*.png / beta-hosted-smoke.json.
+
+The final tag CI artifact audit also passes four downloaded digests, ten fresh
+source/phase report hashes, 24 benchmark expectations (11 PASS/12 FAIL/one
+NOT_VERIFIED), four individual PASS receipts and combined FAIL/PASS. Actual Docker
+verification output has 28 PASS/zero skips/failures; browser coverage is 12/9/30/32.
+See beta-release-ci-artifact-proof.json. No real-agent productivity claim is made.
+
+Known managed-host limitation: the actual responses omit HSTS, CSP, nosniff,
+Referrer-Policy and Permissions-Policy. Record this; local Go server headers do
+not establish hosted headers. Available Sites configuration has no documented
+custom-header field, so no unverified hosting setting or different URL was added.
+Authenticated providers/OpenCrawl and additional published-architecture native
+execution remain unverified. This public beta is not a production certification.
+
+### Release/package checkpoint
+
 Published beta checkpoint: release 469506563 was published at 2026-12-04T17:42:57Z.
 Workflow 47382432229 passed all four checks and publisher. All eight actual assets
 downloaded anonymously; archive checksums/manifest and every attestation passed
@@ -119,7 +145,8 @@ accessibility nine and secret scanning. V2 30 and hosted-origin credential check
 passed as well. The 97 static files were copied with exact hash checks into the
 existing Site source; helper pushed 23429b9abc35477787fe2488cd35752f19bc001b and
 packaged the matching archive. Only static output/notices and sanitized provenance
-were copied. No new deployed Site version or public audience is claimed yet.
+were copied. Subsequent private deployment/public cutover and anonymous QA are
+recorded above; the original package record describes preparation only.
 
 ### Earlier tag/check checkpoint (historical)
 

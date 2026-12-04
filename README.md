@@ -7,6 +7,12 @@ All eight release assets passed anonymous download and build-provenance checks.
 The website's Downloads page explains runtime requirements and publication state.
 See [exact release evidence](docs/evidence/beta-release-verification.json).
 
+The [public website and fixture dashboard](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site)
+are live. To repeat the explicitly online, anonymous hosted checks after installing
+development dependencies, run `node scripts/hosted-smoke.mjs`. Reports/screenshots
+go under ignored `dist/`; core tests remain offline. Actual hosting-header gaps and
+provider/platform limits are recorded in [implementation status](docs/IMPLEMENTATION_STATUS.md).
+
 Benchmark v2 now measures 24 synthetic cases with real Git/path baselines,
 compiler evidence and optional approved container receipts. Run `pnpm bench`;
 see [methodology and limits](docs/BENCHMARKS.md) and the current

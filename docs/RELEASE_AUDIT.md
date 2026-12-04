@@ -8,7 +8,8 @@ tested #32 head 33cb0f5; all four PR and post-merge jobs passed (47261984418 and
 configuration and explicit owner confirmation. Release workflow 47382432229 passed
 all checks and publisher. Release 469506563 is public: eight anonymous downloads,
 five archive checksums, exact-source attestations for every asset and official
-238-component SBOM schema validation passed. Updated hosted QA remains pending.
+238-component SBOM schema validation passed. Updated Site version 2 was deployed
+privately and source-checked before public access. Anonymous hosted checks pass.
 
 | Section 20 criterion | Evidence / limit | State |
 |---|---|---|
@@ -25,16 +26,18 @@ five archive checksums, exact-source attestations for every asset and official
 | Opt-in adapters preserve config | Local merge/uninstall and fake-process fixtures; authenticated providers unverified | LOCAL / PARTIAL |
 | OpenCrawl mock / honest real status | Offline discovery, consent, malicious-data and failure cases; real endpoint unverified | PASS mock / UNVERIFIED real |
 | No default sensitive history upload | Metadata-only defaults, retired auto-callbacks, explicit bounded consent; privacy publication audit | PASS locally |
-| Truthful responsive website/dashboard | Final export metadata 18/web 12/a11y nine, V2 30 and credential isolation pass; source 23429b9 staged, existing hosted version still owner-only/older | LOCAL PASS / HOSTED PENDING |
+| Truthful responsive website/dashboard | Final export 18/12/9/30; actual public version 2 passes 12 routes, both themes/mobile, demos, downloads and dashboard token clearing/zero API requests | PASS with hosting-header limitation |
 | Public current-source CI evidence | #32 PR/master and beta workflow Linux/macOS/Windows/security plus publisher PASS; exact merge trees and source-bound reports | PASS |
 | Reproducible measured benchmarks | Raw 24 synthetic cases, actual baseline/compiler/receipt results; no productivity claim | PASS synthetic |
 | Licenses and notices retained | Native-host audits, Go/JS notices plus Next bundled notices, mandatory browser notice file | PASS audit / not legal certification |
 | Current docs / handoff | This bookkeeping branch records actual integration, tests and remaining gates; history is below | UPDATED / PR PENDING |
 
-The public beta assets are available. Updated hosted-site verification and exact
-published-archive platform scopes are still being recorded. Authenticated optional
-providers remain unverified. See BETA_RELEASE_RUNBOOK.md; this is not a production
-security certification. Earlier entries below are historical snapshots.
+The public beta and website are available with measured evidence. Managed-host
+responses lack HSTS/CSP/nosniff/Referrer-Policy/Permissions-Policy; the available
+Sites API does not document custom response headers. Authenticated optional
+providers and native execution of additional published cross-builds remain
+unverified. This is not a production security certification. Earlier entries below
+are historical snapshots; they do not override these results and limits.
 
 Latest observed protected master is 7e964e5 after normal #20–#22 integration.
 All three platforms passed for each integrated head; #22's first push failure
