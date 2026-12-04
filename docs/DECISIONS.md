@@ -157,3 +157,15 @@ receipts only. Projection runs on verification, without background watchers.
 10. Reference analysis uses the public solution builder and a closed System, forcing fresh in-memory output while preserving each project's compiler options. No cached declaration/build-info file proves current source. Generated-declaration references map to original source only through unique declaration-name lineage with explicit inferred-mapping provenance; ambiguity is UNKNOWN. Native fresh-build parity, stale-output and dropped-project fixtures cover this choice. This avoids private source-redirect compiler hooks, flattened project options and invented graph locations.
 11. Dependency context is reviewed Git content, not an implicit host install or registry identity guarantee. Keep the native compiler resolver, preserve TypeScript 6's empty default ambient list, and honor explicit type/config selection within the snapshot. Record versions and scoped byte hashes; reject differing same-name/version copies before compiler deduplication can conceal them. Automatic importing and lockfile reconstruction remain absent. Hashes do not establish package authorship or license compliance.
 12. Dependency import is a separate explicit command, preview-first and SHA256-pinned on apply. Bundle only named local declarations, strict JSON configs and retained notices into a fresh vendor/atlas-deps/NAME/snapshot tree. Preserve package manifests verbatim; execute no scripts and change neither Git index nor tsconfig. Users configure native TypeScript paths/extends/typeRoots, review redistribution terms and commit the same bytes used by both analyzer and verifier. This avoids a mutable private-cache overlay that could disagree with executed code. Standard-library os.Root fences traversal; package links must stay inside the selected root, selected files and destination components cannot link. Reserve a new destination exclusively and publish its complete snapshot child by rename. Power-loss durability, hostile same-user isolation, automatic transitive resolution, runtime bundling and legal certification are outside this feature. import.json records capture-time provenance; later Git edits are independently fingerprinted and do not silently rewrite history.
+
+13. Public-site headers use the documented Sites Worker ESM contract, embedding
+the original bounded static export with a per-HTML script-hash CSP. This avoids
+invented hosting fields, unsupported `_headers` assumptions, SSR or a new host.
+The existing public Site and local Go API remain separate. Browser/hash/header
+checks must precede deployment; local evidence does not establish live headers.
+
+14. Native beta validation downloads immutable published packages rather than
+rebuilding substitutes. Pin recorded sizes/hashes plus exact source/workflow
+attestations, verify runner architecture, run the original tagged check script
+and retain source-bound CI artifacts. Standard public runners cover both Linux
+architectures, both macOS architectures and Windows AMD64 without billing edits.

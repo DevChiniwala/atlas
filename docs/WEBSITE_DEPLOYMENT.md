@@ -1,5 +1,34 @@
 # Static website deployment
 
+## Static Worker hardening
+
+The next delivery artifact uses the documented Sites Worker ESM format. Next.js
+still uses `output: 'export'`: the wrapper embeds the existing static bytes,
+adding no SSR, Next API routes or Go API. Preserve the Site ID/URL/audience and
+97 original assets. Only the separate Site manifest omits `static`. No runtime
+dependencies, upstream requests, credentials, storage or environment bindings.
+
+Reproduce using Node 22.23.5, the validated public export and existing Site ID:
+
+```sh
+node scripts/site-worker.mjs /path/to/validated/out dist/site-worker EXISTING_SITE_ID
+node scripts/site-worker-smoke.mjs
+```
+
+The smoke uses ignored `dist/site-worker/build-proof.json`, checks all original
+hashes/headers and intercepts the canonical browser origin to the exact loopback
+Worker. It checks hydration, client navigation, themes and token isolation;
+this is local evidence. Each HTML page hashes its own inline Next payloads.
+Inline styles remain allowed for the UI; unsafe inline/eval scripts do not.
+Writes return 405; original notices, metadata, 404s and immutable chunks remain.
+
+After deployment, `node scripts/hosted-smoke.mjs --require-headers` requires all
+five headers on public pages, crawler/notices files and 404s. Version-2 missing
+headers remain historical in beta-hosted-smoke.json. Do not infer hosted headers
+from local tests. The Site source includes the builder and original Apache license.
+
+## Published beta checkpoint before hardening
+
 The marketing site is a Next.js static export. The Go API and project data stay
 on the user's machine. Source and v0.1.0-beta.1 packages are public. Site version 2
 is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site, from

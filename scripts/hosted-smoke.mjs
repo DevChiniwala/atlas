@@ -8,6 +8,29 @@ const dist = path.join(root, "dist");
 fs.mkdirSync(dist, { recursive: true });
 assert.equal(fs.lstatSync(dist).isSymbolicLink(), false);
 const origin = "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site";
+assert.ok(
+  process.argv.slice(2).every((arg) => arg === "--require-headers"),
+  "Usage: node scripts/hosted-smoke.mjs [--require-headers]",
+);
+const requireHeaders = process.argv.includes("--require-headers");
+const requiredHeaders = [
+  "strict-transport-security",
+  "content-security-policy",
+  "x-content-type-options",
+  "referrer-policy",
+  "permissions-policy",
+];
+function checkHeaders(response) {
+  if (!requireHeaders) return;
+  for (const header of requiredHeaders)
+    assert.ok(response.headers.get(header), `Missing hosted ${header}`);
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  assert.ok(
+    !/script-src[^;]*(unsafe-inline|unsafe-eval)/.test(
+      response.headers.get("content-security-policy"),
+    ),
+  );
+}
 const directory = path.join(dist, "hosted-smoke");
 fs.mkdirSync(directory, { recursive: true });
 assert.equal(fs.lstatSync(directory).isSymbolicLink(), false);
@@ -39,6 +62,7 @@ try {
       signal: AbortSignal.timeout(30000),
     });
     assert.equal(res.status, 200, route + " anonymous HTTP");
+    checkHeaders(res);
     const body = await res.text();
     assert.ok(
       body.includes(`rel="canonical" href="${origin + route}"`),
@@ -54,6 +78,7 @@ try {
   assert.equal(robots.status, 200);
   assert.equal(sitemap.status, 200);
   assert.equal(notice.status, 200);
+  for (const response of [robots, sitemap, notice]) checkHeaders(response);
   assert.ok((await notice.text()).length > 10000);
   const sitemapText = await sitemap.text();
   assert.equal((sitemapText.match(/<loc>/g) || []).length, 12);
@@ -63,6 +88,7 @@ try {
     redirect: "manual",
   });
   assert.equal(missing.status, 404);
+  checkHeaders(missing);
   checks.push(
     "12 public routes, metadata, sitemap, robots, notices and real 404",
   );
@@ -199,6 +225,7 @@ try {
     origin,
     source_tag: betaTag,
     anonymous: true,
+    required_security_headers: requireHeaders,
     routes: results,
     checks,
     page_errors: errors,

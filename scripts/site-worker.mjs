@@ -1,0 +1,238 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
+
+const hash = (value, encoding = "hex") =>
+  createHash("sha256").update(value).digest(encoding);
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+};
+
+export function contentPolicy(html = "") {
+  const hashes = new Set();
+  for (const match of html.matchAll(
+    /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi,
+  )) {
+    if (!/\bsrc\s*=/i.test(match[1]) && match[2])
+      hashes.add(`'sha256-${hash(match[2], "base64")}'`);
+  }
+  return [
+    "default-src 'self'",
+    `script-src 'self' ${[...hashes].sort().join(" ")}`.trim(),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'none'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+}
+
+// Self-contained so the build can embed it without bundling or runtime packages.
+// No SSR, upstream fetch, credentials, local API, storage or mutable application state.
+export function staticHandler(records) {
+  const emptyPolicy =
+    "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
+  return {
+    async fetch(request) {
+      let route;
+      try {
+        const raw = new URL(request.url).pathname;
+        if (/%2f|%5c/i.test(raw)) throw Error();
+        route = decodeURIComponent(raw);
+        if (/[\\\x00-\x1f%]/.test(route) || route.split("/").includes(".."))
+          throw Error();
+      } catch {
+        return reply("Invalid path", 400);
+      }
+      if (!["GET", "HEAD"].includes(request.method))
+        return reply("Method not allowed", 405);
+      let key = route;
+      if (key.endsWith("/")) key += "index.html";
+      let entry = Object.hasOwn(records, key) ? records[key] : null;
+      if (
+        !entry &&
+        !route.endsWith("/") &&
+        Object.hasOwn(records, route + "/index.html")
+      )
+        return reply(null, 308, null, {
+          Location: route + "/" + new URL(request.url).search,
+        });
+      const status = entry ? 200 : 404;
+      entry ||= records["/404.html"];
+      if (!entry) return reply("Not found", 404);
+      const headers = {
+        "Content-Type": entry.type,
+        ETag: entry.etag,
+        "Cache-Control": key.startsWith("/_next/static/")
+          ? "public, max-age=31536000, immutable"
+          : "public, max-age=0, must-revalidate",
+      };
+      if (
+        status === 200 &&
+        (request.headers.get("if-none-match") || "")
+          .split(",")
+          .some(
+            (v) =>
+              v.trim().replace(/^W\//, "") === entry.etag || v.trim() === "*",
+          )
+      )
+        return reply(null, 304, entry, headers);
+      const bytes =
+        request.method === "HEAD"
+          ? null
+          : Uint8Array.from(atob(entry.body), (c) => c.charCodeAt(0));
+      headers["Content-Length"] = String(entry.bytes);
+      return reply(bytes, status, entry, headers);
+
+      function reply(body, code, asset, extra = {}) {
+        const headers = {
+          "Strict-Transport-Security": "max-age=31536000",
+          "Content-Security-Policy": asset?.csp || emptyPolicy,
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Permissions-Policy":
+            "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          "X-Frame-Options": "DENY",
+          "Content-Type": "text/plain; charset=utf-8",
+          ...extra,
+        };
+        if (code === 405) headers.Allow = "GET, HEAD";
+        return new Response(request.method === "HEAD" ? null : body, {
+          status: code,
+          headers,
+        });
+      }
+    },
+  };
+}
+
+export function buildSiteWorker(input, output, projectId) {
+  if (!/^appgprj_[a-z0-9]+$/.test(projectId))
+    throw Error("Existing Site ID required");
+  if (fs.lstatSync(input).isSymbolicLink())
+    throw Error("Symlinked export refused");
+  input = fs.realpathSync(input);
+  if (!fs.statSync(input).isDirectory())
+    throw Error("Static export directory required");
+  const records = Object.create(null);
+  let total = 0;
+  function visit(directory) {
+    for (const entry of fs
+      .readdirSync(directory, { withFileTypes: true })
+      .sort((a, b) => a.name.localeCompare(b.name))) {
+      if (entry.name.startsWith("."))
+        throw Error("Hidden export entry refused");
+      const file = path.join(directory, entry.name);
+      if (entry.isSymbolicLink()) throw Error("Symlinked export entry refused");
+      if (entry.isDirectory()) {
+        visit(file);
+        continue;
+      }
+      if (!entry.isFile()) throw Error("Non-regular export entry refused");
+      const type = types[path.extname(entry.name)];
+      if (!type)
+        throw Error(
+          `Unsupported static asset type: ${path.extname(entry.name)}`,
+        );
+      const bytes = fs.readFileSync(file);
+      total += bytes.length;
+      if (total > 8 * 1024 * 1024 || Object.keys(records).length >= 512)
+        throw Error("Static export budget exceeded");
+      const key = "/" + path.relative(input, file).split(path.sep).join("/");
+      if (/[\\\x00-\x1f%?#]/.test(key)) throw Error("Unsupported export path");
+      records[key] = {
+        body: bytes.toString("base64"),
+        type,
+        bytes: bytes.length,
+        etag: `"${hash(bytes)}"`,
+        csp: contentPolicy(
+          type.startsWith("text/html") ? bytes.toString("utf8") : "",
+        ),
+      };
+    }
+  }
+  visit(input);
+  for (const key of [
+    "/index.html",
+    "/404.html",
+    "/dashboard/index.html",
+    "/third-party-notices.txt",
+  ])
+    if (!records[key]) throw Error(`Required static asset absent: ${key}`);
+  const source = `// ATLAS original static-export delivery adapter. No server rendering.\nconst records=${JSON.stringify(records)};\nexport default (${staticHandler.toString()})(records);\n`;
+  // Refuse aliases before writing; never recursively delete an existing build.
+  for (const directory of [
+    output,
+    path.join(output, "server"),
+    path.join(output, ".openai"),
+  ]) {
+    if (fs.existsSync(directory) && fs.lstatSync(directory).isSymbolicLink())
+      throw Error("Symlinked output refused");
+    fs.mkdirSync(directory, { recursive: true });
+  }
+  const worker = path.join(output, "server/index.js");
+  const manifest = path.join(output, ".openai/hosting.json");
+  for (const file of [worker, manifest])
+    if (
+      fs.existsSync(file) &&
+      (!fs.lstatSync(file).isFile() || fs.lstatSync(file).isSymbolicLink())
+    )
+      throw Error("Non-regular output refused");
+  fs.writeFileSync(worker, source);
+  fs.writeFileSync(
+    manifest,
+    JSON.stringify({ project_id: projectId }, null, 2) + "\n",
+  );
+  return {
+    schema_version: "1",
+    assets: Object.keys(records).length,
+    static_bytes: total,
+    worker_sha256: hash(source),
+    worker_bytes: Buffer.byteLength(source),
+    assets_sha256: Object.fromEntries(
+      Object.entries(records).map(([key, value]) => [
+        key,
+        value.etag.slice(1, -1),
+      ]),
+    ),
+    scope:
+      "Unchanged static-export bytes embedded in a supported Worker ESM; no SSR or API routes",
+  };
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
+  const [input, output, projectId] = process.argv.slice(2);
+  if (!input || !output || !projectId || process.argv.length !== 5)
+    throw Error(
+      "Usage: node scripts/site-worker.mjs INPUT OUTPUT EXISTING_SITE_ID",
+    );
+  const result = buildSiteWorker(
+    path.resolve(input),
+    path.resolve(output),
+    projectId,
+  );
+  fs.writeFileSync(
+    path.join(path.resolve(output), "build-proof.json"),
+    JSON.stringify(result, null, 2) + "\n",
+  );
+  console.log(JSON.stringify({ ...result, assets_sha256: undefined }));
+}

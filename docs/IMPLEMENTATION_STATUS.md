@@ -1,6 +1,30 @@
 # Implementation status
 
-## Current: public beta and website verified
+## Current: post-launch hardening
+
+The beta/tag is unchanged. Normal #33 merge 51d6487 equals tested tree 344d1a5;
+all four required PR checks passed. This batch uses `codex/beta-launch-hardening`.
+
+- **Implemented / locally verified:** static delivery Worker, exact hashes for
+  97 original assets, five headers, per-page script-hash CSP, GET/HEAD/304/404/405
+  and directory redirects. Chromium passes 12 routes, client navigation, themes
+  320–3840px and six fixture dashboard tabs with zero CSP violations, API calls
+  or page errors. Evidence: beta-site-worker-local.json.
+- **Implemented / CI pending:** five native published-package jobs, including
+  Linux ARM and Intel macOS, with bounded anonymous downloads, pinned identities,
+  exact attestations, architecture checks and the original tagged smoke script.
+- **Regression checks:** existing web smoke 12 and accessibility nine PASS. New
+  denial cases join `pnpm test`; original missing-Go PATH failure is retained
+  separately from the corrected run.
+- **Deployment pending:** existing Site remains public; live header presence is
+  separate. Enforce it using `node scripts/hosted-smoke.mjs --require-headers`.
+- **External limits:** configured client auth is not adapter interoperability;
+  no model calls or OpenCrawl endpoint. Effectiveness/uptime remain unmeasured.
+
+Next: finish checks and protected integration, deploy to the same Site/audience,
+verify hosted headers, collect native results and run authorized provider trials.
+
+## Previous: public beta and website verified
 
 Protected master dd0e5cd includes normal #32 integration. Its exact head 33cb0f5
 passed all four jobs in 47261984418; the actual merge tree matches. Post-merge

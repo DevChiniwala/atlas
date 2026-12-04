@@ -105,6 +105,31 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+Post-launch hardening is isolated on `codex/beta-launch-hardening`, based on
+normal #33 merge 51d6487 (tree identical to tested 344d1a5). Do not retag the beta.
+Added `scripts/site-worker.mjs`, negative tests and real-browser smoke: original
+97 assets retain exact hashes; GET/HEAD, 304/404/405, redirects and five security
+headers work. Per-document CSP hashes permit Next hydration without unsafe
+inline/eval scripts. No SSR, API routes, runtime dependencies or upstream fetch.
+Local Chromium passes 12 routes, client navigation, both themes/mobile, six
+dashboard tabs and token clearing with zero API calls/errors/CSP violations.
+`beta-site-worker-local.json` is LOCAL proof; deployment is separate. Existing
+Site source uses `codex/site-security-headers`; preserve ID and public audience.
+
+Added `published-release-smoke.mjs`, denial/download tests and five native jobs
+in `published-release.yml`. Actual release archives/manifest/checksums download
+anonymously, match recorded hashes/sizes and exact source/workflow attestations,
+then run the original tagged 15-check package script. Runner architecture is
+checked; credential variables are removed before package execution. Native CI
+results must be observed before claiming all architectures executed.
+
+Only local version/help/status checks were made for installed Codex 0.173.0 and
+Claude 2.1.336. Both report configured auth; no identity/token output, model calls
+or authenticated adapter run. No OpenCrawl endpoint is supplied; remote behavior
+remains UNVERIFIED. Web 12/a11y nine pass with the approved fixture. The first
+full Node run lacked Go in PATH (four packaging hook failures); preserve that
+run separately from the corrected environment and current-head CI.
+
 Public website checkpoint: the updated private deployment succeeded, its saved
 version/source were checked, then access changed to public. Site version 2 and
 deployment/access timestamps are in beta-site-publication.json. Anonymous HTTP

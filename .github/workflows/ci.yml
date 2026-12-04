@@ -134,6 +134,8 @@ jobs:
           node scripts/web-smoke.mjs
           node scripts/a11y-smoke.mjs
           node scripts/website-audit.mjs
+          node scripts/site-worker.mjs web/out dist/site-worker appgprj_6b0829817a648191b0ca4966bd0e4e1d
+          node scripts/site-worker-smoke.mjs
       # Packages and browser suites above use the default local-only export.
       # This separate build tests publication metadata; it is never deployed.
       - name: Build public static-export metadata

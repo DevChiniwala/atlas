@@ -262,3 +262,24 @@ Verified npm package metadata and installed documentation: @axe-core/playwright 
 macOS CI detected missing notice text in the pinned @img/sharp-libvips-darwin-arm64 npm tarball. Downloaded with npm pack --ignore-scripts; SHA512 matched the lockfile. The package contains six files including README/package.json/versions.json and the native dylib, but no LICENSE. The tagged metadata declares LGPL-3.0-or-later; the repository's Apache-2.0 LICENSE applies to packaging scripts and must not be substituted for the shared libraries.
 
 Primary sources: https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/npm/darwin-arm64/package.json and https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/THIRD-PARTY-NOTICES.md . Canonical supplementary texts: https://www.gnu.org/licenses/lgpl-3.0.txt and https://www.gnu.org/licenses/gpl-3.0.txt . Retain the published package README plus those unchanged texts for this pinned version only. Runtime archives exclude native build dependencies; redistribution of libvips itself requires its own complete compliance review. Exact hashes are in docs/evidence/libvips-license-provenance.json.
+
+## Post-launch delivery and native validation (2026-12-05 local)
+
+- Sites skill's documented Worker ESM starter supports dist/server/index.js
+  with default.fetch and no standalone assets; embed the bounded validated export.
+  Static-to-Worker guidance preserves project identity/audience and removes only
+  the source manifest's static field. Original implementation; no starter code
+  copied. No added runtime dependency or third-party license obligation.
+- https://developers.cloudflare.com/workers/static-assets/headers/ (checked
+  2026-12-04 UTC; updated 2026-11-12): _headers is not established support for
+  this Site's dispatch. Use explicit Response headers in supported Worker code.
+- https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+  (checked 2026-12-04 UTC): standard public runners include ubuntu-24.04-arm,
+  macos-15-intel and macos-15 ARM64, alongside Linux/Windows AMD64. Standard
+  public-repository execution is free; no larger runner or billing change.
+- https://code.claude.com/docs/en/cli-reference confirms claude auth status
+  JSON and authMethod third_party; installed 2.1.336 reports configured auth.
+  https://developers.openai.com/codex/cli/reference/ redirects to current developer
+  commands; installed Codex 0.173.0 login --help confirms login status.
+  Status/version/help only; no authenticated adapter run, identity retained,
+  provider history, model request or OpenCrawl endpoint inferred.

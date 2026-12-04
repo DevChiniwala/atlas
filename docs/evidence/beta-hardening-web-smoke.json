@@ -1,0 +1,19 @@
+{
+  "executed_at": "2026-12-04T19:35:26.861Z",
+  "browser": "158.0.8127.89",
+  "checks": [
+    "desktop website",
+    "demo toggle",
+    "light theme",
+    "mobile overflow",
+    "live ledger dashboard",
+    "approval disabled by default",
+    "explicit verification job completion",
+    "verification job cancellation",
+    "events",
+    "docs",
+    "keyboard skip link",
+    "unauthorized API denied"
+  ],
+  "page_errors": []
+}

@@ -1,0 +1,77 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-04T19:41:13.2730495Z",
+    "base":  "51d6487b964273e7041a4463b2a5ace23bdf73a7",
+    "branch":  "codex/beta-launch-hardening",
+    "commands":  [
+                     {
+                         "failures":  0,
+                         "command":  "pnpm test",
+                         "result":  "PASS",
+                         "duration_ms":  97210.4619,
+                         "tests":  134,
+                         "skipped":  0
+                     },
+                     {
+                         "tests":  5,
+                         "command":  "node --test scripts/site-worker.test.mjs scripts/published-release.test.mjs",
+                         "skipped":  0,
+                         "result":  "PASS"
+                     },
+                     {
+                         "result":  "PASS",
+                         "command":  "go build -o bin/atlas.exe ./cmd/atlas"
+                     },
+                     {
+                         "result":  "PASS",
+                         "command":  "pnpm --filter @atlas/web build"
+                     },
+                     {
+                         "evidence":  "beta-hardening-web-smoke.json",
+                         "command":  "node scripts/web-smoke.mjs",
+                         "result":  "PASS",
+                         "checks":  12
+                     },
+                     {
+                         "evidence":  "beta-hardening-a11y-smoke.json",
+                         "command":  "node scripts/a11y-smoke.mjs",
+                         "result":  "PASS",
+                         "checks":  9
+                     },
+                     {
+                         "evidence":  "beta-site-worker-local.json",
+                         "command":  "node scripts/site-worker-smoke.mjs",
+                         "result":  "PASS",
+                         "assets":  97
+                     },
+                     {
+                         "result":  "PASS",
+                         "command":  "actionlint .github/workflows/published-release.yml"
+                     }
+                 ],
+    "retained_initial_failures":  [
+                                      {
+                                          "case":  "pnpm test without Go in shell PATH",
+                                          "result":  "130 passed, four packaging setup failures",
+                                          "resolution":  "Correct GOROOT/PATH; unchanged checks pass all 134"
+                                      },
+                                      {
+                                          "resolution":  "Builder writes its own UTF8 proof; browser smoke reads that file",
+                                          "case":  "PowerShell stdout redirection wrote UTF16 build JSON"
+                                      },
+                                      {
+                                          "resolution":  "Verified standard runner docs and narrow lint-label allowlist",
+                                          "case":  "Older actionlint lacks current macos-15-intel catalog entry"
+                                      },
+                                      {
+                                          "case":  "Published Windows checks completed but collector used Node win32 filename",
+                                          "release_checks_weakened":  false,
+                                          "resolution":  "Map to tagged windows evidence filename; add regression test and rerun native harness"
+                                      }
+                                  ],
+    "hosted_headers":  "NOT_YET_VERIFIED",
+    "native_release_matrix":  "CI_PENDING",
+    "authenticated_provider_runs":  "UNVERIFIED",
+    "opencrawl_endpoint":  "NOT_CONFIGURED",
+    "model_calls":  0
+}

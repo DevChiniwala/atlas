@@ -7,7 +7,14 @@ not host the Go API or upload local project state. Actual anonymous checks confi
 that its dashboard clears synthetic stored/fragment tokens and makes zero API
 requests. Publication/provenance verifies build origin; it does not certify security.
 
-On 2026-12-04 the actual host omitted HSTS, Content-Security-Policy,
+The post-launch static Worker adapter is a locally tested remediation for the
+five missing hosting headers. It adds per-document script-hash CSP and GET/HEAD
+delivery without an API, secrets, remote fetches or storage. Inline CSS remains
+allowed; unsafe inline/eval JavaScript does not. Actual hosted protection must
+be checked with `hosted-smoke.mjs --require-headers` after deployment; local proof
+alone is not a hosted result or security certification.
+
+On 2026-12-04 before this remediation the actual host omitted HSTS, Content-Security-Policy,
 X-Content-Type-Options, Referrer-Policy and Permissions-Policy. These are observed
 hardening gaps. Available Sites controls do not document a custom response-header
 setting; generic Cloudflare asset rules are not proof of support in this host.
