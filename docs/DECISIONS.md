@@ -1,5 +1,14 @@
 # Engineering decisions
 
+26. CI artifacts must describe the current job, not checked-in historical files.
+Use a fresh, ignored job-start marker and require matching source, time,
+platform, successful commands and static/Docker phase before collecting native
+package or publication proof. Preserve original report hashes; do not issue a
+verification receipt from this collector. Upload browser evidence only from the
+Linux job that actually ran it. Name each Docker phase and keep its full checks
+and consent environment. Run feature CI through PRs and retain master push CI,
+avoiding duplicate feature contexts that unnecessarily delay protected merges.
+
 25. Public-source access follows the completed history/artifact/privacy audit;
 beta packages and Site publication remain separately gated. Protect master with
 strict GitHub-Actions-bound checks, mandatory PRs and conversation resolution,

@@ -1,5 +1,21 @@
 # Release acceptance audit
 
+Latest 2026-12-04 follow-up: public master 6a1908c includes normal #20/#21
+merges after required checks. #22 at bcb3423 has current CI underway. Earlier
+#23 11af3f3 passes all three hosts/security; new evidence-collector workflow
+changes remain unmerged and require a new-head run. The collector refuses stale
+source/time/platform/phase reports, replacing historical artifact globs. Its four
+regressions and actionlint pass; scripts/check.mjs passes Go 205/no skips,
+vet/build, Node 130 and the notice-generating static build. These are local results.
+
+Additional clean-302698b proof: WSL bootstrap seven, Windows/Linux native CLI
+four / HTTP four / MCP seven, generated SBOM validated against official
+CycloneDX 1.6. See public-beta-local-proof.json and public-beta-ci-checkpoint.json.
+Owner notification delivery is still unchecked. No beta/tag, attestation,
+public Site deployment or anonymous hosted QA is claimed. The remaining concrete
+release procedure is in BETA_RELEASE_RUNBOOK.md. Earlier dated entries are
+historical snapshots and do not override this checkpoint.
+
 2026-12-04 source-publication checkpoint: the source candidate is public after
 all 600 retained Actions items, fetched PR/source history, collaboration text and
 tracked screenshots were reviewed, with zero unresolved credential findings.

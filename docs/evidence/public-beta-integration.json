@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T01:54:33.817Z",
+  "repository": "DevChiniwala/atlas",
+  "current_master": "6a1908c507c62773ae7a0377f8414beee73aa2e6",
+  "normal_merges": [
+    {
+      "pr": 20,
+      "base": "60c2914ceef1be40d0f14dbd0e365fde83d68512",
+      "head": "c589d19905fc471fd060b43099b468bd8e9592da",
+      "merge": "ec7fcc0184bb8998977c342dc218fb68325e73c1",
+      "runs": [
+        47145781002,
+        47145598805
+      ],
+      "parents": [
+        "60c2914ceef1be40d0f14dbd0e365fde83d68512",
+        "c589d19905fc471fd060b43099b468bd8e9592da"
+      ],
+      "tested_head_tree": "4c5678b3d28b206e0247060d4ce3920d9a2ff3cb",
+      "merge_tree": "4c5678b3d28b206e0247060d4ce3920d9a2ff3cb"
+    },
+    {
+      "pr": 21,
+      "base": "ec7fcc0184bb8998977c342dc218fb68325e73c1",
+      "head": "09cabe2e1d6980f38f66dd7f1958be6986aa8974",
+      "merge": "6a1908c507c62773ae7a0377f8414beee73aa2e6",
+      "runs": [
+        47228900461,
+        47228892872
+      ],
+      "parents": [
+        "ec7fcc0184bb8998977c342dc218fb68325e73c1",
+        "09cabe2e1d6980f38f66dd7f1958be6986aa8974"
+      ],
+      "tested_head_tree": "eff59fd67f06c08f3deda038d7347666948b1d8b",
+      "merge_tree": "eff59fd67f06c08f3deda038d7347666948b1d8b"
+    }
+  ],
+  "protection": {
+    "required_pr": true,
+    "strict_platform_checks": true,
+    "admins_included": true,
+    "force_updates": false,
+    "branch_deletion": false,
+    "independent_approval_count": 0
+  },
+  "review": "Owner-authorized normal integration with local review and passing required CI; no independent review approval claimed",
+  "notes": [
+    "No original/Claude worktree reset or update",
+    "PR #22 refresh bcb3423 has the same tree as 7504979; current checks remain required",
+    "No tag, release, attestation or Site deployment"
+  ]
+}

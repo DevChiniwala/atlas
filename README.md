@@ -21,9 +21,11 @@ ATLAS detects incompatible TypeScript changes across Git branches and verifies t
 
 ## Build and try it locally
 
-Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.4, Node 22.23.5, pnpm 10.33.2. Install dependencies once; preflight and the fixture then work offline without providers or API keys. Until source publication completes, clone access requires collaborator permission. Start in the source checkout; extracted runtime packages do not require Go.
+Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.4, Node 22.23.5, pnpm 10.33.2. The source candidate is public; a beta release is still gated on current CI and integration. Install dependencies once; preflight and the fixture then work offline without providers or API keys. Start in the source checkout; extracted runtime packages do not require Go.
 
 ```sh
+git clone https://github.com/DevChiniwala/atlas.git
+cd atlas
 pnpm install --frozen-lockfile --ignore-scripts
 go build -o bin/atlas ./cmd/atlas
 ./bin/atlas doctor

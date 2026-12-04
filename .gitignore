@@ -8,3 +8,4 @@ web/out/
 /web/public/third-party-notices.txt
 *.tsbuildinfo
 /docs/evidence/benchmark-latest.json
+/docs/evidence/ci-proof/

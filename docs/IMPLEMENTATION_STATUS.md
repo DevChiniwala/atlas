@@ -2,14 +2,40 @@
 
 ## Public source candidate; beta preparation (unmerged)
 
-The audited source candidate is public as of 2026-12-04. Master remains 60c2914;
-PRs #20–#23 are not merged. Private vulnerability reporting, dependency alerts,
+The audited source candidate is public as of 2026-12-04. Master is 6a1908c after
+normal protected merges of #20 and #21. #22 is refreshed at bcb3423 with an
+unchanged source tree and current CI underway; #23 remains the beta preparation
+branch. Private vulnerability reporting, dependency alerts,
 secret scanning and push protection are enabled. Master requires a PR, resolved
 conversations and up-to-date Linux/macOS/Windows checks bound to GitHub Actions;
 admins are included and force pushes/deletions are refused. The solo-owner rule
 requires zero independent approvals; this is not an independent review approval.
 Add the new security job to required checks after the older PR stack integrates.
 Exact observed configuration: docs/evidence/public-source-settings.json.
+
+The owner has not checked private vulnerability-notification delivery. Beta
+publication remains gated on that check; no release/tag, attestation or Site
+deployment is claimed. Follow docs/BETA_RELEASE_RUNBOOK.md for the remaining work.
+
+Current-source follow-up: scripts/check.mjs passes all five recorded commands:
+205 image-enabled Go test results with zero skips, vet/build, 130 Node tests
+(including four new evidence freshness/phase regressions), and the static build.
+Actionlint passes. The check wrapper now uses the same notice-generating Next
+entry point as pnpm. CI has named Docker phases and a source/time/phase-bound
+collector, so historical checked-in browser reports cannot appear as current
+macOS/Windows proof. Native and Docker reports have separate names. Browser
+artifacts are Linux-only after successful execution; broad historical globs are
+removed. Feature CI runs on PRs; master pushes retain post-merge checks. The new
+workflow needs actual new-head CI before integration.
+
+Earlier public #23 head 11af3f3 passed Linux/macOS/Windows and security on run
+47228679764. Its macOS job log confirms native darwin/arm64 package execution;
+other architectures are not inferred. The old artifact-upload limitation above
+is explicit in public-beta-ci-checkpoint.json. Both #21 runs passed all three
+hosts before its normal merge. Exact local archive, WSL, SBOM and command proof:
+docs/evidence/public-beta-local-proof.json. WSL bootstrap passes seven; extracted
+Windows and Linux each pass CLI fault four / HTTP four / MCP seven. The generated
+237-component SBOM validates against the official CycloneDX 1.6 schema.
 
 Publication audit completed before visibility changed: all reachable local/remote
 and fetched PR history, 23 PRs' collaboration text, 481 retained Actions artifacts,

@@ -1,7 +1,7 @@
 name: core-and-web
 on:
   push:
-    branches: ["**"]
+    branches: [master]
   pull_request:
   workflow_call:
 concurrency:
@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22.23.5"
+      - name: Start source-bound CI evidence window
+        run: node scripts/ci-evidence.mjs start
       - run: npm install --global pnpm@10.33.2
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: go test -race ./...
@@ -44,28 +46,79 @@ jobs:
       - run: node scripts/licenses.mjs
       - run: node scripts/package.mjs
       - run: node scripts/package-smoke.mjs
+      - name: Collect current native package proof
+        run: node scripts/ci-evidence.mjs native-package
       # This writes tracked evidence, so run it after the source fingerprint.
       - run: node scripts/publication-smoke.mjs
-      - if: runner.os == 'Linux'
+      - name: Collect current local-export proof
+        run: node scripts/ci-evidence.mjs publication-local
+      - name: Build bounded verifier image
+        if: runner.os == 'Linux'
         run: |
           set -euo pipefail
           docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
-          export ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
-          ATLAS_BENCH_TEST_IMAGE="$ATLAS_TEST_IMAGE" node benchmarks/run.mjs --output docs/evidence/ci-benchmark-v2.json
+          verifier_image=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
+          [[ "$verifier_image" =~ ^sha256:[a-f0-9]{64}$ ]]
+          printf 'ATLAS_CI_VERIFIER_IMAGE=%s\n' "$verifier_image" >> "$GITHUB_ENV"
+      - name: Benchmark all combined candidates
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_BENCH_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+        run: node benchmarks/run.mjs --output docs/evidence/ci-benchmark-v2.json
+      - name: Test bounded verification and landing with Docker
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+        run: |
+          set -euo pipefail
           go test -race -v -count=1 ./internal/verification | tee docs/evidence/ci-verification-tests.txt
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-demo.json
-          pnpm demo
-          ATLAS_BOARD_TEST_IMAGE="$ATLAS_TEST_IMAGE" ATLAS_BOARD_EVIDENCE_FILE=docs/evidence/ci-board-docker.json node scripts/board-smoke.mjs
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-project-config-demo.json
-          node scripts/demo.mjs --project-config
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-project-references-demo.json
-          node scripts/demo.mjs --project-references
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-snapshot-packages-demo.json
-          node scripts/demo.mjs --snapshot-packages
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-imported-packages-demo.json
-          node scripts/demo.mjs --imported-packages
-          export ATLAS_PACKAGE_TEST_IMAGE="$ATLAS_TEST_IMAGE"
-          node scripts/package-smoke.mjs
+      - name: Verify incompatible and compatible fixture branches
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-demo.json
+        run: pnpm demo
+      - name: Test scoped board workflow with Docker receipts
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_BOARD_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_BOARD_EVIDENCE_FILE: docs/evidence/ci-board-docker.json
+        run: node scripts/board-smoke.mjs
+      - name: Verify local configuration fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-project-config-demo.json
+        run: node scripts/demo.mjs --project-config
+      - name: Verify project reference fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-project-references-demo.json
+        run: node scripts/demo.mjs --project-references
+      - name: Verify snapshot package fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-snapshot-packages-demo.json
+        run: node scripts/demo.mjs --snapshot-packages
+      - name: Verify dependency import fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-imported-packages-demo.json
+        run: node scripts/demo.mjs --imported-packages
+      - name: Test extracted package with Docker checks
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_PACKAGE_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+        run: node scripts/package-smoke.mjs
+      - name: Collect current Docker package proof
+        if: runner.os == 'Linux'
+        run: node scripts/ci-evidence.mjs docker-package
       - if: runner.os == 'Linux'
         run: pnpm exec playwright install --with-deps chromium firefox webkit
       - if: runner.os == 'Linux'
@@ -83,25 +136,50 @@ jobs:
           node scripts/website-audit.mjs
       # Packages and browser suites above use the default local-only export.
       # This separate build tests publication metadata; it is never deployed.
+      - name: Build public static-export metadata
+        env:
+          ATLAS_PUBLIC_ORIGIN: https://atlas.example.invalid
+          ATLAS_RELEASE_PUBLISHED: "1"
+        run: pnpm --filter @atlas/web build
       - name: Test public static-export metadata
         env:
           ATLAS_PUBLIC_ORIGIN: https://atlas.example.invalid
           ATLAS_RELEASE_PUBLISHED: "1"
-        run: |
-          pnpm --filter @atlas/web build
-          node scripts/publication-smoke.mjs
+        run: node scripts/publication-smoke.mjs
+      - name: Collect current public-export proof
+        run: node scripts/ci-evidence.mjs publication-public
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: evidence-${{ runner.os }}
           retention-days: 14
+          path: docs/evidence/ci-proof/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: success() && runner.os == 'Linux'
+        with:
+          name: docker-and-browser-evidence-Linux
+          retention-days: 14
           path: |
-            docs/evidence/ci-*.json
+            docs/evidence/ci-benchmark-v2.json
+            docs/evidence/ci-demo.json
+            docs/evidence/ci-board-docker.json
+            docs/evidence/ci-project-config-demo.json
+            docs/evidence/ci-project-references-demo.json
+            docs/evidence/ci-snapshot-packages-demo.json
+            docs/evidence/ci-imported-packages-demo.json
             docs/evidence/ci-verification-tests.txt
             docs/evidence/dashboard-origin-smoke.json
+            docs/evidence/dashboard-inspection-chromium.json
+            docs/evidence/dashboard-inspection-firefox.json
+            docs/evidence/dashboard-inspection-webkit.json
             docs/evidence/web-smoke.json
             docs/evidence/a11y-smoke.json
-            docs/evidence/publication-*.json
+            docs/evidence/website-v2-smoke.json
+            docs/evidence/website-axe.json
+            docs/evidence/website-v2-dark.png
+            docs/evidence/website-v2-light.png
+            docs/evidence/website-v2-mobile.png
+            docs/evidence/dashboard-live.png
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success()
         with:

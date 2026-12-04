@@ -1,7 +1,7 @@
 # ATLAS coordination handoff
 
 Updated 2026-12-04. Current integrated application source: public candidate master
-`60c2914ceef1be40d0f14dbd0e365fde83d68512`. Owner-only hosted preview remains
+`6a1908c507c62773ae7a0377f8414beee73aa2e6`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
@@ -97,6 +97,34 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+Latest 2026-12-04 checkpoint: #20 merged normally as ec7fcc0; #21 merged normally
+as 6a1908c after both public PR/push matrices passed all three hosts. Each merge
+tree equals its tested head. #22 is retargeted to master and refreshed at
+bcb3423cb62a5f643adf087792cabd787af2f813; its tree still equals 7504979.
+Current PR CI: 47233560545. Integration worktree atlas-beta-integrator is on
+codex/legacy-opencrawl-consent; keep the original/Claude worktrees untouched.
+
+#23 earlier head 11af3f3 passes all three hosts and security (47228679764).
+Mac logs confirm native darwin/arm64; older evidence artifact globs copied
+historical browser files on non-browser hosts and omitted current package output.
+Do not treat those files as current proof. The follow-up collector checks source,
+time, platform, execution phase and successful commands; four regressions pass.
+CI now names Docker phases, uploads separate native/Docker source-bound reports
+and Linux-only browser evidence, and avoids duplicate feature push/PR runs.
+All checks remain present. scripts/check.mjs now uses the notice-generating Next
+wrapper and passes Go 205/no skips, vet/build, Node 130 and static export.
+Actionlint passes. These new workflow changes still need their own actual CI.
+
+Clean 302698b archives additionally pass nonroot WSL bootstrap seven, native
+Windows/Linux CLI four / HTTP four / MCP seven, and official CycloneDX 1.6
+validation of the 237-component SBOM. Commands/hashes: public-beta-local-proof.json.
+The owner answered that private vulnerability-notification delivery is not
+checked. Preserve that release gate; do not fabricate a report/email test.
+No beta/tag, attestation or Site deployment has occurred. The concrete remaining
+sequence, including private deployment before public Site access, is in
+docs/BETA_RELEASE_RUNBOOK.md. Finish normal #22/#23 integration, then require
+the new security check before beta publication. No billing/protection bypass.
 
 2026-12-04 public-source checkpoint (not a beta release): after auditing all
 600 retained Actions items (481 artifacts / 119 log archives), reachable/fetched
