@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-04T02:12:07.596Z",
+  "run_id": 47247916908,
+  "artifact_id": 15797000423,
+  "artifact_sha256": "5cc0ee0b75ed8faa6b83ad83503c4763a5c0be32d46cc3cb0e741e6dcc0ef5cd",
+  "source_head": "eccceca3693864a5856a81f50a11d85d7eaf5c6c",
+  "tested_checkout": "192da894a42ff38d4d55f2ec096b7cf233ba5149",
+  "tested_tree": "29d64b943567d7348996b2be22f939148d4b605a",
+  "tree_matches_head": true,
+  "files": [
+    "native-package.json",
+    "publication-local.json",
+    "publication-public.json"
+  ],
+  "platform": "darwin",
+  "arch": "arm64",
+  "package_checks": 15,
+  "all_reports_fresh": true,
+  "original_report_hashes_match": true,
+  "no_historical_browser_files": true,
+  "scope": "Actual current macOS native static package and publication metadata. No Linux/Docker or release claim."
+}

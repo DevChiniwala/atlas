@@ -1,7 +1,7 @@
 # ATLAS coordination handoff
 
 Updated 2026-12-04. Current integrated application source: public candidate master
-`6a1908c507c62773ae7a0377f8414beee73aa2e6`. Owner-only hosted preview remains
+`7e964e565af6a8c7f79720ea2bf54370bd08d287`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
@@ -12,7 +12,7 @@ the existing Sites URL. After privacy review, publish an unannounced source
 candidate for public CI; integrate through normal reviewed PRs and release only
 after the gates pass. These choices do not need reconfirmation. Billing increases,
 forced merges, secret/history destruction, paid models and global agent settings
-remain outside that authorization. Active preparation: draft PR #23, based on #22.
+remain outside that authorization. Active preparation: ready PR #23, now targeting master.
 
 The user's "yes do it" approved normal in-order merges of #12–#19 at their
 requested heads after current CI passed, including base retargeting. All eight
@@ -97,6 +97,35 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+Latest checkpoint before the final beta base refresh: #22 merged normally as
+7e964e5 after PR 47233560545 and push 47233555241 attempt 2 passed all three
+hosts. The push's first attempt had one incomplete Docker operation, returning
+NOT_VERIFIED and no accepting receipt. Its failure/unknown underlying cause are
+retained in pr22-docker-operation-failure.json; only the failed job was retried
+once, with no weakened benchmark expectations or production retry/fallback.
+Master now requires the security job as well as all three strict platform checks,
+including administrators. Exact configuration: public-source-protection-security.json.
+
+#23 ECC source (eccceca) passed all four jobs in 47247916908. Downloaded artifact
+digests, original report hashes, freshness and tested tree equality were checked
+for Linux/Windows/macOS. Linux includes distinct static/Docker package proofs;
+macOS/Windows contain only actual native/publication proofs. The native Mac job
+is darwin/arm64. Full 24-case benchmark expectations match (11 PASS / 12 FAIL /
+one NOT_VERIFIED); four individual branch receipts PASS and the combinations
+FAIL/PASS. Docker verification has 28 PASS results / zero skips; web 12, a11y
+nine, V2 30 and axe 32/no violations pass. Incomplete axe checks remain explicit.
+See public-beta-current-linux-proof.json and public-beta-current-macos-proof.json.
+
+Clean eccceca also passes Node 130, five archives, 15 native static package
+assertions and real native/local-publication/public-publication collectors.
+Exact output: public-beta-clean-ci-proof.json. The first private validation
+attempt ran MCP tests before building the CLI; that harness ordering was fixed
+and the failure retained privately. The product README already builds first.
+The final base refresh/documentation head still needs its own required CI before
+normal #23 integration. No beta/tag, release attestation or Site deployment.
+The owner notification-delivery check remains unverified; “continue” does not
+establish inbox delivery. Follow BETA_RELEASE_RUNBOOK.md after the gates pass.
 
 Latest 2026-12-04 checkpoint: #20 merged normally as ec7fcc0; #21 merged normally
 as 6a1908c after both public PR/push matrices passed all three hosts. Each merge

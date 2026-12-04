@@ -19,16 +19,15 @@ from an enabled API response.
 
 Use only DevChiniwala, a `codex/*` branch and a separate worktree. Preserve the
 original master and Claude checkouts. Integrate #20, #21, #22 and #23 normally,
-checking the expected head and current base before each merge. #20 is merged;
-the other PRs must be inspected for their current state rather than assumed done.
+checking the expected head and current base before each merge. #20–#22 are merged;
+#23 must be inspected for its current state rather than assumed done.
 
 Master protection includes administrators, mandatory PRs, resolved conversations
 and up-to-date platform checks bound to the GitHub Actions app. Force updates
 and deletion are disabled. The solo-owner approval count is zero; no independent
 review approval is implied. Refresh a stale PR with a normal merge of its current
-base and wait for new checks. Never bypass protection. After the older stack
-integrates, add the `security` job to required checks alongside the three platform
-jobs. The critical cross-spawn advisory on old master must be resolved by the
+base and wait for new checks. Never bypass protection. The `security` job is now
+required alongside the three platform jobs. The critical cross-spawn advisory on old master must be resolved by the
 patch in #23 before release.
 
 Review the final PR, package/runtime evidence and limitations. Require passing

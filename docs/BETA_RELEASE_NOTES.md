@@ -34,9 +34,11 @@ checks. Missing checks remain NOT_VERIFIED. A clean Git merge or static report
 never authorizes landing. Changed branches, policy or staging target require new
 verification. Containers are defense in depth, not hostile multi-tenant isolation.
 
-Release CI runs native package checks on Linux, macOS and Windows. See its actual
-runner architecture and job results for runtime coverage. Linux ARM64 and any
-macOS architecture not exercised by that run are cross-built/experimental.
+CI exercises package workflows natively on Linux, macOS and Windows. The publish
+job cross-compiles all five release archives on Linux and smoke-tests the Linux
+archive. See each job's source, architecture and package hashes for exact coverage;
+native source-job checks do not imply every published archive ran on its target.
+Linux ARM64 and macOS architectures not exercised by CI remain experimental.
 
 Claude/Codex event adapters and OpenCrawl workflows have offline/mock coverage.
 Authenticated model runs and real OpenCrawl workspace behavior remain unverified.

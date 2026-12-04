@@ -1,8 +1,8 @@
 {
   "schema_version": "1",
-  "recorded_at": "2026-12-04T01:54:33.817Z",
+  "recorded_at": "2026-12-04T02:36:11.848Z",
   "repository": "DevChiniwala/atlas",
-  "current_master": "6a1908c507c62773ae7a0377f8414beee73aa2e6",
+  "current_master": "7e964e565af6a8c7f79720ea2bf54370bd08d287",
   "normal_merges": [
     {
       "pr": 20,
@@ -35,6 +35,22 @@
       ],
       "tested_head_tree": "eff59fd67f06c08f3deda038d7347666948b1d8b",
       "merge_tree": "eff59fd67f06c08f3deda038d7347666948b1d8b"
+    },
+    {
+      "pr": 22,
+      "base": "6a1908c507c62773ae7a0377f8414beee73aa2e6",
+      "head": "bcb3423cb62a5f643adf087792cabd787af2f813",
+      "merge": "7e964e565af6a8c7f79720ea2bf54370bd08d287",
+      "runs": [
+        47233560545,
+        47233555241
+      ],
+      "parents": [
+        "6a1908c507c62773ae7a0377f8414beee73aa2e6",
+        "bcb3423cb62a5f643adf087792cabd787af2f813"
+      ],
+      "tested_head_tree": "09e3fa34be2b10d1843c411e32f1e2a6f61ff578",
+      "merge_tree": "09e3fa34be2b10d1843c411e32f1e2a6f61ff578"
     }
   ],
   "protection": {
@@ -48,7 +64,7 @@
   "review": "Owner-authorized normal integration with local review and passing required CI; no independent review approval claimed",
   "notes": [
     "No original/Claude worktree reset or update",
-    "PR #22 refresh bcb3423 has the same tree as 7504979; current checks remain required",
+    "PR #22 push attempt 1 retained as NOT_VERIFIED Docker operation failure; only its failed Linux job retried once; attempt 2 passed",
     "No tag, release, attestation or Site deployment"
   ]
 }

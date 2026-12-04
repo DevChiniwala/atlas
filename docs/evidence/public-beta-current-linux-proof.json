@@ -1,0 +1,100 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T02:32:00.031Z",
+  "run_id": 47247916908,
+  "source_head": "eccceca3693864a5856a81f50a11d85d7eaf5c6c",
+  "tested_checkout": "192da894a42ff38d4d55f2ec096b7cf233ba5149",
+  "tested_tree": "29d64b943567d7348996b2be22f939148d4b605a",
+  "verified_artifacts": [
+    {
+      "id": 15801490872,
+      "label": "linux",
+      "digest": "b65d905741090e2d37877514e9044393b5ee281370cf321e4bd60360506f89d3"
+    },
+    {
+      "id": 15798691274,
+      "label": "windows",
+      "digest": "d72aa3801653de5c3142e87e8f6f50b408012fe342f7965cf3da438733c628b0"
+    },
+    {
+      "id": 15802786317,
+      "label": "linux-full",
+      "digest": "165bab71058aaa6bfc1f77420619a3b37b3286e4e9b3a164cc2fdf7874975a41"
+    }
+  ],
+  "phase_reports": {
+    "linux": [
+      {
+        "phase": "docker-package",
+        "platform": "linux",
+        "arch": "x64",
+        "checks": 15
+      },
+      {
+        "phase": "native-package",
+        "platform": "linux",
+        "arch": "x64",
+        "checks": 15
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18
+      }
+    ],
+    "windows": [
+      {
+        "phase": "native-package",
+        "platform": "win32",
+        "arch": "x64",
+        "checks": 15
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18
+      }
+    ]
+  },
+  "benchmark": {
+    "fixtures": 24,
+    "expectations_met": true,
+    "gate_statuses": {
+      "PASS": 11,
+      "FAIL": 12,
+      "NOT_VERIFIED": 1
+    }
+  },
+  "demo": {
+    "image": "sha256:7329e527f68fda2d2a04d80889e99bee3cf1da1d833317ccccc33e9a4f547280",
+    "individual_verdicts": [
+      [
+        "PASS",
+        "PASS"
+      ],
+      [
+        "PASS",
+        "PASS"
+      ]
+    ],
+    "combined_verdicts": [
+      "FAIL",
+      "PASS"
+    ]
+  },
+  "browser": {
+    "web": 12,
+    "a11y_smoke": 9,
+    "v2": 30,
+    "axe": 32,
+    "violations": 0,
+    "incomplete_checks": "Retained in raw axe report; not WCAG certification"
+  },
+  "scope": "Actual CI artifact digest/report-hash/freshness verification. No published release, attestation or hosted-site QA claim."
+}

@@ -1,5 +1,22 @@
 # Release acceptance audit
 
+Latest observed protected master is 7e964e5 after normal #20–#22 integration.
+All three platforms passed for each integrated head; #22's first push failure
+(incomplete Docker operation / NOT_VERIFIED) remains recorded separately from
+its successful one-time failed-job retry. Security is now a required master
+check, alongside the three strict platform checks, with no admin bypass.
+
+#23 eccceca passes four current jobs. Verified downloaded CI artifact digests,
+source/tree equality, fresh phase reports and original report hashes establish
+actual native Linux/Windows/macOS scopes, Linux Docker execution, 24 expected
+bench outcomes, 28 verification results/no skips and browser 12/9/30/32 coverage.
+The clean source also passes Node 130, five archives, 15 static native assertions
+and real package/publication collectors. Exact records: public-beta-current-linux-proof,
+public-beta-current-macos-proof and public-beta-clean-ci-proof JSON files.
+The final refreshed head still needs its own checks before normal #23 landing.
+Owner notification delivery remains unchecked; no beta/tag, attestation or Site
+deployment is claimed. Prior checkpoints below are historical.
+
 Latest 2026-12-04 follow-up: public master 6a1908c includes normal #20/#21
 merges after required checks. #22 at bcb3423 has current CI underway. Earlier
 #23 11af3f3 passes all three hosts/security; new evidence-collector workflow
