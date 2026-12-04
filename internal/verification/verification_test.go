@@ -2,7 +2,6 @@ package verification
 
 import (
 	"context"
-	"encoding/json"
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
@@ -174,16 +173,55 @@ func TestReceiptTampering(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer s.Close()
-	v := Receipt{ID: "bad", Verdict: "PASS"}
-	v.Hash = v.Digest()
-	v.Target = "refs/heads/atlas/staging"
-	s.Receipt(v.ID, v)
-	if _, e = Land(context.Background(), r, Policy{}, s, v.ID, v.Target); e == nil {
-		t.Fatal("tampered receipt accepted")
+	ctx := context.Background()
+	p := Policy{Version: 1, Image: "sha256:" + strings.Repeat("a", 64), Checks: []Check{{"test", []string{"/bin/true"}, 10}}}
+	if e = s.Approve(ledger.Hash(p)); e != nil {
+		t.Fatal(e)
 	}
-	raw, _ := json.Marshal(v)
-	if !json.Valid(raw) {
-		t.Fatal("bad JSON")
+	c, e := gitops.Prepare(ctx, r, "left", "right")
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer c.Close()
+	entries, e := c.Entries(ctx, c.Tree)
+	if e != nil {
+		t.Fatal(e)
+	}
+	manifest, _, e := inputBundle(entries, c.Tree)
+	if e != nil {
+		t.Fatal(e)
+	}
+	// Synthetic gate-precondition fixture, not evidence of container execution.
+	// A positive control below proves all other landing preconditions hold.
+	v := Receipt{ID: "synthetic-tamper-control", Target: "refs/heads/atlas/staging", PolicyHash: ledger.Hash(p), Image: p.Image, Verdict: "PASS", ExecutionProfile: sandbox.Profile, ManifestHash: manifest.Hash(), Checks: []CheckResult{{Name: "test", Argv: p.Checks[0].Argv, Status: "PASS", Exit: 0}}, Report: conflicts.Report{Repository: r, Refs: c.Refs, Heads: c.Heads, Tree: c.Tree, Classification: "NO_DETECTED_CONFLICT"}}
+	v.Hash = v.Digest()
+	for _, kind := range []string{"changed-content", "empty-hash", "uppercase-hash"} {
+		bad := v
+		bad.ID = "synthetic-tamper-" + kind
+		bad.Hash = bad.Digest()
+		switch kind {
+		case "changed-content":
+			bad.Reason = "changed after hashing"
+		case "empty-hash":
+			bad.Hash = ""
+		case "uppercase-hash":
+			bad.Hash = strings.ToUpper(bad.Hash)
+		}
+		if e = s.Receipt(bad.ID, bad); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = Land(ctx, r, p, s, bad.ID, bad.Target); e == nil || e.Error() != "receipt is invalid, unaccepted, or policy/repository/target changed" {
+			t.Fatalf("expected fingerprint rejection for %s, got %v", kind, e)
+		}
+		if old, e := Target(ctx, r, v.Target); e != nil || old != "" {
+			t.Fatal("ref changed after refusal", old, e)
+		}
+	}
+	if e = s.Receipt(v.ID, v); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = Land(ctx, r, p, s, v.ID, v.Target); e != nil {
+		t.Fatal("untampered control rejected", e)
 	}
 }
 func TestRedactionAndLogLimit(t *testing.T) {

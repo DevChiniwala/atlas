@@ -1,0 +1,264 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T16:21:28.270Z",
+  "branch": "codex/ledger-clock-hardening",
+  "source_base": "c589d19905fc471fd060b43099b468bd8e9592da",
+  "source_dirty": true,
+  "integrated_master": "60c2914ceef1be40d0f14dbd0e365fde83d68512",
+  "pr_base": "codex/stack-integration-record",
+  "hash_semantics": "Working-tree bytes; Git may normalize line endings. Text evidence normalized to UTF-8/LF; original raw logs retained externally. Manifest excludes itself.",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "f95a8ae7c5f53436cb1382c16302ade674599dafea7ee7e33ce2e434086ee2a8"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "ae685d10754dbb9a2c81243733f470190548c9955b32b84459e1cc107fa5a9bc"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "67cd3bd90988962a7bc2e2fce0247c2cb914c7c2d82b6b23cf9cb6f49165afe4"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "5674f16d443139a8f5a0dd9d7823c12044be05db9d2ce1aa8d55d569412a7eef"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "3d7d2f5aba9cd01a0da59b2c552d4ac77f23f75a9d90446dbcfe5f54ad32fa17"
+    },
+    {
+      "path": "docs/evidence/a11y-smoke.json",
+      "sha256": "b398728c64f278382045ce4a8793038cb7cf48ba525c327c08c35249df807738"
+    },
+    {
+      "path": "docs/evidence/dashboard-live.png",
+      "sha256": "0e3f4479e57000b8635ebfc565a4dd9b98a36565c9570ea1ddf981a4113a6411"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-baseline-red.txt",
+      "sha256": "cee25b4e92354f501da5996242c7a027f023e67cd57bbdadfd64f1c5431cf92e"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-board-smoke.json",
+      "sha256": "512f6128dac9f3a4a52b07979b135c8c54ea6fb01bef6f6f70677d8c18d6ef70"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-build.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-context-smoke.json",
+      "sha256": "8a8da7be41a3b30f52d5d64671ce174cbd1f4284ffb35da11ec73ef8fef46738"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-demo.json",
+      "sha256": "98d2136383ce35aa6dbc82041ce92f2f01447ac314a23326c2b867eb5db2b945"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-focused-tests.txt",
+      "sha256": "88f2079f32d26d15d53d53de41c4a3304128df1c800f9af7b5ef937dfe3b6a63"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-format.txt",
+      "sha256": "de5a194e05aaaf4fc7cef1ce8cf868ab6dca56360515863ba5df3902d8593da9"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-go-tests.txt",
+      "sha256": "7578a8521a678efd0acc77fba78bdd1648595b4b520513e60e09b3fa960aea21"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-licenses.txt",
+      "sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-linux-tests.txt",
+      "sha256": "ee722abacd0e8ea57fe00e6679c12fefc1ef1e08b6a3aa94bf3e005fa0ae4c7f"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-master-ci.json",
+      "sha256": "d7f06c7f30797b091b541e3e0ec8292ce766fc34027f56b412d774f64dc816a9"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-mcp-smoke.txt",
+      "sha256": "a3ea2efd6ef18a82053a35b65c49ea677c38baa9f5c9fcdc48f9ec859e0e27df"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-node-tests.txt",
+      "sha256": "abb35aacea683e20f94cde7d1cba87b191fcb7320c8e046f77d4fddedb9c7cd5"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-vet.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "docs/evidence/ledger-clock-web-build.txt",
+      "sha256": "c68441d82d96df9b9892824033b7d611295c761243e40b2a0f642d3306171fc7"
+    },
+    {
+      "path": "docs/evidence/web-smoke.json",
+      "sha256": "bbe8f3967be5756eedb9dd2cd3513ba7b6796622df6af974b9afc498f1f0830c"
+    },
+    {
+      "path": "docs/evidence/website-desktop.png",
+      "sha256": "640ab28c71c4253dd056931b3b15beb6b9cda6f2e02b55a0ca38f0cc7abd745e"
+    },
+    {
+      "path": "docs/reviews/2026-12-03-claude-pr11.md",
+      "sha256": "1cbf4c7471f8fe903d8466f683b669f8c9f8e43a3928ed88437b4b83fb64148b"
+    },
+    {
+      "path": "internal/coordination/clock_test.go",
+      "sha256": "d52bca765ebc0268f324613bef4aee3c346afdfdc45fccca0c1c73b195200568"
+    },
+    {
+      "path": "internal/coordination/coordination.go",
+      "sha256": "b68fa59a38c93350e4771841bd1cd720c21bf77e448c69f820f31e0bb5495ab9"
+    },
+    {
+      "path": "internal/ledger/invariants_test.go",
+      "sha256": "2c1a767443e1d296cbf0e3c255c2f4f2974d5c0532a74e0d2cbd531cf36c61d3"
+    },
+    {
+      "path": "internal/ledger/ledger.go",
+      "sha256": "1d461eac58f451f0fb49122928149e00afb30f41e4c72fd2d6f4705024a69505"
+    },
+    {
+      "path": "internal/ledger/ledger_test.go",
+      "sha256": "968620be799178a84d0baec9984f63f024a9ded4ef4854e4af92cb0d58309605"
+    },
+    {
+      "path": "internal/verification/verification.go",
+      "sha256": "6df93db7524a0a5fd67494f8a7ca3f78f41d627f22d9a025205e23a116e7c80b"
+    },
+    {
+      "path": "internal/verification/verification_test.go",
+      "sha256": "d4c8381a3e4be43892cc9b60d8b260ff111dd77bf73c9536f9d7c8f13e6785fc"
+    }
+  ],
+  "counts": {
+    "packages": 16,
+    "go_pass": 198,
+    "go_fail": 0,
+    "go_skip": 0,
+    "focused": 17,
+    "linux": 20,
+    "node": 115,
+    "baseline_reproduced_failures": 6
+  },
+  "commands": [
+    {
+      "command": "go test -v -count=1 ./internal/ledger ./internal/coordination -run TestPruneRetainsCurrent|TestHashDoesNotIssue|TestMalformedFacts|TestInvalidApproval|TestIntentUsesOne|TestLeaseEventUses",
+      "exit_code": 1,
+      "evidence": "docs/evidence/ledger-clock-baseline-red.txt",
+      "notes": "Expected-red before production fixes, then expanded tests; six reproduced defects."
+    },
+    {
+      "command": "go test -race -v -count=1 ./internal/ledger ./internal/coordination ./internal/verification -run 'TestPrune|TestHash|TestValidJSONHash|TestMalformedFacts|TestInvalidApproval|TestIntentUsesOne|TestLeaseEventUses|TestReceiptTampering'",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-focused-tests.txt",
+      "notes": "Windows race."
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 go test -race -v -count=1 -p 1 ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-go-tests.txt",
+      "notes": "Real image-enabled container tests; no skipped required runtime tests or host fallback."
+    },
+    {
+      "command": "go vet ./...",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-vet.txt"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-build.txt",
+      "notes": "Dirty feature source, rebuilt before all CLI/browser smokes."
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-node-tests.txt"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-format.txt"
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-web-build.txt"
+    },
+    {
+      "command": "ATLAS_TEST_IMAGE=sha256:28ba6916061cdf104965677e681f53f5389e60338ab2cc2d4de69c021c7a2eb9 ATLAS_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-ledger-clock/demo.json node scripts/demo.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-demo.json",
+      "notes": "Actual compiler/container receipts and landing/stale controls in generated temporary repos."
+    },
+    {
+      "command": "D:/OpenSource/reviews/atlas-ledger-clock/linux-tests.ps1",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-linux-tests.txt",
+      "notes": "Cross-compiled test executables run natively as nonroot WSL user devch, TMPDIR=/home/devch/oss-campaign. No Linux race claim. See preserved wrapper hash."
+    },
+    {
+      "command": "node scripts/mcp-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-mcp-smoke.txt",
+      "notes": "Seven actual CLI/stdio checks; no live provider or container checks in this smoke."
+    },
+    {
+      "command": "ATLAS_CONTEXT_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-ledger-clock/context-smoke.json node scripts/context-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-context-smoke.json",
+      "notes": "Nine mocked context checks; live endpoint unverified."
+    },
+    {
+      "command": "ATLAS_BOARD_EVIDENCE_FILE=D:/OpenSource/reviews/atlas-ledger-clock/board-smoke.json node scripts/board-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-board-smoke.json",
+      "notes": "16 mocked board checks; live endpoint unverified."
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=D:/OpenSource/reviews/atlas-ledger-clock/demo.json node scripts/web-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/web-smoke.json",
+      "notes": "12 real loopback Go server/Chrome checks."
+    },
+    {
+      "command": "ATLAS_DEMO_EVIDENCE=D:/OpenSource/reviews/atlas-ledger-clock/demo.json node scripts/a11y-smoke.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/a11y-smoke.json",
+      "notes": "Nine smoke checks, not accessibility certification."
+    },
+    {
+      "command": "node scripts/licenses.mjs",
+      "exit_code": 0,
+      "evidence": "docs/evidence/ledger-clock-licenses.txt"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "evidence": null
+    }
+  ],
+  "go_binary_sha256": "731a03c24519da17c53095e81d9768b6b4e671989ea3e7e56c061ac23d7ef8ff",
+  "linux_wrapper": {
+    "path": "D:/OpenSource/reviews/atlas-ledger-clock/linux-tests.ps1",
+    "sha256": "6a44d3bc452362f9abdb0cc68850aae77c21c8f08e7a829343655c1240d668fe"
+  },
+  "post_merge_ci": {
+    "run": 47142228428,
+    "evidence": "docs/evidence/ledger-clock-master-ci.json",
+    "state": "Recorded snapshot; Linux still running, macOS and Windows passed. Do not infer final success."
+  },
+  "limitations": [
+    "Hash is not an identity signature or defense against a same-OS-user writer. Generic callers must handle an invalid digest; no arbitrary custom-marshaler panic recovery is promised.",
+    "Synthetic gate tests are precondition checks, separate from actual image execution evidence in the CLI demo.",
+    "No live model/provider or OpenCrawl call, global config edit, default-branch merge, deployment or paid service use.",
+    "Clean-head packages and current branch CI are separate follow-up evidence; remaining legacy OpenCrawl and regex findings are not implied fixed."
+  ]
+}

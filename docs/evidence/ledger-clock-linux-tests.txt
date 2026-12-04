@@ -1,0 +1,45 @@
+=== RUN   TestPrune
+--- PASS: TestPrune (0.07s)
+=== RUN   TestPruneRetainsCurrentReceiptInputs
+--- PASS: TestPruneRetainsCurrentReceiptInputs (0.04s)
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues/nan
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues/raw
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues/cycle
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues/marshaler
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues/channel
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues/function
+--- PASS: TestHashDoesNotIssueFingerprintForUnsupportedValues (0.01s)
+    --- PASS: TestHashDoesNotIssueFingerprintForUnsupportedValues/nan (0.00s)
+    --- PASS: TestHashDoesNotIssueFingerprintForUnsupportedValues/raw (0.00s)
+    --- PASS: TestHashDoesNotIssueFingerprintForUnsupportedValues/cycle (0.00s)
+    --- PASS: TestHashDoesNotIssueFingerprintForUnsupportedValues/marshaler (0.00s)
+    --- PASS: TestHashDoesNotIssueFingerprintForUnsupportedValues/channel (0.00s)
+    --- PASS: TestHashDoesNotIssueFingerprintForUnsupportedValues/function (0.00s)
+=== RUN   TestValidJSONHashCompatibility
+--- PASS: TestValidJSONHashCompatibility (0.00s)
+=== RUN   TestMalformedFactsRollBackWholeBatch
+--- PASS: TestMalformedFactsRollBackWholeBatch (0.04s)
+=== RUN   TestInvalidApprovalCannotAuthorize
+--- PASS: TestInvalidApprovalCannotAuthorize (0.04s)
+=== RUN   TestPruneNullInputsDoNotRetainOrphans
+--- PASS: TestPruneNullInputsDoNotRetainOrphans (0.04s)
+=== RUN   TestPruneMalformedReceiptRollsBack
+--- PASS: TestPruneMalformedReceiptRollsBack (0.03s)
+PASS
+
+=== RUN   TestIntentUsesOneClockSnapshotAtLeaseBoundary
+--- PASS: TestIntentUsesOneClockSnapshotAtLeaseBoundary (0.06s)
+=== RUN   TestLeaseEventUsesFencedClockSnapshot
+--- PASS: TestLeaseEventUsesFencedClockSnapshot (0.03s)
+=== RUN   TestLeaseFencingAndRollback
+--- PASS: TestLeaseFencingAndRollback (0.04s)
+=== RUN   TestIntentLeaseEnforcement
+--- PASS: TestIntentLeaseEnforcement (0.04s)
+PASS
+
+=== RUN   TestLandingFencesAndCAS
+--- PASS: TestLandingFencesAndCAS (0.52s)
+=== RUN   TestReceiptTampering
+--- PASS: TestReceiptTampering (0.31s)
+PASS

@@ -16,8 +16,9 @@ API head 2095c6b. Exact heads, parents, commits and CI job evidence:
 docs/evidence/stack-integration.json. No direct/force push, protection bypass,
 branch deletion, deployment or repository setting change.
 
-Post-merge run 47142228428 is separate from PR CI; consult its live result and
-the recorded snapshot rather than inferring it passed. The fresh local binary
+Post-merge run 47142228428 passed Linux, macOS and Windows. Its final job/step
+record is in docs/evidence/ledger-clock-master-ci-final.json; the older snapshot
+remains historical. The fresh integrated local binary
 records vcs.revision=60c2914 and vcs.modified=false. Doctor completed; Docker
 Desktop was unavailable, so the explicit offline demo produced CONTRACT_BREAK
 and NO_DETECTED_CONFLICT with NOT_VERIFIED gates. No host fallback. Earlier
@@ -25,8 +26,9 @@ approved-image execution evidence remains tied to the tested source commits.
 
 Remote master was integrated without changing the original local master checkout
 (still 8a549ba with its existing work) or Claude's 9fbdee1 worktree. Do not reset
-those worktrees. This integration-record branch contains bookkeeping only and
-does not imply authorization for an additional default-branch merge.
+those worktrees. PR #20 contains the integration bookkeeping only. The subsequent
+user-requested ledger/clock fixes are isolated on codex/ledger-clock-hardening,
+stacked on #20. No additional default-branch merge or deployment has occurred.
 
 Earlier records below describe their checkpoints, not the latest merge state.
 
@@ -74,7 +76,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/stack-integration-record`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/ledger-clock-hardening`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -86,6 +88,47 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+- Forward-adapted the ledger/clock findings from #11 after the user requested
+  this next slice. Only this isolated Codex worktree changed; Claude's checkout
+  and legacy OpenCrawl modules remain untouched. Prune now retains all current
+  receipt input_shas plus base/candidate facts. Invalid JSON facts roll back the
+  whole batch. HashChecked returns a private error; Hash has an invalid empty
+  sentinel instead of a usable SHA256 of failed encoding. Approvals and landing
+  reject malformed fingerprints; valid JSON hashes remain unchanged. Intent and
+  lease audit timestamps use one instant each, preserving the serialized lease
+  clock/fencing behavior. Six reproduced baseline failures and focused Windows
+  race/native WSL regressions are retained under
+  D:/OpenSource/reviews/atlas-ledger-clock. Full image-enabled Go race run:
+  16 packages / 198 test and subtest PASS results, zero failures/skips; vet,
+  115 Node tests, static export/formatting, 12 browser and nine a11y checks pass.
+  Actual CLI demo: four individual PASS receipts, incompatible combined FAIL,
+  compatible combined PASS, stale/changed-policy refusal and staging landing.
+  MCP seven, mocked context nine and mocked board 16 checks pass; notice audit
+  finds all 237 components covered. Commands, hashes and limits:
+  docs/evidence/ledger-clock-session.json. Synthetic gate controls are not
+  execution receipts. Clean-head packaging and this branch's CI are recorded
+  separately in docs/evidence/ledger-clock-final.json.
+
+- Opened PR #21 at functional source 53307f9, stacked on bookkeeping #20.
+  GitHub run 47149902575 did not start any test job: all three host annotations
+  report failed account payments or the spending limit. No billing/security
+  setting changed. Local checks are not a passing GitHub matrix. Master run
+  47142228428 completed successfully on all three hosts while local clean-head
+  package checks continued. No merge, hosted update or independent approval.
+
+- Clean functional commit 53307f9 builds all five targets and produces five
+  checksum-verified archives with notices; build provenance reports no dirty
+  source. Extracted Windows passes the full 15-check package workflow (actual
+  approved-image demo variants, dependency imports, MCP and mocked connectors).
+  Extracted nonroot WSL/Linux passes bootstrap seven, MCP seven, real HTTP four
+  and the image-enabled CLI demo. Both native packages produce identical
+  candidate trees for the default conflict/control fixtures. macOS/ARM archives
+  are cross-built, not claimed natively exercised in this batch. Final evidence
+  and exact source/archive hashes: docs/evidence/ledger-clock-final.json.
+  Subsequent bookkeeping changes no executable source. Next: resolve GitHub's
+  account-level CI block, rerun the current branch, obtain review of #20/#21 and
+  reconcile legacy OpenCrawl findings with Claude. No automatic master merge.
 
 - Integrated #12–#19 with expected-head GitHub merges and explicit user approval.
   Before each merge, checked the current master and candidate tree against the
@@ -132,7 +175,8 @@ the Site source helper. The helper pushes to the service-provided remote branch.
   docs/reviews/2026-12-03-claude-pr11.md. Do not cherry-pick the patch wholesale:
   graph/container implementations were replaced; its prune paths do not match
   current input_shas; skipping scan errors would retain partial-success responses.
-  Claude-owned ledger/legacy OpenCrawl files remain untouched.
+  The ledger was untouched at that checkpoint. The current requested isolated
+  follow-up adapts it; legacy OpenCrawl files and Claude's worktree remain untouched.
 - MCP response handling now requires an object JSON report, returns private
   structured errors on malformed output or process failures, and rejects prefixed
   dot/empty branch components early. Tool names and approved CLI gate are unchanged.

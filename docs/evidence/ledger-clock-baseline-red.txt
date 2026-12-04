@@ -1,0 +1,23 @@
+=== RUN   TestPruneRetainsCurrentReceiptInputs
+    invariants_test.go:40: referenced snapshot lost: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb count=0 err=<nil>
+--- FAIL: TestPruneRetainsCurrentReceiptInputs (0.02s)
+=== RUN   TestHashDoesNotIssueFingerprintForUnsupportedValues
+    invariants_test.go:55: invalid value received a usable digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+--- FAIL: TestHashDoesNotIssueFingerprintForUnsupportedValues (0.00s)
+=== RUN   TestMalformedFactsRollBackWholeBatch
+    invariants_test.go:68: malformed fact accepted
+--- FAIL: TestMalformedFactsRollBackWholeBatch (0.01s)
+=== RUN   TestInvalidApprovalCannotAuthorize
+    invariants_test.go:84: invalid approval accepted
+--- FAIL: TestInvalidApprovalCannotAuthorize (0.01s)
+FAIL
+FAIL	github.com/DevChiniwala/atlas/internal/ledger	0.999s
+=== RUN   TestIntentUsesOneClockSnapshotAtLeaseBoundary
+    clock_test.go:34: second clock sample bypassed a lease active at publication time
+--- FAIL: TestIntentUsesOneClockSnapshotAtLeaseBoundary (0.02s)
+=== RUN   TestLeaseEventUsesFencedClockSnapshot
+    clock_test.go:74: lease and event used different instants 2 1970-01-01T01:50:00.987654321Z 3030987
+--- FAIL: TestLeaseEventUsesFencedClockSnapshot (0.01s)
+FAIL
+FAIL	github.com/DevChiniwala/atlas/internal/coordination	0.956s
+FAIL

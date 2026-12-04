@@ -14,10 +14,34 @@ import (
 
 type Store struct{ DB *sql.DB }
 
-func Hash(v any) string {
-	b, _ := json.Marshal(v)
+// HashChecked fingerprints the JSON encoding without exposing marshal errors,
+// which may contain source data or a custom marshaler's private error text.
+func HashChecked(v any) (string, error) {
+	b, e := json.Marshal(v)
+	if e != nil {
+		return "", errors.New("cannot fingerprint value: invalid JSON encoding")
+	}
 	s := sha256.Sum256(b)
-	return hex.EncodeToString(s[:])
+	return hex.EncodeToString(s[:]), nil
+}
+
+// Hash preserves existing hashes for JSON-encodable values. An empty result is
+// invalid, never a fingerprint. Generic persistence must use HashChecked.
+func Hash(v any) string {
+	hash, _ := HashChecked(v)
+	return hash
+}
+
+func ValidHash(hash string) bool {
+	if len(hash) != 64 {
+		return false
+	}
+	for _, c := range hash {
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f') {
+			return false
+		}
+	}
+	return true
 }
 func Open(common string) (*Store, error) {
 	dir := filepath.Join(common, "atlas")
@@ -186,10 +210,16 @@ func (s *Store) Event(key, kind string, payload any) error {
 	return e
 }
 func (s *Store) Approve(hash string) error {
+	if !ValidHash(hash) {
+		return errors.New("approval requires a lowercase SHA256 fingerprint")
+	}
 	_, e := s.DB.Exec("INSERT OR IGNORE INTO approvals VALUES(?,?)", hash, time.Now().UTC().Format(time.RFC3339Nano))
 	return e
 }
 func (s *Store) Approved(hash string) bool {
+	if !ValidHash(hash) {
+		return false
+	}
 	var n int
 	return s.DB.QueryRow("SELECT 1 FROM approvals WHERE policy_hash=?", hash).Scan(&n) == nil
 }
@@ -236,7 +266,14 @@ func (s *Store) Facts(snapshot, kind string, items []json.RawMessage) error {
 	}
 	defer tx.Rollback()
 	for _, item := range items {
-		if _, e = tx.Exec("INSERT OR IGNORE INTO facts VALUES(?,?,?,?)", snapshot, kind, Hash(item), string(item)); e != nil {
+		if !json.Valid(item) {
+			return errors.New("fact must contain valid JSON")
+		}
+		fingerprint, e := HashChecked(item)
+		if e != nil {
+			return e
+		}
+		if _, e = tx.Exec("INSERT OR IGNORE INTO facts VALUES(?,?,?,?)", snapshot, kind, fingerprint, string(item)); e != nil {
 			return e
 		}
 	}
@@ -267,10 +304,17 @@ func (s *Store) Prune(olderThan time.Time) (PruneResult, error) {
 	) AND snapshot NOT IN (
 		SELECT DISTINCT json_extract(payload,'$.report.base_sha') FROM receipts
 		WHERE json_extract(payload,'$.report.base_sha') IS NOT NULL
+	) AND snapshot NOT IN (
+		SELECT DISTINCT inputs.value FROM receipts,
+		json_each(receipts.payload,'$.report.input_shas') AS inputs
+		WHERE inputs.type = 'text'
 	)`)
 	if e != nil {
-		return r, e
+		return PruneResult{}, e
 	}
 	r.Facts, _ = res.RowsAffected()
-	return r, tx.Commit()
+	if e = tx.Commit(); e != nil {
+		return PruneResult{}, e
+	}
+	return r, nil
 }

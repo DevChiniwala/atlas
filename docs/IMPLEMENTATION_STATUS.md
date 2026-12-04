@@ -1,5 +1,41 @@
 # Implementation status
 
+## Ledger/clock follow-up (isolated, not merged)
+
+Implemented: receipt input_shas retention during prune; transaction rollback on
+malformed facts/receipt metadata; private checked JSON fingerprints; invalid
+approval/fingerprint refusal; one clock snapshot per intent/lease operation.
+Valid receipt/policy hash bytes, schema v4 and CLI/REST/MCP formats are unchanged.
+Six baseline regression tests failed before the fixes and pass afterward.
+Focused Windows race and native WSL checks pass, including an otherwise valid
+synthetic tampering control. Those fixtures do not prove container execution.
+Full local regression passes: 16 image-enabled Go race packages, 198 PASS results
+and zero skips/failures; vet, 115 Node tests, static export/formatting, 12 browser
+and nine a11y checks. Actual CLI demo records four individually passing container
+receipts, incompatible combined FAIL and compatible combined PASS with staging
+landing. MCP seven, mocked context nine and mocked board 16 checks pass; all
+237 dependency notices are present. Exact commands/results:
+docs/evidence/ledger-clock-session.json. No live provider, remote context or
+deployment is exercised.
+
+Clean functional source 53307f9 produces five checked archives with clean Git
+provenance. Extracted Windows passes all 15 package workflow checks, including
+actual approved-image variants. Extracted nonroot WSL/Linux passes bootstrap
+seven, MCP seven, HTTP four and a real image-enabled conflict/control demo.
+Candidate trees match across native packages. Exact final records/commands and
+archive hashes: docs/evidence/ledger-clock-final.json. Cross-built macOS/ARM
+archives have no additional native runtime claim in this batch.
+
+Remaining: current branch CI and independent review; reconcile legacy OpenCrawl
+findings with Claude separately. PR #20 records integration; this follow-up is
+stacked on it. No additional master merge is implied.
+
+External CI blocker: PR #21 functional head 53307f9 run 47149902575 has no
+started jobs. GitHub annotations identify failed payments/spending-limit state;
+no account settings were changed. Post-merge master 60c2914 run 47142228428
+subsequently passed all three hosts. This distinction is preserved in final
+package/CI evidence; the branch is not described as CI-green.
+
 ## Approved integration of #12–#19
 
 All eight requested heads are merged into private master 60c2914 after the
@@ -7,7 +43,8 @@ user approved normal merges. Linux/macOS/Windows PR CI passed for every head;
 each actual merge tree equals its tested source tree. Final tree
 35668a68e60c7731bd04f2816dd4ca2632084536 equals API head 2095c6b. Exact commits,
 parents, head preconditions and CI jobs: docs/evidence/stack-integration.json.
-Post-merge CI 47142228428 is a separate live check, not inferred from PR results.
+Post-merge CI 47142228428 subsequently passed all three hosts; its exact final
+jobs/steps are in ledger-clock-master-ci-final.json, separate from PR results.
 A fresh clean-source binary and doctor completed; no-image offline conflict and
 compatible-control smoke passes with truthful NOT_VERIFIED gates while local
 Docker Desktop is unavailable. No image execution is claimed for that smoke.
