@@ -1,5 +1,38 @@
 # Release acceptance audit
 
+## Current acceptance checkpoint
+
+Source master: 756515995e1a082e3226a2002176c7b38f3ed073. Its tree equals
+tested #23 head 2a25b35; all four required PR checks passed on 47253087560.
+Post-merge run 47257992494 independently passed all four required jobs.
+The source is public with enforced PR/CI protection. The beta and updated public
+website are not published: the owner notification-monitoring check is outstanding.
+
+| Section 20 criterion | Evidence / limit | State |
+|---|---|---|
+| Clone and build documented source | Actual anonymous default-master clone, Go 1.27.4 clean binary revision 7565159, doctor and static demo | PASS locally |
+| Accurate doctor / optional tools | Current binary and native package checks; executable availability is not provider authentication | PASS locally |
+| Offline preflight without model keys | Static conflict/control fixture and anonymous-clone run | PASS |
+| Git-clean semantic conflict explained | Compiler-bound references, source spans and candidate-tree diagnostics; full 24-case corpus | PASS |
+| Compatible combined checks pass | Real approved-image fixture receipts and compatible corpus controls | PASS |
+| Textual conflicts cannot auto-land | Required negative fixture and landing guards | PASS |
+| Required checks on exact candidate / no skipped green | Manifest/tree/policy/image-bound receipts; Docker verification 28/no skips; missing-policy NOT_VERIFIED controls | PASS |
+| Stale branch/target/policy receipts rejected | Actual stale/policy fixture controls and focused fence tests | PASS |
+| Staging expected-old ref CAS | Transaction verifies both inputs and target; concurrent/changed-target refusals | PASS |
+| No implicit protected-main mutation | Explicit owner-authorized PR merges, four enforced checks/admins included, staging-only product landing | PASS |
+| Opt-in adapters preserve config | Local merge/uninstall and fake-process fixtures; authenticated providers unverified | LOCAL / PARTIAL |
+| OpenCrawl mock / honest real status | Offline discovery, consent, malicious-data and failure cases; real endpoint unverified | PASS mock / UNVERIFIED real |
+| No default sensitive history upload | Metadata-only defaults, retired auto-callbacks, explicit bounded consent; privacy publication audit | PASS locally |
+| Truthful responsive website/dashboard | Browser 12 / a11y nine / V2 30 / axe 32; existing hosted version remains owner-only and older | LOCAL PASS / HOSTED BLOCKED |
+| Public current-source CI evidence | Required #23 and post-merge Linux/macOS/Windows/security PASS; exact merge-tree equality and fresh report artifact hashes | PASS |
+| Reproducible measured benchmarks | Raw 24 synthetic cases, actual baseline/compiler/receipt results; no productivity claim | PASS synthetic |
+| Licenses and notices retained | Native-host audits, Go/JS notices plus Next bundled notices, mandatory browser notice file | PASS audit / not legal certification |
+| Current docs / handoff | This bookkeeping branch records actual integration, tests and remaining gates; history is below | UPDATED / PR PENDING |
+
+No release candidate is declared fully launch ready while the owner/release/hosted
+gates remain. See BETA_RELEASE_RUNBOOK.md. Earlier entries below are historical
+snapshots and do not override this table.
+
 Latest observed protected master is 7e964e5 after normal #20–#22 integration.
 All three platforms passed for each integrated head; #22's first push failure
 (incomplete Docker operation / NOT_VERIFIED) remains recorded separately from

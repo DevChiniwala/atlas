@@ -1,7 +1,7 @@
 # ATLAS coordination handoff
 
 Updated 2026-12-04. Current integrated application source: public candidate master
-`7e964e565af6a8c7f79720ea2bf54370bd08d287`. Owner-only hosted preview remains
+`756515995e1a082e3226a2002176c7b38f3ed073`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
@@ -12,7 +12,10 @@ the existing Sites URL. After privacy review, publish an unannounced source
 candidate for public CI; integrate through normal reviewed PRs and release only
 after the gates pass. These choices do not need reconfirmation. Billing increases,
 forced merges, secret/history destruction, paid models and global agent settings
-remain outside that authorization. Active preparation: ready PR #23, now targeting master.
+remain outside that authorization. #20–#23 are merged normally. Current
+bookkeeping is on codex/beta-integration-record; no release or deployment yet.
+
+### Earlier integration checkpoints (historical)
 
 The user's "yes do it" approved normal in-order merges of #12–#19 at their
 requested heads after current CI passed, including base retargeting. All eight
@@ -85,7 +88,9 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/public-beta-readiness`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/beta-integration-record`.
+The integrated beta source branch `codex/public-beta-readiness` remains at
+2a25b35; do not reset or reuse it for unrelated changes.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -97,6 +102,39 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+Current integration result: #23 merged normally as 7565159 after all four
+required checks on exact head 2a25b35 passed (47253087560). Actual merge parents
+are 7e964e5 and 2a25b35; tree 3f7395e8aab54a6664a4c8c84af696ef547c2469
+equals the tested head tree. No force, admin bypass, direct main push or branch
+deletion. GitHub marked cross-spawn alert #1 fixed at 2026-12-04T03:18:03Z.
+Post-merge master CI 47257992494 independently passed all four required jobs.
+Its actual terminal jobs/steps are in docs/evidence/beta-master-ci-final.json;
+fresh artifact digest/source/phase checks are recorded separately.
+
+An actual anonymous default-master GitHub clone passes frozen offline install,
+Go 1.27.4 build, doctor and static conflict/control demo with NOT_VERIFIED gates
+without policy. Its binary reports vcs.revision=7565159 and vcs.modified=false.
+PR #11 was closed as superseded after checking its unchanged 9fbdee1 head and
+all 15 dispositions; its branch, old discussion and Claude worktree remain.
+New Dependabot version-update PRs are maintenance proposals, not approved beta
+changes; particularly TypeScript major updates require analyzer parity work.
+
+The source is public and core code is integrated. Beta tag/assets/attestation,
+the new public Site and anonymous hosted QA remain BLOCKED on the owner-side
+notification-monitoring check and subsequent release gates. The owner last said
+"Not checked yet"; no new factual confirmation has arrived. The existing Site
+was rechecked: active version 1, owner-only custom access, one owner/no viewers
+or groups; no source, audience or deployment change. Do not expose its older
+version while deploying the new one. Real providers remain unverified.
+
+Working source is now a separate codex/beta-integration-record branch based on
+master 7565159; preserve codex/public-beta-readiness at 2a25b35. Original master
+8a549ba, Claude 9fbdee1 and the legacy integrator worktree are unchanged. Finish
+the bookkeeping PR through normal checks. Owner configuration instructions and
+the remaining concrete launch sequence are in docs/BETA_RELEASE_RUNBOOK.md.
+
+### Earlier implementation checkpoints (historical)
 
 Latest checkpoint before the final beta base refresh: #22 merged normally as
 7e964e5 after PR 47233560545 and push 47233555241 attempt 2 passed all three

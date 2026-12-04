@@ -1,8 +1,8 @@
 {
   "schema_version": "1",
-  "recorded_at": "2026-12-04T02:36:11.848Z",
+  "recorded_at": "2026-12-04T03:27:33.681Z",
   "repository": "DevChiniwala/atlas",
-  "current_master": "7e964e565af6a8c7f79720ea2bf54370bd08d287",
+  "current_master": "756515995e1a082e3226a2002176c7b38f3ed073",
   "normal_merges": [
     {
       "pr": 20,
@@ -51,11 +51,27 @@
       ],
       "tested_head_tree": "09e3fa34be2b10d1843c411e32f1e2a6f61ff578",
       "merge_tree": "09e3fa34be2b10d1843c411e32f1e2a6f61ff578"
+    },
+    {
+      "pr": 23,
+      "base": "7e964e565af6a8c7f79720ea2bf54370bd08d287",
+      "head": "2a25b35a543c295b8bfdefef983617c28e2d8d0e",
+      "merge": "756515995e1a082e3226a2002176c7b38f3ed073",
+      "runs": [
+        47253087560
+      ],
+      "parents": [
+        "7e964e565af6a8c7f79720ea2bf54370bd08d287",
+        "2a25b35a543c295b8bfdefef983617c28e2d8d0e"
+      ],
+      "tested_head_tree": "3f7395e8aab54a6664a4c8c84af696ef547c2469",
+      "merge_tree": "3f7395e8aab54a6664a4c8c84af696ef547c2469"
     }
   ],
   "protection": {
     "required_pr": true,
     "strict_platform_checks": true,
+    "required_security_check": true,
     "admins_included": true,
     "force_updates": false,
     "branch_deletion": false,
