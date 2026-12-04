@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T20:00:57.204Z",
+  "project_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d",
+  "version_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d~appgver_9c1e5fa9a21c8191806cd6efd70052ff",
+  "version_number": 4,
+  "source_commit": "4d838556ab6114527b16e8e531d3cb41f20cc954",
+  "deployment_id": "appgdep_6b131be48b788191a8eb7c5d0cdf5bbf",
+  "status": "succeeded",
+  "url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "provider_deployment_id": "release---6b082a963240819196db26b17fa20a3e",
+  "updated_at": "2026-12-04T20:00:54.358250+00:00",
+  "access_mode_preserved": "public",
+  "worker_sha256": "beb46fc0fea67985a4df87564682ea881eec925b2f7e2df4a185b3f8ef53a848",
+  "local_gzip_sha256": "5845f65d9a2e5848acbcc6d97e4c4603a8bc772ab7d5f0f66e44ebde280c940e",
+  "normalized_tar_sha256": "36bbf631d1044df2487ff8380107c86588ed72b85885b1e0f6d54e0e23062de7",
+  "error": false
+}

@@ -8,8 +8,8 @@
                          "failures":  0,
                          "command":  "pnpm test",
                          "result":  "PASS",
-                         "duration_ms":  97210.4619,
-                         "tests":  134,
+                         "duration_ms":  91876.9041,
+                         "tests":  135,
                          "skipped":  0
                      },
                      {
@@ -47,6 +47,26 @@
                      {
                          "result":  "PASS",
                          "command":  "actionlint .github/workflows/published-release.yml"
+                     },
+                     {
+                         "evidence":  "beta-hardening-hosted.json",
+                         "command":  "node scripts/hosted-smoke.mjs --require-headers",
+                         "result":  "PASS"
+                     },
+                     {
+                         "assets":  97,
+                         "normal_csp_violations":  0,
+                         "inline_control":  "BLOCKED",
+                         "command":  "node scripts/hosted-integrity-smoke.mjs",
+                         "result":  "PASS",
+                         "evidence":  "beta-hosted-integrity.json"
+                     },
+                     {
+                         "native_targets":  5,
+                         "command":  "published-beta-native workflow 47412480384",
+                         "checks_per_target":  15,
+                         "result":  "PASS",
+                         "evidence":  "beta-native-published-five.json"
                      }
                  ],
     "retained_initial_failures":  [
@@ -67,10 +87,16 @@
                                           "case":  "Published Windows checks completed but collector used Node win32 filename",
                                           "release_checks_weakened":  false,
                                           "resolution":  "Map to tagged windows evidence filename; add regression test and rerun native harness"
+                                      },
+                                      {
+                                          "resolution":  "No-transform directive; actual v4 all97 hashes and CSP control PASS",
+                                          "case":  "Version3 live payload hashes differed and HTML ETags absent",
+                                          "checks_weakened":  false,
+                                          "cause":  "Documented provider JSD HTML injection"
                                       }
                                   ],
-    "hosted_headers":  "NOT_YET_VERIFIED",
-    "native_release_matrix":  "CI_PENDING",
+    "hosted_headers":  "PASS on actual public Site v4",
+    "native_release_matrix":  "PASS: actual published assets, five native targets, 15 checks each, exact artifact/source/freshness verification; run47412480384 at PR head1eab58f / testmerge3464cb3",
     "authenticated_provider_runs":  "UNVERIFIED",
     "opencrawl_endpoint":  "NOT_CONFIGURED",
     "model_calls":  0

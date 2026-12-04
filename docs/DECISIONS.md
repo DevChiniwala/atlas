@@ -169,3 +169,10 @@ rebuilding substitutes. Pin recorded sizes/hashes plus exact source/workflow
 attestations, verify runner architecture, run the original tagged check script
 and retain source-bound CI artifacts. Standard public runners cover both Linux
 architectures, both macOS architectures and Windows AMD64 without billing edits.
+
+15. Byte integrity includes the actual hosted payload. A live version-3 probe
+found Cloudflare JSD HTML injection and removed ETags despite passing UI/header
+checks. Use the documented Cache-Control no-transform directive rather than
+removing unexpected HTML from assertions, broadening CSP or changing zone-level
+security controls. Version-4 live proofs check all original hashes, HTTP behavior
+and a negative inline-script control. This does not certify hosting security.

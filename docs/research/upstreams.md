@@ -283,3 +283,11 @@ Primary sources: https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/n
   commands; installed Codex 0.173.0 login --help confirms login status.
   Status/version/help only; no authenticated adapter run, identity retained,
   provider history, model request or OpenCrawl endpoint inferred.
+
+Cloudflare live byte-integrity follow-up:
+https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/
+(checked 2026-12-04 UTC) documents HTML-only JS injection, stripped HTML ETags
+and suppression by Cache-Control no-transform. Actual version3 showed an appended
+1114-byte script with per-request values. Version4 uses no-transform; actual97
+asset hashes, ETags/304 and CSP denial controls pass. No copied upstream code,
+zone policy change or unsafe-inline script exemption. Retain the failed probe.

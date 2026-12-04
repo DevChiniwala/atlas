@@ -1,8 +1,8 @@
 {
   "schema_version": "1",
-  "recorded_at": "2026-12-04T19:35:42.499Z",
+  "recorded_at": "2026-12-04T19:58:46.223Z",
   "completed": true,
-  "worker_sha256": "a87138547a9dceeeaf8d44ae33ff15e5dd23997d00e1eca466a304658692c1f2",
+  "worker_sha256": "beb46fc0fea67985a4df87564682ea881eec925b2f7e2df4a185b3f8ef53a848",
   "assets": 97,
   "checks": [
     "97 static assets have original hashes and all five security headers",

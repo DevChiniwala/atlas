@@ -7,12 +7,16 @@ not host the Go API or upload local project state. Actual anonymous checks confi
 that its dashboard clears synthetic stored/fragment tokens and makes zero API
 requests. Publication/provenance verifies build origin; it does not certify security.
 
-The post-launch static Worker adapter is a locally tested remediation for the
+The post-launch static Worker adapter is a deployed and verified remediation for the
 five missing hosting headers. It adds per-document script-hash CSP and GET/HEAD
 delivery without an API, secrets, remote fetches or storage. Inline CSS remains
 allowed; unsafe inline/eval JavaScript does not. Actual hosted protection must
-be checked with `hosted-smoke.mjs --require-headers` after deployment; local proof
-alone is not a hosted result or security certification.
+be checked with `hosted-smoke.mjs --require-headers`; version 4 passes actual
+hosted checks and all 97 byte hashes. `hosted-integrity-smoke.mjs` additionally
+proves normal zero CSP violations and a separate blocked inline-script control.
+Cache-Control no-transform prevents documented Cloudflare JSD insertion/ETag
+removal, preserving payload integrity without zone-setting changes. This is not
+a security certification; inline CSS remains allowed for the existing UI.
 
 On 2026-12-04 before this remediation the actual host omitted HSTS, Content-Security-Policy,
 X-Content-Type-Options, Referrer-Policy and Permissions-Policy. These are observed

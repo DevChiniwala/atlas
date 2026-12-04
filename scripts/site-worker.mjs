@@ -80,8 +80,8 @@ export function staticHandler(records) {
         "Content-Type": entry.type,
         ETag: entry.etag,
         "Cache-Control": key.startsWith("/_next/static/")
-          ? "public, max-age=31536000, immutable"
-          : "public, max-age=0, must-revalidate",
+          ? "public, max-age=31536000, immutable, no-transform"
+          : "public, max-age=0, must-revalidate, no-transform",
       };
       if (
         status === 200 &&

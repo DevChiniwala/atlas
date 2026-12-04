@@ -40,6 +40,7 @@ test("static delivery preserves bytes, per-page script hashes and restrictive he
     );
     assert.equal(await response.text(), html);
     const csp = response.headers.get("content-security-policy");
+    assert.ok(response.headers.get("cache-control").includes("no-transform"));
     assert.ok(
       csp.includes(
         `'sha256-${createHash("sha256").update(script).digest("base64")}'`,

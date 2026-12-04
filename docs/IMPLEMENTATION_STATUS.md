@@ -10,19 +10,28 @@ all four required PR checks passed. This batch uses `codex/beta-launch-hardening
   and directory redirects. Chromium passes 12 routes, client navigation, themes
   320–3840px and six fixture dashboard tabs with zero CSP violations, API calls
   or page errors. Evidence: beta-site-worker-local.json.
-- **Implemented / CI pending:** five native published-package jobs, including
-  Linux ARM and Intel macOS, with bounded anonymous downloads, pinned identities,
-  exact attestations, architecture checks and the original tagged smoke script.
+- **Native published assets verified:** all five actual release targets pass 15
+  checks each in run 47412480384. Downloaded artifact digests, report freshness,
+  exact original script hash and clean PR test-merge source were verified.
+  `beta-native-published-five.json` distinguishes PR head 1eab58f from actual
+  tested merge 3464cb3 with an identical tree. This is native/static evidence;
+  it does not establish model interoperability or Docker execution on macOS.
+  Final new-head CI remains separate and must pass before integration.
 - **Regression checks:** existing web smoke 12 and accessibility nine PASS. New
   denial cases join `pnpm test`; original missing-Go PATH failure is retained
   separately from the corrected run.
-- **Deployment pending:** existing Site remains public; live header presence is
-  separate. Enforce it using `node scripts/hosted-smoke.mjs --require-headers`.
+- **Deployed / verified:** Site version 4, source 4d838556, keeps the same URL
+  and public audience. Both live smoke commands PASS. All 97 actual asset hashes
+  and five headers match, HTTP 304/HEAD/405/308 work, normal CSP violations are
+  zero and an intentional unapproved inline script is BLOCKED. The no-transform
+  directive prevents documented edge JSD injection/HTML ETag removal; no global
+  hosting security settings changed. Version-3 initial hash failure is retained.
 - **External limits:** configured client auth is not adapter interoperability;
   no model calls or OpenCrawl endpoint. Effectiveness/uptime remain unmeasured.
 
-Next: finish checks and protected integration, deploy to the same Site/audience,
-verify hosted headers, collect native results and run authorized provider trials.
+Next: finish all current-head checks and protected integration, collect native
+results and run separately authorized real-provider trials. Do not redeploy or
+retag merely to update the evidence records.
 
 ## Previous: public beta and website verified
 

@@ -2,6 +2,21 @@
 
 ## Current acceptance checkpoint
 
+Post-launch update: Site version 4 source 4d838556ab6114527b16e8e531d3cb41f20cc954
+is deployed publicly. Actual anonymous tests verify all 97 original byte hashes,
+five security headers, 12 pages/themes/mobile, zero API/page errors and normal
+zero CSP violations. A separate injected-inline control is blocked. The documented
+no-transform directive prevents provider HTML injection and ETag removal found
+by the initial version-3 probe. The older missing-header results below remain
+historical. PR #34 adds this adapter and five-target actual published-package CI;
+all current-head jobs must pass before normal protected integration. Installed
+provider auth status is observed; authenticated adapter/OpenCrawl runs remain
+unverified without the separate required approval/endpoint.
+Actual published packages now pass 15 native checks each on all five release
+architectures. Run 47412480384's five downloaded artifact digests, clean test-merge
+source, tagged script hash and freshness were checked; beta-native-published-five.json
+retains those scopes without promoting a PR head to a checkout commit.
+
 Tagged beta source: dd0e5cdd89164aebbe5439adc984664d5adc9604. Its tree equals
 tested #32 head 33cb0f5; all four PR and post-merge jobs passed (47261984418 and
 47271066735). The owner notification-monitoring gate is now cleared by checked
@@ -31,6 +46,8 @@ privately and source-checked before public access. Anonymous hosted checks pass.
 | Reproducible measured benchmarks | Raw 24 synthetic cases, actual baseline/compiler/receipt results; no productivity claim | PASS synthetic |
 | Licenses and notices retained | Native-host audits, Go/JS notices plus Next bundled notices, mandatory browser notice file | PASS audit / not legal certification |
 | Current docs / handoff | This bookkeeping branch records actual integration, tests and remaining gates; history is below | UPDATED / PR PENDING |
+
+### Original launch limitations (historical)
 
 The public beta and website are available with measured evidence. Managed-host
 responses lack HSTS/CSP/nosniff/Referrer-Policy/Permissions-Policy; the available
