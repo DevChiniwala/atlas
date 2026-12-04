@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+Future changes will be recorded here. The initial beta is listed below.
+
+## 0.1.0-beta.1 — 2026-12-04
+
+Published from dd0e5cdd89164aebbe5439adc984664d5adc9604 after the complete
+Linux/macOS/Windows/security workflow passed. Five runtime archives, checksums,
+manifest and CycloneDX SBOM are published with GitHub build provenance. All eight
+assets were downloaded anonymously and their attestations verified against the
+exact repository, workflow, tag and source digest. See beta-release-verification
+and beta-release-sbom evidence. Other architectures remain cross-built where
+native execution has not been demonstrated; real provider/OpenCrawl accounts
+remain unverified. This is an early beta, not a production security certification.
+
 Intent publication now refuses unavailable/corrupt claim storage with private
 error and exit 4. Portable snapshot/import validation covers additional reserved
 device aliases; snapshot names must be valid UTF-8 without control characters.

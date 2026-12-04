@@ -2,10 +2,10 @@
 
 **Parallel agents. One verified result.**
 
-Beta target: **v0.1.0-beta.1**. Consult [GitHub Releases](https://github.com/DevChiniwala/atlas/releases)
-for published versions. Local packaging does not publish a release; public assets
-require source/privacy review, current CI and verified packaging. The website's
-Downloads page explains runtime requirements and export publication state.
+**[v0.1.0-beta.1 is available](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1).**
+All eight release assets passed anonymous download and build-provenance checks.
+The website's Downloads page explains runtime requirements and publication state.
+See [exact release evidence](docs/evidence/beta-release-verification.json).
 
 Benchmark v2 now measures 24 synthetic cases with real Git/path baselines,
 compiler evidence and optional approved container receipts. Run `pnpm bench`;
@@ -17,11 +17,11 @@ bounded-read consent and untrusted observations without retry/state promotion.
 See the [board guide](docs/BOARD_NOTIFICATIONS.md); `node scripts/board-smoke.mjs`
 exercises all 16 publication/read checks against a local mock, without credentials.
 
-ATLAS detects incompatible TypeScript changes across Git branches and verifies their combined code before an explicit staging-ref update. This is a working development build, **not a release candidate**. See [implementation status](docs/IMPLEMENTATION_STATUS.md).
+ATLAS detects incompatible TypeScript changes across Git branches and verifies their combined code before an explicit staging-ref update. This is an early beta with a tested offline core. See [implementation status and limitations](docs/IMPLEMENTATION_STATUS.md).
 
 ## Build and try it locally
 
-Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.4, Node 22.23.5, pnpm 10.33.2. The source candidate is public; a beta release is still gated on current CI and integration. Install dependencies once; preflight and the fixture then work offline without providers or API keys. Start in the source checkout; extracted runtime packages do not require Go.
+Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.4, Node 22.23.5, pnpm 10.33.2. Source and beta packages are public. Install dependencies once; preflight and the fixture then work offline without providers or API keys. Start in the source checkout; extracted runtime packages do not require Go.
 
 ```sh
 git clone https://github.com/DevChiniwala/atlas.git

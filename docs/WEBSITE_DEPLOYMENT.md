@@ -1,9 +1,18 @@
 # Static website deployment
 
 The marketing site is a Next.js static export. The Go API and project data stay
-on the user's machine. Owner-only Sites version 1 is deployed at
-https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site. GitHub remains
-private; public audience/custom domain have not been enabled.
+on the user's machine. Source and v0.1.0-beta.1 packages are public. The updated
+export is pushed as Site source 23429b9abc35477787fe2488cd35752f19bc001b;
+97 static files match the validated output hashes. The existing Site remains
+owner-only version 1 until the updated private deployment and public cutover:
+https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site. No custom domain.
+
+The final build uses the literal Site origin and ATLAS_RELEASE_PUBLISHED=1 only
+after eight anonymous release downloads/checksums/attestations passed. Metadata
+18, web 12, accessibility nine, V2 30 and hosted credential-isolation controls pass
+locally. The source helper preserves identity and packages static output only;
+no engine, project ledger, session or credential is copied. Actual hosting headers,
+anonymous route behavior and final deployment/version IDs remain to be checked.
 
 For the local dashboard and development packages, leave `ATLAS_PUBLIC_ORIGIN`
 unset. The export then has no public canonical links, tells crawlers not to index
@@ -61,7 +70,7 @@ public-metadata test build. Evidence records contain exported-file hashes and
 explicitly report that no deployment occurred.
 
 
-## Current private hosted preview
+## Earlier private hosted preview (historical version 1)
 
 - Site identity: appgprj_6b0829817a648191b0ca4966bd0e4e1d (copy unchanged).
 - Local Site source: D:/OpenSource/repositories/atlas-site-preview. Reuse its

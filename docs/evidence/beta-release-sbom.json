@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-12-04T17:47:14.174031+00:00",
+  "source_commit": "dd0e5cdd89164aebbe5439adc984664d5adc9604",
+  "result": "PASS",
+  "standard": "CycloneDX 1.6",
+  "schema_sha256": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93",
+  "sbom_sha256": "24e6b6507362455b2a4a53b18e7d6f40613e96398093329093050a207508a54f",
+  "components": 238,
+  "scope": "Actual anonymously downloaded beta release SBOM; schema validation is separate from build provenance verification"
+}

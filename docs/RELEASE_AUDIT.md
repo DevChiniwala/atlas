@@ -2,15 +2,17 @@
 
 ## Current acceptance checkpoint
 
-Source master: 756515995e1a082e3226a2002176c7b38f3ed073. Its tree equals
-tested #23 head 2a25b35; all four required PR checks passed on 47253087560.
-Post-merge run 47257992494 independently passed all four required jobs.
-The source is public with enforced PR/CI protection. The beta and updated public
-website are not published: the owner notification-monitoring check is outstanding.
+Tagged beta source: dd0e5cdd89164aebbe5439adc984664d5adc9604. Its tree equals
+tested #32 head 33cb0f5; all four PR and post-merge jobs passed (47261984418 and
+47271066735). The owner notification-monitoring gate is now cleared by checked
+configuration and explicit owner confirmation. Release workflow 47382432229 passed
+all checks and publisher. Release 469506563 is public: eight anonymous downloads,
+five archive checksums, exact-source attestations for every asset and official
+238-component SBOM schema validation passed. Updated hosted QA remains pending.
 
 | Section 20 criterion | Evidence / limit | State |
 |---|---|---|
-| Clone and build documented source | Actual anonymous default-master clone, Go 1.27.4 clean binary revision 7565159, doctor and static demo | PASS locally |
+| Clone and build documented source | Actual anonymous dd0e5cd clone/build/doctor/static demo; published Windows ZIP additionally passes 15 native static package checks | PASS locally |
 | Accurate doctor / optional tools | Current binary and native package checks; executable availability is not provider authentication | PASS locally |
 | Offline preflight without model keys | Static conflict/control fixture and anonymous-clone run | PASS |
 | Git-clean semantic conflict explained | Compiler-bound references, source spans and candidate-tree diagnostics; full 24-case corpus | PASS |
@@ -23,15 +25,16 @@ website are not published: the owner notification-monitoring check is outstandin
 | Opt-in adapters preserve config | Local merge/uninstall and fake-process fixtures; authenticated providers unverified | LOCAL / PARTIAL |
 | OpenCrawl mock / honest real status | Offline discovery, consent, malicious-data and failure cases; real endpoint unverified | PASS mock / UNVERIFIED real |
 | No default sensitive history upload | Metadata-only defaults, retired auto-callbacks, explicit bounded consent; privacy publication audit | PASS locally |
-| Truthful responsive website/dashboard | Browser 12 / a11y nine / V2 30 / axe 32; existing hosted version remains owner-only and older | LOCAL PASS / HOSTED BLOCKED |
-| Public current-source CI evidence | Required #23 and post-merge Linux/macOS/Windows/security PASS; exact merge-tree equality and fresh report artifact hashes | PASS |
+| Truthful responsive website/dashboard | Final export metadata 18/web 12/a11y nine, V2 30 and credential isolation pass; source 23429b9 staged, existing hosted version still owner-only/older | LOCAL PASS / HOSTED PENDING |
+| Public current-source CI evidence | #32 PR/master and beta workflow Linux/macOS/Windows/security plus publisher PASS; exact merge trees and source-bound reports | PASS |
 | Reproducible measured benchmarks | Raw 24 synthetic cases, actual baseline/compiler/receipt results; no productivity claim | PASS synthetic |
 | Licenses and notices retained | Native-host audits, Go/JS notices plus Next bundled notices, mandatory browser notice file | PASS audit / not legal certification |
 | Current docs / handoff | This bookkeeping branch records actual integration, tests and remaining gates; history is below | UPDATED / PR PENDING |
 
-No release candidate is declared fully launch ready while the owner/release/hosted
-gates remain. See BETA_RELEASE_RUNBOOK.md. Earlier entries below are historical
-snapshots and do not override this table.
+The public beta assets are available. Updated hosted-site verification and exact
+published-archive platform scopes are still being recorded. Authenticated optional
+providers remain unverified. See BETA_RELEASE_RUNBOOK.md; this is not a production
+security certification. Earlier entries below are historical snapshots.
 
 Latest observed protected master is 7e964e5 after normal #20–#22 integration.
 All three platforms passed for each integrated head; #22's first push failure

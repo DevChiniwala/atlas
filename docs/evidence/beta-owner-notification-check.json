@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "repository": "DevChiniwala/atlas",
+  "settings_inspected_on": "2026-12-04",
+  "signed_in_account_confirmed": "DevChiniwala",
+  "watching_email_already_enabled": true,
+  "custom_participation_email_already_enabled": true,
+  "default_notification_destination_configured": true,
+  "repository_security_alert_subscription_saved": true,
+  "subscription_verified_after_reload": true,
+  "other_repository_event_types_selected": false,
+  "owner_monitors_destination": true,
+  "owner_confirmation": "Yes, I monitor it",
+  "email_address_retained": false,
+  "test_report_created": false,
+  "actual_email_delivery_tested": false,
+  "scope": "Configured routing and explicit owner monitoring confirmation. No claim of actual report delivery."
+}

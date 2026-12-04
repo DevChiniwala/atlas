@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T17:56:41.542Z",
+  "project_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d",
+  "source_commit": "23429b9abc35477787fe2488cd35752f19bc001b",
+  "engine_source": "dd0e5cdd89164aebbe5439adc984664d5adc9604",
+  "source_tag": "v0.1.0-beta.1",
+  "archive_sha256": "f9ef1e99e0d3b24d4043eb3d2a4c1dadb4a47dfb1908b648fc02a0791e9b825d",
+  "static_files": 97,
+  "all_copy_hashes_match": true,
+  "packaged_static_directory": "dist",
+  "identity_preserved": true,
+  "checks": {
+    "metadata": 18,
+    "web": 12,
+    "accessibility_smoke": 9,
+    "responsive": 30,
+    "hosted_credential_negative_origins": 4,
+    "static_secret_scan": "PASS"
+  },
+  "intended_url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "audience_at_preparation": "owner-only",
+  "deployed": false,
+  "scope": "Source helper pushed and packaged only the validated static output. Deployment and anonymous hosted QA remain separate."
+}

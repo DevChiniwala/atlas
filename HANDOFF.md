@@ -1,7 +1,8 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-04. Current integrated application source: public candidate master
-`756515995e1a082e3226a2002176c7b38f3ed073`. Owner-only hosted preview remains
+Updated 2026-12-04. Current beta source: protected master
+`dd0e5cdd89164aebbe5439adc984664d5adc9604`, tagged `v0.1.0-beta.1`.
+The beta is published and its eight assets/provenance are verified. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
@@ -12,8 +13,8 @@ the existing Sites URL. After privacy review, publish an unannounced source
 candidate for public CI; integrate through normal reviewed PRs and release only
 after the gates pass. These choices do not need reconfirmation. Billing increases,
 forced merges, secret/history destruction, paid models and global agent settings
-remain outside that authorization. #20–#23 are merged normally. Current
-bookkeeping is on codex/beta-integration-record; no release or deployment yet.
+remain outside that authorization. #20–#23 and #32 are merged normally. Current
+launch evidence is on codex/beta-launch-record. Do not recreate the beta tag.
 
 ### Earlier integration checkpoints (historical)
 
@@ -88,7 +89,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/beta-integration-record`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/beta-launch-record`.
 The integrated beta source branch `codex/public-beta-readiness` remains at
 2a25b35; do not reset or reuse it for unrelated changes.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
@@ -102,6 +103,58 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+Published beta checkpoint: release 469506563 was published at 2026-12-04T17:42:57Z.
+Workflow 47382432229 passed all four checks and publisher. All eight actual assets
+downloaded anonymously; archive checksums/manifest and every attestation passed
+exact repository/workflow/tag/source verification. The actual release SBOM has
+238 components and validates against CycloneDX 1.6; the earlier local Windows
+inventory had 237. Exact public evidence: beta-release-verification.json,
+beta-release-sbom.json, beta-release-ci-final.json. The actual published Windows
+ZIP passes all 15 native static package checks (483444ms), independently of the
+local candidate. Exact archive/script hashes and scope: beta-published-windows-runtime.json.
+
+Final public-origin export with publication flag 1 passes metadata 18, web 12,
+accessibility nine and secret scanning. V2 30 and hosted-origin credential checks
+passed as well. The 97 static files were copied with exact hash checks into the
+existing Site source; helper pushed 23429b9abc35477787fe2488cd35752f19bc001b and
+packaged the matching archive. Only static output/notices and sanitized provenance
+were copied. No new deployed Site version or public audience is claimed yet.
+
+### Earlier tag/check checkpoint (historical)
+
+Latest launch checkpoint: #32 merged normally as dd0e5cd after four required jobs
+passed on exact head 33cb0f5 (47261984418). Its actual parents are 7565159 and
+33cb0f5; tested/merged tree ac1f5cb252fc4a4146e97573a85746eaa5024fef matches.
+Post-merge master CI 47271066735 independently passed all four jobs. No protection
+bypass, direct main push or original/Claude worktree change.
+
+The owner confirmed "Yes, I monitor it" for the configured default notification
+inbox. Signed-in GitHub settings already enabled Watching/custom email. ATLAS's
+Custom Security alerts subscription was saved and verified after reload. No email
+address, dummy vulnerability report or claim of tested delivery belongs in evidence.
+The owner notification gate is cleared; earlier unchecked records below are historical.
+
+Fresh local beta-version archives from dd0e5cd pass all five checksums, clean Go
+build provenance, 15 native Windows static package checks and official CycloneDX
+1.6 validation (237 components). The original private 600-second wrapper timeout
+is retained; the existing 1200-second budget passed in 655810ms without changing
+per-test limits. These local archives are separate from actual GitHub assets.
+
+Annotated tag v0.1.0-beta.1 object 74d17878dcfbc393646090d843bb17b1e3653d53
+was pushed at dd0e5cd after source/protection/reporting/alert checks. Actual release
+workflow 47382432229 is running full checks before its publisher. Do not infer
+publication or attestation from the tag. No new Site version/access change yet.
+
+Private raw launch records are under D:/OpenSource/reviews/atlas-public-beta-2026-12-04.
+The release checkout is atlas-beta-release-dec04 on codex/beta-release. Public-origin
+export currently has download publication disabled until real assets are verified.
+Local web 12/a11y nine pass with the approved immutable-image fixture; an earlier
+static-only, unapproved fixture was correctly refused and its timeout is retained.
+Source helper opened the existing Site checkout at 196a9913, same identity/owner-only
+audience. Continue BETA_RELEASE_RUNBOOK.md; never expose the older preview first.
+
+### Earlier source-integration checkpoint (historical)
 
 Current integration result: #23 merged normally as 7565159 after all four
 required checks on exact head 2a25b35 passed (47253087560). Actual merge parents
