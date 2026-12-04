@@ -1,5 +1,36 @@
 # Implementation status
 
+## Current: public core integrated; beta publication blocked
+
+Protected master is 7565159 after normal #20–#23 merges. #23's exact head
+2a25b35 passed Linux/macOS/Windows and security in 47253087560; its actual merge
+tree equals the tested tree. GitHub cross-spawn alert #1 is fixed. An anonymous
+default-master clone passes install/build/doctor/offline static demo, and its
+fresh binary identifies clean source 7565159. Post-merge CI 47257992494 also
+passed all four jobs independently; beta-master-ci-final.json records its steps.
+
+- **Completed and tested:** offline Git/TypeScript conflict/control flow, bounded
+  approved-image candidate checks, exact receipts and fenced staging landing;
+  core/ledger/clock/privacy fixes; static website/dashboard/docs; token isolation;
+  dependency/bundled notices; five-target packaging, source provenance, SBOM
+  generation/validation; source-bound CI evidence and protected integration.
+- **Partially completed:** provider adapters and OpenCrawl have offline/mock
+  coverage with real production transport paths; authenticated interoperability
+  is unverified. Other target architectures remain cross-built where not native.
+- **Blocked:** beta tag/publication, real release attestation, updated public Site
+  and anonymous hosted QA await the owner notification-monitoring check and the
+  release workflow. Source publication is complete; no beta release is claimed.
+- **Unverified:** real provider accounts/workspaces, notification delivery,
+  production security/uptime, hosted headers and any real-agent productivity
+  effect. Axe incomplete checks are retained; no WCAG certification is claimed.
+
+Current exact commands/paths/evidence are in the public-beta session/integration
+records. The original/Claude worktrees are preserved. PR #11 is closed as
+superseded, with all 15 source dispositions retained. New dependency-update PRs
+are unreviewed proposals and are not automatically part of this beta.
+
+The dated checkpoints below are historical, including pre-merge/billing states.
+
 ## Public source candidate; beta verification checkpoint
 
 The audited source candidate is public as of 2026-12-04. Last observed master is

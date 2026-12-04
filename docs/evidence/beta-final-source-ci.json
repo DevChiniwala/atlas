@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-04T03:47:28.850Z",
+  "repository": "DevChiniwala/atlas",
+  "pr": 23,
+  "run_id": 47253087560,
+  "source_head": "2a25b35a543c295b8bfdefef983617c28e2d8d0e",
+  "tested_tree": "3f7395e8aab54a6664a4c8c84af696ef547c2469",
+  "merge_commit": "756515995e1a082e3226a2002176c7b38f3ed073",
+  "merge_parents": [
+    "7e964e565af6a8c7f79720ea2bf54370bd08d287",
+    "2a25b35a543c295b8bfdefef983617c28e2d8d0e"
+  ],
+  "merge_tree_matches_tested_head": true,
+  "jobs": [
+    {
+      "id": 144773501681,
+      "name": "security",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DevChiniwala/atlas/actions/runs/47253087560/job/144773501681"
+    },
+    {
+      "id": 144773502116,
+      "name": "test (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DevChiniwala/atlas/actions/runs/47253087560/job/144773502116"
+    },
+    {
+      "id": 144773502126,
+      "name": "test (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DevChiniwala/atlas/actions/runs/47253087560/job/144773502126"
+    },
+    {
+      "id": 144773502183,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/DevChiniwala/atlas/actions/runs/47253087560/job/144773502183"
+    }
+  ],
+  "source_alert": {
+    "number": 1,
+    "package": "cross-spawn",
+    "state": "fixed",
+    "fixed_at": "2026-12-04T03:18:03Z"
+  },
+  "post_merge_run": {
+    "id": 47257992494,
+    "status": "completed",
+    "conclusion": "success",
+    "evidence": "beta-master-ci-final.json",
+    "artifact_proof": "beta-master-ci-proof.json"
+  },
+  "site": {
+    "version": 1,
+    "audience": "owner-only",
+    "changed": false
+  },
+  "release_published": false,
+  "owner_notification_check": "unverified"
+}

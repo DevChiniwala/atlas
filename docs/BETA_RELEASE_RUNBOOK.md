@@ -15,20 +15,31 @@ issue to test this. GitHub's [repository reporting guide](https://docs.github.co
 describes the supported reporting route. This owner-side check cannot be inferred
 from an enabled API response.
 
+In the repository, select **Watch > Custom > Security alerts**. In personal
+[notification settings](https://github.com/settings/notifications), enable email
+for **Subscriptions > Watching** and confirm that the destination is monitored.
+GitHub's [private-report notification instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository#configuring-notifications-for-private-vulnerability-reporting)
+explain this configuration. Owner confirmation of these settings is enough for
+this gate; it does not establish delivery of an actual report or require a dummy
+submission. Do not record an email address or private inbox content in evidence.
+
 ## Integrate the tested source
 
 Use only DevChiniwala, a `codex/*` branch and a separate worktree. Preserve the
 original master and Claude checkouts. Integrate #20, #21, #22 and #23 normally,
-checking the expected head and current base before each merge. #20–#22 are merged;
-#23 must be inspected for its current state rather than assumed done.
+checking the expected head and current base before each merge. #20–#23 are merged
+normally into 7565159 with matching tested/merged trees. Integration bookkeeping
+remains separate; inspect its current PR/check state rather than assuming done.
 
 Master protection includes administrators, mandatory PRs, resolved conversations
 and up-to-date platform checks bound to the GitHub Actions app. Force updates
 and deletion are disabled. The solo-owner approval count is zero; no independent
 review approval is implied. Refresh a stale PR with a normal merge of its current
 base and wait for new checks. Never bypass protection. The `security` job is now
-required alongside the three platform jobs. The critical cross-spawn advisory on old master must be resolved by the
-patch in #23 before release.
+required alongside the three platform jobs. GitHub recorded the cross-spawn
+critical advisory fixed after #23 integrated; do not dismiss any new advisory
+instead of reviewing it. New dependency-major PRs require separate compatibility
+work rather than automatic beta inclusion.
 
 Review the final PR, package/runtime evidence and limitations. Require passing
 Linux/macOS/Windows and security jobs on the final source. Inspect failed jobs;
