@@ -107,6 +107,12 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 Post-launch hardening is isolated on `codex/beta-launch-hardening`, based on
 normal #33 merge 51d6487 (tree identical to tested 344d1a5). Do not retag the beta.
+PR #34 first native run 47411329485 caught a collector-only filename mismatch:
+the original tagged script reports canonical windows/amd64, not Node win32/x64.
+Linux ARM passed; Linux AMD64 package commands completed but evidence lookup
+failed. The correction now tests all five canonical report names against the
+tagged naming contract. Preserve that initial failed/superseded run; no release
+asset or expected package check changed. Recheck all nine checks at current head.
 Added `scripts/site-worker.mjs`, negative tests and real-browser smoke: original
 97 assets retain exact hashes; GET/HEAD, 304/404/405, redirects and five security
 headers work. Per-document CSP hashes permit Next hydration without unsafe

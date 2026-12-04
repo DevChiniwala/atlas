@@ -13,8 +13,16 @@ import {
 
 test("tagged package evidence maps Node win32 to the release windows name", () => {
   assert.equal(
+    nativeEvidenceFilename("linux", "x64"),
+    "package-smoke-linux-amd64.json",
+  );
+  assert.equal(
+    nativeEvidenceFilename("darwin", "arm64"),
+    "package-smoke-darwin-arm64.json",
+  );
+  assert.equal(
     nativeEvidenceFilename("win32", "x64"),
-    "package-smoke-windows-x64.json",
+    "package-smoke-windows-amd64.json",
   );
   assert.equal(
     nativeEvidenceFilename("linux", "arm64"),
@@ -22,7 +30,7 @@ test("tagged package evidence maps Node win32 to the release windows name", () =
   );
   assert.equal(
     nativeEvidenceFilename("darwin", "x64"),
-    "package-smoke-darwin-x64.json",
+    "package-smoke-darwin-amd64.json",
   );
   assert.throws(() => nativeEvidenceFilename("unknown", "x64"));
 });

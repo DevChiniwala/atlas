@@ -14,9 +14,9 @@ const nativeTarget = () =>
 
 export function nativeEvidenceFilename(platform, arch) {
   const name = { win32: "windows", darwin: "darwin", linux: "linux" }[platform];
-  if (!name || !["x64", "arm64"].includes(arch))
-    throw Error("Unsupported native evidence target");
-  return `package-smoke-${name}-${arch}.json`;
+  const releaseArch = { x64: "amd64", arm64: "arm64" }[arch];
+  if (!name || !releaseArch) throw Error("Unsupported native evidence target");
+  return `package-smoke-${name}-${releaseArch}.json`;
 }
 
 export function validatePublishedManifest(manifest, sums, target, proof) {
