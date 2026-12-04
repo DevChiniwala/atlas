@@ -1,9 +1,17 @@
 name: core-and-web
-on: [push, pull_request]
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_call:
+concurrency:
+  group: core-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
   test:
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -12,13 +20,15 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: "1.27.1"
-      - uses: actions/setup-node@v4
+          go-version: "1.27.4"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "22.23.4"
+          node-version: "22.23.5"
+      - name: Start source-bound CI evidence window
+        run: node scripts/ci-evidence.mjs start
       - run: npm install --global pnpm@10.33.2
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: go test -race ./...
@@ -36,28 +46,79 @@ jobs:
       - run: node scripts/licenses.mjs
       - run: node scripts/package.mjs
       - run: node scripts/package-smoke.mjs
+      - name: Collect current native package proof
+        run: node scripts/ci-evidence.mjs native-package
       # This writes tracked evidence, so run it after the source fingerprint.
       - run: node scripts/publication-smoke.mjs
-      - if: runner.os == 'Linux'
+      - name: Collect current local-export proof
+        run: node scripts/ci-evidence.mjs publication-local
+      - name: Build bounded verifier image
+        if: runner.os == 'Linux'
         run: |
           set -euo pipefail
           docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
-          export ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
-          ATLAS_BENCH_TEST_IMAGE="$ATLAS_TEST_IMAGE" node benchmarks/run.mjs --output docs/evidence/ci-benchmark-v2.json
+          verifier_image=$(docker image inspect atlas-verifier:dev --format '{{.Id}}')
+          [[ "$verifier_image" =~ ^sha256:[a-f0-9]{64}$ ]]
+          printf 'ATLAS_CI_VERIFIER_IMAGE=%s\n' "$verifier_image" >> "$GITHUB_ENV"
+      - name: Benchmark all combined candidates
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_BENCH_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+        run: node benchmarks/run.mjs --output docs/evidence/ci-benchmark-v2.json
+      - name: Test bounded verification and landing with Docker
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+        run: |
+          set -euo pipefail
           go test -race -v -count=1 ./internal/verification | tee docs/evidence/ci-verification-tests.txt
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-demo.json
-          pnpm demo
-          ATLAS_BOARD_TEST_IMAGE="$ATLAS_TEST_IMAGE" ATLAS_BOARD_EVIDENCE_FILE=docs/evidence/ci-board-docker.json node scripts/board-smoke.mjs
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-project-config-demo.json
-          node scripts/demo.mjs --project-config
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-project-references-demo.json
-          node scripts/demo.mjs --project-references
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-snapshot-packages-demo.json
-          node scripts/demo.mjs --snapshot-packages
-          export ATLAS_EVIDENCE_FILE=docs/evidence/ci-imported-packages-demo.json
-          node scripts/demo.mjs --imported-packages
-          export ATLAS_PACKAGE_TEST_IMAGE="$ATLAS_TEST_IMAGE"
-          node scripts/package-smoke.mjs
+      - name: Verify incompatible and compatible fixture branches
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-demo.json
+        run: pnpm demo
+      - name: Test scoped board workflow with Docker receipts
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_BOARD_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_BOARD_EVIDENCE_FILE: docs/evidence/ci-board-docker.json
+        run: node scripts/board-smoke.mjs
+      - name: Verify local configuration fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-project-config-demo.json
+        run: node scripts/demo.mjs --project-config
+      - name: Verify project reference fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-project-references-demo.json
+        run: node scripts/demo.mjs --project-references
+      - name: Verify snapshot package fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-snapshot-packages-demo.json
+        run: node scripts/demo.mjs --snapshot-packages
+      - name: Verify dependency import fixture
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_EVIDENCE_FILE: docs/evidence/ci-imported-packages-demo.json
+        run: node scripts/demo.mjs --imported-packages
+      - name: Test extracted package with Docker checks
+        if: runner.os == 'Linux'
+        env:
+          ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+          ATLAS_PACKAGE_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
+        run: node scripts/package-smoke.mjs
+      - name: Collect current Docker package proof
+        if: runner.os == 'Linux'
+        run: node scripts/ci-evidence.mjs docker-package
       - if: runner.os == 'Linux'
         run: pnpm exec playwright install --with-deps chromium firefox webkit
       - if: runner.os == 'Linux'
@@ -66,6 +127,7 @@ jobs:
           ATLAS_DEMO_EVIDENCE: docs/evidence/ci-demo.json
         run: |
           node scripts/dashboard-inspection-smoke.mjs
+          node scripts/dashboard-origin-smoke.mjs
           ATLAS_BROWSER=firefox node scripts/dashboard-inspection-smoke.mjs
           ATLAS_BROWSER=webkit node scripts/dashboard-inspection-smoke.mjs
           node scripts/website-v2-smoke.mjs
@@ -74,19 +136,81 @@ jobs:
           node scripts/website-audit.mjs
       # Packages and browser suites above use the default local-only export.
       # This separate build tests publication metadata; it is never deployed.
+      - name: Build public static-export metadata
+        env:
+          ATLAS_PUBLIC_ORIGIN: https://atlas.example.invalid
+          ATLAS_RELEASE_PUBLISHED: "1"
+        run: pnpm --filter @atlas/web build
       - name: Test public static-export metadata
         env:
           ATLAS_PUBLIC_ORIGIN: https://atlas.example.invalid
-        run: |
-          pnpm --filter @atlas/web build
-          node scripts/publication-smoke.mjs
-      - uses: actions/upload-artifact@v4
+          ATLAS_RELEASE_PUBLISHED: "1"
+        run: node scripts/publication-smoke.mjs
+      - name: Collect current public-export proof
+        run: node scripts/ci-evidence.mjs publication-public
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: evidence-${{ runner.os }}
-          path: docs/evidence/
-      - uses: actions/upload-artifact@v4
+          retention-days: 14
+          path: docs/evidence/ci-proof/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: success() && runner.os == 'Linux'
+        with:
+          name: docker-and-browser-evidence-Linux
+          retention-days: 14
+          path: |
+            docs/evidence/ci-benchmark-v2.json
+            docs/evidence/ci-demo.json
+            docs/evidence/ci-board-docker.json
+            docs/evidence/ci-project-config-demo.json
+            docs/evidence/ci-project-references-demo.json
+            docs/evidence/ci-snapshot-packages-demo.json
+            docs/evidence/ci-imported-packages-demo.json
+            docs/evidence/ci-verification-tests.txt
+            docs/evidence/dashboard-origin-smoke.json
+            docs/evidence/dashboard-inspection-chromium.json
+            docs/evidence/dashboard-inspection-firefox.json
+            docs/evidence/dashboard-inspection-webkit.json
+            docs/evidence/web-smoke.json
+            docs/evidence/a11y-smoke.json
+            docs/evidence/website-v2-smoke.json
+            docs/evidence/website-axe.json
+            docs/evidence/website-v2-dark.png
+            docs/evidence/website-v2-light.png
+            docs/evidence/website-v2-mobile.png
+            docs/evidence/dashboard-live.png
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success()
         with:
           name: development-packages-${{ runner.os }}
           path: dist/packages/
+          retention-days: 7
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.27.4"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.23.5"
+      - run: npm install --global pnpm@10.33.2
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm audit --audit-level high
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - name: Install checksum-pinned scanner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          curl --fail --location --retry 2 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz --output "$RUNNER_TEMP/gitleaks/archive.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks/archive.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks/archive.tar.gz" -C "$RUNNER_TEMP/gitleaks"
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - run: node scripts/security-smoke.mjs
+      - run: gitleaks git . --log-opts=--all --redact=100 --no-banner

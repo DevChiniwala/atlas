@@ -7,9 +7,22 @@ export const metadata: Metadata = {
   title: "atlas — Parallel agents. One verified result.",
   description:
     "Detect incompatible coding-agent changes. Verify the combined tree before staging integration.",
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   robots: { index: !!origin, follow: !!origin },
   openGraph: socialMetadata,
+  twitter: {
+    card: "summary_large_image",
+    title: socialMetadata.title,
+    description: socialMetadata.description,
+    images: socialMetadata.images,
+  },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

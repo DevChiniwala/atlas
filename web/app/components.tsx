@@ -66,6 +66,7 @@ export function Header() {
         </details>
         <a href="/#how">How it works</a>
         <a href="/docs/">Docs</a>
+        <a href="/downloads/">Downloads</a>
         <a href="/demo/">Demo</a>
         <Theme />
       </nav>
@@ -88,6 +89,7 @@ export function Header() {
             ["Product", "/#product"],
             ["How it works", "/#how"],
             ["Docs", "/docs/"],
+            ["Downloads", "/downloads/"],
             ["Demo", "/demo/"],
             ["Local dashboard", "/dashboard/"],
           ].map(([name, href]) => (

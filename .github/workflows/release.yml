@@ -1,0 +1,66 @@
+name: beta-release
+on:
+  push:
+    tags: ["v0.1.0-beta.*"]
+permissions:
+  contents: read
+concurrency:
+  group: beta-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: checks
+    if: github.repository == 'DevChiniwala/atlas' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: "1.27.4"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.23.5"
+      - run: npm install --global pnpm@10.33.2
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Validate exact release source
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: node scripts/release-verify.mjs "$RELEASE_TAG"
+      - name: Build local runtime export and packages
+        env:
+          ATLAS_VERSION: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ATLAS_VERSION="${ATLAS_VERSION#v}"
+          export NEXT_TELEMETRY_DISABLED=1
+          unset ATLAS_PUBLIC_ORIGIN ATLAS_RELEASE_PUBLISHED
+          pnpm --filter @atlas/web build
+          node scripts/build.mjs
+          node scripts/check-build-provenance.mjs
+          node scripts/licenses.mjs
+          node scripts/package.mjs
+          node scripts/package-smoke.mjs
+          node scripts/release-sbom.mjs
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/packages/*
+      - name: Create and publish beta without replacing existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/DevChiniwala/atlas/commits/master --jq .sha)" = "$(git rev-parse HEAD)"
+          gh release create "$RELEASE_TAG" dist/packages/* --verify-tag --draft --prerelease --title "ATLAS $RELEASE_TAG" --notes-file docs/BETA_RELEASE_NOTES.md
+          gh release edit "$RELEASE_TAG" --draft=false --prerelease

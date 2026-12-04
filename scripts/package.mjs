@@ -172,6 +172,7 @@ export function packageRelease(root = sourceRoot, { archiveHelper } = {}) {
       "adapters/opencrawl/board-reconcile.mjs",
       "docs/licenses/inventory.json",
       "web/out/index.html",
+      "web/out/third-party-notices.txt",
     ])
       if (!common.some((f) => f.rel === needed))
         throw Error(`Missing runtime payload: ${needed}`);

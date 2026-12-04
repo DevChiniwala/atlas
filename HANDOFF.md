@@ -1,11 +1,18 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-04. Current integrated application source: private master
-`60c2914ceef1be40d0f14dbd0e365fde83d68512`. Owner-only hosted preview remains
+Updated 2026-12-04. Current integrated application source: public candidate master
+`7e964e565af6a8c7f79720ea2bf54370bd08d287`. Owner-only hosted preview remains
 the earlier fa97894 static version; no deployment changed during core work.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
+
+The user approved verified v0.1.0-beta.1 with public source, packages/docs and
+the existing Sites URL. After privacy review, publish an unannounced source
+candidate for public CI; integrate through normal reviewed PRs and release only
+after the gates pass. These choices do not need reconfirmation. Billing increases,
+forced merges, secret/history destruction, paid models and global agent settings
+remain outside that authorization. Active preparation: ready PR #23, now targeting master.
 
 The user's "yes do it" approved normal in-order merges of #12–#19 at their
 requested heads after current CI passed, including base retargeting. All eight
@@ -78,7 +85,7 @@ follow-up records integration/deployment evidence; it changes no application cod
 
 All work/caches stay on D:. The original checkout and Claude's worktree contain
 separate work and must remain untouched. Engine/documentation worktree:
-`D:/OpenSource/repositories/atlas-codex-core`, `codex/legacy-opencrawl-consent`.
+`D:/OpenSource/repositories/atlas-codex-core`, `codex/public-beta-readiness`.
 The prior hosting/evidence checkout remains `atlas-codex-readiness`,
 `codex/hosted-preview`; no hosted deployment was changed by this core batch.
 The earlier website and release worktrees remain separate. Use codex/* branches.
@@ -90,6 +97,126 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+Latest checkpoint before the final beta base refresh: #22 merged normally as
+7e964e5 after PR 47233560545 and push 47233555241 attempt 2 passed all three
+hosts. The push's first attempt had one incomplete Docker operation, returning
+NOT_VERIFIED and no accepting receipt. Its failure/unknown underlying cause are
+retained in pr22-docker-operation-failure.json; only the failed job was retried
+once, with no weakened benchmark expectations or production retry/fallback.
+Master now requires the security job as well as all three strict platform checks,
+including administrators. Exact configuration: public-source-protection-security.json.
+
+#23 ECC source (eccceca) passed all four jobs in 47247916908. Downloaded artifact
+digests, original report hashes, freshness and tested tree equality were checked
+for Linux/Windows/macOS. Linux includes distinct static/Docker package proofs;
+macOS/Windows contain only actual native/publication proofs. The native Mac job
+is darwin/arm64. Full 24-case benchmark expectations match (11 PASS / 12 FAIL /
+one NOT_VERIFIED); four individual branch receipts PASS and the combinations
+FAIL/PASS. Docker verification has 28 PASS results / zero skips; web 12, a11y
+nine, V2 30 and axe 32/no violations pass. Incomplete axe checks remain explicit.
+See public-beta-current-linux-proof.json and public-beta-current-macos-proof.json.
+
+Clean eccceca also passes Node 130, five archives, 15 native static package
+assertions and real native/local-publication/public-publication collectors.
+Exact output: public-beta-clean-ci-proof.json. The first private validation
+attempt ran MCP tests before building the CLI; that harness ordering was fixed
+and the failure retained privately. The product README already builds first.
+The final base refresh/documentation head still needs its own required CI before
+normal #23 integration. No beta/tag, release attestation or Site deployment.
+The owner notification-delivery check remains unverified; “continue” does not
+establish inbox delivery. Follow BETA_RELEASE_RUNBOOK.md after the gates pass.
+
+Latest 2026-12-04 checkpoint: #20 merged normally as ec7fcc0; #21 merged normally
+as 6a1908c after both public PR/push matrices passed all three hosts. Each merge
+tree equals its tested head. #22 is retargeted to master and refreshed at
+bcb3423cb62a5f643adf087792cabd787af2f813; its tree still equals 7504979.
+Current PR CI: 47233560545. Integration worktree atlas-beta-integrator is on
+codex/legacy-opencrawl-consent; keep the original/Claude worktrees untouched.
+
+#23 earlier head 11af3f3 passes all three hosts and security (47228679764).
+Mac logs confirm native darwin/arm64; older evidence artifact globs copied
+historical browser files on non-browser hosts and omitted current package output.
+Do not treat those files as current proof. The follow-up collector checks source,
+time, platform, execution phase and successful commands; four regressions pass.
+CI now names Docker phases, uploads separate native/Docker source-bound reports
+and Linux-only browser evidence, and avoids duplicate feature push/PR runs.
+All checks remain present. scripts/check.mjs now uses the notice-generating Next
+wrapper and passes Go 205/no skips, vet/build, Node 130 and static export.
+Actionlint passes. These new workflow changes still need their own actual CI.
+
+Clean 302698b archives additionally pass nonroot WSL bootstrap seven, native
+Windows/Linux CLI four / HTTP four / MCP seven, and official CycloneDX 1.6
+validation of the 237-component SBOM. Commands/hashes: public-beta-local-proof.json.
+The owner answered that private vulnerability-notification delivery is not
+checked. Preserve that release gate; do not fabricate a report/email test.
+No beta/tag, attestation or Site deployment has occurred. The concrete remaining
+sequence, including private deployment before public Site access, is in
+docs/BETA_RELEASE_RUNBOOK.md. Finish normal #22/#23 integration, then require
+the new security check before beta publication. No billing/protection bypass.
+
+2026-12-04 public-source checkpoint (not a beta release): after auditing all
+600 retained Actions items (481 artifacts / 119 log archives), reachable/fetched
+PR history, collaboration text and 11 screenshots, the authorized unannounced
+source candidate is public. No unresolved credential findings; 67 canonical
+symbol-hash fragment false positives were checked against original archive bytes.
+Private raw evidence is under D:/OpenSource/reviews/atlas-public-beta-2026-12-04.
+The committed summary contains only scope/counts/hashes. GitHub private reporting,
+dependency alerts, secret scanning/push protection are enabled. Master now requires
+up-to-date three-platform Actions checks, PRs and resolved conversations including
+admins; no force/deletion. Solo-owner approval count zero is not review approval.
+
+Clean source 302698b passes patched Go 1.27.4 / Node 22.23.5 build/tests/vet,
+126 Node tests, static export with downloadable dependency/bundled notices,
+five archives and 15 native Windows package assertions with actual Docker checks.
+Image: sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7.
+Browser checks pass V2 30, web 12, accessibility smoke nine, 32 axe combinations
+and public-origin credential refusal/loopback controls. See clean-release-check,
+public-source-settings and publication-audit-summary evidence. No release,
+attestation, global agent install, paid call or Site deployment is implied.
+The outstanding #20–#23 stack still needs current public CI, review and normal
+integration; afterwards require its new security job on master. Do not bypass
+checks or change billing. Real provider compatibility and owner notification
+delivery remain unverified. Preserve the original and Claude worktrees.
+
+- Runtime audit updates active requirements, go.mod, CI and Docker base digests
+  to official security patches Go 1.27.4 / Node 22.23.5. Both Windows SDK archives
+  match official checksums; task toolchains/caches remain on D:. Historical
+  benchmark/compiler records are not relabeled. New verifier immutable ID:
+  sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7.
+  Fresh upgraded-runtime Go race passes 205 results in 16 packages, no skips or
+  failures; Node 123 and the static export pass. New-runtime clean packages/CI
+  still need verification.
+- Clean edcfafa passes five archives and 15 native Windows package checks, but
+  uses the old Go/Node/image environment. The earlier ea056ae attempt exceeded
+  its outer 600-second harness limit. Instrumentation measured about 826 seconds
+  for all package commands, so the parent now allows 1200 seconds for the full
+  image sequence while preserving every child/check limit. No checks were skipped.
+
+- Public-beta preparation is isolated on `codex/public-beta-readiness`, based on
+  7504979, without modifying the original or Claude worktrees. cross-spawn is
+  pinned to patched 7.1.0; notices remain intact. Hosted dashboard origins discard
+  fragment/saved tokens and issue no authenticated API requests. A real browser
+  regression failed on the previous export, then passed four intercepted public
+  origins and a loopback refresh/disconnect control. No remote host is contacted
+  by that regression and no real credential is used.
+- Added a publication-gated Downloads page, correct relative executable commands,
+  PNG exports of the existing SVG brand assets, versioned beta asset links,
+  release source fencing and inventory-derived CycloneDX output. The tag workflow
+  requires the full reusable CI first and refuses an undeclared/stale tag, moving
+  remote master or dirty source. No beta tag, release, merge or deployment exists
+  from this batch. CI Actions are SHA-pinned; security scans, bounded retention,
+  job timeouts and Dependabot configuration are implemented locally.
+- Current local checks: image-enabled Go race 16 packages / 205 PASS results,
+  zero failures/skips; Node 123; vet; static export; browser 12 and accessibility
+  smoke nine. Actual candidate demo remains CONTRACT_BREAK/FAIL and compatible
+  PASS. Npm audit now reports zero advisories; govulncheck 1.10.0 exits zero.
+  Gitleaks 8.30.1 local all-ref history scan is clear after the narrowly matched
+  deterministic symbol-SHA exception; a nearby generated credential is still
+  detected/redacted by a positive-control test. This is not a guarantee of no
+  secrets. Retained GitHub artifact/log audit, clean packages, current CI and
+  final review remain gates. Private raw records are under the D: review area;
+  publication summaries must contain no credentials or private payloads.
 
 - Review-closure packages at clean source 13e78cd pass all five cross-builds,
   provenance and archive checksums. Extracted Windows and nonroot WSL/Linux each

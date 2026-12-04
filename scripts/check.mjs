@@ -29,9 +29,12 @@ const commands = [
       "scripts/package.test.mjs",
       "scripts/licenses.test.mjs",
       "scripts/publication.test.mjs",
+      "scripts/release.test.mjs",
+      "scripts/web-notices.test.mjs",
+      "scripts/ci-evidence.test.mjs",
     ],
   ],
-  ["node", [path.join(root, "web/node_modules/next/dist/bin/next"), "build"]],
+  ["node", [path.join(root, "scripts/next.mjs"), "build"]],
 ];
 const results = [];
 let failed = false;

@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-11-26T09:17:02.765Z",
-  "browser": "158.0.8127.38",
+  "executed_at": "2026-12-03T23:31:06.635Z",
+  "browser": "158.0.8127.89",
   "checks": [
     "dark landing layout 320",
     "dark landing layout 375",
@@ -10,6 +10,7 @@
     "dark landing layout 1280",
     "dark landing layout 1440",
     "dark landing layout 1920",
+    "dark landing layout 3840",
     "light landing layout 320",
     "light landing layout 375",
     "light landing layout 390",
@@ -18,6 +19,7 @@
     "light landing layout 1280",
     "light landing layout 1440",
     "light landing layout 1920",
+    "light landing layout 3840",
     "mobile navigation opens and Escape restores page",
     "workflow tabs pointer and arrow navigation",
     "all six scenario panels render",
@@ -31,6 +33,6 @@
     "failed live graph request never displays fixture contracts",
     "pending submission disabled and cancellation failure remains visible after polling"
   ],
-  "passed": 28,
+  "passed": 30,
   "page_errors": []
 }

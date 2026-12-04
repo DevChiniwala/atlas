@@ -1,0 +1,112 @@
+# Beta release runbook
+
+Target: `v0.1.0-beta.1`. This is an execution checklist for maintainers, not a
+claim that the release or public website exists. Current results belong in
+IMPLEMENTATION_STATUS.md and docs/evidence; historical results are not substitutes
+for the final integrated source checks.
+
+## Current owner check
+
+GitHub private vulnerability reporting is enabled. On 2026-12-04 the owner
+reported that notification delivery had **not been checked**. Confirm that reports
+will reach a monitored GitHub notification destination before publishing the beta.
+Do not create a fabricated vulnerability report or put sensitive material in an
+issue to test this. GitHub's [repository reporting guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
+describes the supported reporting route. This owner-side check cannot be inferred
+from an enabled API response.
+
+## Integrate the tested source
+
+Use only DevChiniwala, a `codex/*` branch and a separate worktree. Preserve the
+original master and Claude checkouts. Integrate #20, #21, #22 and #23 normally,
+checking the expected head and current base before each merge. #20–#22 are merged;
+#23 must be inspected for its current state rather than assumed done.
+
+Master protection includes administrators, mandatory PRs, resolved conversations
+and up-to-date platform checks bound to the GitHub Actions app. Force updates
+and deletion are disabled. The solo-owner approval count is zero; no independent
+review approval is implied. Refresh a stale PR with a normal merge of its current
+base and wait for new checks. Never bypass protection. The `security` job is now
+required alongside the three platform jobs. The critical cross-spawn advisory on old master must be resolved by the
+patch in #23 before release.
+
+Review the final PR, package/runtime evidence and limitations. Require passing
+Linux/macOS/Windows and security jobs on the final source. Inspect failed jobs;
+do not reinterpret queued, refused, skipped or cancelled jobs as passing. If
+GitHub refuses execution, do not raise billing limits or substitute laptop
+self-hosted runners. The source candidate may remain public without a beta.
+
+## Tag and verify the beta
+
+Use a fresh clone of the integrated master in an owned directory on D: (or a
+separate native Linux checkout), with Go 1.27.4, Node 22.23.5 and pnpm 10.33.2.
+Run the README quickstart there. Verify that its HEAD is the currently tested
+remote master, all tracked source is clean, and the declared version in
+web/release.mjs is unchanged. Inspect any existing tag/release before proceeding;
+never replace either.
+
+Create the annotated `v0.1.0-beta.1` tag at that exact commit, then run:
+
+```sh
+node scripts/release-verify.mjs v0.1.0-beta.1
+git push origin refs/tags/v0.1.0-beta.1
+```
+
+The tag workflow runs the reusable full CI before publication. Its publisher
+checks that tag, checkout and master still match, builds five clean-provenance
+runtime archives, retains notices, tests the native package, creates the
+inventory-derived CycloneDX SBOM and attests the assets. It creates a new draft
+prerelease before publishing; it does not overwrite existing release assets.
+Inspect real workflow completion and downloaded assets. An uploaded local archive
+or a prepared YAML file does not prove attestation or publication.
+
+Download the release into a fresh owned directory. Validate every archive against
+SHA256SUMS, then verify provenance for each archive:
+
+```sh
+gh attestation verify <archive> --repo DevChiniwala/atlas
+```
+
+Also check anonymous access, the prerelease flag and exact versioned asset URLs.
+Keep platform scope honest: only the CI runner's actual architecture is native
+runtime evidence. Other targets remain cross-built/experimental. Authenticated
+agent/OpenCrawl behavior remains unverified; no paid calls are needed for release.
+
+## Publish the existing website
+
+Reuse Site `appgprj_6b0829817a648191b0ca4966bd0e4e1d` and its existing URL:
+`https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site`. Preserve the
+locked V2 design. Use the Sites skill/native source helper in the separate
+`atlas-site-preview` repository; never upload the engine worktree, Git metadata,
+ledgers, local policies, transcripts or credentials.
+
+After the real release assets are anonymously available, build the released
+source with these **build-only** values:
+
+```text
+ATLAS_PUBLIC_ORIGIN=https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site
+ATLAS_RELEASE_PUBLISHED=1
+NEXT_TELEMETRY_DISABLED=1
+```
+
+Run the static build, publication checks, web-smoke and a11y-smoke. Copy only the
+validated static output and source provenance into the Site source repository,
+preserving its hosting manifest/identity. Keep the archive unchanged after the
+helper reports its source commit and archive hash.
+
+Deploy the updated version while the existing Site is still owner-only. Confirm
+that the new version is the deployed version **before** changing access to public;
+do not expose the earlier preview during an asynchronous deployment. Then use
+the native Site access control to make the approved website public.
+
+Verify anonymously over HTTPS: all 12 public routes, direct deep links, assets,
+mobile/desktop and both themes, canonical/social/sitemap/robots metadata, actual
+download checksums and the third-party notice file. Test the hosted dashboard with
+synthetic stored/fragment tokens: it must discard them, remain in labeled fixture
+mode and make zero API requests. Inspect actual hosting headers and document
+limits; local Go-server headers do not establish public-host behavior. Preserve
+the public dashboard's noindex policy.
+
+Record source/tag/release/attestation IDs, Site source/archive/version IDs, actual
+URLs and QA evidence. Update HANDOFF.md, IMPLEMENTATION_STATUS.md and RELEASE_AUDIT.md.
+Do not announce launch readiness while an owner check or required gate is absent.

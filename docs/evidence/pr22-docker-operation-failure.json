@@ -1,0 +1,55 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-04T02:07:38.7186110Z",
+    "repository":  "DevChiniwala/atlas",
+    "source_head":  "bcb3423cb62a5f643adf087792cabd787af2f813",
+    "run_id":  47233555241,
+    "attempt":  1,
+    "job_id":  144706611187,
+    "artifact_id":  15788851320,
+    "artifact_sha256":  "b25998e89009032d2f8601944e8301cb05e2f4534ac973cca905fa54d27311b3",
+    "unexpected_rows":  [
+                            {
+                                "fixture":  "rename-field",
+                                "expected":  "FAIL",
+                                "classification":  "CONTRACT_BREAK",
+                                "receipt_hash":  "87d72169a0492cb91b73ca262236424dde815d02958973022819fd2236e7b040",
+                                "candidate_tree_oid":  "3bbdf2c38f95ed2864dc300ac80ab31b1e1e7aad",
+                                "summary":  {
+                                                "verdict":  "NOT_VERIFIED",
+                                                "receipt_id":  "VML6JQST4ITHUQ4HDM3MJHEVMM",
+                                                "receipt_hash":  "87d72169a0492cb91b73ca262236424dde815d02958973022819fd2236e7b040",
+                                                "policy_hash":  "6a7dea3252a4a7b60aca2dc3b0f230b8a7f367fd3fd1d200678d7f0acbdf3a8e",
+                                                "executor_image_digest":  "sha256:dcaf2d0bad54efa5a9a4a0d08b05465bbc0c04b6b552a762a20ca6e274c964b0",
+                                                "input_manifest_hash":  "33a1ac0ab785cf04f3c213341a4394a554d7f5de215920a5e63eed7b5ae3a1e8",
+                                                "checks":  [
+                                                               {
+                                                                   "name":  "typecheck",
+                                                                   "status":  "NOT_VERIFIED",
+                                                                   "exit_code":  -1,
+                                                                   "duration_ms":  0
+                                                               }
+                                                           ],
+                                                "reason":  "Docker operation unavailable or incomplete; no host fallback"
+                                            }
+                            }
+                        ],
+    "other_fixture_expectations_matched":  23,
+    "underlying_docker_cause":  "Not exposed by the bounded private CLI error; no root-cause claim",
+    "controls":  [
+                     "No host fallback",
+                     "No accepted integration",
+                     "No benchmark expectation weakened",
+                     "Original failure retained"
+                 ],
+    "retry":  {
+                  "requested_once":  true,
+                  "run_id":  47233555241,
+                  "scope":  "failed Linux job only",
+                  "result":  "passed all three recorded host checks on attempt 2; only the failed Linux job was requested for retry"
+              },
+    "separate_pr_run":  {
+                            "id":  47233560545,
+                            "result":  "all three hosts passed"
+                        }
+}

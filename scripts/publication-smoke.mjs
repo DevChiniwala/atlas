@@ -3,6 +3,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { publicationOrigin, publicPaths } from "../web/publication.mjs";
+import { betaVersion, releasePublished, releaseAsset, targets } from "../web/release.mjs";
 
 // Inspect the actual static export, independently of the metadata helper's output.
 const root = path.resolve(import.meta.dirname, "..");
@@ -49,11 +50,30 @@ for (const route of publicPaths) {
   );
   assert.deepEqual(
     attributes(head, "meta", "property", "og:image", "content"),
-    [(origin || "http://127.0.0.1:7431") + "/og.svg"],
+    [(origin || "http://127.0.0.1:7431") + "/og.png"],
   );
   checks.push(`${route} canonical, social URL/image and crawler policy`);
 }
 const dashboard = read("dashboard/index.html").split("</head>")[0];
+const downloads = read("downloads/index.html");
+if (releasePublished()) {
+  for (const [target, , ext] of targets)
+    assert.ok(downloads.includes(releaseAsset(`atlas-${betaVersion}-${target}.${ext}`)));
+} else {
+  assert.ok(downloads.includes("Downloads are not enabled in this export"));
+  assert.ok(!downloads.includes("/releases/download/"));
+}
+assert.ok(!downloads.includes("/releases/latest/"));
+checks.push("downloads reflect explicit publication state and use versioned beta links");
+const image = fs.readFileSync(path.join(out, "og.png"));
+assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+assert.equal(image.readUInt32BE(16), 1200);
+assert.equal(image.readUInt32BE(20), 630);
+checks.push("social image is an actual 1200 by 630 PNG");
+const notices = read("third-party-notices.txt");
+assert.ok(notices.includes("ATLAS LICENSE") && notices.includes("ATLAS ATTRIBUTION"));
+assert.ok(notices.includes("Next.js ") && notices.includes("bundled component / dist/compiled/"));
+checks.push("public export retains application, dependency and Next.js bundled notices");
 assert.deepEqual(attributes(dashboard, "meta", "name", "robots", "content"), [
   "noindex, nofollow",
 ]);

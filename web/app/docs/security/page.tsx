@@ -40,9 +40,9 @@ export default function Page() {
       </p>
       <h2>Reporting a vulnerability</h2>
       <p>
-        Follow SECURITY.md in the private repository. Do not post credentials,
-        private source or exploitable details publicly. No independent security
-        certification is claimed.
+        Follow the repository’s SECURITY.md reporting instructions. Do not post
+        credentials, private source or exploitable details publicly. No
+        independent security certification is claimed.
       </p>
     </Guide>
   );

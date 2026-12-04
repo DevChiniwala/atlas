@@ -1,5 +1,33 @@
 # Engineering decisions
 
+26. CI artifacts must describe the current job, not checked-in historical files.
+Use a fresh, ignored job-start marker and require matching source, time,
+platform, successful commands and static/Docker phase before collecting native
+package or publication proof. Preserve original report hashes; do not issue a
+verification receipt from this collector. Upload browser evidence only from the
+Linux job that actually ran it. Name each Docker phase and keep its full checks
+and consent environment. Run feature CI through PRs and retain master push CI,
+avoiding duplicate feature contexts that unnecessarily delay protected merges.
+
+25. Public-source access follows the completed history/artifact/privacy audit;
+beta packages and Site publication remain separately gated. Protect master with
+strict GitHub-Actions-bound checks, mandatory PRs and conversation resolution,
+including administrators, without force pushes or deletion. This single-owner
+repository has no independent GitHub approver configured: approval count zero
+does not imply independent review. Preserve that limitation rather than issuing
+self-approval or bypassing a required check. Initially require the three checks
+present on the existing PR stack; add the new security check after those PRs
+integrate. Do not weaken protection to unblock a failed or stale check.
+
+24. The first public target is v0.1.0-beta.1. Publish an audited, unannounced source
+candidate before relying on public CI; tag and announce only after the exact
+integrated source passes. Runtime packages still require Node/pnpm. Public static
+dashboards ignore auth tokens and cannot enter live mode; loopback API authority
+remains in Go. Published download links require an explicit build flag and exact
+versioned assets. A tag must equal the declared version and current remote master,
+with a clean checkout. Local checks, static metadata and cross-compilation do not
+constitute a release, provider verification or native runtime evidence.
+
 23. A failed claim lookup is not evidence that no lease exists. Return a private
 typed error and abort intent publication; map it to environment exit 4 without
 leaking corrupt field values. Preserve no-claim and recovery behavior. Precompile

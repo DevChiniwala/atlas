@@ -1,0 +1,97 @@
+{
+    "note":  "Unannounced audited source candidate. No beta, deployment, merge, force update or billing change. PRs and strict CI required; solo-owner approval count is zero, not an independent review approval.",
+    "repository":  {
+                       "default_branch":  "master",
+                       "full_name":  "DevChiniwala/atlas",
+                       "private":  false,
+                       "security_and_analysis":  {
+                                                     "dependabot_security_updates":  {
+                                                                                         "status":  "disabled"
+                                                                                     },
+                                                     "secret_scanning":  {
+                                                                             "status":  "enabled"
+                                                                         },
+                                                     "secret_scanning_non_provider_patterns":  {
+                                                                                                   "status":  "disabled"
+                                                                                               },
+                                                     "secret_scanning_push_protection":  {
+                                                                                             "status":  "enabled"
+                                                                                         },
+                                                     "secret_scanning_validity_checks":  {
+                                                                                             "status":  "disabled"
+                                                                                         }
+                                                 }
+                   },
+    "branch":  {
+                   "name":  "master",
+                   "protected":  true,
+                   "sha":  "60c2914ceef1be40d0f14dbd0e365fde83d68512"
+               },
+    "recorded_at":  "2026-12-03T23:30:19.6836941Z",
+    "private_vulnerability_reporting":  {
+                                            "enabled":  true
+                                        },
+    "protection":  {
+                       "url":  "https://api.github.com/repos/DevChiniwala/atlas/branches/master/protection",
+                       "required_status_checks":  {
+                                                      "url":  "https://api.github.com/repos/DevChiniwala/atlas/branches/master/protection/required_status_checks",
+                                                      "strict":  true,
+                                                      "contexts":  [
+                                                                       "test (ubuntu-24.04)",
+                                                                       "test (macos-latest)",
+                                                                       "test (windows-latest)"
+                                                                   ],
+                                                      "contexts_url":  "https://api.github.com/repos/DevChiniwala/atlas/branches/master/protection/required_status_checks/contexts",
+                                                      "checks":  [
+                                                                     {
+                                                                         "context":  "test (ubuntu-24.04)",
+                                                                         "app_id":  15368
+                                                                     },
+                                                                     {
+                                                                         "context":  "test (macos-latest)",
+                                                                         "app_id":  15368
+                                                                     },
+                                                                     {
+                                                                         "context":  "test (windows-latest)",
+                                                                         "app_id":  15368
+                                                                     }
+                                                                 ]
+                                                  },
+                       "required_pull_request_reviews":  {
+                                                             "url":  "https://api.github.com/repos/DevChiniwala/atlas/branches/master/protection/required_pull_request_reviews",
+                                                             "dismiss_stale_reviews":  true,
+                                                             "require_code_owner_reviews":  false,
+                                                             "require_last_push_approval":  false,
+                                                             "required_approving_review_count":  0
+                                                         },
+                       "required_signatures":  {
+                                                   "url":  "https://api.github.com/repos/DevChiniwala/atlas/branches/master/protection/required_signatures",
+                                                   "enabled":  false
+                                               },
+                       "enforce_admins":  {
+                                              "url":  "https://api.github.com/repos/DevChiniwala/atlas/branches/master/protection/enforce_admins",
+                                              "enabled":  true
+                                          },
+                       "required_linear_history":  {
+                                                       "enabled":  false
+                                                   },
+                       "allow_force_pushes":  {
+                                                  "enabled":  false
+                                              },
+                       "allow_deletions":  {
+                                               "enabled":  false
+                                           },
+                       "block_creations":  {
+                                               "enabled":  false
+                                           },
+                       "required_conversation_resolution":  {
+                                                                "enabled":  true
+                                                            },
+                       "lock_branch":  {
+                                           "enabled":  false
+                                       },
+                       "allow_fork_syncing":  {
+                                                  "enabled":  false
+                                              }
+                   }
+}

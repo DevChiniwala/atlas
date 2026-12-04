@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-11-26T04:17:33.939Z",
-  "browser": "158.0.8127.38",
+  "executed_at": "2026-12-03T23:31:48.224Z",
+  "browser": "158.0.8127.89",
   "results": [
     {
       "route": "/",
@@ -26,7 +26,7 @@
       "incomplete": []
     },
     {
-      "route": "/dashboard/",
+      "route": "/downloads/",
       "theme": "dark",
       "violations": [],
       "incomplete": []
@@ -75,6 +75,12 @@
     },
     {
       "route": "/docs/security/",
+      "theme": "dark",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/dashboard/",
       "theme": "dark",
       "violations": [],
       "incomplete": []
@@ -118,7 +124,7 @@
       "incomplete": []
     },
     {
-      "route": "/dashboard/",
+      "route": "/downloads/",
       "theme": "light",
       "violations": [],
       "incomplete": []
@@ -167,6 +173,12 @@
     },
     {
       "route": "/docs/security/",
+      "theme": "light",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "route": "/dashboard/",
       "theme": "light",
       "violations": [],
       "incomplete": []

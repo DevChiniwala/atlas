@@ -1,5 +1,121 @@
 # Implementation status
 
+## Public source candidate; beta verification checkpoint
+
+The audited source candidate is public as of 2026-12-04. Last observed master is
+7e964e5 after normal protected merges of #20–#22. #23 is ready and targets master;
+the final base refresh must pass its own CI. Private vulnerability reporting, dependency alerts,
+secret scanning and push protection are enabled. Master requires a PR, resolved
+conversations and up-to-date Linux/macOS/Windows checks bound to GitHub Actions;
+admins are included and force pushes/deletions are refused. The solo-owner rule
+requires zero independent approvals; this is not an independent review approval.
+The security job is now required alongside all three platform checks. Exact
+configuration: docs/evidence/public-source-protection-security.json. The earlier
+public-source-settings.json captures the original publication-time settings.
+
+Verified #23 source eccceca passes all four jobs in 47247916908. Downloaded
+Linux/Windows/macOS artifact digests, original-report hashes, source/tree equality
+and freshness were checked. The new collector retains actual native/static,
+Docker and publication scopes; no historical browser files are present on
+non-browser hosts. Linux confirms 24 expected benchmark outcomes (11 PASS /
+12 FAIL / one NOT_VERIFIED), four individual PASS receipts and combined FAIL/PASS,
+28 Docker verification results with zero skips, web 12/a11y nine/V2 30/axe 32.
+Clean eccceca passes Node 130, five archives, 15 native static package assertions
+and all three actual publication/package collectors. Evidence:
+public-beta-current-linux-proof.json, public-beta-current-macos-proof.json and
+public-beta-clean-ci-proof.json. Those proofs are tied to eccceca, not silently
+promoted to a subsequent head. No release/attestation/hosted-site result is inferred.
+
+The #22 push's first Linux job correctly returned NOT_VERIFIED on one incomplete
+Docker operation. The other 23 fixture expectations matched. A single failed-job
+retry passed; the PR matrix also passed independently. The original outcome and
+unknown underlying cause remain in pr22-docker-operation-failure.json. No check
+or expected verdict was weakened and no host fallback/retry was added to ATLAS.
+
+The owner has not checked private vulnerability-notification delivery. Beta
+publication remains gated on that check; no release/tag, attestation or Site
+deployment is claimed. Follow docs/BETA_RELEASE_RUNBOOK.md for the remaining work.
+
+Current-source follow-up: scripts/check.mjs passes all five recorded commands:
+205 image-enabled Go test results with zero skips, vet/build, 130 Node tests
+(including four new evidence freshness/phase regressions), and the static build.
+Actionlint passes. The check wrapper now uses the same notice-generating Next
+entry point as pnpm. CI has named Docker phases and a source/time/phase-bound
+collector, so historical checked-in browser reports cannot appear as current
+macOS/Windows proof. Native and Docker reports have separate names. Browser
+artifacts are Linux-only after successful execution; broad historical globs are
+removed. Feature CI runs on PRs; master pushes retain post-merge checks. The new
+workflow needs actual new-head CI before integration.
+
+Earlier public #23 head 11af3f3 passed Linux/macOS/Windows and security on run
+47228679764. Its macOS job log confirms native darwin/arm64 package execution;
+other architectures are not inferred. The old artifact-upload limitation above
+is explicit in public-beta-ci-checkpoint.json. Both #21 runs passed all three
+hosts before its normal merge. Exact local archive, WSL, SBOM and command proof:
+docs/evidence/public-beta-local-proof.json. WSL bootstrap passes seven; extracted
+Windows and Linux each pass CLI fault four / HTTP four / MCP seven. The generated
+237-component SBOM validates against the official CycloneDX 1.6 schema.
+
+Publication audit completed before visibility changed: all reachable local/remote
+and fetched PR history, 23 PRs' collaboration text, 481 retained Actions artifacts,
+119 retained workflow logs and 11 tracked screenshots. Of 600 retained items,
+574 scanned clear and 26 contained 67 reviewed canonical symbol-hash fragments;
+zero unresolved findings. Five negative/positive classifier controls and real
+generic/vendor credential-detection controls passed. The source exception remains
+limited to complete typed symbol hashes. Raw archives/reports remain private;
+docs/evidence/publication-audit-summary.json records hashes and scope. This is
+not a security certification. Six subsequent CI runs had no started job steps.
+
+Clean source 302698b passes with Go 1.27.4 / Node 22.23.5: Go tests/vet, 126
+Node tests, static export, five clean-provenance archives, licenses and all 15
+extracted Windows package assertions with the approved image below. No required
+checks were skipped. Exact command output: docs/evidence/clean-release-check.json.
+Fresh browser checks pass 30 layout/interaction checks from 320px to 3840px in
+both themes, 12 live/fixture web checks, nine accessibility smoke checks, public
+token-discard/loopback controls, 32 axe route/theme/tab combinations with zero
+violations, and local publication metadata/notices. Axe incomplete checks remain
+explicit; this is not WCAG certification. No hosted/public-site QA is inferred.
+
+Runtime follow-up: verified official security patches Go 1.27.4 / Node 22.23.5;
+active requirements, go.mod, CI and both Docker base digests are updated. Fresh
+upgraded-runtime Go race passes 205 results in 16 packages with no failures/skips;
+Node passes 123 and the static export builds. Verifier immutable ID:
+8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7.
+Upgraded-runtime clean archives now pass; final CI and release execution remain pending.
+Clean edcfafa passes five archives and 15 Windows package checks in the old
+environment. Its complete image sequence takes about 826 seconds here; a first
+600-second harness timeout is retained privately. The 1200-second parent budget
+keeps all individual command/check limits and records their actual durations.
+
+Target: v0.1.0-beta.1, public source candidate first, then CI-gated packages and
+the existing Sites website. Repository visibility changed only after the complete
+privacy/history/artifact audit passed; hosting is unchanged. No beta release is
+claimed. The backend API and receipt schema are unchanged.
+
+Implemented: patched cross-spawn 7.1.0 override/lock/notices; loopback-only dashboard
+authentication; public fixture mode discards credentials and sends no API traffic;
+publication-gated downloads; version-pinned asset URLs; real PNG social/favicons;
+correct getting-started commands; SHA-pinned CI/security checks; release source
+preconditions; reusable CI before tag publication; inventory-derived SBOM and
+draft-first prerelease workflow without asset overwrite.
+
+Local verification: 205 image-enabled Go race PASS results in 16 packages, zero
+failures/skips; 123 Node tests; vet; static build; 12 real browser checks; nine
+accessibility smoke checks; actual combined Docker FAIL/PASS fixtures. New browser
+origin regression passes four public-looking hosts with zero API calls and a
+loopback refresh/disconnect control. These intercepted origins are not deployed
+sites. Npm dependency audit reports zero advisories after the patch; govulncheck
+1.10.0 exits zero. Notice inventory covers 237 installed components. Local all-ref
+Gitleaks scan is clear after the typed symbol-hash false-positive exception, with
+a positive credential-detection control. Retained Actions artifacts/logs are still
+fully audited as described above; source scanning alone did not clear publication.
+
+Pending: exact clean-source archives, final release workflow runtime/attestation
+execution, current GitHub CI/review and normal integration of the outstanding
+stack. Public website/anonymous hosted QA and private vulnerability reporting are
+not enabled. Real provider compatibility remains unverified. No external message,
+model call, paid setting change, protected-ref update or cloud deployment occurred.
+
 ## Review closure on existing PR #22 (unmerged)
 
 Clean 13e78cd packages are verified locally: five checked archives; extracted

@@ -2,6 +2,34 @@
 
 Inspected official repository files, releases and documentation during this build.
 
+Runtime audit, 2026-12-04: official [Node index](https://nodejs.org/dist/index.json)
+identifies 22.23.5 as the current 22 LTS security release; its
+[release notes](https://nodejs.org/en/blog/release/v22.23.5) describe HTTP/2/TLS fixes.
+The official [Go index](https://go.dev/dl/?mode=json) and
+[release history](https://go.dev/doc/devel/release) identify 1.27.4, including
+compiler/linker and net/http security fixes. Previous govulncheck exit zero did
+not establish that the build toolchain needed no patches. Windows SDK archives
+were verified against official SHA256 values. Official Docker manifest indices:
+golang:1.27.4-bookworm = ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34;
+node:22.23.5-bookworm-slim = be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb.
+The verifier template pins both. New Go runtime notices are preserved; historical
+benchmark/compiler evidence is not relabeled as upgraded-runtime testing.
+
+Public-beta preparation, 2026-12-04: verified the upstream
+[cross-spawn advisory](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)
+and [7.1.0 release](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0).
+The existing MCP SDK 1.32.2 accepts ^7.0.5; the root override pins patched MIT
+7.1.0 without an SDK interface change. Updated unchanged notices are retained.
+Npm rates this advisory critical while upstream rates it high; affected Windows
+batch-file paths are described upstream, not claimed demonstrated in ATLAS.
+Verified official govulncheck 1.10.0 and Gitleaks 8.30.1 documentation/releases;
+scanner archives are checked against official release SHA256 values. These tools
+are not bundled as product runtime code. Official Action refs were resolved to
+commit SHAs. Attest Build Provenance 4.2.2's versioned action.yml confirms
+subject-path and its pinned nested action. The CycloneDX 1.6 JSON reference defines
+the inventory output; its scope includes installed build/test components and
+excludes OS/container completeness. No upstream implementation was copied.
+
 Portable-path closure, 2026-12-03: verified Microsoft's
 [file naming rules](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file),
 including the documented superscript COM/LPT aliases and reserved control range.

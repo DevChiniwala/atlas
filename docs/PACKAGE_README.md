@@ -4,11 +4,13 @@ Parallel agents. One verified result.
 
 This package contains the ATLAS executable, the TypeScript/MCP runtime sources,
 a static website/dashboard, policy documentation and third-party notices.
-It is a development build, not a signed release or a hosted service.
+Local packaging does not publish a release. Published beta assets and their
+build attestations are available only after the release gate passes. The core
+does not require a hosted service.
 
 ## Prerequisites and setup
 
-Use Git with merge-tree --write-tree, Node 22 LTS and pnpm 10.33.2.
+Use Git with merge-tree --write-tree, Node 22.23.5 and pnpm 10.33.2.
 Go is not needed to run this extracted package. Docker is optional for static
 analysis and required for approved verification. Never run repository tests on
 the host as a fallback.
@@ -80,5 +82,5 @@ verification needs explicit ATLAS_BENCH_TEST_IMAGE; see docs/BENCHMARKS.md. A st
 compiler oracle never authorizes integration or substitutes for missing checks.
 
 Original source: Apache-2.0. Required dependency licenses and notices are retained
-in THIRD_PARTY_NOTICES.md and docs/licenses. Private development repository:
-https://github.com/DevChiniwala/atlas (access required).
+in THIRD_PARTY_NOTICES.md and docs/licenses. Source and publication status:
+https://github.com/DevChiniwala/atlas. Until publication, access is restricted.

@@ -1,0 +1,370 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-03T23:47:54.790Z",
+  "functional_source_commit": "302698bf2cc6922122d9468213904e271428df6b",
+  "source_dirty": false,
+  "go": "1.27.4",
+  "node": "v22.23.5",
+  "verifier_image": "sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7",
+  "commands": [
+    {
+      "command": "go test -race -json -count=1 ./...",
+      "result": "PASS",
+      "packages": 16,
+      "passed": 205,
+      "failed": 0,
+      "skipped": 0,
+      "raw_log_sha256": "b397b38215e91d3b72d09212fc6240823f31fa5ebbbe975ca5f18f4d19e879d1"
+    },
+    {
+      "command": "node scripts/clean-release-check.mjs",
+      "environment": {
+        "ATLAS_VERSION": "0.1.0-beta.1",
+        "ATLAS_AUDIT_OFFLINE": "1",
+        "ATLAS_TEST_IMAGE": "sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7",
+        "ATLAS_PACKAGE_TEST_IMAGE": "sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOTOOLCHAIN": "local"
+      },
+      "result": "PASS",
+      "evidence": "clean-release-check.json",
+      "node_tests": 126,
+      "package_assertions": 15
+    },
+    {
+      "command": "node scripts/demo.mjs",
+      "result": "PASS",
+      "environment": {
+        "ATLAS_TEST_IMAGE": "sha256:8874619a39d3b57d9c162337d7e3655146521394b71dbbe89ea76966186edae7"
+      },
+      "evidence": "public-beta-demo.json"
+    },
+    {
+      "command": "node D:/OpenSource/reviews/atlas-public-beta-2026-12-04/windows-package-faults.mjs",
+      "result": "PASS",
+      "cli": 4,
+      "http": 4,
+      "mcp": 7
+    },
+    {
+      "command": "wsl.exe -d Ubuntu-24.04 -u devch -- bash /mnt/d/OpenSource/reviews/atlas-public-beta-2026-12-04/linux-package-faults.sh /home/devch/oss-campaign/atlas-wsl-check.wvRJ2J",
+      "result": "PASS",
+      "cli": 4,
+      "http": 4,
+      "mcp": 7
+    },
+    {
+      "command": "python D:/OpenSource/reviews/atlas-public-beta-2026-12-04/validate-sbom.py",
+      "result": "PASS",
+      "helper_sha256": "f5f4c9208ba15193fe5da64377184e76aa9b6c4c872efeb273e4e88c302f6090"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "result": "PASS",
+      "scope": "Local/intercepted origins only; no hosted-site claim"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "result": "PASS",
+      "scope": "Local/intercepted origins only; no hosted-site claim"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "result": "PASS",
+      "scope": "Local/intercepted origins only; no hosted-site claim"
+    },
+    {
+      "command": "node scripts/dashboard-origin-smoke.mjs",
+      "result": "PASS",
+      "scope": "Local/intercepted origins only; no hosted-site claim"
+    },
+    {
+      "command": "node scripts/website-audit.mjs",
+      "result": "PASS",
+      "scope": "Local/intercepted origins only; no hosted-site claim"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "result": "PASS",
+      "scope": "Local/intercepted origins only; no hosted-site claim"
+    }
+  ],
+  "packages": [
+    {
+      "target": "linux/amd64",
+      "archive": "atlas-0.1.0-beta.1-linux-amd64.tar.gz",
+      "sha256": "1ef7dc006dd80d7f740250ed737daba23601aaf89a333f9da2992c082474abdb",
+      "size_bytes": 6033657
+    },
+    {
+      "target": "linux/arm64",
+      "archive": "atlas-0.1.0-beta.1-linux-arm64.tar.gz",
+      "sha256": "f35db71b0fa3b05348e900ced4ae2b7616aa8da996a34ae1177574033ee682bf",
+      "size_bytes": 5585789
+    },
+    {
+      "target": "darwin/amd64",
+      "archive": "atlas-0.1.0-beta.1-darwin-amd64.tar.gz",
+      "sha256": "abca5aaf9f1be56aa292a1439d7b92c4f31eab5a564a5bf07cc7cd4e4665c963",
+      "size_bytes": 6020237
+    },
+    {
+      "target": "darwin/arm64",
+      "archive": "atlas-0.1.0-beta.1-darwin-arm64.tar.gz",
+      "sha256": "9a591e39db16ef935c2e7e5c84b1d098103ea1dc3e8cebe2aa2c1b20b7d4b6cf",
+      "size_bytes": 5671022
+    },
+    {
+      "target": "windows/amd64",
+      "archive": "atlas-0.1.0-beta.1-windows-amd64.zip",
+      "sha256": "69155bd23851f56b87ef53ee4732abc7ecff86d1639466d982091b01458e793e",
+      "size_bytes": 6499079
+    }
+  ],
+  "native_windows": {
+    "package_assertions": [
+      "archive checksum",
+      "native extraction",
+      "dashboard and notices retained",
+      "production dependency installation",
+      "native doctor",
+      "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+      "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+      "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+      "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+      "packaged local-config inheritance, alias and file-selection fixture",
+      "packaged project-reference build and original-source consumer evidence",
+      "packaged Git-snapshot config/type packages with versioned fingerprints",
+      "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+      "narrowed configuration cannot authorize unverified integration",
+      "Docker candidate FAIL/PASS with individual PASS and stale landing rejection"
+    ],
+    "commands": [
+      {
+        "command": "tar",
+        "args": [
+          "-xf",
+          "D:\\OpenSource\\temp\\windows\\atlas-clean-release-9WAgO8\\source\\dist\\packages\\atlas-0.1.0-beta.1-windows-amd64.zip",
+          "-C",
+          "D:\\OpenSource\\temp\\windows\\atlas-extracted-package-DGfq8k"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:13:51.606Z",
+        "duration_ms": 264
+      },
+      {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/s",
+          "/c",
+          "pnpm install --prod --frozen-lockfile --ignore-scripts --offline"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:13:51.871Z",
+        "duration_ms": 2767
+      },
+      {
+        "command": "D:\\OpenSource\\temp\\windows\\atlas-extracted-package-DGfq8k\\bin\\atlas.exe",
+        "args": [
+          "doctor"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:13:54.638Z",
+        "duration_ms": 891
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/mcp-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:13:55.529Z",
+        "duration_ms": 15021
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/context-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:14:10.550Z",
+        "duration_ms": 23223
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/board-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:14:33.774Z",
+        "duration_ms": 36210
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/demo.mjs"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:15:09.984Z",
+        "duration_ms": 80164
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "benchmarks/run.mjs",
+          "--cases",
+          "rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:16:30.148Z",
+        "duration_ms": 70013
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--project-config"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:17:40.162Z",
+        "duration_ms": 105239
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--project-references"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:19:25.402Z",
+        "duration_ms": 144763
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--snapshot-packages"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:21:50.166Z",
+        "duration_ms": 118913
+      },
+      {
+        "command": "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--imported-packages"
+        ],
+        "exit_code": 0,
+        "started_at": "2026-12-03T23:23:49.084Z",
+        "duration_ms": 124124
+      }
+    ]
+  },
+  "wsl": {
+    "tested_at": "2026-12-03T23:38:41.082Z",
+    "distribution": "Ubuntu-24.04",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "uid": 1000,
+    "workspace": "/home/devch/oss-campaign/atlas-wsl-check.wvRJ2J",
+    "package_sha256": "1ef7dc006dd80d7f740250ed737daba23601aaf89a333f9da2992c082474abdb",
+    "node_sha256": "cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8",
+    "pnpm_sha256": "7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610",
+    "checks": [
+      "checksums verified",
+      "nonroot native WSL execution on Linux filesystem",
+      "production dependency install without lifecycle scripts",
+      "doctor analyzer available",
+      "Git-clean semantic conflict detected",
+      "compatible control detected",
+      "no required execution policy produces NOT_VERIFIED"
+    ],
+    "doctor": {
+      "agent_adapters": {
+        "claude": {
+          "observeToolCalls": true,
+          "canBlockPreWrite": false,
+          "canStreamEvents": true,
+          "supportsTaskIntent": false,
+          "supportsControlledExec": false
+        },
+        "codex": {
+          "observeToolCalls": true,
+          "canBlockPreWrite": false,
+          "canStreamEvents": true,
+          "supportsTaskIntent": false,
+          "supportsControlledExec": true
+        }
+      },
+      "analyzer_available": true,
+      "opencrawl": "repository unavailable",
+      "provider_authentication": "not probed",
+      "schema_version": "1",
+      "tools": [
+        {
+          "available": true,
+          "name": "git",
+          "path": "/usr/bin/git"
+        },
+        {
+          "available": true,
+          "name": "node",
+          "path": "/home/devch/oss-campaign/atlas-wsl-check.wvRJ2J/tools/node-v22.23.5-linux-x64/bin/node"
+        },
+        {
+          "available": true,
+          "engine_available": true,
+          "engine_version": "29.3.1",
+          "name": "docker",
+          "path": "/usr/bin/docker"
+        },
+        {
+          "available": false,
+          "name": "claude"
+        },
+        {
+          "available": false,
+          "name": "codex"
+        }
+      ],
+      "verification": "NOT_VERIFIED"
+    },
+    "fixture_results": [
+      {
+        "classification": "CONTRACT_BREAK",
+        "verdict": "NOT_VERIFIED",
+        "tree": "e65b10b032a8b1b56172bb95f0fafc449e694e44"
+      },
+      {
+        "classification": "NO_DETECTED_CONFLICT",
+        "verdict": "NOT_VERIFIED",
+        "tree": "180c53312da81d7505cd61765e659a210e805e7e"
+      }
+    ]
+  },
+  "sbom": {
+    "recorded_at": "2026-12-03T23:37:28.996822+00:00",
+    "source_commit": "302698bf2cc6922122d9468213904e271428df6b",
+    "standard": "CycloneDX 1.6",
+    "schema_source": "https://github.com/CycloneDX/specification/tree/1.6/schema",
+    "schema_sha256": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93",
+    "sbom_sha256": "2c33ab7e0db86632754e4943ac3fc8770c4365730ef93b7ed4459b5451ffbb09",
+    "application_version": "0.1.0-beta.1",
+    "components": 237,
+    "validator": "jsonschema 4.23.0",
+    "result": "PASS",
+    "scope": "Installed Go and JavaScript runtime, build and test dependencies on the build host; not an OS/container inventory",
+    "release_published": false
+  },
+  "limits": [
+    "No published beta, release attestation or hosted-site QA is inferred",
+    "Mac/ARM compilation is not native runtime proof; current GitHub CI is tracked separately",
+    "No authenticated provider call, model credit use or real OpenCrawl workspace validation",
+    "Historical public-beta-benchmark.json used the previous image and is not relabeled as patched-runtime benchmarking",
+    "Owner-side vulnerability-notification delivery remains unchecked; beta publication is gated"
+  ]
+}

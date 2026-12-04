@@ -21,7 +21,7 @@ export default function Guide({
     <>
       <Header />
       <main id="main" className="docs">
-        <span className="eyebrow">ATLAS / DEVELOPMENT PREVIEW</span>
+        <span className="eyebrow">ATLAS / BETA CANDIDATE</span>
         <h1>{title}</h1>
         <p className="lead">{description}</p>
         <nav className="docs-subnav" aria-label="Guide pages">
@@ -35,7 +35,8 @@ export default function Guide({
         {children}
         <p className="guide-callout">
           Local-first. No model credentials are needed for preflight or the
-          deterministic fixture. This source repository is currently private.
+          deterministic fixture. See Downloads for publication status and
+          runtime requirements.
         </p>
       </main>
     </>

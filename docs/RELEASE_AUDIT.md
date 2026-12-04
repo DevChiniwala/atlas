@@ -1,5 +1,65 @@
 # Release acceptance audit
 
+Latest observed protected master is 7e964e5 after normal #20–#22 integration.
+All three platforms passed for each integrated head; #22's first push failure
+(incomplete Docker operation / NOT_VERIFIED) remains recorded separately from
+its successful one-time failed-job retry. Security is now a required master
+check, alongside the three strict platform checks, with no admin bypass.
+
+#23 eccceca passes four current jobs. Verified downloaded CI artifact digests,
+source/tree equality, fresh phase reports and original report hashes establish
+actual native Linux/Windows/macOS scopes, Linux Docker execution, 24 expected
+bench outcomes, 28 verification results/no skips and browser 12/9/30/32 coverage.
+The clean source also passes Node 130, five archives, 15 static native assertions
+and real package/publication collectors. Exact records: public-beta-current-linux-proof,
+public-beta-current-macos-proof and public-beta-clean-ci-proof JSON files.
+The final refreshed head still needs its own checks before normal #23 landing.
+Owner notification delivery remains unchecked; no beta/tag, attestation or Site
+deployment is claimed. Prior checkpoints below are historical.
+
+Latest 2026-12-04 follow-up: public master 6a1908c includes normal #20/#21
+merges after required checks. #22 at bcb3423 has current CI underway. Earlier
+#23 11af3f3 passes all three hosts/security; new evidence-collector workflow
+changes remain unmerged and require a new-head run. The collector refuses stale
+source/time/platform/phase reports, replacing historical artifact globs. Its four
+regressions and actionlint pass; scripts/check.mjs passes Go 205/no skips,
+vet/build, Node 130 and the notice-generating static build. These are local results.
+
+Additional clean-302698b proof: WSL bootstrap seven, Windows/Linux native CLI
+four / HTTP four / MCP seven, generated SBOM validated against official
+CycloneDX 1.6. See public-beta-local-proof.json and public-beta-ci-checkpoint.json.
+Owner notification delivery is still unchecked. No beta/tag, attestation,
+public Site deployment or anonymous hosted QA is claimed. The remaining concrete
+release procedure is in BETA_RELEASE_RUNBOOK.md. Earlier dated entries are
+historical snapshots and do not override this checkpoint.
+
+2026-12-04 source-publication checkpoint: the source candidate is public after
+all 600 retained Actions items, fetched PR/source history, collaboration text and
+tracked screenshots were reviewed, with zero unresolved credential findings.
+Private raw records stay outside this repository. Summary and configuration:
+publication-audit-summary.json and public-source-settings.json. Master is now
+protected by strict PR/CI requirements including administrators; no merge,
+published beta or Site deployment has occurred. Independent review is not claimed.
+
+Clean 302698b on patched Go 1.27.4 / Node 22.23.5 passes tests/vet, 126 Node
+tests, the static export, five archives, notice audit and 15 native Windows
+package assertions including real Docker execution. Browser coverage now passes
+30 V2 checks (320px–3840px, both themes), 12 web/nine accessibility checks,
+public-origin credential controls and 32 axe combinations. Required current
+GitHub CI, integration, actual release/attestation and anonymous hosted QA remain.
+Earlier entries below describe historical checkpoints and do not override this.
+
+Public-beta preparation (2026-12-04) is unmerged on codex/public-beta-readiness.
+The npm audit newly identified GHSA-ghv9-86vm-4v8m in cross-spawn 7.0.6; patched
+7.1.0 is pinned and the fresh audit is clear. This did not demonstrate an ATLAS
+exploit. Hosted dashboard token handling is now loopback-only, covered by real
+browser negative/positive controls. Local checks pass Go race 205/16 packages,
+Node 123, vet, static export, actual Docker demo, browser 12/a11y nine. The release
+workflow and downloads are preparation, not a published beta. Retained GitHub
+logs/artifacts, final clean packages, current CI, review, repository protection and
+hosted public QA remain launch gates. Historical checkpoints below are not
+current release approval.
+
 Updated 2026-12-03 after approved integration of #12–#19 into master 60c2914.
 Its application tree exactly matches tested API head 2095c6b. All eight source
 heads passed Linux/macOS/Windows CI. Post-merge master run 47142228428 also

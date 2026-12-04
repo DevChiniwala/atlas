@@ -9,13 +9,15 @@ export default function Page() {
     <Guide
       title={"Run your first integration."}
       description={
-        "Build from the authorized source checkout, inspect a conflict offline, then explicitly enable container verification."
+        "Build the source or use a published package, inspect a conflict offline, then explicitly enable container verification."
       }
     >
       <h2>1. Build the local tools</h2>
       <p>
-        Use Go 1.27.1, Node 22 and pnpm 10.33.2. Git must support merge-tree
-        --write-tree. Clone access is limited to repository collaborators.
+        Use Go 1.27.4, Node 22.23.5 and pnpm 10.33.2. Git must support
+        merge-tree --write-tree. Published packages need Node and pnpm but do
+        not need Go. Check <a href="/downloads/">Downloads</a> for beta
+        availability.
       </p>
       <pre>
         {
@@ -55,7 +57,7 @@ export default function Page() {
       <h2>4. Open your project</h2>
       <pre>
         {
-          "atlas --repo /path/to/repo init\natlas --repo /path/to/repo preflight agent/a agent/b\natlas --repo /path/to/repo open"
+          "./bin/atlas --repo /path/to/repo init\n./bin/atlas --repo /path/to/repo preflight agent/a agent/b\n./bin/atlas --repo /path/to/repo open"
         }
       </pre>
       <p>

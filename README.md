@@ -2,6 +2,11 @@
 
 **Parallel agents. One verified result.**
 
+Beta target: **v0.1.0-beta.1**. Consult [GitHub Releases](https://github.com/DevChiniwala/atlas/releases)
+for published versions. Local packaging does not publish a release; public assets
+require source/privacy review, current CI and verified packaging. The website's
+Downloads page explains runtime requirements and export publication state.
+
 Benchmark v2 now measures 24 synthetic cases with real Git/path baselines,
 compiler evidence and optional approved container receipts. Run `pnpm bench`;
 see [methodology and limits](docs/BENCHMARKS.md) and the current
@@ -16,9 +21,11 @@ ATLAS detects incompatible TypeScript changes across Git branches and verifies t
 
 ## Build and try it locally
 
-Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.1, Node 22.23.4, pnpm 10.33.2. Install dependencies once; preflight and the fixture then work offline without providers or API keys. The development repository is private; obtain access to DevChiniwala/atlas, then start in a checkout of this source.
+Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.4, Node 22.23.5, pnpm 10.33.2. The source candidate is public; a beta release is still gated on current CI and integration. Install dependencies once; preflight and the fixture then work offline without providers or API keys. Start in the source checkout; extracted runtime packages do not require Go.
 
 ```sh
+git clone https://github.com/DevChiniwala/atlas.git
+cd atlas
 pnpm install --frozen-lockfile --ignore-scripts
 go build -o bin/atlas ./cmd/atlas
 ./bin/atlas doctor
