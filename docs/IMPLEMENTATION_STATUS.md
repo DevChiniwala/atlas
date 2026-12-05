@@ -8,6 +8,13 @@ The existing publication workflow must pass after protected integration; then
 all actual artifacts and the new hosted export need their own checks. Current
 Site version4 remains live and unchanged until the verified replacement exists.
 
+**Current CI correction:** PR #35's initial macOS job145481908092 exposed a
+symlinked temporary-path entry-guard failure. A local directory-junction
+regression reproduces it without weakening denial checks. Canonicalizing both
+module and argv paths fixes direct/aliased execution. Focused release tests10,
+full138 (zero failures/skips), web12 and accessibility9 pass locally; exact proof
+is beta2-release-entry-regression.json. Current-head CI is still required.
+
 **Active security gate:** current-head CI correctly rejected cross-spawn7.1.0
 under GHSA-w3gc-668g-rf8f. Local source now pins7.1.2 plus the separately affected
 minimatch11.x to11.0.10, with zero known advisories in the frozen-lock audit.

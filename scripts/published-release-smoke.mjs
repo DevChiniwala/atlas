@@ -3,7 +3,7 @@ import path from "node:path";
 import os from "node:os";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const root = path.resolve(import.meta.dirname, "..");
 export const releaseSource = "dd0e5cdd89164aebbe5439adc984664d5adc9604";
@@ -340,10 +340,16 @@ export async function publishedReleaseSmoke() {
   }
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
-) {
+function isMainInvocation(url, entry = process.argv[1]) {
+  if (!entry) return false;
+  try {
+    return fs.realpathSync(fileURLToPath(url)) === fs.realpathSync(entry);
+  } catch {
+    return false;
+  }
+}
+
+if (isMainInvocation(import.meta.url)) {
   const out = path.join(root, "dist");
   fs.mkdirSync(out, { recursive: true });
   const file = path.join(

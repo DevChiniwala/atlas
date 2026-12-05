@@ -1,9 +1,10 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-04. Current beta source: protected master
-`dd0e5cdd89164aebbe5439adc984664d5adc9604`, tagged `v0.1.0-beta.1`.
-The beta and updated website are public. All eight release assets/provenance and
-anonymous hosted functionality are verified. Site version 4 uses static Worker
+Updated 2026-12-05. Protected master is a266f90 after normal PR #34 integration.
+The published beta.1 remains tied to dd0e5cdd89164aebbe5439adc984664d5adc9604;
+its runtime dependency advisory is disclosed in SECURITY_UPDATE_2026-12-05.md.
+Beta.2 is an unpublished candidate in PR #35. Do not reuse beta.1 evidence for it.
+Site version 4 remains public and uses static Worker
 source 4d838556ab6114527b16e8e531d3cb41f20cc954. All 97 actual hosted asset hashes
 and five headers pass, including enforced CSP denial of unapproved inline code.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
@@ -105,6 +106,17 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+PR #35's first macOS source check (job145481908092) correctly failed the
+release-selection denial assertion. Node resolved the temporary module through
+/private/var but argv retained the /var alias, so the CLI entry guard did not run.
+The same failure was reproduced locally with a directory junction: five of six
+focused tests passed before correction. The guard now canonicalizes both paths;
+the original denial assertion remains, exercised for direct and aliased entries.
+All ten focused release tests and full138 tests pass after correction, with zero
+failures/skips. Web12 and accessibility9 also pass on the approved image fixture.
+Exact local results: beta2-release-entry-regression.json. New-head CI must still
+pass; no failed/superseded run is represented as a successful gate.
 
 PR #34 is now normally merged as a266f90dc776161cfaefdeb3e3be873c3aac2a9b,
 parents51d6487/c195632 and exact tested tree1975c53f. All nine c195632 checks
