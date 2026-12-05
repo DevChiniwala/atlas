@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-05T03:18:36.259Z",
+  "site_source": "d7b0080d47d17f2947a11e84612175bcced40872",
+  "release_source": "89dda6996e6107e34f4e992b48f5677302b00d30",
+  "local_gzip_sha256": "675b37620770b922922e2ebd1638d829aa1853858c3b6c2ca0bad3e01e2c71ba",
+  "bytes": 813202,
+  "files": [
+    ".openai/hosting.json",
+    "build-proof.json",
+    "server/index.js"
+  ],
+  "worker_sha256": "84b6d7bee66d99fda55cb386da0eb3391380f9797b46a55d123cd0394cc5fec5",
+  "assets": 97,
+  "scope": "Exact clean pushed Site source; deploy archive contains only manifest, matching static asset proof and approved Worker; platform-normalized archive content hash is a separate value"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-05T02:28:54.391Z",
+  "completed": true,
+  "worker_sha256": "84b6d7bee66d99fda55cb386da0eb3391380f9797b46a55d123cd0394cc5fec5",
+  "assets": 97,
+  "checks": [
+    "97 static assets have original hashes and all five security headers",
+    "real 404, denied writes and canonical redirect",
+    "12 exported pages hydrate under their exact script-hash policies",
+    "interactive demo, both themes 320–3840px and keyboard-dismissed mobile navigation",
+    "six fixture dashboard tabs, cleared synthetic credentials, zero API calls, zero CSP violations and page errors"
+  ],
+  "csp_violations": [],
+  "page_errors": [],
+  "api_requests": [],
+  "scope": "Local HTTP and real Chromium with production origin intercepted to exact generated static Worker; hosted deployment is separately verified"
+}

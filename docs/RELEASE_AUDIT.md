@@ -8,7 +8,11 @@ it does not mean arbitrary projects, languages or providers are supported.
 
 Source remediation/versioning is integrated through PR #35 at89dda699, with
 all nine final-head checks passed and tested/merged tree equality verified.
-Beta.2 is still unpublished; the exact-master tag workflow remains required. The original beta.1
+The exact-master tag workflow47467657185 passed all four checks and publisher;
+release469970584 is public. All eight actual downloads/checksums/attestations and
+the actual238-component SBOM validate. Native run47471038060 passes all five
+targets15 checks each, with original result digests/source/timing verified.
+Site5 is saved and awaits deployment; Site4 remains live. The original beta.1
 runtime remains affected by the disclosed advisory. Historical functional
 native/provenance results do not clear that dependency or prove beta.2 execution.
 See [security update](SECURITY_UPDATE_2026-12-05.md).
@@ -17,7 +21,7 @@ See [security update](SECURITY_UPDATE_2026-12-05.md).
 
 | Criterion | Observed evidence / practical limit | State |
 |---|---|---|
-| Clone and build | Prior anonymous clean clone, pinned tools, source CI and native runtime package checks; beta.2 exact-source publication pending | PASS implemented; new artifact PENDING |
+| Clone and build | Actual clean89dda699 clone/build/doctor/offline demo, five local clean-provenance builds and exact-source published artifacts | PASS |
 | Doctor | Actual executable/adapter/container checks; configured client auth is not authenticated interoperability | PASS documented scope |
 | Offline preflight | No network/model key required; deterministic static fixtures | PASS |
 | Git-clean semantic conflict | AuthResponse userId/subjectId cross-file contract evidence and compiler locations | PASS |
@@ -52,9 +56,7 @@ work, not blockers concealed as shipped behavior. This is an early beta.
 
 ## Next required evidence
 
-Execute the exact-master beta.2
-release workflow, verify eight actual downloads/checksums/attestations and the
-actual CycloneDX SBOM, then verify five matching native published archives.
+Collect five matching native published-archive results from47471038060.
 Only then promote the same public Site and repeat actual byte/header/browser
 checks. Update HANDOFF.md and IMPLEMENTATION_STATUS.md from those measured facts.
 Never replace beta.1 assets or relabel an old/native/candidate result as beta.2.

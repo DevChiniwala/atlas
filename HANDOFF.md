@@ -10,15 +10,21 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
   integration. Its tree9acd83d3 matches tested head09b5696. All nine checks passed,
   including full Linux Docker/browser checks; docs/evidence/pr35-integration.json
   retains the exact jobs/parents. New annotated beta.2 tag1f896712 points to that
-  source. Release workflow47467657185 passed all four checks; publisher is running.
-  No published beta.2 asset is claimed until independently downloaded/verified.
+  source. Release workflow47467657185 passed all four checks and publisher.
+  Beta.2 release469970584 published at2026-12-05T03:00:11Z. All eight actual
+  anonymous downloads, checksums and exact-source attestations pass; its actual
+  238-component SBOM validates against CycloneDX1.6. See beta2-release-* evidence.
+  Native run47471038060 passes ALL FIVE targets,15 checks each. Downloaded five
+  result artifacts match digests, source/script identities and job timing;
+  beta2-native-published-five.json retains exact evidence and static/mock limits.
 - Published beta.1 remains at dd0e5cdd89164aebbe5439adc984664d5adc9604.
   Its immutable runtime lockfile is affected by the disclosed dependency advisory;
   keep its public security note, original assets, checksums and provenance intact.
 - The existing public Site is version4, source4d838556ab6114527b16e8e531d3cb41f20cc954:
   https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site
   Its 97 actual asset hashes, five headers and CSP denial control pass. It still
-  links beta.1. Promote only after actual beta.2 downloads/native checks pass.
+  links beta.1. New version5 is saved from d7b0080d47d17f2947a11e84612175bcced40872
+  with verified97-file static export; not deployed yet. See beta2-site-preparation.json.
 - Patched source pins cross-spawn7.1.2 and affected minimatch11.x to11.0.10.
   Frozen dependency audit is clear. Details: docs/SECURITY_UPDATE_2026-12-05.md.
 
@@ -112,9 +118,7 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-Build/tag/publish beta.2 from exact clean master89dda699. Independently verify all eight actual assets,
-provenance and SBOM; dispatch five matching native-package jobs with the actual
-tag/source pair. Only then promote the existing Site's download links and repeat
+Deploy the exact saved Site5 version from beta2-site-preparation.json and repeat
 actual header/integrity/browser checks. Update this record and the implementation
 status with measured results. Optional provider/OpenCrawl trials remain separate.
 This beta is not a production certification or a real-agent productivity claim.

@@ -8,12 +8,15 @@ This file distinguishes implemented code, observed execution and external limits
 
 Protected master89dda699 includes normal PR #35 integration with exact tested
 tree9acd83d3. All nine final-head checks passed, including Linux Docker/browser;
-see evidence/pr35-integration.json. Beta.2 is still UNPUBLISHED. The declared
-version does not publish an archive; the existing tag workflow must pass first.
+see evidence/pr35-integration.json. Actual beta.2 release469970584 published at
+2026-12-05T03:00:11Z from that exact source. All eight downloaded artifacts and
+their exact-source attestations pass; actual238-component SBOM schema PASS.
 
 The annotated beta.2 tag1f896712 now points to that exact source. Tag workflow
-47467657185 passed four source/security checks; its publisher is running.
-Independently verified actual assets/native/hosted evidence is still pending.
+47467657185 passed four source/security checks and publisher. Native run47471038060
+passes all five actual published archives,15 checks each, with downloaded artifact
+digests/source/script/timing verified. Actual hosted promotion remains pending.
+Site5 is saved from d7b0080d but not yet deployed; preparation proof is separate.
 
 The ops-only integrity-selector follow-up has local139PASS/no failures/skips,
 Worker5/web12/a11y9 and actual existing Site4 all97 asset/header regression PASS.
@@ -24,7 +27,7 @@ evidence/beta2-hosted-checker-regression.json; this is not a release/runtime res
 Published beta.1 remains immutable and affected by the disclosed dependency
 advisory. Its native15-check results are functional history, not a vulnerability
 clearance. See [the security update](SECURITY_UPDATE_2026-12-05.md). Site version4
-remains public with beta.1 links until the verified replacement is available.
+remains public with beta.1 links until native verification and Site promotion finish.
 
 ## Implemented and tested
 
@@ -40,7 +43,7 @@ remains public with beta.1 links until the verified replacement is available.
 | Optional OpenCrawl | Runtime discovery, bounded explicit context/board consent, untrusted history, ambiguous-delivery fence and read-only reconciliation | Complete mock; real UNVERIFIED |
 | Website / dashboard | Locked V2 static export, both themes, interactive fixture/live local graph and jobs, docs/downloads, public token isolation | Complete local/hosted beta.1 |
 | Static hosting | Exact original assets in supported Worker, five headers, per-document script CSP, no-transform, HEAD/304/404/405/308 | Site4 actual hosted PASS |
-| Packaging / provenance | Five runtime archives, clean Git build provenance, retained notices, CycloneDX inventory, release attestations | Implemented; beta.2 artifacts PENDING |
+| Packaging / provenance | Actual five beta.2 runtime archives, eight exact-source attestations,238-component SBOM schema and all five native15-check results validated | Published/verified |
 | Benchmark harness | 24 deterministic labeled synthetic cases, real Git/path/compiler/optional-container comparisons and raw results | Complete synthetic; no agent-effectiveness claim |
 
 ## Latest local correction and exact commands
@@ -68,7 +71,7 @@ failed/superseded runs are retained. Actual release checks remain separate.
   actual adapter model calls await explicit quota approval. No calls/credits used.
 - Real OpenCrawl: no supplied endpoint; CI uses local MCP mocks. No remote upload
   or board write is claimed. Core stays offline-capable when it is unavailable.
-- Beta.2 actual release/native/hosted proof: pending integration/publication gates.
+- Beta.2 hosted proof: saved Site5 still needs deployment and actual hosted QA.
 - Cross-machine coordination, PostgreSQL, cross-repository/language analysis,
   autonomous repair and automatic board retry are roadmap work, not shipped features.
 - SQLite leases are local advisory coordination; hooks are bypassable. A local
@@ -80,8 +83,8 @@ failed/superseded runs are retained. Actual release checks remain separate.
 
 ## Next milestone
 
-Verify exact-source beta.2 release assets/attestations/SBOM and five native targets,
-then update the same public Site and recheck actual served bytes, headers and
+Collect five exact-source native beta.2 results, then update the same public Site
+and recheck actual served bytes, headers and
 browser flows. Refresh HANDOFF.md and RELEASE_AUDIT.md with those measured results.
 Optional external trials need the outstanding approval/endpoint, not another
 security-inbox confirmation. No public announcement or paid provider call is implied.

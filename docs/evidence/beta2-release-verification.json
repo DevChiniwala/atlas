@@ -1,0 +1,90 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-05T03:02:27.628Z",
+    "completed":  true,
+    "source_commit":  "89dda6996e6107e34f4e992b48f5677302b00d30",
+    "tag":  "v0.1.0-beta.2",
+    "annotated_tag_object":  "1f89671204991df1dc96776bc5522daefbe34227",
+    "release":  {
+                    "id":  469970584,
+                    "url":  "https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2",
+                    "published_at":  "2026-12-05T03:00:11Z",
+                    "prerelease":  true,
+                    "draft":  false
+                },
+    "assets":  [
+                   {
+                       "name":  "manifest.json",
+                       "bytes":  104206,
+                       "sha256":  "1c7910734df52bd2b111861f4abd01db9a3156d9fecf8aab7c0cdd2b70c17770",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/manifest.json",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   },
+                   {
+                       "name":  "SHA256SUMS",
+                       "bytes":  521,
+                       "sha256":  "db688417f01a3e0a135a7707ed176014f8eab207b5bcc963b356d9b9de3f95bb",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/SHA256SUMS",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   },
+                   {
+                       "name":  "sbom.cdx.json",
+                       "bytes":  58002,
+                       "sha256":  "cfdc67f8f946d7a1a9e37ecc8dbf5e2555aefc7437a7ad5b6dbd9f1eda836456",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/sbom.cdx.json",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   },
+                   {
+                       "name":  "atlas-0.1.0-beta.2-linux-amd64.tar.gz",
+                       "bytes":  6041986,
+                       "sha256":  "87c89e86e8b7623e4bfd55b002a450f34b8db63d8456f9872efe071269bdc26d",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/atlas-0.1.0-beta.2-linux-amd64.tar.gz",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   },
+                   {
+                       "name":  "atlas-0.1.0-beta.2-linux-arm64.tar.gz",
+                       "bytes":  5590853,
+                       "sha256":  "1ab882d4e8ef7214f323c294ceaf5f729315b9136b4bf91d9015c21f7eb45fc4",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/atlas-0.1.0-beta.2-linux-arm64.tar.gz",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   },
+                   {
+                       "name":  "atlas-0.1.0-beta.2-darwin-amd64.tar.gz",
+                       "bytes":  6025189,
+                       "sha256":  "3b5faa6b8bfcad0e03ff8838aafa450d78e66f408658266b3c6214a2b1496b37",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/atlas-0.1.0-beta.2-darwin-amd64.tar.gz",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   },
+                   {
+                       "name":  "atlas-0.1.0-beta.2-darwin-arm64.tar.gz",
+                       "bytes":  5677578,
+                       "sha256":  "f50052bedefaef6358ccb6e73e099954fd21e59642e1d64675d196a7822cd732",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/atlas-0.1.0-beta.2-darwin-arm64.tar.gz",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   },
+                   {
+                       "name":  "atlas-0.1.0-beta.2-windows-amd64.zip",
+                       "bytes":  6506746,
+                       "sha256":  "fdea847377193f20f3df46b7e0628a1bb3a50c63284e9567b574fe75403083be",
+                       "url":  "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/atlas-0.1.0-beta.2-windows-amd64.zip",
+                       "anonymous_http":  200,
+                       "attestation_verified":  true,
+                       "attestation_records":  1
+                   }
+               ],
+    "scope":  "Actual beta.2 anonymous bounded downloads, immutable annotated tag/source, all archive checksums and eight exact-source attestations; no native or hosted result inferred"
+}

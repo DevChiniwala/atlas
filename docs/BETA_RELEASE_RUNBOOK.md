@@ -1,12 +1,11 @@
 # Beta release runbook
 
-Published version: [`v0.1.0-beta.1`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1),
-source dd0e5cd. Workflow 47382432229 and all eight downloaded asset attestations
-passed; exact evidence is in beta-release-verification.json and beta-release-sbom.json.
-The updated website is public as version 2 from source 23429b9; private deployment
-preceded public access. Anonymous hosted QA passed. Exact records:
-beta-site-publication.json and beta-hosted-smoke.json. This runbook preserves the
-execution procedure; historical results are not substitutes for current checks.
+Published security version: [`v0.1.0-beta.2`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2),
+source89dda6996e6107e34f4e992b48f5677302b00d30. Workflow47467657185 passed all
+checks and publisher. All eight actual asset attestations/checksums and the actual
+238-component SBOM schema pass; see beta2-release-* evidence. Site4 is public
+with beta.1 links until actual beta.2 native run47471038060 passes and promotion
+is verified. Historical beta.1 records are not substitutes for these checks.
 
 ## Beta.2 security candidate
 
@@ -14,6 +13,11 @@ Prepare v0.1.0-beta.2 after the dependency patch in #34 and this version/notes
 change pass their own protected integration checks. Keep beta.1 immutable and
 retain its public security note. The owner notification gate below is already
 cleared; do not ask for another inbox test or invent a vulnerability report.
+
+This preparation/publication is complete. The new annotated tag object
+1f89671204991df1dc96776bc5522daefbe34227 points to exact master89dda699.
+Do not recreate it or replace its assets. The remaining native/hosted checks
+must use actual beta.2 bytes. The procedure below remains for future releases.
 
 Use a fresh checkout of the resulting exact master commit. Audit the frozen
 dependencies, build/package with ATLAS_VERSION=0.1.0-beta.2 and verify clean build
