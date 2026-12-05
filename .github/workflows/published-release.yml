@@ -59,7 +59,7 @@ jobs:
           ATLAS_PUBLISHED_RELEASE_TAG: ${{ inputs.release_tag || 'v0.1.0-beta.1' }}
           ATLAS_PUBLISHED_SOURCE_SHA: ${{ inputs.source_sha || 'dd0e5cdd89164aebbe5439adc984664d5adc9604' }}
         run: node scripts/published-release-smoke.mjs
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: published-beta-${{ matrix.target }}
