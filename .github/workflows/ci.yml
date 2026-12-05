@@ -150,13 +150,13 @@ jobs:
         run: node scripts/publication-smoke.mjs
       - name: Collect current public-export proof
         run: node scripts/ci-evidence.mjs publication-public
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: evidence-${{ runner.os }}
           retention-days: 14
           path: docs/evidence/ci-proof/
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: success() && runner.os == 'Linux'
         with:
           name: docker-and-browser-evidence-Linux
@@ -182,7 +182,7 @@ jobs:
             docs/evidence/website-v2-light.png
             docs/evidence/website-v2-mobile.png
             docs/evidence/dashboard-live.png
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: success()
         with:
           name: development-packages-${{ runner.os }}
