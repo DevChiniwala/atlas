@@ -134,10 +134,10 @@ validated static output and source provenance into the Site source repository,
 preserving its hosting manifest/identity. Keep the archive unchanged after the
 helper reports its source commit and archive hash.
 
-Deploy the updated version while the existing Site is still owner-only. Confirm
-that the new version is the deployed version **before** changing access to public;
-do not expose the earlier preview during an asynchronous deployment. Then use
-the native Site access control to make the approved website public.
+For this already-public Site, preserve its audience and existing URL. Save the
+exact pushed static source/archive, then deploy that saved version with the
+native Sites flow. Do not change access to repeat the historical private/public
+cutover. Observe the returned status; never call a pending deployment verified.
 
 Verify anonymously over HTTPS: all 12 public routes, direct deep links, assets,
 mobile/desktop and both themes, canonical/social/sitemap/robots metadata, actual
@@ -155,6 +155,7 @@ For this beta, repeat actual anonymous website checks with:
 
 ```sh
 node scripts/hosted-smoke.mjs
+node scripts/hosted-integrity-smoke.mjs
 ```
 
 This is an explicitly online test of the canonical Site, separate from offline
@@ -162,3 +163,12 @@ core tests. It uses synthetic dashboard tokens, makes no privileged API call and
 writes reports/screenshots under ignored `dist/`. Chrome is the default browser;
 use the existing `ATLAS_BROWSER_CHANNEL=bundled` convention with installed
 Playwright Chromium if needed. Header gaps are recorded rather than reported fixed.
+
+The integrity checker reads the version-bound `docs/evidence/site-current-build.json`.
+Keep earlier beta-specific manifests intact. To check an explicitly selected
+build, use `--build-proof path/within/repository.json`. The checker bounds local
+JSON, rejects path/URL escapes and invalid hashes/counts, fixes the remote origin,
+and records the selected file's SHA256. Invalid input invalidates an old success
+record before network calls. These are observed bytes/headers, not signed identity
+or authorization to land code. Compare historical manifests to their actual
+deployment versions; do not overwrite or relabel them for a later export.

@@ -6,10 +6,20 @@ This file distinguishes implemented code, observed execution and external limits
 
 ## Current release gate
 
-Protected master a266f90 includes patched dependencies through normal PR #34.
-Beta.2 is an UNPUBLISHED candidate in PR #35 at09b5696. The source declares
-0.1.0-beta.2; that does not publish an archive. Complete all current-head checks,
-normal integration and the existing tag workflow before claiming publication.
+Protected master89dda699 includes normal PR #35 integration with exact tested
+tree9acd83d3. All nine final-head checks passed, including Linux Docker/browser;
+see evidence/pr35-integration.json. Beta.2 is still UNPUBLISHED. The declared
+version does not publish an archive; the existing tag workflow must pass first.
+
+The annotated beta.2 tag1f896712 now points to that exact source. Tag workflow
+47467657185 passed four source/security checks; its publisher is running.
+Independently verified actual assets/native/hosted evidence is still pending.
+
+The ops-only integrity-selector follow-up has local139PASS/no failures/skips,
+Worker5/web12/a11y9 and actual existing Site4 all97 asset/header regression PASS.
+It keeps historical manifests intact and records the explicitly selected proof
+hash. Initial missing-CLI setup failure is retained in
+evidence/beta2-hosted-checker-regression.json; this is not a release/runtime result.
 
 Published beta.1 remains immutable and affected by the disclosed dependency
 advisory. Its native15-check results are functional history, not a vulnerability
@@ -49,7 +59,8 @@ CLI execution; denial assertions still test direct and aliased paths.
 - gitleaks all-ref scan: 84commits/16.04MB, no findings.
 
 [Exact regression evidence](evidence/beta2-release-entry-regression.json).
-Current-head hosted CI remains a separate gate; failed/superseded runs are retained.
+All nine current-head CI checks subsequently passed before normal integration;
+failed/superseded runs are retained. Actual release checks remain separate.
 
 ## Partial, blocked and unverified
 

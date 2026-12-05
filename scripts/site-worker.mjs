@@ -5,6 +5,91 @@ import { pathToFileURL } from "node:url";
 
 const hash = (value, encoding = "hex") =>
   createHash("sha256").update(value).digest(encoding);
+
+// Select only a bounded local manifest. Its hashes are observations, not signatures
+// or authority to execute code; the online checker always uses its fixed origin.
+export function readSiteBuildProof(root, args = []) {
+  const invalid = () => Error("Invalid static build proof or arguments");
+  if (
+    args.length &&
+    (args.length !== 2 || args[0] !== "--build-proof" || !args[1])
+  )
+    throw invalid();
+  const limit = 1024 * 1024;
+  let bytes, file;
+  try {
+    const base = fs.realpathSync(root);
+    const requested = path.resolve(
+      root,
+      args[1] || "docs/evidence/site-current-build.json",
+    );
+    if (
+      !fs.lstatSync(requested).isFile() ||
+      fs.lstatSync(requested).isSymbolicLink()
+    )
+      throw invalid();
+    file = fs.realpathSync(requested);
+    const relative = path.relative(base, file);
+    if (
+      !relative ||
+      path.isAbsolute(relative) ||
+      relative === ".." ||
+      relative.startsWith(".." + path.sep)
+    )
+      throw invalid();
+    const fd = fs.openSync(file, "r");
+    try {
+      if (!fs.fstatSync(fd).isFile() || fs.fstatSync(fd).size > limit)
+        throw invalid();
+      const buffer = Buffer.alloc(limit + 1);
+      let used = 0,
+        count;
+      while (
+        used < buffer.length &&
+        (count = fs.readSync(fd, buffer, used, buffer.length - used, used)) > 0
+      )
+        used += count;
+      if (used > limit) throw invalid();
+      bytes = buffer.subarray(0, used);
+    } finally {
+      fs.closeSync(fd);
+    }
+    const proof = JSON.parse(bytes.toString("utf8"));
+    if (
+      proof.schema_version !== "1" ||
+      !Number.isSafeInteger(proof.assets) ||
+      proof.assets < 1 ||
+      proof.assets > 512 ||
+      !/^[a-f0-9]{64}$/.test(proof.worker_sha256) ||
+      !Number.isSafeInteger(proof.static_bytes) ||
+      proof.static_bytes < 1 ||
+      proof.static_bytes > 32 * 1024 * 1024 ||
+      !proof.assets_sha256 ||
+      typeof proof.assets_sha256 !== "object" ||
+      Array.isArray(proof.assets_sha256) ||
+      Object.keys(proof.assets_sha256).length !== proof.assets
+    )
+      throw invalid();
+    for (const [route, digest] of Object.entries(proof.assets_sha256)) {
+      if (
+        !route.startsWith("/") ||
+        route.startsWith("//") ||
+        /[\\%?#\x00-\x1f]/.test(route) ||
+        route.split("/").some((part) => part === "." || part === "..") ||
+        !/^[a-f0-9]{64}$/.test(digest)
+      )
+        throw invalid();
+    }
+    return {
+      proof,
+      sha256: hash(bytes),
+      path: path.relative(base, file).split(path.sep).join("/"),
+    };
+  } catch {
+    throw invalid();
+  }
+}
+
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",

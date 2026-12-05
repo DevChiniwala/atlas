@@ -6,10 +6,12 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
 ## Current release and website
 
-- Protected master: a266f90 after normal PR #34 integration. Its tested tree and
-  nine successful checks are recorded in docs/evidence/pr34-integration.json.
-- PR #35 prepares v0.1.0-beta.2 at09b569683ca8162dcdb8aa91b023c28f105f5a2e.
-  Its current-head CI is still running. No beta.2 tag or publication is claimed.
+- Protected master: 89dda6996e6107e34f4e992b48f5677302b00d30 after normal PR #35
+  integration. Its tree9acd83d3 matches tested head09b5696. All nine checks passed,
+  including full Linux Docker/browser checks; docs/evidence/pr35-integration.json
+  retains the exact jobs/parents. New annotated beta.2 tag1f896712 points to that
+  source. Release workflow47467657185 passed all four checks; publisher is running.
+  No published beta.2 asset is claimed until independently downloaded/verified.
 - Published beta.1 remains at dd0e5cdd89164aebbe5439adc984664d5adc9604.
   Its immutable runtime lockfile is affected by the disclosed dependency advisory;
   keep its public security note, original assets, checksums and provenance intact.
@@ -21,6 +23,14 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
   Frozen dependency audit is clear. Details: docs/SECURITY_UPDATE_2026-12-05.md.
 
 ## Codex completed work
+
+- The new hosted-integrity selector supports explicit version-bound local proofs,
+  bounded/path-validated input and a separate current-manifest file; historical
+  manifests remain intact. Invalid arguments clear stale success without echoing
+  their values. Full139 tests, Worker5/web12/a11y9 and actual Site4 all97 hash/header
+  checks pass. The initial missing-binary test setup failure is retained separately.
+  See docs/evidence/beta2-hosted-checker-regression.json. These ops changes are
+  outside the tagged runtime source and still require their own final-head CI.
 
 - Offline Go/Git/TypeScript conflict detection, exact candidate verification,
   receipts, staging CAS, event ledger, temporal graph, claims and recovery are
@@ -38,8 +48,9 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 - PR #35's first macOS job145481908092 caught a path-alias CLI guard failure.
   A directory junction reproduced it locally (5PASS/1FAIL); canonicalizing both
   paths fixes it without weakening denials. After correction: focused10PASS,
-  full138PASS/no skips or failures, web12PASS, a11y9PASS. Exact record:
-  docs/evidence/beta2-release-entry-regression.json. Current-head CI is separate.
+  full138PASS/no skips or failures, web12PASS, a11y9PASS. Exact local record:
+  docs/evidence/beta2-release-entry-regression.json. All nine final-head CI checks
+  subsequently passed before normal integration. The initial failure is retained.
 
 ## Worktrees, ownership and branch rules
 
@@ -84,7 +95,8 @@ Capture/upload/board posting remain opt-in and consent-bound.
 Use the pinned Go1.27.4, Node22.23.5 and pnpm10.33.2. On Windows dot-source
 D:/OpenSource/Enter-OpenSource.ps1 and select the owned worktree explicitly.
 
-- go test -race ./...; go vet ./...; pnpm test
+- go build -o bin/atlas ./cmd/atlas (bin/atlas.exe on Windows), then
+  go test -race ./...; go vet ./...; pnpm test
 - pnpm --filter @atlas/web build
 - node scripts/web-smoke.mjs; node scripts/a11y-smoke.mjs
 - node scripts/publication-smoke.mjs; node scripts/website-v2-smoke.mjs
@@ -100,8 +112,7 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-Finish all nine PR #35 checks and normal integration, then build/tag/publish
-beta.2 from its exact clean master. Independently verify all eight actual assets,
+Build/tag/publish beta.2 from exact clean master89dda699. Independently verify all eight actual assets,
 provenance and SBOM; dispatch five matching native-package jobs with the actual
 tag/source pair. Only then promote the existing Site's download links and repeat
 actual header/integrity/browser checks. Update this record and the implementation

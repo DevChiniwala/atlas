@@ -6,9 +6,9 @@ it does not mean arbitrary projects, languages or providers are supported.
 
 ## Current security replacement gate
 
-Source remediation is integrated through PR #34 at a266f90. Beta.2 is an
-unpublished candidate in PR #35 at09b5696; its current-head checks must finish
-before a protected merge and exact-master tag workflow. The original beta.1
+Source remediation/versioning is integrated through PR #35 at89dda699, with
+all nine final-head checks passed and tested/merged tree equality verified.
+Beta.2 is still unpublished; the exact-master tag workflow remains required. The original beta.1
 runtime remains affected by the disclosed advisory. Historical functional
 native/provenance results do not clear that dependency or prove beta.2 execution.
 See [security update](SECURITY_UPDATE_2026-12-05.md).
@@ -31,7 +31,7 @@ See [security update](SECURITY_UPDATE_2026-12-05.md).
 | Optional OpenCrawl | Runtime discovery, failures/schema variation/injection/consent/ambiguous-delivery mocks; no real endpoint | PASS mock; real UNVERIFIED |
 | Sensitive history defaults | Metadata-only events, capture/upload off, bounded opt-in consent/redaction | PASS documented scope |
 | Responsive website/dashboard | Locked V2, themes, local/fixture states, graph and jobs; Site4 actual97 hashes/five headers/normal zero CSP errors and blocked-inline control | PASS beta.1 hosted; beta.2 PENDING |
-| Current-source CI | PR #34 all nine checks PASS; PR #35 correction local138/no skips and new-head CI underway | PENDING new-head completion |
+| Current-source CI | PR #35 all nine checks PASS on09b5696, normal89dda699 merge has identical tree; tag CI remains separate | PASS integrated source |
 | Reproducible benchmarks | 24 labeled synthetic fixtures, real Git/path/compiler/approved-container outputs; no agent productivity claim | PASS synthetic |
 | Third-party notices | Source audits, original license texts, Next bundled notices and browser notice artifact | PASS audit; not legal certification |
 | Accurate docs/status | Current concise records with intact historical archives; final publication facts still require observed outputs | IN PROGRESS |
@@ -52,7 +52,7 @@ work, not blockers concealed as shipped behavior. This is an early beta.
 
 ## Next required evidence
 
-Finish current-head CI and normal integration, execute the exact-master beta.2
+Execute the exact-master beta.2
 release workflow, verify eight actual downloads/checksums/attestations and the
 actual CycloneDX SBOM, then verify five matching native published archives.
 Only then promote the same public Site and repeat actual byte/header/browser
