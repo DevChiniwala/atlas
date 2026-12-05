@@ -497,10 +497,10 @@
   },
   {
     "name": "cross-spawn",
-    "version": "7.1.0",
+    "version": "7.1.2",
     "license": "MIT",
     "notices": [
-      "cross-spawn-7.1.0-LICENSE"
+      "cross-spawn-7.1.2-LICENSE"
     ]
   },
   {
@@ -1187,10 +1187,10 @@
   },
   {
     "name": "minimatch",
-    "version": "11.0.9",
+    "version": "11.0.10",
     "license": "BlueOak-1.0.0",
     "notices": [
-      "minimatch-11.0.9-LICENSE.md"
+      "minimatch-11.0.10-LICENSE.md"
     ]
   },
   {

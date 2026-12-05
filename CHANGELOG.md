@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+Pin cross-spawn7.1.2 for GHSA-w3gc-668g-rf8f and the Windows batch-path correction;
+patch only affected minimatch11.x to11.0.10 for GHSA-3924-r96c-gp9w. Existing
+beta.1 downloads are unchanged and need a separately verified replacement.
+
 Public Site version 4 now serves the original static export with five security
 headers, per-document script-hash CSP and no-transform payload integrity. Live
 checks verify all 97 asset hashes, HTTP behavior and blocked unapproved inline

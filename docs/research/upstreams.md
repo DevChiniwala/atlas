@@ -291,3 +291,17 @@ and suppression by Cache-Control no-transform. Actual version3 showed an appende
 1114-byte script with per-request values. Version4 uses no-transform; actual97
 asset hashes, ETags/304 and CSP denial controls pass. No copied upstream code,
 zone policy change or unsafe-inline script exemption. Retain the failed probe.
+
+Security patch follow-up (2026-12-05 UTC):
+- https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f
+  covers7.1.0; patched7.1.1. Select7.1.2 because its official release also fixes
+  Windows batch-directory lookup. npm metadata verifies7.1.2/MIT and integrity
+  sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==.
+- https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2
+- https://github.com/advisories/GHSA-3924-r96c-gp9w covers minimatch11.0.6–11.0.9;
+  targeted override11.0.10 keeps other major ranges unchanged. Installed license
+  is BlueOak-1.0.0; exact notice retained by the clean generated inventory.
+- Clean frozen install/audit: zero known advisories;237 license components,
+  no missing notices. The initial failed CI remains. Existing beta.1 assets keep
+  their original affected lockfile and now have an appended public security note.
+  A source patch/native functional pass does not clear those immutable downloads.

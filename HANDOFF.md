@@ -106,6 +106,15 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+Security follow-up: current PR #34 head0dab857 security job145452523376 correctly
+failed pnpm audit for GHSA-w3gc-668g-rf8f (cross-spawn7.1.0). Source remediation
+pins MIT cross-spawn7.1.2 and only affected minimatch11.x to11.0.10; current local
+frozen audit reports zero known advisories. Recheck all affected suites/current
+head before integration. See SECURITY_UPDATE_2026-12-05.md. The released beta.1
+lockfile is unchanged/affected; prior native15-check proofs remain functional,
+not vulnerability clearance. A separately versioned patched release is needed.
+No patch release, replaced tag/asset, paid call or security bypass is claimed.
+
 Actual published native matrix now PASS on ALL FIVE targets, run 47412480384:
 Linux AMD64/ARM64, macOS Intel/ARM64, Windows AMD64, 15 checks each. Downloaded
 five artifact ZIPs match GitHub digests; exact clean source, script hash and job

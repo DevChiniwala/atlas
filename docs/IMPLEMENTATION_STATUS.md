@@ -2,6 +2,14 @@
 
 ## Current: post-launch hardening
 
+**Active security gate:** current-head CI correctly rejected cross-spawn7.1.0
+under GHSA-w3gc-668g-rf8f. Local source now pins7.1.2 plus the separately affected
+minimatch11.x to11.0.10, with zero known advisories in the frozen-lock audit.
+Affected suites/CI must pass before integration. Beta.1's immutable downloads
+retain their original affected Node dependency; native functional evidence does
+not clear this advisory. See SECURITY_UPDATE_2026-12-05.md. A verified patched
+release is an additional required launch step; no existing asset is overwritten.
+
 The beta/tag is unchanged. Normal #33 merge 51d6487 equals tested tree 344d1a5;
 all four required PR checks passed. This batch uses `codex/beta-launch-hardening`.
 
