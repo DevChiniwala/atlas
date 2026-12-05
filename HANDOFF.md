@@ -106,6 +106,24 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+PR #34 is now normally merged as a266f90dc776161cfaefdeb3e3be873c3aac2a9b,
+parents51d6487/c195632 and exact tested tree1975c53f. All nine c195632 checks
+passed, including full Linux Docker/browser and the security gate. Current
+protection remains strict/admin-enforced, four Actions-app-bound checks, no
+force/deletion, resolved conversations. No independent review approval claimed.
+`pr34-integration.json` records the exact jobs/parents/tree. Earlier instructions
+to integrate #34 below are historical; beta.2 still needs its own integration.
+
+The clean local b649581 beta.2 candidate built five archives; actual Windows
+archive643ac76f passed15 static/native checks and retains cross-spawn7.1.2,
+with7.1.0 absent from its lock. `beta2-candidate-package-windows.json` is local
+candidate evidence, not published/native proof for a later source. Preserve
+b649581 in branch ancestry when integrating master so this proof stays traceable.
+The release-selection denial test also exposed stale old PASS records when
+validation failed early. A negative test failed before correction and now
+passes: generic incomplete evidence is written before parsing, no input values
+leak, and a failed attempt cannot keep an earlier success record.
+
 Beta.2 security release candidate is isolated in atlas-security-beta2 on
 `codex/security-beta2`, based on #34 patched headc195632. Web release metadata
 and prepared release notes declare v0.1.0-beta.2; publication flags stay disabled

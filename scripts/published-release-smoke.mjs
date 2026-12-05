@@ -344,19 +344,20 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
 ) {
-  const selected = selectedRelease();
   const out = path.join(root, "dist");
   fs.mkdirSync(out, { recursive: true });
   const file = path.join(
     out,
     `published-release-${process.platform}-${process.arch}.json`,
   );
-  // Invalidate any old success before starting a new run.
+  // Invalidate prior success even when selection parsing itself fails.
+  const started = { completed: false, started_at: new Date().toISOString() };
+  fs.writeFileSync(file, JSON.stringify(started) + "\n");
+  const selected = selectedRelease();
   fs.writeFileSync(
     file,
     JSON.stringify({
-      completed: false,
-      started_at: new Date().toISOString(),
+      ...started,
       tag: selected.tag,
     }) + "\n",
   );

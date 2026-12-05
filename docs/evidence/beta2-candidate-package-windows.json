@@ -1,0 +1,106 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-05T00:59:20.5611705Z",
+    "source_commit":  "b649581ed63081e900e7211d0172c6b1e97dd794",
+    "source_dirty":  false,
+    "candidate_version":  "0.1.0-beta.2",
+    "published":  false,
+    "platform":  "win32",
+    "arch":  "x64",
+    "archive":  "atlas-0.1.0-beta.2-windows-amd64.zip",
+    "sha256":  "643ac76fafcbf50153d7925639499fd8551f4c6111fbe7fecfbba1d72777158b",
+    "checks":  [
+                   "archive checksum",
+                   "native extraction",
+                   "dashboard and notices retained",
+                   "production dependency installation",
+                   "native doctor",
+                   "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+                   "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+                   "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+                   "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+                   "packaged local-config inheritance, alias and file-selection fixture",
+                   "packaged project-reference build and original-source consumer evidence",
+                   "packaged Git-snapshot config/type packages with versioned fingerprints",
+                   "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+                   "narrowed configuration cannot authorize unverified integration",
+                   "offline static demo conflict/control with NOT_VERIFIED"
+               ],
+    "commands":  [
+                     {
+                         "command":  "tar",
+                         "first_argument":  "-xf",
+                         "exit_code":  0,
+                         "duration_ms":  381
+                     },
+                     {
+                         "command":  "cmd.exe",
+                         "first_argument":  "/d",
+                         "exit_code":  0,
+                         "duration_ms":  3133
+                     },
+                     {
+                         "command":  "atlas.exe",
+                         "first_argument":  "doctor",
+                         "exit_code":  0,
+                         "duration_ms":  1346
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/mcp-smoke.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  20052
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/context-smoke.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  31135
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/board-smoke.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  28738
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/demo.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  34485
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "benchmarks/run.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  95583
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/demo.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  56657
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/demo.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  75067
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/demo.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  64544
+                     },
+                     {
+                         "command":  "node.exe",
+                         "first_argument":  "scripts/demo.mjs",
+                         "exit_code":  0,
+                         "duration_ms":  68514
+                     }
+                 ],
+    "patched_cross_spawn":  "7.1.2",
+    "old_7_1_0_absent_from_lock":  true,
+    "scope":  "Local clean source candidate Windows archive execution. Other targets cross-built only; no published beta.2/native result is inferred."
+}

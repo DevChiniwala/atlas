@@ -136,33 +136,55 @@ test("explicit later release download uses only the fixed repository and selecte
 });
 
 test("invalid or incomplete explicit release selection refuses before download or reporting values", () => {
-  for (const selection of [
-    {
-      ATLAS_PUBLISHED_RELEASE_TAG: "../PRIVATE_SENTINEL",
-      ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
-    },
-    {
-      ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.2",
-      ATLAS_PUBLISHED_SOURCE_SHA: "",
-    },
-    {
-      ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.1",
-      ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
-    },
-  ]) {
-    const result = spawnSync(
-      process.execPath,
-      [path.join(import.meta.dirname, "published-release-smoke.mjs")],
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-release-denial-"));
+  const script = path.join(temp, "scripts/published-release-smoke.mjs");
+  const output = path.join(
+    temp,
+    `dist/published-release-${process.platform}-${process.arch}.json`,
+  );
+  fs.mkdirSync(path.dirname(script), { recursive: true });
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  fs.copyFileSync(
+    path.join(import.meta.dirname, "published-release-smoke.mjs"),
+    script,
+  );
+  try {
+    for (const selection of [
       {
+        ATLAS_PUBLISHED_RELEASE_TAG: "../PRIVATE_SENTINEL",
+        ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
+      },
+      {
+        ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.2",
+        ATLAS_PUBLISHED_SOURCE_SHA: "",
+      },
+      {
+        ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.1",
+        ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
+      },
+    ]) {
+      fs.writeFileSync(
+        output,
+        JSON.stringify({ completed: true, old_run: true }),
+      );
+      const result = spawnSync(process.execPath, [script], {
         env: { ...process.env, ...selection },
         encoding: "utf8",
         windowsHide: true,
         timeout: 10000,
-      },
-    );
-    assert.equal(result.status, 1);
-    assert.equal(result.stdout, "");
-    assert.ok(!result.stderr.includes("../PRIVATE_SENTINEL"));
+      });
+      assert.equal(result.status, 1);
+      assert.equal(result.stdout, "");
+      assert.ok(!result.stderr.includes("../PRIVATE_SENTINEL"));
+      assert.equal(
+        JSON.parse(fs.readFileSync(output, "utf8")).completed,
+        false,
+        "invalid selections must invalidate prior success",
+      );
+      assert.ok(!fs.readFileSync(output, "utf8").includes("PRIVATE_SENTINEL"));
+    }
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
   }
 });
 
