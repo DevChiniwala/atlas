@@ -49,6 +49,12 @@ and archive hashes. The five-target beta.1 results are historical functional
 proof, not beta.2 execution or security evidence. Cross-built targets remain
 experimental until matching native results are recorded.
 
+Post-publication update: [run 47471038060](https://github.com/DevChiniwala/atlas/actions/runs/47471038060)
+passes all five actual published targets,15 checks each. Downloaded result
+artifact digests, source/script identities and timing were checked. These are
+static CLI/mock MCP package checks, separate from Linux source CI's Docker tests
+and from authenticated providers. Source89dda699 and all eight assets remain unchanged.
+
 Claude/Codex event adapters and OpenCrawl workflows have offline/mock coverage.
 Authenticated model runs and real OpenCrawl workspace behavior remain unverified.
 They are opt-in; no telemetry or transcript capture is enabled by default.

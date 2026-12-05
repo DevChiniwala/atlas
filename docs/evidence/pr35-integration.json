@@ -1,0 +1,83 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-05 02:24:54 UTC",
+  "pull_request": 35,
+  "url": "https://github.com/DevChiniwala/atlas/pull/35",
+  "head": "09b569683ca8162dcdb8aa91b023c28f105f5a2e",
+  "base": "a266f90dc776161cfaefdeb3e3be873c3aac2a9b",
+  "merge_commit": "89dda6996e6107e34f4e992b48f5677302b00d30",
+  "merged_at": "2026-12-05T02:21:11Z",
+  "tested_and_merged_tree": "9acd83d3a1a29204cb0a030a8e675e8c9904499e",
+  "parents": [
+    "a266f90dc776161cfaefdeb3e3be873c3aac2a9b",
+    "09b569683ca8162dcdb8aa91b023c28f105f5a2e"
+  ],
+  "tree_comparison": "PASS",
+  "jobs": [
+    {
+      "id": 145493054061,
+      "name": "security",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066767
+    },
+    {
+      "id": 145493054369,
+      "name": "test (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066767
+    },
+    {
+      "id": 145493054377,
+      "name": "test (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066767
+    },
+    {
+      "id": 145493054412,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066767
+    },
+    {
+      "id": 145493053357,
+      "name": "native (macos-15, darwin-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066623
+    },
+    {
+      "id": 145493053596,
+      "name": "native (ubuntu-24.04-arm, linux-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066623
+    },
+    {
+      "id": 145493053775,
+      "name": "native (ubuntu-24.04, linux-amd64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066623
+    },
+    {
+      "id": 145493053936,
+      "name": "native (macos-15-intel, darwin-amd64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066623
+    },
+    {
+      "id": 145493053960,
+      "name": "native (windows-2025, windows-amd64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47463066623
+    }
+  ],
+  "protection": "Fresh strict four Actions-app-bound checks; admins enforced, resolved conversations, force/deletion disabled, approval count zero",
+  "scope": "Normal expected-head PR merge, nine exact-head checks; beta.1 native jobs are historical functional proof, not beta.2 execution or vulnerability clearance; no independent review approval claimed"
+}

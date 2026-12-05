@@ -29,10 +29,11 @@ After protected integration and actual publication, dispatch the native workflow
 with the real immutable source SHA, for example:
 
 ```sh
-gh workflow run published-release.yml --ref master -f release_tag=v0.1.0-beta.2 -f source_sha=ACTUAL_40_CHARACTER_COMMIT
+gh workflow run published-release.yml --ref v0.1.0-beta.2 -f release_tag=v0.1.0-beta.2 -f source_sha=89dda6996e6107e34f4e992b48f5677302b00d30
 ```
 
-Replace the placeholder with the published commit. This command executes the
+This immutable tag/source pair is the actual beta.2 selection used by run
+47471038060. The command executes the
 read-only five-target workflow; it does not publish a release. Invalid/incomplete
 selections fail before downloads and do not echo their values. Native results
 do not clear dependency advisories or imply authenticated provider behavior.

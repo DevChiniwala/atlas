@@ -1,0 +1,75 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-05T02:57:27.7570682Z",
+    "source_base":  "1f9d793951bbdcb6a42803615ca051cefb4b0a5f",
+    "source_dirty":  true,
+    "implementation":  "Explicit build-proof selection, bounded regular local files, count/hash/path validation, same fixed origin, current manifest separate from historical proofs",
+    "code_sha256":  {
+                        "loader":  "ee739aa769984c4d0d0a10e77c29a6f4bc659e4d258f37661bfcb6a12e5c9abb",
+                        "checker":  "008a093ca39410aa24da84cb033571c27b65398d2b36a4f6cd33d12b2dd7bde7"
+                    },
+    "initial_full":  {
+                         "passed":  138,
+                         "failed":  1,
+                         "skipped":  0,
+                         "cause":  "Required CLI binary not yet built in this new worktree; MCP process test correctly failed"
+                     },
+    "full":  {
+                 "command":  "go build -o bin/atlas.exe ./cmd/atlas; pnpm test",
+                 "passed":  139,
+                 "failed":  0,
+                 "skipped":  0,
+                 "duration_ms":  87331.6707,
+                 "log_sha256":  "9d2fe5947772cd36a5585d401660699602fdda18df6703c2f5c651433f54c49e"
+             },
+    "cli_denial":  {
+                       "recorded_at":  "2026-12-05T02:53:44.712Z",
+                       "command":  "node scripts/hosted-integrity-smoke.mjs \u003cinvalid-argument\u003e",
+                       "exit_code":  1,
+                       "stdout_empty":  true,
+                       "input_value_not_echoed":  true,
+                       "old_success_invalidated":  true,
+                       "scope":  "Raw child-process output checked directly; shell error wrappers are excluded"
+                   },
+    "online_regression":  {
+                              "site_version":  4,
+                              "site_source":  "4d838556ab6114527b16e8e531d3cb41f20cc954",
+                              "completed":  true,
+                              "assets":  97,
+                              "worker_sha256":  "beb46fc0fea67985a4df87564682ea881eec925b2f7e2df4a185b3f8ef53a848",
+                              "build_proof_sha256":  "65e537b708ddbe7b8715348971bc47bd22b6d5dec308c2b96e268a69b82a7a0f",
+                              "historical_manifest":  "docs/evidence/beta-site-worker-build.json",
+                              "http_controls":  {
+                                                    "etag_304":  true,
+                                                    "head_200":  true,
+                                                    "write_405":  true,
+                                                    "directory_redirect_308":  true
+                                                },
+                              "browser":  {
+                                              "normal_csp_violations":  0,
+                                              "injected_unapproved_inline":  "BLOCKED",
+                                              "expected_control_violations":  [
+                                                                                  {
+                                                                                      "directive":  "script-src-elem",
+                                                                                      "blocked":  "inline"
+                                                                                  }
+                                                                              ],
+                                              "unapproved_script_executed":  false,
+                                              "page_errors":  [
+
+                                                              ],
+                                              "api_requests":  [
+
+                                                               ]
+                                          }
+                          },
+    "local_beta2_worker":  {
+                               "worker_sha256":  "84b6d7bee66d99fda55cb386da0eb3391380f9797b46a55d123cd0394cc5fec5",
+                               "unchanged_bytes":  true,
+                               "checks":  5,
+                               "web":  12,
+                               "accessibility":  9,
+                               "export_source":  "89dda6996e6107e34f4e992b48f5677302b00d30"
+                           },
+    "scope":  "New ops harness local tests and actual existing Site4 regression. Beta.2 remains subject to publication/native/hosted gates, not inferred from these results."
+}

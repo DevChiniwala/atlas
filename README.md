@@ -3,6 +3,9 @@
 **Parallel agents. One verified result.**
 
 **ATLAS v0.1.0-beta.2 — security update.**
+The [published beta.2](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2)
+has verified downloads, checksums and exact-source provenance. Native and hosted
+coverage is recorded separately in [implementation status](docs/IMPLEMENTATION_STATUS.md).
 This source declares beta.2 and pins patched Windows spawn/matcher dependencies.
 [GitHub Releases](https://github.com/DevChiniwala/atlas/releases) is authoritative
 for publication, assets and provenance; a local build does not publish a release. Existing

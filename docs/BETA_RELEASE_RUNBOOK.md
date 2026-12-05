@@ -1,12 +1,12 @@
 # Beta release runbook
 
-Published version: [`v0.1.0-beta.1`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1),
-source dd0e5cd. Workflow 47382432229 and all eight downloaded asset attestations
-passed; exact evidence is in beta-release-verification.json and beta-release-sbom.json.
-The updated website is public as version 2 from source 23429b9; private deployment
-preceded public access. Anonymous hosted QA passed. Exact records:
-beta-site-publication.json and beta-hosted-smoke.json. This runbook preserves the
-execution procedure; historical results are not substitutes for current checks.
+Published security version: [`v0.1.0-beta.2`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2),
+source 89dda6996e6107e34f4e992b48f5677302b00d30. Workflow 47467657185 passed all
+checks and publisher. All eight actual asset attestations/checksums and the actual
+238-component SBOM schema pass; see beta2-release-* evidence. Native run 47471038060
+passes all five targets, 15 checks each. Site version 5 is public from d7b0080d with actual
+97-asset/header,12-route/browser and CSP denial-control proof. Historical beta.1
+records are not substitutes for these results.
 
 ## Beta.2 security candidate
 
@@ -14,6 +14,11 @@ Prepare v0.1.0-beta.2 after the dependency patch in #34 and this version/notes
 change pass their own protected integration checks. Keep beta.1 immutable and
 retain its public security note. The owner notification gate below is already
 cleared; do not ask for another inbox test or invent a vulnerability report.
+
+This preparation/publication is complete. The new annotated tag object
+1f89671204991df1dc96776bc5522daefbe34227 points to exact master89dda699.
+Do not recreate it or replace its assets. The remaining native/hosted checks
+must use actual beta.2 bytes. The procedure below remains for future releases.
 
 Use a fresh checkout of the resulting exact master commit. Audit the frozen
 dependencies, build/package with ATLAS_VERSION=0.1.0-beta.2 and verify clean build
@@ -134,10 +139,10 @@ validated static output and source provenance into the Site source repository,
 preserving its hosting manifest/identity. Keep the archive unchanged after the
 helper reports its source commit and archive hash.
 
-Deploy the updated version while the existing Site is still owner-only. Confirm
-that the new version is the deployed version **before** changing access to public;
-do not expose the earlier preview during an asynchronous deployment. Then use
-the native Site access control to make the approved website public.
+For this already-public Site, preserve its audience and existing URL. Save the
+exact pushed static source/archive, then deploy that saved version with the
+native Sites flow. Do not change access to repeat the historical private/public
+cutover. Observe the returned status; never call a pending deployment verified.
 
 Verify anonymously over HTTPS: all 12 public routes, direct deep links, assets,
 mobile/desktop and both themes, canonical/social/sitemap/robots metadata, actual
@@ -155,6 +160,7 @@ For this beta, repeat actual anonymous website checks with:
 
 ```sh
 node scripts/hosted-smoke.mjs
+node scripts/hosted-integrity-smoke.mjs
 ```
 
 This is an explicitly online test of the canonical Site, separate from offline
@@ -162,3 +168,12 @@ core tests. It uses synthetic dashboard tokens, makes no privileged API call and
 writes reports/screenshots under ignored `dist/`. Chrome is the default browser;
 use the existing `ATLAS_BROWSER_CHANNEL=bundled` convention with installed
 Playwright Chromium if needed. Header gaps are recorded rather than reported fixed.
+
+The integrity checker reads the version-bound `docs/evidence/site-current-build.json`.
+Keep earlier beta-specific manifests intact. To check an explicitly selected
+build, use `--build-proof path/within/repository.json`. The checker bounds local
+JSON, rejects path/URL escapes and invalid hashes/counts, fixes the remote origin,
+and records the selected file's SHA256. Invalid input invalidates an old success
+record before network calls. These are observed bytes/headers, not signed identity
+or authorization to land code. Compare historical manifests to their actual
+deployment versions; do not overwrite or relabel them for a later export.

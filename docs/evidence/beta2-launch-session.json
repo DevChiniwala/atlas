@@ -1,0 +1,131 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-05T05:42:09.196Z",
+  "branch": "codex/beta2-launch-record",
+  "source_base": "89dda6996e6107e34f4e992b48f5677302b00d30",
+  "source_dirty": true,
+  "release_tag": "v0.1.0-beta.2",
+  "code_files": [
+    "scripts/site-worker.mjs",
+    "scripts/site-worker.test.mjs",
+    "scripts/hosted-integrity-smoke.mjs"
+  ],
+  "code_sha256": {
+    "scripts/site-worker.mjs": "ee739aa769984c4d0d0a10e77c29a6f4bc659e4d258f37661bfcb6a12e5c9abb",
+    "scripts/site-worker.test.mjs": "e977eb88d3bffe0c9832bc7aaab583ff581e49333b7d328ec0814c249d88da7e",
+    "scripts/hosted-integrity-smoke.mjs": "56c86a47c385acc6fef4bac906180864663a2aa175c3c457c5b6309da2b684dc"
+  },
+  "changed_files": [
+    "CHANGELOG.md",
+    "HANDOFF.md",
+    "README.md",
+    "docs/BETA_RELEASE_NOTES.md",
+    "docs/BETA_RELEASE_RUNBOOK.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/PUBLISHED_RELEASE_TESTS.md",
+    "docs/RELEASE_AUDIT.md",
+    "docs/ROADMAP.md",
+    "docs/SECURITY_UPDATE_2026-12-05.md",
+    "docs/evidence/beta2-hosted-checker-regression.json",
+    "docs/evidence/beta2-hosted-integrity.json",
+    "docs/evidence/beta2-hosted-smoke.json",
+    "docs/evidence/beta2-launch-session.json",
+    "docs/evidence/beta2-native-published-five.json",
+    "docs/evidence/beta2-release-ci-artifact-proof.json",
+    "docs/evidence/beta2-release-ci-final.json",
+    "docs/evidence/beta2-release-sbom.json",
+    "docs/evidence/beta2-release-verification.json",
+    "docs/evidence/beta2-site-archive.json",
+    "docs/evidence/beta2-site-deployment.json",
+    "docs/evidence/beta2-site-preparation.json",
+    "docs/evidence/beta2-site-worker-build.json",
+    "docs/evidence/beta2-site-worker-local.json",
+    "docs/evidence/pr35-integration.json",
+    "docs/evidence/site-current-build.json",
+    "docs/handoffs/2026-12-05-pre-beta2-HANDOFF.md",
+    "docs/handoffs/2026-12-05-pre-beta2-IMPLEMENTATION_STATUS.md",
+    "docs/handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md",
+    "scripts/hosted-integrity-smoke.mjs",
+    "scripts/site-worker.mjs",
+    "scripts/site-worker.test.mjs"
+  ],
+  "commands": [
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "result": "PASS",
+      "scope": "Required local test binary, not a published archive"
+    },
+    {
+      "command": "pnpm test",
+      "passed": 139,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 113046.6438
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "checks": 9,
+      "result": "PASS"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "checks": 30,
+      "result": "PASS",
+      "scope": "Tagged source export"
+    },
+    {
+      "command": "node scripts/site-worker-smoke.mjs",
+      "checks": 5,
+      "result": "PASS",
+      "scope": "Exact unchanged 97-asset beta.2 Worker"
+    },
+    {
+      "command": "node scripts/hosted-smoke.mjs --require-headers",
+      "result": "PASS",
+      "routes": 12,
+      "scope": "Actual public Site5"
+    },
+    {
+      "command": "node scripts/hosted-integrity-smoke.mjs",
+      "result": "PASS",
+      "assets": 97,
+      "scope": "Actual Site5; current proof byte hash matches Git representation"
+    }
+  ],
+  "release": {
+    "workflow_run": 47467657185,
+    "published_release": 469970584,
+    "assets": 8,
+    "exact_source_attestations": 8,
+    "sbom_components": 238,
+    "sbom_schema": "CycloneDX 1.6 PASS"
+  },
+  "native": {
+    "workflow_run": 47471038060,
+    "targets": 5,
+    "checks_per_target": 15,
+    "downloaded_artifact_digests_source_and_time_validated": true
+  },
+  "hosted": {
+    "site_version": 5,
+    "site_source": "d7b0080d47d17f2947a11e84612175bcced40872",
+    "deployment": "appgdep_6b13a110cbcc819189b8187eb50eb69e",
+    "assets": 97,
+    "security_headers": 5,
+    "normal_csp_errors": 0,
+    "unapproved_inline": "BLOCKED",
+    "api_requests": 0,
+    "page_errors": 0
+  },
+  "remaining": [
+    "PR36 final-head CI/normal integration tracked in GitHub",
+    "Authenticated provider calls await separate quota approval",
+    "Real OpenCrawl endpoint not supplied"
+  ],
+  "scope": "Measured local/release/native/hosted results; no production certification, real-agent productivity or unobserved final-head CI claim"
+}

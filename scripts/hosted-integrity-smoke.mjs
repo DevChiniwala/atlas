@@ -3,13 +3,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { chromium } from "@playwright/test";
+import { readSiteBuildProof } from "./site-worker.mjs";
 const root = path.resolve(import.meta.dirname, "..");
-const build = JSON.parse(
-  fs.readFileSync(
-    path.join(root, "docs/evidence/beta-site-worker-build.json"),
-    "utf8",
-  ),
-);
 const output = path.join(root, "dist/hosted-integrity-smoke.json");
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(
@@ -17,6 +12,8 @@ fs.writeFileSync(
   JSON.stringify({ completed: false, started_at: new Date().toISOString() }) +
     "\n",
 );
+const selected = readSiteBuildProof(root, process.argv.slice(2));
+const build = selected.proof;
 const origin = "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site";
 const headers = [
   "strict-transport-security",
@@ -30,8 +27,11 @@ const queue = Object.entries(build.assets_sha256);
 async function worker() {
   while (queue.length) {
     const [route, expected] = queue.shift();
-    const response = await fetch(origin + route, {
+    const url = new URL(route, origin);
+    assert.equal(url.origin, origin);
+    const response = await fetch(url, {
       signal: AbortSignal.timeout(30000),
+      redirect: "error",
     });
     assert.equal(response.status, 200, route);
     const body = Buffer.from(await response.arrayBuffer());
@@ -48,15 +48,26 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 8 }, worker));
-const first = await fetch(origin + "/");
+const first = await fetch(origin + "/", { redirect: "error" });
 const etag = first.headers.get("etag");
 assert.ok(etag);
 assert.equal(
-  (await fetch(origin + "/", { headers: { "If-None-Match": etag } })).status,
+  (
+    await fetch(origin + "/", {
+      headers: { "If-None-Match": etag },
+      redirect: "error",
+    })
+  ).status,
   304,
 );
-assert.equal((await fetch(origin + "/", { method: "HEAD" })).status, 200);
-assert.equal((await fetch(origin + "/", { method: "POST" })).status, 405);
+assert.equal(
+  (await fetch(origin + "/", { method: "HEAD", redirect: "error" })).status,
+  200,
+);
+assert.equal(
+  (await fetch(origin + "/", { method: "POST", redirect: "error" })).status,
+  405,
+);
 const redirect = await fetch(origin + "/docs?from=worker-proof", {
   redirect: "manual",
 });
@@ -131,6 +142,8 @@ const result = {
   recorded_at: new Date().toISOString(),
   completed: true,
   origin,
+  build_proof: selected.path,
+  build_proof_sha256: selected.sha256,
   site_source: build.site_source,
   site_version: build.site_version,
   worker_sha256: build.worker_sha256,

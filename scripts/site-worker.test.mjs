@@ -8,7 +8,125 @@ import {
   buildSiteWorker,
   contentPolicy,
   staticHandler,
+  readSiteBuildProof,
 } from "./site-worker.mjs";
+
+test("hosted integrity selects bounded version-bound proofs without overwriting history", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-build-proof-"));
+  try {
+    const file = path.join(root, "proof.json");
+    const proof = {
+      schema_version: "1",
+      assets: 1,
+      static_bytes: 12,
+      worker_sha256: "a".repeat(64),
+      assets_sha256: { "/index.html": "b".repeat(64) },
+    };
+    const save = (value) => fs.writeFileSync(file, JSON.stringify(value));
+    save(proof);
+    assert.deepEqual(
+      readSiteBuildProof(root, ["--build-proof", "proof.json"]).proof,
+      proof,
+    );
+    assert.equal(
+      readSiteBuildProof(root, ["--build-proof", "proof.json"]).path,
+      "proof.json",
+    );
+    assert.equal(
+      readSiteBuildProof(root, ["--build-proof", "proof.json"]).sha256,
+      createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
+    );
+    fs.mkdirSync(path.join(root, "docs/evidence"), { recursive: true });
+    fs.copyFileSync(
+      file,
+      path.join(root, "docs/evidence/site-current-build.json"),
+    );
+    assert.deepEqual(readSiteBuildProof(root).proof, proof);
+    for (const args of [
+      ["--unknown"],
+      ["--build-proof"],
+      ["--build-proof", ""],
+      ["--build-proof", "proof.json", "extra"],
+      ["--build-proof", "missing.json"],
+      ["--build-proof", "docs"],
+    ])
+      assert.throws(() => readSiteBuildProof(root, args), /Invalid static/);
+    for (const delta of [
+      { assets: 0 },
+      { assets: 513 },
+      { assets: 2 },
+      { static_bytes: 0 },
+      { worker_sha256: "bad" },
+      { assets_sha256: [] },
+      { assets_sha256: null },
+    ]) {
+      save({ ...proof, ...delta });
+      assert.throws(
+        () => readSiteBuildProof(root, ["--build-proof", "proof.json"]),
+        /Invalid static/,
+      );
+    }
+    for (const route of [
+      "https://untrusted.invalid/x",
+      "//untrusted.invalid/x",
+      "/../escape",
+      "/./escape",
+      "/%2fescape",
+      "/x?query",
+      "/x#fragment",
+      "/x\\escape",
+      "/x\n",
+    ]) {
+      save({ ...proof, assets_sha256: { [route]: "b".repeat(64) } });
+      assert.throws(
+        () => readSiteBuildProof(root, ["--build-proof", "proof.json"]),
+        /Invalid static/,
+      );
+    }
+    save({ ...proof, assets_sha256: { "/index.html": "bad" } });
+    assert.throws(
+      () => readSiteBuildProof(root, ["--build-proof", "proof.json"]),
+      /Invalid static/,
+    );
+    fs.writeFileSync(file, "x".repeat(1024 * 1024 + 1));
+    assert.throws(
+      () => readSiteBuildProof(root, ["--build-proof", "proof.json"]),
+      /Invalid static/,
+    );
+    fs.writeFileSync(file, "not JSON");
+    assert.throws(
+      () => readSiteBuildProof(root, ["--build-proof", "proof.json"]),
+      /Invalid static/,
+    );
+    const outside = fs.mkdtempSync(
+      path.join(os.tmpdir(), "atlas-outside-proof-"),
+    );
+    try {
+      fs.writeFileSync(path.join(outside, "proof.json"), JSON.stringify(proof));
+      assert.throws(
+        () =>
+          readSiteBuildProof(root, [
+            "--build-proof",
+            path.join(outside, "proof.json"),
+          ]),
+        /Invalid static/,
+      );
+      fs.symlinkSync(
+        outside,
+        path.join(root, "alias"),
+        process.platform === "win32" ? "junction" : "dir",
+      );
+      assert.throws(
+        () => readSiteBuildProof(root, ["--build-proof", "alias/proof.json"]),
+        /Invalid static/,
+      );
+    } finally {
+      fs.rmSync(outside, { recursive: true, force: true });
+    }
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test("static delivery preserves bytes, per-page script hashes and restrictive headers", async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-static-worker-"));
