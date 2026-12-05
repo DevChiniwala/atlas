@@ -19,11 +19,77 @@ export function nativeEvidenceFilename(platform, arch) {
   return `package-smoke-${name}-${releaseArch}.json`;
 }
 
-export function validatePublishedManifest(manifest, sums, target, proof) {
+function validateSelection(tag, source) {
   if (
-    manifest.source_commit !== releaseSource ||
+    !/^v0\.1\.0-beta\.[1-9][0-9]*$/.test(tag) ||
+    !/^[a-f0-9]{40}$/.test(source)
+  )
+    throw Error("Invalid release tag/source selection");
+  if (tag === releaseTag && source !== releaseSource)
+    throw Error("Original beta source cannot be replaced");
+  return { tag, source };
+}
+
+function selectedRelease() {
+  const tag = process.env.ATLAS_PUBLISHED_RELEASE_TAG;
+  const source = process.env.ATLAS_PUBLISHED_SOURCE_SHA;
+  if (!!tag !== !!source)
+    throw Error("Explicit release selection requires both tag and source SHA");
+  return validateSelection(tag || releaseTag, source || releaseSource);
+}
+
+export function releaseProofFromMetadata(metadata, tag, source) {
+  validateSelection(tag, source);
+  const names = [
+    "manifest.json",
+    "SHA256SUMS",
+    "sbom.cdx.json",
+    ...[
+      "linux-amd64",
+      "linux-arm64",
+      "darwin-amd64",
+      "darwin-arm64",
+      "windows-amd64",
+    ].map(
+      (target) =>
+        `atlas-${tag.slice(1)}-${target}${target.startsWith("windows") ? ".zip" : ".tar.gz"}`,
+    ),
+  ];
+  if (
+    metadata.tag_name !== tag ||
+    metadata.draft !== false ||
+    metadata.prerelease !== true ||
+    !Array.isArray(metadata.assets) ||
+    metadata.assets.length !== names.length
+  )
+    throw Error("Published release metadata mismatch");
+  const assets = names.map((name) => {
+    const matches = metadata.assets.filter((asset) => asset.name === name);
+    if (
+      matches.length !== 1 ||
+      !/^sha256:[a-f0-9]{64}$/.test(matches[0].digest) ||
+      !Number.isSafeInteger(matches[0].size) ||
+      matches[0].size < 1 ||
+      matches[0].size > 32 * 1024 * 1024
+    )
+      throw Error("Published release asset identity invalid");
+    return { name, bytes: matches[0].size, sha256: matches[0].digest.slice(7) };
+  });
+  return { tag, source_commit: source, assets };
+}
+
+export function validatePublishedManifest(
+  manifest,
+  sums,
+  target,
+  proof,
+  { tag = releaseTag, source = releaseSource } = {},
+) {
+  validateSelection(tag, source);
+  if (
+    manifest.source_commit !== source ||
     manifest.source_dirty !== false ||
-    manifest.version !== releaseTag.slice(1)
+    manifest.version !== tag.slice(1)
   )
     throw Error("Release source/version mismatch");
   const matches = manifest.packages?.filter((p) => p.target === target);
@@ -59,7 +125,10 @@ export async function downloadVerifiedAsset(
   asset,
   destination,
   fetcher = fetch,
+  tag = releaseTag,
 ) {
+  if (!/^v0\.1\.0-beta\.[1-9][0-9]*$/.test(tag))
+    throw Error("Invalid release tag selection");
   if (
     !/^[a-zA-Z0-9._-]+$/.test(asset.name) ||
     !/^[a-f0-9]{64}$/.test(asset.sha256) ||
@@ -68,7 +137,7 @@ export async function downloadVerifiedAsset(
     asset.bytes > 32 * 1024 * 1024
   )
     throw Error("Invalid asset identity");
-  const url = `https://github.com/DevChiniwala/atlas/releases/download/${releaseTag}/${asset.name}`;
+  const url = `https://github.com/DevChiniwala/atlas/releases/download/${tag}/${asset.name}`;
   // Deliberately anonymous: no credential header, SDK auth or transcript data.
   const response = await fetcher(url, { signal: AbortSignal.timeout(60000) });
   if (response.status !== 200 || !response.body)
@@ -110,6 +179,9 @@ function run(command, args, cwd, timeout = 120000, env = process.env) {
 }
 
 export async function publishedReleaseSmoke() {
+  const { tag, source } = selectedRelease();
+  if (run("git", ["rev-parse", `${tag}^{commit}`], root).trim() !== source)
+    throw Error("Selected tag does not resolve to the pinned source SHA");
   const harness = {
     source: run("git", ["rev-parse", "HEAD"], root).trim(),
     source_dirty: run("git", ["status", "--porcelain"], root).trim() !== "",
@@ -123,13 +195,26 @@ export async function publishedReleaseSmoke() {
     throw Error("Runner architecture does not match requested native target");
   if (!/^(linux|darwin)\/(amd64|arm64)$|^windows\/amd64$/.test(target))
     throw Error("Unsupported native release target");
-  const proof = JSON.parse(
-    fs.readFileSync(
-      path.join(root, "docs/evidence/beta-release-verification.json"),
-      "utf8",
-    ),
-  );
-  if (proof.tag !== releaseTag || proof.source_commit !== releaseSource)
+  const proof =
+    tag === releaseTag
+      ? JSON.parse(
+          fs.readFileSync(
+            path.join(root, "docs/evidence/beta-release-verification.json"),
+            "utf8",
+          ),
+        )
+      : releaseProofFromMetadata(
+          JSON.parse(
+            run(
+              "gh",
+              ["api", `repos/DevChiniwala/atlas/releases/tags/${tag}`],
+              root,
+            ),
+          ),
+          tag,
+          source,
+        );
+  if (proof.tag !== tag || proof.source_commit !== source)
     throw Error("Pinned release proof mismatch");
   const temp = fs.mkdtempSync(
     path.join(os.tmpdir(), "atlas-published-release-"),
@@ -143,11 +228,11 @@ export async function publishedReleaseSmoke() {
   const started = new Date().toISOString();
   let completed = false;
   try {
-    const archive = `atlas-${releaseTag.slice(1)}-${target.replace("/", "-")}${target.startsWith("windows/") ? ".zip" : ".tar.gz"}`;
+    const archive = `atlas-${tag.slice(1)}-${target.replace("/", "-")}${target.startsWith("windows/") ? ".zip" : ".tar.gz"}`;
     for (const name of ["manifest.json", "SHA256SUMS", archive]) {
       const asset = proof.assets.find((a) => a.name === name);
       if (!asset) throw Error("Release proof asset absent");
-      downloads.push(await downloadVerifiedAsset(asset, packages));
+      downloads.push(await downloadVerifiedAsset(asset, packages, fetch, tag));
       const result = JSON.parse(
         run(
           "gh",
@@ -160,9 +245,9 @@ export async function publishedReleaseSmoke() {
             "--signer-workflow",
             "DevChiniwala/atlas/.github/workflows/release.yml",
             "--source-ref",
-            `refs/tags/${releaseTag}`,
+            `refs/tags/${tag}`,
             "--source-digest",
-            releaseSource,
+            source,
             "--format",
             "json",
           ],
@@ -178,11 +263,12 @@ export async function publishedReleaseSmoke() {
       fs.readFileSync(path.join(packages, "SHA256SUMS"), "utf8"),
       target,
       proof,
+      { tag, source },
     );
     // Execute the exact release's original check script, not a newer replacement.
     const script = run(
       "git",
-      ["show", `${releaseSource}:scripts/package-smoke.mjs`],
+      ["show", `${source}:scripts/package-smoke.mjs`],
       root,
     );
     fs.writeFileSync(path.join(temp, "scripts/package-smoke.mjs"), script);
@@ -215,7 +301,7 @@ export async function publishedReleaseSmoke() {
       ),
     );
     if (
-      report.source_commit !== releaseSource ||
+      report.source_commit !== source ||
       report.source_dirty !== false ||
       report.package !== archive ||
       report.checks.length !== 15 ||
@@ -229,8 +315,8 @@ export async function publishedReleaseSmoke() {
       completed_at: new Date().toISOString(),
       completed,
       target,
-      tag: releaseTag,
-      release_source: releaseSource,
+      tag,
+      release_source: source,
       harness_source: harness.source,
       harness_source_dirty: harness.source_dirty,
       harness_script_sha256: harness.script_sha256,
@@ -246,7 +332,7 @@ export async function publishedReleaseSmoke() {
         duration_ms: c.duration_ms,
       })),
       scope:
-        "Actual published native package; static CLI and mock MCP checks, not authenticated providers or Docker verification",
+        "Actual published native package; static CLI and mock MCP checks, not a dependency security clearance, authenticated provider or Docker result",
     };
   } finally {
     // This function owns this exact mkdtemp directory; never touches the source checkout.
@@ -258,6 +344,7 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
 ) {
+  const selected = selectedRelease();
   const out = path.join(root, "dist");
   fs.mkdirSync(out, { recursive: true });
   const file = path.join(
@@ -270,7 +357,7 @@ if (
     JSON.stringify({
       completed: false,
       started_at: new Date().toISOString(),
-      tag: releaseTag,
+      tag: selected.tag,
     }) + "\n",
   );
   const report = await publishedReleaseSmoke();

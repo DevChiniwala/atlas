@@ -1,5 +1,11 @@
 # Roadmap
 
+Immediate security release: verify and integrate the cross-spawn7.1.2 / targeted
+minimatch11.0.10 patch, then publish separately versioned v0.1.0-beta.2 through the
+existing full release gates. Confirm new assets/provenance and native execution
+before promoting the existing Site's download links. Beta.1 remains immutable
+with a public advisory note; its functional proofs are historical.
+
 Current acceptance map: RELEASE_AUDIT.md. v0.1.0-beta.1 is published from dd0e5cd
 after the full protected integration and release workflow. The feature stack
 includes explicit context, board publication/read-only reconciliation and benchmark

@@ -15,6 +15,28 @@ GitHub CLI and configured read authentication for the provenance API:
 node scripts/published-release-smoke.mjs
 ```
 
+Default checks intentionally retain the original beta.1 identity and remain
+historical functional proof. To test a later published beta, explicitly supply
+both ATLAS_PUBLISHED_RELEASE_TAG and ATLAS_PUBLISHED_SOURCE_SHA. The tag must
+resolve locally to that exact commit before any release query. The read-only
+GitHub release API must advertise the expected eight unique assets with bounded
+sizes and SHA256 digests; draft/stable/wrong-name/incomplete results are refused.
+Only fixed repository download URLs are constructed, never metadata-provided URLs.
+Each downloaded native/manifest/checksum file still needs exact-source/workflow
+attestation. The original beta.1 source cannot be overridden.
+
+After protected integration and actual publication, dispatch the native workflow
+with the real immutable source SHA, for example:
+
+```sh
+gh workflow run published-release.yml --ref master -f release_tag=v0.1.0-beta.2 -f source_sha=ACTUAL_40_CHARACTER_COMMIT
+```
+
+Replace the placeholder with the published commit. This command executes the
+read-only five-target workflow; it does not publish a release. Invalid/incomplete
+selections fail before downloads and do not echo their values. Native results
+do not clear dependency advisories or imply authenticated provider behavior.
+
 Archive, manifest and SHA256SUMS download anonymously with byte/deadline limits.
 All three must match recorded hashes/sizes and exact repository/workflow/tag/
 source attestations. Moving source, dirty release provenance, wrong target,

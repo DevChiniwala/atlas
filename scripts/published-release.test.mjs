@@ -4,12 +4,167 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import {
   nativeEvidenceFilename,
+  releaseProofFromMetadata,
   validatePublishedManifest,
   downloadVerifiedAsset,
   releaseSource,
 } from "./published-release-smoke.mjs";
+
+test("explicit later releases require complete published metadata without replacing beta.1 identity", () => {
+  const tag = "v0.1.0-beta.2",
+    source = "b".repeat(40);
+  const names = [
+    "manifest.json",
+    "SHA256SUMS",
+    "sbom.cdx.json",
+    ...[
+      "linux-amd64",
+      "linux-arm64",
+      "darwin-amd64",
+      "darwin-arm64",
+      "windows-amd64",
+    ].map(
+      (target) =>
+        `atlas-0.1.0-beta.2-${target}${target.startsWith("windows") ? ".zip" : ".tar.gz"}`,
+    ),
+  ];
+  const metadata = {
+    tag_name: tag,
+    draft: false,
+    prerelease: true,
+    assets: names.map((name) => ({
+      name,
+      size: 1,
+      digest: "sha256:" + "c".repeat(64),
+      browser_download_url: "https://untrusted.invalid/ignored",
+    })),
+  };
+  const proof = releaseProofFromMetadata(metadata, tag, source);
+  assert.equal(proof.source_commit, source);
+  assert.equal(proof.assets.length, 8);
+  const pkg = {
+    target: "linux/arm64",
+    archive: "atlas-0.1.0-beta.2-linux-arm64.tar.gz",
+    sha256: "c".repeat(64),
+    size_bytes: 1,
+  };
+  const manifest = {
+    version: "0.1.0-beta.2",
+    source_commit: source,
+    source_dirty: false,
+    packages: [pkg],
+  };
+  const sums = `${pkg.sha256}  ${pkg.archive}\n`;
+  assert.equal(
+    validatePublishedManifest(manifest, sums, pkg.target, proof, {
+      tag,
+      source,
+    }),
+    pkg,
+  );
+  assert.throws(() =>
+    validatePublishedManifest(manifest, sums, pkg.target, proof),
+  );
+  assert.ok(
+    proof.assets.every(
+      (asset) => !Object.hasOwn(asset, "browser_download_url"),
+    ),
+  );
+  for (const delta of [
+    { tag_name: "v0.1.0-beta.1" },
+    { draft: true },
+    { prerelease: false },
+    { assets: [] },
+    { assets: [...metadata.assets, metadata.assets[0]] },
+  ])
+    assert.throws(() =>
+      releaseProofFromMetadata({ ...metadata, ...delta }, tag, source),
+    );
+  for (const asset of [
+    { ...metadata.assets[0], size: 33 * 1024 * 1024 },
+    { ...metadata.assets[0], digest: "wrong" },
+    { ...metadata.assets[0], name: "../escape" },
+  ])
+    assert.throws(() =>
+      releaseProofFromMetadata(
+        { ...metadata, assets: [asset, ...metadata.assets.slice(1)] },
+        tag,
+        source,
+      ),
+    );
+  assert.throws(() =>
+    releaseProofFromMetadata(metadata, "v0.1.0-beta.1", source),
+  );
+  assert.throws(() =>
+    releaseProofFromMetadata(metadata, "../PRIVATE_SENTINEL", source),
+  );
+});
+
+test("explicit later release download uses only the fixed repository and selected tag", async () => {
+  const directory = fs.mkdtempSync(
+    path.join(os.tmpdir(), "atlas-release-selection-"),
+  );
+  try {
+    const bytes = Buffer.from("fixture");
+    const asset = {
+      name: "manifest.json",
+      bytes: bytes.length,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+      browser_download_url: "https://untrusted.invalid/ignored",
+    };
+    let called = 0;
+    const mock = async (url, options) => {
+      called++;
+      assert.equal(
+        url,
+        "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.2/manifest.json",
+      );
+      assert.equal(options.headers, undefined);
+      return new Response(bytes);
+    };
+    await downloadVerifiedAsset(asset, directory, mock, "v0.1.0-beta.2");
+    await assert.rejects(
+      downloadVerifiedAsset(asset, directory, mock, "../../PRIVATE_SENTINEL"),
+    );
+    assert.equal(called, 1);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("invalid or incomplete explicit release selection refuses before download or reporting values", () => {
+  for (const selection of [
+    {
+      ATLAS_PUBLISHED_RELEASE_TAG: "../PRIVATE_SENTINEL",
+      ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
+    },
+    {
+      ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.2",
+      ATLAS_PUBLISHED_SOURCE_SHA: "",
+    },
+    {
+      ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.1",
+      ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
+    },
+  ]) {
+    const result = spawnSync(
+      process.execPath,
+      [path.join(import.meta.dirname, "published-release-smoke.mjs")],
+      {
+        env: { ...process.env, ...selection },
+        encoding: "utf8",
+        windowsHide: true,
+        timeout: 10000,
+      },
+    );
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, "");
+    assert.ok(!result.stderr.includes("../PRIVATE_SENTINEL"));
+  }
+});
 
 test("tagged package evidence maps Node win32 to the release windows name", () => {
   assert.equal(

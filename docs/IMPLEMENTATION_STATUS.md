@@ -2,6 +2,12 @@
 
 ## Current: post-launch hardening
 
+**Beta.2 candidate:** release metadata/notes are prepared for v0.1.0-beta.2 on
+`codex/security-beta2`. No tag, asset, attestation or beta.2 native run exists yet.
+The existing publication workflow must pass after protected integration; then
+all actual artifacts and the new hosted export need their own checks. Current
+Site version4 remains live and unchanged until the verified replacement exists.
+
 **Active security gate:** current-head CI correctly rejected cross-spawn7.1.0
 under GHSA-w3gc-668g-rf8f. Local source now pins7.1.2 plus the separately affected
 minimatch11.x to11.0.10, with zero known advisories in the frozen-lock audit.

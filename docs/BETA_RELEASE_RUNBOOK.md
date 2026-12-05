@@ -8,6 +8,28 @@ preceded public access. Anonymous hosted QA passed. Exact records:
 beta-site-publication.json and beta-hosted-smoke.json. This runbook preserves the
 execution procedure; historical results are not substitutes for current checks.
 
+## Beta.2 security candidate
+
+Prepare v0.1.0-beta.2 after the dependency patch in #34 and this version/notes
+change pass their own protected integration checks. Keep beta.1 immutable and
+retain its public security note. The owner notification gate below is already
+cleared; do not ask for another inbox test or invent a vulnerability report.
+
+Use a fresh checkout of the resulting exact master commit. Audit the frozen
+dependencies, build/package with ATLAS_VERSION=0.1.0-beta.2 and verify clean build
+provenance before creating the new annotated tag. The tag-triggered release
+workflow reruns all source/platform/security checks before publication; do not
+manually replace files or bypass it. Its source check requires the declared tag,
+checkout and current remote master to match.
+
+After publication, independently download/attest all eight beta.2 files, validate
+the actual SBOM and execute the exact published native archives. Existing beta.1
+hashes/native reports cannot stand in for those results. Only then rebuild the
+existing public Site with its unchanged origin and publication flag, update its
+version-bound asset proof and repeat header/integrity/browser tests. Keep the
+Site audience, source identity and original brand/design. A local candidate is
+not an uploaded release or a hosted result.
+
 ## Current owner check
 
 GitHub private vulnerability reporting is enabled. On 2026-12-04 the owner

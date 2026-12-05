@@ -106,6 +106,24 @@ the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
 
+Beta.2 security release candidate is isolated in atlas-security-beta2 on
+`codex/security-beta2`, based on #34 patched headc195632. Web release metadata
+and prepared release notes declare v0.1.0-beta.2; publication flags stay disabled
+in source/development builds. README explicitly says replacement packages are
+not published. Do not move/recreate beta.1 tag or overwrite its eight assets.
+First integrate #34 after all nine current checks, then integrate this small
+version/notes update through its own checks. Publish only the exact clean
+protected-master commit using the existing tag-triggered release workflow.
+After publication verify all eight actual downloads/attestations/SBOM, execute
+the new native packages and update the existing Site's links/export/hash proof.
+Historical beta.1 package evidence must not become beta.2 evidence by relabeling.
+Native workflow now also accepts an explicit published tag/source pair for the
+later post-publication run. It verifies the local tag commit, bounded complete
+eight-asset GitHub metadata, fixed download URLs and exact-source attestations.
+Default PR checks keep beta.1 immutable; no metadata-provided URL is followed.
+Offline tests deny bad selections/drafts/duplicates/invalid digests. Do not call
+beta.2 verified until a real explicit post-publication run succeeds.
+
 Security follow-up: current PR #34 head0dab857 security job145452523376 correctly
 failed pnpm audit for GHSA-w3gc-668g-rf8f (cross-spawn7.1.0). Source remediation
 pins MIT cross-spawn7.1.2 and only affected minimatch11.x to11.0.10; current local

@@ -1,10 +1,16 @@
-# ATLAS v0.1.0-beta.1
+# ATLAS v0.1.0-beta.2
 
 Parallel agents. One verified result.
 
 This beta provides offline Git/TypeScript preflight, isolated combined-candidate
 verification, immutable receipts and explicit compare-and-swap landing to staging.
 The dashboard runs locally; the public demo uses clearly labeled fixture data.
+
+This security update pins cross-spawn7.1.2 (GHSA-w3gc-668g-rf8f) and the affected
+minimatch11.x range to11.0.10 (GHSA-3924-r96c-gp9w), retaining their notices. The
+original beta.1 archives remain unchanged with their original affected lockfile
+and an appended public security note. Extract this version separately; do not
+overwrite a running installation or silently change approved project policies.
 
 ## Install
 
@@ -38,7 +44,10 @@ CI exercises package workflows natively on Linux, macOS and Windows. The publish
 job cross-compiles all five release archives on Linux and smoke-tests the Linux
 archive. See each job's source, architecture and package hashes for exact coverage;
 native source-job checks do not imply every published archive ran on its target.
-Linux ARM64 and macOS architectures not exercised by CI remain experimental.
+Post-publication native package results must identify this exact beta.2 source
+and archive hashes. The five-target beta.1 results are historical functional
+proof, not beta.2 execution or security evidence. Cross-built targets remain
+experimental until matching native results are recorded.
 
 Claude/Codex event adapters and OpenCrawl workflows have offline/mock coverage.
 Authenticated model runs and real OpenCrawl workspace behavior remain unverified.
