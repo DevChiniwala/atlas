@@ -92,6 +92,9 @@ Use only DevChiniwala for GitHub actions; do not switch global authentication.
 - atlas-beta2-launch-record / codex/beta2-launch-record owns this documentation
   cleanup and subsequent measured publication records. Its prior documents are
   archived intact. Do not push placeholders as completed evidence.
+- atlas-git-driver-regression / codex/git-driver-regression owns source-only
+  PR #37 and its execution-boundary tests. No runtime release or Site update is
+  needed for this branch. Its final-head CI remains authoritative for integration.
 - atlas-site-preview / codex/site-security-headers is a DIFFERENT source repo.
   Preserve .openai/hosting.json project_id appgprj_6b0829817a648191b0ca4966bd0e4e1d,
   the existing public audience, Worker builder and locked V2 design. Copy only
@@ -138,9 +141,10 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-Check PR #36's current GitHub state for final-head CI and integration. If it is
+Check PR #37's current GitHub state for final-head CI and integration. If it is
 still open, finish those checks and integrate normally with expected head and
-fresh protection/base checks. If merged, do not repeat it. The release and Site
+fresh protection/base checks. If merged, do not repeat it. PR #36 and its
+post-merge CI are complete. The release and Site
 are already public/verified; do not retag or redeploy for bookkeeping. Optional provider/OpenCrawl trials
 remain separate and require the outstanding approval/endpoint.
 This beta is not a production certification or a real-agent productivity claim.

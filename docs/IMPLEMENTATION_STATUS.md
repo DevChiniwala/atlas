@@ -6,6 +6,9 @@ This file distinguishes implemented code, observed execution and external limits
 
 ## Current source-only hardening
 
+The current follow-up is [PR #37](https://github.com/DevChiniwala/atlas/pull/37).
+Use that PR's final-head CI/integration state; prior source checks do not replace it.
+
 Post-merge a4ea67c CI run 47488148912 passes all four platform/security jobs.
 The new Git execution-boundary regression covers repository, temporary global-file
 and process-environment custom drivers with a real native-Git positive control.
