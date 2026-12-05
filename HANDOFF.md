@@ -1,9 +1,10 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-04. Current beta source: protected master
-`dd0e5cdd89164aebbe5439adc984664d5adc9604`, tagged `v0.1.0-beta.1`.
-The beta and updated website are public. All eight release assets/provenance and
-anonymous hosted functionality are verified. Site version 4 uses static Worker
+Updated 2026-12-05. Protected master is a266f90 after normal PR #34 integration.
+The published beta.1 remains tied to dd0e5cdd89164aebbe5439adc984664d5adc9604;
+its runtime dependency advisory is disclosed in SECURITY_UPDATE_2026-12-05.md.
+Beta.2 is an unpublished candidate in PR #35. Do not reuse beta.1 evidence for it.
+Site version 4 remains public and uses static Worker
 source 4d838556ab6114527b16e8e531d3cb41f20cc954. All 97 actual hosted asset hashes
 and five headers pass, including enforced CSP denial of unapproved inline code.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
@@ -105,6 +106,53 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+PR #35's first macOS source check (job145481908092) correctly failed the
+release-selection denial assertion. Node resolved the temporary module through
+/private/var but argv retained the /var alias, so the CLI entry guard did not run.
+The same failure was reproduced locally with a directory junction: five of six
+focused tests passed before correction. The guard now canonicalizes both paths;
+the original denial assertion remains, exercised for direct and aliased entries.
+All ten focused release tests and full138 tests pass after correction, with zero
+failures/skips. Web12 and accessibility9 also pass on the approved image fixture.
+Exact local results: beta2-release-entry-regression.json. New-head CI must still
+pass; no failed/superseded run is represented as a successful gate.
+
+PR #34 is now normally merged as a266f90dc776161cfaefdeb3e3be873c3aac2a9b,
+parents51d6487/c195632 and exact tested tree1975c53f. All nine c195632 checks
+passed, including full Linux Docker/browser and the security gate. Current
+protection remains strict/admin-enforced, four Actions-app-bound checks, no
+force/deletion, resolved conversations. No independent review approval claimed.
+`pr34-integration.json` records the exact jobs/parents/tree. Earlier instructions
+to integrate #34 below are historical; beta.2 still needs its own integration.
+
+The clean local b649581 beta.2 candidate built five archives; actual Windows
+archive643ac76f passed15 static/native checks and retains cross-spawn7.1.2,
+with7.1.0 absent from its lock. `beta2-candidate-package-windows.json` is local
+candidate evidence, not published/native proof for a later source. Preserve
+b649581 in branch ancestry when integrating master so this proof stays traceable.
+The release-selection denial test also exposed stale old PASS records when
+validation failed early. A negative test failed before correction and now
+passes: generic incomplete evidence is written before parsing, no input values
+leak, and a failed attempt cannot keep an earlier success record.
+
+Beta.2 security release candidate is isolated in atlas-security-beta2 on
+`codex/security-beta2`, based on #34 patched headc195632. Web release metadata
+and prepared release notes declare v0.1.0-beta.2; publication flags stay disabled
+in source/development builds. README explicitly says replacement packages are
+not published. Do not move/recreate beta.1 tag or overwrite its eight assets.
+First integrate #34 after all nine current checks, then integrate this small
+version/notes update through its own checks. Publish only the exact clean
+protected-master commit using the existing tag-triggered release workflow.
+After publication verify all eight actual downloads/attestations/SBOM, execute
+the new native packages and update the existing Site's links/export/hash proof.
+Historical beta.1 package evidence must not become beta.2 evidence by relabeling.
+Native workflow now also accepts an explicit published tag/source pair for the
+later post-publication run. It verifies the local tag commit, bounded complete
+eight-asset GitHub metadata, fixed download URLs and exact-source attestations.
+Default PR checks keep beta.1 immutable; no metadata-provided URL is followed.
+Offline tests deny bad selections/drafts/duplicates/invalid digests. Do not call
+beta.2 verified until a real explicit post-publication run succeeds.
 
 Security follow-up: current PR #34 head0dab857 security job145452523376 correctly
 failed pnpm audit for GHSA-w3gc-668g-rf8f (cross-spawn7.1.0). Source remediation

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-05T01:04:22.795Z",
+  "pull_request": 34,
+  "url": "https://github.com/DevChiniwala/atlas/pull/34",
+  "head": "c195632404344f59feb0d1b1eab21cc2ca3e2fd2",
+  "base": "51d6487b964273e7041a4463b2a5ace23bdf73a7",
+  "merge_commit": "a266f90dc776161cfaefdeb3e3be873c3aac2a9b",
+  "merged_at": "2026-12-05T00:57:27Z",
+  "tested_and_merged_tree": "1975c53fc9342e26759086e86f9b2adc04205c65",
+  "tree_comparison": "PASS",
+  "jobs": [
+    {
+      "id": 145458631223,
+      "name": "test (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769627
+    },
+    {
+      "id": 145458631606,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769627
+    },
+    {
+      "id": 145458631683,
+      "name": "security",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769627
+    },
+    {
+      "id": 145458632134,
+      "name": "test (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769627
+    },
+    {
+      "id": 145458509094,
+      "name": "native (ubuntu-24.04, linux-amd64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769519
+    },
+    {
+      "id": 145458509396,
+      "name": "native (ubuntu-24.04-arm, linux-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769519
+    },
+    {
+      "id": 145458509458,
+      "name": "native (macos-15, darwin-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769519
+    },
+    {
+      "id": 145458509522,
+      "name": "native (macos-15-intel, darwin-amd64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769519
+    },
+    {
+      "id": 145458509628,
+      "name": "native (windows-2025, windows-amd64)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47452769519
+    }
+  ],
+  "normal_merge": true,
+  "force_or_admin_bypass": false,
+  "independent_review_approval_claimed": false,
+  "beta1_assets_unchanged": true,
+  "patched_release_published": false,
+  "scope": "Exact PR34 source integration. Beta.1 functional package checks remain separate from source security clearance and any future beta.2 publication."
+}

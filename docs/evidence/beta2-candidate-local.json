@@ -1,0 +1,42 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-05T00:39:12.3721632Z",
+    "source_base":  "c195632404344f59feb0d1b1eab21cc2ca3e2fd2",
+    "source_dirty":  true,
+    "declared_tag":  "v0.1.0-beta.2",
+    "release_published":  false,
+    "checks":  [
+                   {
+                       "result":  "PASS",
+                       "command":  "go build -o bin/atlas.exe ./cmd/atlas"
+                   },
+                   {
+                       "duration_ms":  93348.7476,
+                       "command":  "pnpm test",
+                       "skipped":  0,
+                       "failed":  0,
+                       "passed":  138
+                   },
+                   {
+                       "command":  "pnpm --filter @atlas/web build",
+                       "result":  "PASS",
+                       "static_export":  true
+                   },
+                   {
+                       "command":  "node scripts/web-smoke.mjs",
+                       "result":  "PASS",
+                       "checks":  12
+                   },
+                   {
+                       "command":  "node scripts/a11y-smoke.mjs",
+                       "result":  "PASS",
+                       "checks":  9
+                   },
+                   {
+                       "result":  "PASS",
+                       "command":  "actionlint .github/workflows/published-release.yml"
+                   }
+               ],
+    "release_selector":  "Explicit validated tag/source pair; exact local tag pin plus bounded published metadata, canonical URLs, source/workflow attestations; beta.1 identity cannot be replaced",
+    "scope":  "Local source candidate proof. No beta.2 archive, tag, attestation, native execution or hosted export is claimed."
+}

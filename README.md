@@ -2,15 +2,19 @@
 
 **Parallel agents. One verified result.**
 
-**[v0.1.0-beta.1 is available](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1).**
-All eight release assets passed anonymous download and build-provenance checks.
-The website's Downloads page explains runtime requirements and publication state.
-See [exact release evidence](docs/evidence/beta-release-verification.json).
+**ATLAS v0.1.0-beta.2 — security update.**
+This source declares beta.2 and pins patched Windows spawn/matcher dependencies.
+[GitHub Releases](https://github.com/DevChiniwala/atlas/releases) is authoritative
+for publication, assets and provenance; a local build does not publish a release. Existing
+[beta.1 assets](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1)
+retain their original affected Node lockfile and a public security note. Read the
+[security update](docs/SECURITY_UPDATE_2026-12-05.md) before using those packages.
+Their earlier native/provenance results do not clear the dependency advisory.
 
 The [public website and fixture dashboard](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site)
 are live. To repeat the explicitly online, anonymous hosted checks after installing
 development dependencies, run `node scripts/hosted-smoke.mjs`. Reports/screenshots
-go under ignored `dist/`; core tests remain offline. Actual hosting-header gaps and
+go under ignored `dist/`; core tests remain offline. Actual hosting controls and
 provider/platform limits are recorded in [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
 Benchmark v2 now measures 24 synthetic cases with real Git/path baselines,
