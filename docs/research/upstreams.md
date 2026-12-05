@@ -262,3 +262,46 @@ Verified npm package metadata and installed documentation: @axe-core/playwright 
 macOS CI detected missing notice text in the pinned @img/sharp-libvips-darwin-arm64 npm tarball. Downloaded with npm pack --ignore-scripts; SHA512 matched the lockfile. The package contains six files including README/package.json/versions.json and the native dylib, but no LICENSE. The tagged metadata declares LGPL-3.0-or-later; the repository's Apache-2.0 LICENSE applies to packaging scripts and must not be substituted for the shared libraries.
 
 Primary sources: https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/npm/darwin-arm64/package.json and https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/THIRD-PARTY-NOTICES.md . Canonical supplementary texts: https://www.gnu.org/licenses/lgpl-3.0.txt and https://www.gnu.org/licenses/gpl-3.0.txt . Retain the published package README plus those unchanged texts for this pinned version only. Runtime archives exclude native build dependencies; redistribution of libvips itself requires its own complete compliance review. Exact hashes are in docs/evidence/libvips-license-provenance.json.
+
+## Post-launch delivery and native validation (2026-12-05 local)
+
+- Sites skill's documented Worker ESM starter supports dist/server/index.js
+  with default.fetch and no standalone assets; embed the bounded validated export.
+  Static-to-Worker guidance preserves project identity/audience and removes only
+  the source manifest's static field. Original implementation; no starter code
+  copied. No added runtime dependency or third-party license obligation.
+- https://developers.cloudflare.com/workers/static-assets/headers/ (checked
+  2026-12-04 UTC; updated 2026-11-12): _headers is not established support for
+  this Site's dispatch. Use explicit Response headers in supported Worker code.
+- https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+  (checked 2026-12-04 UTC): standard public runners include ubuntu-24.04-arm,
+  macos-15-intel and macos-15 ARM64, alongside Linux/Windows AMD64. Standard
+  public-repository execution is free; no larger runner or billing change.
+- https://code.claude.com/docs/en/cli-reference confirms claude auth status
+  JSON and authMethod third_party; installed 2.1.336 reports configured auth.
+  https://developers.openai.com/codex/cli/reference/ redirects to current developer
+  commands; installed Codex 0.173.0 login --help confirms login status.
+  Status/version/help only; no authenticated adapter run, identity retained,
+  provider history, model request or OpenCrawl endpoint inferred.
+
+Cloudflare live byte-integrity follow-up:
+https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/
+(checked 2026-12-04 UTC) documents HTML-only JS injection, stripped HTML ETags
+and suppression by Cache-Control no-transform. Actual version3 showed an appended
+1114-byte script with per-request values. Version4 uses no-transform; actual97
+asset hashes, ETags/304 and CSP denial controls pass. No copied upstream code,
+zone policy change or unsafe-inline script exemption. Retain the failed probe.
+
+Security patch follow-up (2026-12-05 UTC):
+- https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f
+  covers7.1.0; patched7.1.1. Select7.1.2 because its official release also fixes
+  Windows batch-directory lookup. npm metadata verifies7.1.2/MIT and integrity
+  sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==.
+- https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2
+- https://github.com/advisories/GHSA-3924-r96c-gp9w covers minimatch11.0.6–11.0.9;
+  targeted override11.0.10 keeps other major ranges unchanged. Installed license
+  is BlueOak-1.0.0; exact notice retained by the clean generated inventory.
+- Clean frozen install/audit: zero known advisories;237 license components,
+  no missing notices. The initial failed CI remains. Existing beta.1 assets keep
+  their original affected lockfile and now have an appended public security note.
+  A source patch/native functional pass does not clear those immutable downloads.

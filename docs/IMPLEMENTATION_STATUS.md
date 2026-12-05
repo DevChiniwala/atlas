@@ -1,6 +1,47 @@
 # Implementation status
 
-## Current: public beta and website verified
+## Current: post-launch hardening
+
+**Active security gate:** current-head CI correctly rejected cross-spawn7.1.0
+under GHSA-w3gc-668g-rf8f. Local source now pins7.1.2 plus the separately affected
+minimatch11.x to11.0.10, with zero known advisories in the frozen-lock audit.
+Affected suites/CI must pass before integration. Beta.1's immutable downloads
+retain their original affected Node dependency; native functional evidence does
+not clear this advisory. See SECURITY_UPDATE_2026-12-05.md. A verified patched
+release is an additional required launch step; no existing asset is overwritten.
+
+The beta/tag is unchanged. Normal #33 merge 51d6487 equals tested tree 344d1a5;
+all four required PR checks passed. This batch uses `codex/beta-launch-hardening`.
+
+- **Implemented / locally verified:** static delivery Worker, exact hashes for
+  97 original assets, five headers, per-page script-hash CSP, GET/HEAD/304/404/405
+  and directory redirects. Chromium passes 12 routes, client navigation, themes
+  320–3840px and six fixture dashboard tabs with zero CSP violations, API calls
+  or page errors. Evidence: beta-site-worker-local.json.
+- **Native published assets verified:** all five actual release targets pass 15
+  checks each in run 47412480384. Downloaded artifact digests, report freshness,
+  exact original script hash and clean PR test-merge source were verified.
+  `beta-native-published-five.json` distinguishes PR head 1eab58f from actual
+  tested merge 3464cb3 with an identical tree. This is native/static evidence;
+  it does not establish model interoperability or Docker execution on macOS.
+  Final new-head CI remains separate and must pass before integration.
+- **Regression checks:** existing web smoke 12 and accessibility nine PASS. New
+  denial cases join `pnpm test`; original missing-Go PATH failure is retained
+  separately from the corrected run.
+- **Deployed / verified:** Site version 4, source 4d838556, keeps the same URL
+  and public audience. Both live smoke commands PASS. All 97 actual asset hashes
+  and five headers match, HTTP 304/HEAD/405/308 work, normal CSP violations are
+  zero and an intentional unapproved inline script is BLOCKED. The no-transform
+  directive prevents documented edge JSD injection/HTML ETag removal; no global
+  hosting security settings changed. Version-3 initial hash failure is retained.
+- **External limits:** configured client auth is not adapter interoperability;
+  no model calls or OpenCrawl endpoint. Effectiveness/uptime remain unmeasured.
+
+Next: finish all current-head checks and protected integration, collect native
+results and run separately authorized real-provider trials. Do not redeploy or
+retag merely to update the evidence records.
+
+## Previous: public beta and website verified
 
 Protected master dd0e5cd includes normal #32 integration. Its exact head 33cb0f5
 passed all four jobs in 47261984418; the actual merge tree matches. Post-merge

@@ -1,0 +1,16 @@
+{
+  "executed_at": "2026-12-05T00:12:05.582Z",
+  "browser": "158.0.8127.89",
+  "checks": [
+    "landing-h1-exists",
+    "images-have-alt",
+    "skip-link-exists",
+    "html-lang",
+    "buttons-accessible-names",
+    "focus-styles-exist",
+    "dashboard-buttons-accessible",
+    "color-contrast-basic",
+    "theme-toggle-preserves-structure"
+  ],
+  "passed": 9
+}

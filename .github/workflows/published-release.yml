@@ -1,0 +1,55 @@
+name: published-beta-native
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/published-release.yml
+      - scripts/published-release-smoke.mjs
+      - scripts/published-release.test.mjs
+      - docs/evidence/beta-release-verification.json
+permissions:
+  contents: read
+  attestations: read
+concurrency:
+  group: published-beta-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  native:
+    if: github.repository == 'DevChiniwala/atlas' && !github.event.repository.private
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux-amd64
+          - os: ubuntu-24.04-arm
+            target: linux-arm64
+          - os: macos-15-intel
+            target: darwin-amd64
+          - os: macos-15
+            target: darwin-arm64
+          - os: windows-2025
+            target: windows-amd64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.23.5"
+      - run: npm install --global pnpm@10.33.2
+      - name: Verify provenance and execute actual published native package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_TELEMETRY_DISABLED: "1"
+          ATLAS_PUBLISHED_TARGET: ${{ matrix.target }}
+        run: node scripts/published-release-smoke.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: published-beta-${{ matrix.target }}
+          path: dist/published-release-*.json
+          if-no-files-found: error
+          retention-days: 30

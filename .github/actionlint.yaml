@@ -1,0 +1,5 @@
+# Standard public GitHub runner verified in the current runner reference.
+# Older actionlint releases do not yet include this label in their built-in list.
+self-hosted-runner:
+  labels:
+    - macos-15-intel

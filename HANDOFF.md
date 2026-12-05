@@ -3,8 +3,9 @@
 Updated 2026-12-04. Current beta source: protected master
 `dd0e5cdd89164aebbe5439adc984664d5adc9604`, tagged `v0.1.0-beta.1`.
 The beta and updated website are public. All eight release assets/provenance and
-anonymous hosted functionality are verified. Site version 2 uses static source
-23429b9abc35477787fe2488cd35752f19bc001b; the older preview was never made public.
+anonymous hosted functionality are verified. Site version 4 uses static Worker
+source 4d838556ab6114527b16e8e531d3cb41f20cc954. All 97 actual hosted asset hashes
+and five headers pass, including enforced CSP denial of unapproved inline code.
 Previous records are preserved under docs/handoffs/2026-11-26-pre-hosting-*.
 
 ## Integrated source and authorization
@@ -104,6 +105,67 @@ Use that checkout/ID for Sites updates; do not upload the engine repository thro
 the Site source helper. The helper pushes to the service-provided remote branch.
 
 ## Codex completed work
+
+Security follow-up: current PR #34 head0dab857 security job145452523376 correctly
+failed pnpm audit for GHSA-w3gc-668g-rf8f (cross-spawn7.1.0). Source remediation
+pins MIT cross-spawn7.1.2 and only affected minimatch11.x to11.0.10; current local
+frozen audit reports zero known advisories. Recheck all affected suites/current
+head before integration. See SECURITY_UPDATE_2026-12-05.md. The released beta.1
+lockfile is unchanged/affected; prior native15-check proofs remain functional,
+not vulnerability clearance. A separately versioned patched release is needed.
+No patch release, replaced tag/asset, paid call or security bypass is claimed.
+
+Actual published native matrix now PASS on ALL FIVE targets, run 47412480384:
+Linux AMD64/ARM64, macOS Intel/ARM64, Windows AMD64, 15 checks each. Downloaded
+five artifact ZIPs match GitHub digests; exact clean source, script hash and job
+time windows verified. Actual harness commit is GitHub's PR test merge 3464cb3,
+parents base51d6487/head1eab58f; its tree matches head1eab58f. Do not substitute
+workflow head for checkout identity. Public proof: beta-native-published-five.json.
+The final source/hardening evidence update needs its own current-head checks;
+do not claim older PR checks passed on the later documentation/source commit.
+
+Latest hosted checkpoint: version 4 deployed successfully at 2026-12-04T20:00:54Z.
+`beta-site-worker-deployment.json`, `beta-hardening-hosted.json` and
+`beta-hosted-integrity.json` retain actual production results. New repeatable
+`node scripts/hosted-integrity-smoke.mjs` checks every original asset hash and
+all five headers, HEAD/304/405/308, normal zero CSP violations and a separate
+intentional unapproved-inline script BLOCKED control. Actual page smoke passes
+12 routes, both themes/mobile, downloads and six dashboard tabs, zero API/errors.
+Version 3 had all headers/UI but deeper hashing exposed Cloudflare's injected
+JSD bytes and removed HTML ETags. The documented no-transform cache directive
+fixes both without unsafe-inline scripts or host security-setting changes.
+Keep that earlier failed probe as history; source assets/CSP hashes are unchanged.
+
+Post-launch hardening is isolated on `codex/beta-launch-hardening`, based on
+normal #33 merge 51d6487 (tree identical to tested 344d1a5). Do not retag the beta.
+PR #34 first native run 47411329485 caught a collector-only filename mismatch:
+the original tagged script reports canonical windows/amd64, not Node win32/x64.
+Linux ARM passed; Linux AMD64 package commands completed but evidence lookup
+failed. The correction now tests all five canonical report names against the
+tagged naming contract. Preserve that initial failed/superseded run; no release
+asset or expected package check changed. Recheck all nine checks at current head.
+Added `scripts/site-worker.mjs`, negative tests and real-browser smoke: original
+97 assets retain exact hashes; GET/HEAD, 304/404/405, redirects and five security
+headers work. Per-document CSP hashes permit Next hydration without unsafe
+inline/eval scripts. No SSR, API routes, runtime dependencies or upstream fetch.
+Local Chromium passes 12 routes, client navigation, both themes/mobile, six
+dashboard tabs and token clearing with zero API calls/errors/CSP violations.
+`beta-site-worker-local.json` is LOCAL proof; the hosted proofs above are separate. Existing
+Site source uses `codex/site-security-headers`; preserve ID and public audience.
+
+Added `published-release-smoke.mjs`, denial/download tests and five native jobs
+in `published-release.yml`. Actual release archives/manifest/checksums download
+anonymously, match recorded hashes/sizes and exact source/workflow attestations,
+then run the original tagged 15-check package script. Runner architecture is
+checked; credential variables are removed before package execution. Native CI
+results must be observed before claiming all architectures executed.
+
+Only local version/help/status checks were made for installed Codex 0.173.0 and
+Claude 2.1.336. Both report configured auth; no identity/token output, model calls
+or authenticated adapter run. No OpenCrawl endpoint is supplied; remote behavior
+remains UNVERIFIED. Web 12/a11y nine pass with the approved fixture. The first
+full Node run lacked Go in PATH (four packaging hook failures); preserve that
+run separately from the corrected environment and current-head CI.
 
 Public website checkpoint: the updated private deployment succeeded, its saved
 version/source were checked, then access changed to public. Site version 2 and

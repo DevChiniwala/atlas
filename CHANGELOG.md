@@ -2,7 +2,19 @@
 
 ## Unreleased
 
-Future changes will be recorded here. The initial beta is listed below.
+Pin cross-spawn7.1.2 for GHSA-w3gc-668g-rf8f and the Windows batch-path correction;
+patch only affected minimatch11.x to11.0.10 for GHSA-3924-r96c-gp9w. Existing
+beta.1 downloads are unchanged and need a separately verified replacement.
+
+Public Site version 4 now serves the original static export with five security
+headers, per-document script-hash CSP and no-transform payload integrity. Live
+checks verify all 97 asset hashes, HTTP behavior and blocked unapproved inline
+JavaScript, with zero normal CSP violations or dashboard API requests.
+
+Actual v0.1.0-beta.1 packages now pass 15 native static checks each on Linux
+AMD64/ARM64, macOS Intel/ARM64 and Windows AMD64, with pinned download/provenance
+and source-bound CI artifact verification. The beta tag/assets are unchanged;
+authenticated model/OpenCrawl interoperability remains separately unverified.
 
 ## 0.1.0-beta.1 — 2026-12-04
 
