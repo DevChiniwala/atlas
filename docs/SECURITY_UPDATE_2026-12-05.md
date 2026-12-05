@@ -26,4 +26,10 @@ versioned, verified replacement release is required before claiming patched
 binary/runtime packages. The public static Site has no Node SDK runtime or
 hosted MCP/Go API; this patch does not require changing its static payload.
 
+The separately versioned [v0.1.0-beta.2 replacement](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2)
+is now public from 89dda699. All eight actual downloads/checksums/exact-source
+attestations, the 238-component SBOM and five matching native package runs pass.
+Site version 5 links that verified replacement. This does not clear the old beta.1 archive
+or constitute an independent security certification. Neither tag/assets were replaced.
+
 No model calls, credential capture or history upload are needed to test this fix.

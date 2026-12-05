@@ -31,6 +31,7 @@ async function worker() {
     assert.equal(url.origin, origin);
     const response = await fetch(url, {
       signal: AbortSignal.timeout(30000),
+      redirect: "error",
     });
     assert.equal(response.status, 200, route);
     const body = Buffer.from(await response.arrayBuffer());
@@ -47,15 +48,26 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 8 }, worker));
-const first = await fetch(origin + "/");
+const first = await fetch(origin + "/", { redirect: "error" });
 const etag = first.headers.get("etag");
 assert.ok(etag);
 assert.equal(
-  (await fetch(origin + "/", { headers: { "If-None-Match": etag } })).status,
+  (
+    await fetch(origin + "/", {
+      headers: { "If-None-Match": etag },
+      redirect: "error",
+    })
+  ).status,
   304,
 );
-assert.equal((await fetch(origin + "/", { method: "HEAD" })).status, 200);
-assert.equal((await fetch(origin + "/", { method: "POST" })).status, 405);
+assert.equal(
+  (await fetch(origin + "/", { method: "HEAD", redirect: "error" })).status,
+  200,
+);
+assert.equal(
+  (await fetch(origin + "/", { method: "POST", redirect: "error" })).status,
+  405,
+);
 const redirect = await fetch(origin + "/docs?from=worker-proof", {
   redirect: "manual",
 });

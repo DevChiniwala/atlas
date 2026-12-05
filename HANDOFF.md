@@ -6,25 +6,28 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
 ## Current release and website
 
-- Protected master: 89dda6996e6107e34f4e992b48f5677302b00d30 after normal PR #35
-  integration. Its tree9acd83d3 matches tested head09b5696. All nine checks passed,
+- Released source: 89dda6996e6107e34f4e992b48f5677302b00d30 after normal PR #35
+  integration. Its tree 9acd83d3 matches tested head 09b5696. All nine checks passed,
   including full Linux Docker/browser checks; docs/evidence/pr35-integration.json
-  retains the exact jobs/parents. New annotated beta.2 tag1f896712 points to that
-  source. Release workflow47467657185 passed all four checks and publisher.
-  Beta.2 release469970584 published at2026-12-05T03:00:11Z. All eight actual
+  retains the exact jobs/parents. New annotated beta.2 tag 1f896712 points to that
+  source. Release workflow 47467657185 passed all four checks and publisher.
+  Beta.2 release 469970584 published at 2026-12-05T03:00:11Z. All eight actual
   anonymous downloads, checksums and exact-source attestations pass; its actual
-  238-component SBOM validates against CycloneDX1.6. See beta2-release-* evidence.
-  Native run47471038060 passes ALL FIVE targets,15 checks each. Downloaded five
+  238-component SBOM validates against CycloneDX 1.6. See beta2-release-* evidence.
+  Native run 47471038060 passes ALL FIVE targets,15 checks each. Downloaded five
   result artifacts match digests, source/script identities and job timing;
   beta2-native-published-five.json retains exact evidence and static/mock limits.
 - Published beta.1 remains at dd0e5cdd89164aebbe5439adc984664d5adc9604.
   Its immutable runtime lockfile is affected by the disclosed dependency advisory;
   keep its public security note, original assets, checksums and provenance intact.
-- The existing public Site is version4, source4d838556ab6114527b16e8e531d3cb41f20cc954:
+- The existing public Site is version5, source d7b0080d47d17f2947a11e84612175bcced40872:
   https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site
-  Its 97 actual asset hashes, five headers and CSP denial control pass. It still
-  links beta.1. New version5 is saved from d7b0080d47d17f2947a11e84612175bcced40872
-  with verified97-file static export; not deployed yet. See beta2-site-preparation.json.
+  Deployment appgdep_6b13a110cbcc819189b8187eb50eb69e returned terminal succeeded
+  at 2026-12-05T05:29:00Z. Actual anonymous QA passes all 97 byte hashes/five headers,
+  HTTP controls,12 routes, both themes/mobile, five beta.2 downloads and all six
+  fixture dashboard tabs. Normal CSP/page errors and API requests are zero; an
+  intentionally injected unapproved script is blocked. Version4 evidence remains
+  historical. See beta2-site-deployment, beta2-hosted-smoke and beta2-hosted-integrity.
 - Patched source pins cross-spawn7.1.2 and affected minimatch11.x to11.0.10.
   Frozen dependency audit is clear. Details: docs/SECURITY_UPDATE_2026-12-05.md.
 
@@ -33,10 +36,13 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 - The new hosted-integrity selector supports explicit version-bound local proofs,
   bounded/path-validated input and a separate current-manifest file; historical
   manifests remain intact. Invalid arguments clear stale success without echoing
-  their values. Full139 tests, Worker5/web12/a11y9 and actual Site4 all97 hash/header
+  their values. All 139 tests, 5 Worker / 12 web / 9 accessibility checks and actual Site version 4 all 97 hash/header
   checks pass. The initial missing-binary test setup failure is retained separately.
   See docs/evidence/beta2-hosted-checker-regression.json. These ops changes are
-  outside the tagged runtime source and still require their own final-head CI.
+  outside the tagged runtime source; PR #36 reports their final-head CI separately.
+  After redirect refusal was added, 139 tests passed again (113046.6438ms,
+  zero failures/skips). The actual Site version 5 checker passes with the LF manifest's
+  exact byte hash tied to Git; the earlier Site version 4 regression is retained.
 
 - Offline Go/Git/TypeScript conflict detection, exact candidate verification,
   receipts, staging CAS, event ledger, temporal graph, claims and recovery are
@@ -51,7 +57,7 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 - Five-target packaging, clean source provenance, preserved dependency notices,
   CycloneDX SBOM generation and GitHub release attestations are implemented.
   Beta.1's five native results remain functional evidence, not security clearance.
-- PR #35's first macOS job145481908092 caught a path-alias CLI guard failure.
+- PR #35's first macOS job 145481908092 caught a path-alias CLI guard failure.
   A directory junction reproduced it locally (5PASS/1FAIL); canonicalizing both
   paths fixes it without weakening denials. After correction: focused10PASS,
   full138PASS/no skips or failures, web12PASS, a11y9PASS. Exact local record:
@@ -118,7 +124,9 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-Deploy the exact saved Site5 version from beta2-site-preparation.json and repeat
-actual header/integrity/browser checks. Update this record and the implementation
-status with measured results. Optional provider/OpenCrawl trials remain separate.
+Check PR #36's current GitHub state for final-head CI and integration. If it is
+still open, finish those checks and integrate normally with expected head and
+fresh protection/base checks. If merged, do not repeat it. The release and Site
+are already public/verified; do not retag or redeploy for bookkeeping. Optional provider/OpenCrawl trials
+remain separate and require the outstanding approval/endpoint.
 This beta is not a production certification or a real-agent productivity claim.

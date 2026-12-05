@@ -6,28 +6,31 @@ This file distinguishes implemented code, observed execution and external limits
 
 ## Current release gate
 
-Protected master89dda699 includes normal PR #35 integration with exact tested
-tree9acd83d3. All nine final-head checks passed, including Linux Docker/browser;
-see evidence/pr35-integration.json. Actual beta.2 release469970584 published at
+Released source 89dda699 includes normal PR #35 integration with exact tested
+tree 9acd83d3. All nine final-head checks passed, including Linux Docker/browser;
+see evidence/pr35-integration.json. Actual beta.2 release 469970584 published at
 2026-12-05T03:00:11Z from that exact source. All eight downloaded artifacts and
-their exact-source attestations pass; actual238-component SBOM schema PASS.
+their exact-source attestations pass; actual 238-component SBOM schema PASS.
 
-The annotated beta.2 tag1f896712 now points to that exact source. Tag workflow
-47467657185 passed four source/security checks and publisher. Native run47471038060
+The annotated beta.2 tag 1f896712 now points to that exact source. Tag workflow
+47467657185 passed four source/security checks and publisher. Native run 47471038060
 passes all five actual published archives,15 checks each, with downloaded artifact
-digests/source/script/timing verified. Actual hosted promotion remains pending.
-Site5 is saved from d7b0080d but not yet deployed; preparation proof is separate.
+digests/source/script/timing verified. Site version 5 deployed successfully from d7b0080d
+at 2026-12-05T05:29:00Z. Actual anonymous hosted checks pass97 original byte hashes,
+five headers, HTTP304/HEAD/405/308, enforced CSP denial control and12 routes,
+both themes/mobile/downloads/dashboard token isolation with zero API/page errors.
+Exact deployment and QA evidence is in beta2-site-deployment / beta2-hosted-*.
 
-The ops-only integrity-selector follow-up has local139PASS/no failures/skips,
-Worker5/web12/a11y9 and actual existing Site4 all97 asset/header regression PASS.
+The ops-only integrity-selector follow-up has local 139 PASS/no failures/skips,
+5 Worker / 12 web / 9 accessibility checks and actual existing Site version 4 all 97 asset/header regression PASS.
 It keeps historical manifests intact and records the explicitly selected proof
 hash. Initial missing-CLI setup failure is retained in
 evidence/beta2-hosted-checker-regression.json; this is not a release/runtime result.
 
 Published beta.1 remains immutable and affected by the disclosed dependency
 advisory. Its native15-check results are functional history, not a vulnerability
-clearance. See [the security update](SECURITY_UPDATE_2026-12-05.md). Site version4
-remains public with beta.1 links until native verification and Site promotion finish.
+clearance. See [the security update](SECURITY_UPDATE_2026-12-05.md). Site version 5 now
+links the verified beta.2 replacement; the original release remains unchanged.
 
 ## Implemented and tested
 
@@ -41,14 +44,14 @@ remains public with beta.1 links until native verification and Site promotion fi
 | Local API / MCP | Token/origin/path boundaries, explicit asynchronous approved verification, status/cancellation; mock process-error recovery | Complete within documented contract |
 | Claude / Codex adapters | Local explicit install/uninstall preserving unrelated settings, metadata normalization, honest capability flags | Complete local/mock; live UNVERIFIED |
 | Optional OpenCrawl | Runtime discovery, bounded explicit context/board consent, untrusted history, ambiguous-delivery fence and read-only reconciliation | Complete mock; real UNVERIFIED |
-| Website / dashboard | Locked V2 static export, both themes, interactive fixture/live local graph and jobs, docs/downloads, public token isolation | Complete local/hosted beta.1 |
-| Static hosting | Exact original assets in supported Worker, five headers, per-document script CSP, no-transform, HEAD/304/404/405/308 | Site4 actual hosted PASS |
+| Website / dashboard | Locked V2 static export, both themes, interactive fixture/live local graph and jobs, docs/downloads, public token isolation | Complete local/hosted beta.2 |
+| Static hosting | Exact97 assets in supported Worker, five headers, per-document script CSP, no-transform, HEAD/304/404/405/308 | Site version 5 actual hosted PASS |
 | Packaging / provenance | Actual five beta.2 runtime archives, eight exact-source attestations,238-component SBOM schema and all five native15-check results validated | Published/verified |
 | Benchmark harness | 24 deterministic labeled synthetic cases, real Git/path/compiler/optional-container comparisons and raw results | Complete synthetic; no agent-effectiveness claim |
 
 ## Latest local correction and exact commands
 
-PR #35's initial macOS source job145481908092 failed a release-selection denial:
+PR #35's initial macOS source job 145481908092 failed a release-selection denial:
 Node canonicalized /var through /private/var but the argv entry guard did not.
 A local junction reproduced 5PASS/1FAIL. Canonicalizing both paths fixes actual
 CLI execution; denial assertions still test direct and aliased paths.
@@ -71,7 +74,8 @@ failed/superseded runs are retained. Actual release checks remain separate.
   actual adapter model calls await explicit quota approval. No calls/credits used.
 - Real OpenCrawl: no supplied endpoint; CI uses local MCP mocks. No remote upload
   or board write is claimed. Core stays offline-capable when it is unavailable.
-- Beta.2 hosted proof: saved Site5 still needs deployment and actual hosted QA.
+- Ops follow-up: [PR #36](https://github.com/DevChiniwala/atlas/pull/36) is authoritative
+  for its final-head CI/integration; local tests do not establish that remote result.
 - Cross-machine coordination, PostgreSQL, cross-repository/language analysis,
   autonomous repair and automatic board retry are roadmap work, not shipped features.
 - SQLite leases are local advisory coordination; hooks are bypassable. A local
@@ -83,8 +87,7 @@ failed/superseded runs are retained. Actual release checks remain separate.
 
 ## Next milestone
 
-Collect five exact-source native beta.2 results, then update the same public Site
-and recheck actual served bytes, headers and
-browser flows. Refresh HANDOFF.md and RELEASE_AUDIT.md with those measured results.
+Check PR #36's current state; finish normal protected integration if still open.
+Current evidence records actual beta.2 publication, all native targets and Site version 5 QA.
 Optional external trials need the outstanding approval/endpoint, not another
 security-inbox confirmation. No public announcement or paid provider call is implied.

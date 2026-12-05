@@ -8,11 +8,13 @@ it does not mean arbitrary projects, languages or providers are supported.
 
 Source remediation/versioning is integrated through PR #35 at89dda699, with
 all nine final-head checks passed and tested/merged tree equality verified.
-The exact-master tag workflow47467657185 passed all four checks and publisher;
-release469970584 is public. All eight actual downloads/checksums/attestations and
-the actual238-component SBOM validate. Native run47471038060 passes all five
-targets15 checks each, with original result digests/source/timing verified.
-Site5 is saved and awaits deployment; Site4 remains live. The original beta.1
+The exact-master tag workflow 47467657185 passed all four checks and publisher;
+release 469970584 is public. All eight actual downloads/checksums/attestations and
+the actual 238-component SBOM validate. Native run 47471038060 passes all five
+targets, 15 checks each, with original result digests/source/timing verified.
+Site version 5 is deployed from d7b0080d and actual anonymous QA passes all 97 hashes,
+five headers,12 routes/themes/mobile/downloads/dashboard and enforced CSP control.
+The original beta.1
 runtime remains affected by the disclosed advisory. Historical functional
 native/provenance results do not clear that dependency or prove beta.2 execution.
 See [security update](SECURITY_UPDATE_2026-12-05.md).
@@ -34,8 +36,8 @@ See [security update](SECURITY_UPDATE_2026-12-05.md).
 | Adapter config preservation | Explicit local install/uninstall, unrelated-settings preservation and fake streams; live models unverified | PASS local/mock; live UNVERIFIED |
 | Optional OpenCrawl | Runtime discovery, failures/schema variation/injection/consent/ambiguous-delivery mocks; no real endpoint | PASS mock; real UNVERIFIED |
 | Sensitive history defaults | Metadata-only events, capture/upload off, bounded opt-in consent/redaction | PASS documented scope |
-| Responsive website/dashboard | Locked V2, themes, local/fixture states, graph and jobs; Site4 actual97 hashes/five headers/normal zero CSP errors and blocked-inline control | PASS beta.1 hosted; beta.2 PENDING |
-| Current-source CI | PR #35 all nine checks PASS on09b5696, normal89dda699 merge has identical tree; tag CI remains separate | PASS integrated source |
+| Responsive website/dashboard | Locked V2, themes, local/fixture states, graph and jobs; Site version 5 actual 97 hashes/five headers/12 routes and blocked-inline control; public tokens cleared/zero API calls | PASS beta.2 hosted |
+| Current-source CI | PR #35 all nine PASS; tag47467657185 all four source checks/publisher PASS; ops follow-up final-head PR #36 checks separate | PASS released source; follow-up CI tracked in PR |
 | Reproducible benchmarks | 24 labeled synthetic fixtures, real Git/path/compiler/approved-container outputs; no agent productivity claim | PASS synthetic |
 | Third-party notices | Source audits, original license texts, Next bundled notices and browser notice artifact | PASS audit; not legal certification |
 | Accurate docs/status | Current concise records with intact historical archives; final publication facts still require observed outputs | IN PROGRESS |
@@ -56,7 +58,6 @@ work, not blockers concealed as shipped behavior. This is an early beta.
 
 ## Next required evidence
 
-Collect five matching native published-archive results from47471038060.
-Only then promote the same public Site and repeat actual byte/header/browser
-checks. Update HANDOFF.md and IMPLEMENTATION_STATUS.md from those measured facts.
-Never replace beta.1 assets or relabel an old/native/candidate result as beta.2.
+Finish PR #36 final-head checks and normal integration. Release/native/hosted
+proof is already recorded. Do not retag/redeploy for documentation, replace
+beta.1 assets or relabel old/native/candidate results as beta.2.

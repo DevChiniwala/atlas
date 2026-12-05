@@ -103,5 +103,8 @@
     "/sitemap.xml": "21a37be69a02051ee8b697891bd4483cb87cd77ccd577f9fa6e77fcb18d73c4d",
     "/third-party-notices.txt": "aa757e56f201f96ac92ee7673d8ac8cf26682cd488d1d8ff12d8d89b0dba03cb"
   },
-  "scope": "Unchanged static-export bytes embedded in a supported Worker ESM; no SSR or API routes"
+  "scope": "Unchanged static-export bytes embedded in a supported Worker ESM; no SSR or API routes",
+  "site_source": "d7b0080d47d17f2947a11e84612175bcced40872",
+  "site_version": 5,
+  "release_source": "89dda6996e6107e34f4e992b48f5677302b00d30"
 }

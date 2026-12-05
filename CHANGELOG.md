@@ -2,9 +2,23 @@
 
 ## Unreleased
 
+Version-bound hosted integrity proofs with bounded local reads, path/hash/count
+validation, refused unexpected redirects and stale-success invalidation. A current
+manifest is separate from retained historical manifests. Concise handoff/status/
+audit files retain exact prior-document archives; PR #36 tracks integration.
+
+## 0.1.0-beta.2 — 2026-12-05
+
+Published from 89dda699 with all eight actual downloads/provenance verified and
+the 238-component SBOM schema validated. Run 47471038060 verifies all five native
+published targets,15 checks each. Site version 5 from d7b0080d passes all 97 asset hashes and
+headers, HTTP controls, enforced CSP denial,12 routes/themes/mobile and
+public dashboard isolation. These are early-beta results, not live-provider or
+independent security certification. Actual beta.2 evidence is under docs/evidence.
+
 Pin cross-spawn7.1.2 for GHSA-w3gc-668g-rf8f and the Windows batch-path correction;
 patch only affected minimatch11.x to11.0.10 for GHSA-3924-r96c-gp9w. Existing
-beta.1 downloads are unchanged and need a separately verified replacement.
+beta.1 downloads are unchanged; beta.2 is the separately verified replacement.
 
 Public Site version 4 now serves the original static export with five security
 headers, per-document script-hash CSP and no-transform payload integrity. Live

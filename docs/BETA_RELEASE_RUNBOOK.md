@@ -1,11 +1,12 @@
 # Beta release runbook
 
 Published security version: [`v0.1.0-beta.2`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2),
-source89dda6996e6107e34f4e992b48f5677302b00d30. Workflow47467657185 passed all
+source 89dda6996e6107e34f4e992b48f5677302b00d30. Workflow 47467657185 passed all
 checks and publisher. All eight actual asset attestations/checksums and the actual
-238-component SBOM schema pass; see beta2-release-* evidence. Site4 is public
-with beta.1 links until actual beta.2 native run47471038060 passes and promotion
-is verified. Historical beta.1 records are not substitutes for these checks.
+238-component SBOM schema pass; see beta2-release-* evidence. Native run 47471038060
+passes all five targets, 15 checks each. Site version 5 is public from d7b0080d with actual
+97-asset/header,12-route/browser and CSP denial-control proof. Historical beta.1
+records are not substitutes for these results.
 
 ## Beta.2 security candidate
 
