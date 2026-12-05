@@ -176,3 +176,13 @@ checks. Use the documented Cache-Control no-transform directive rather than
 removing unexpected HTML from assertions, broadening CSP or changing zone-level
 security controls. Version-4 live proofs check all original hashes, HTTP behavior
 and a negative inline-script control. This does not certify hosting security.
+
+16. Git configuration isolation needs an automated execution probe, not only
+an environment assertion. Reuse the compiled Go test executable as a harmless
+merge driver and exercise repository, temporary global-file and process settings.
+Native Git must invoke the same driver and resolve the fixture as the positive
+control; ATLAS must preserve the textual conflict and leave the checkout intact.
+This requires no Node installation, third-party helper or platform-specific shell
+script. The fixture uses spaces, Unicode and a quoted marker path. A temporary
+unsafe-root mutation must fail the regression; production bytes are restored
+exactly and that mutation is never committed or released.

@@ -104,6 +104,13 @@ Assets: source code, repository refs, verification policies, local ledger, logs 
 
 Preflight runs trusted Git and the bundled compiler only. Candidate Git has isolated configuration, disabled hooks, disabled lazy fetches and no configured custom merge drivers. The source checkout and refs are not modified. Symlinks and submodules are unsupported and result in UNKNOWN.
 
+`internal/gitops/driver_test.go` checks this boundary against actual custom
+drivers configured in repository, temporary global-file and process scopes.
+Each fixture includes a native-Git positive control that must execute a benign
+Go helper. ATLAS must instead report the textual conflict, never invoke that
+helper, and preserve the active HEAD and untracked files. The test changes no
+real user's global configuration and needs no provider or container.
+
 Configuration inheritance and globs read only snapshot paths. The analyzer does
 not follow host configuration files or execute JavaScript configs/plugins.
 Configuration size/count and snapshot path-depth budgets fail closed. Compiler
