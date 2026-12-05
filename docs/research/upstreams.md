@@ -305,3 +305,15 @@ Security patch follow-up (2026-12-05 UTC):
   no missing notices. The initial failed CI remains. Existing beta.1 assets keep
   their original affected lockfile and now have an appended public security note.
   A source patch/native functional pass does not clear those immutable downloads.
+
+Git execution-boundary regression (checked 2026-12-05 UTC):
+- Tested locally with Git 2.53.0.windows.2; no minimum-version or dependency change.
+- https://git-scm.com/docs/gitattributes#_defining_a_custom_merge_driver documents
+  driver definitions in configuration and zero exit status as a resolved merge.
+- https://git-scm.com/docs/git-config#ENVIRONMENT documents global-file selection
+  and `GIT_CONFIG_COUNT` / indexed key/value process overrides.
+- The original Go regression uses repository-local, temporary global-file and
+  process-environment driver settings. Native Git must invoke the benign helper
+  before a negative result can count as valid. ATLAS must retain the conflict
+  without invoking that helper or changing the active checkout. Real user/global
+  configuration is not edited. No upstream code was copied or dependency added.

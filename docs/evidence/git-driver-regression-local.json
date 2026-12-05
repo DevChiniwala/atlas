@@ -1,0 +1,145 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-05T08:51:37.4517659Z",
+    "source_base":  "a4ea67cc3e4864abfc105b1daf761755a79ad653",
+    "source_dirty":  true,
+    "test_file":  "internal/gitops/driver_test.go",
+    "test_file_sha256":  "3a4cd03b025e7f0daca5fd2f42f7b3dc23c470c53d9b5d0ebbf474927d6bdcc5",
+    "driver_sources":  [
+                           "repository",
+                           "global",
+                           "environment"
+                       ],
+    "positive_controls":  "Native Git must invoke the same benign Go helper and return a clean merge for each source",
+    "negative_checks":  [
+                            "ATLAS retains textual conflict",
+                            "Custom driver never executes",
+                            "Active HEAD and untracked files unchanged"
+                        ],
+    "mutation":  {
+                     "unsafe_change":  "Use source repository instead of isolated bare candidate for merge-tree",
+                     "expected_failure_observed":  true,
+                     "failure":  "isolated candidate hid the textual conflict",
+                     "production_bytes_restored":  true,
+                     "production_diff_empty":  true,
+                     "log_sha256":  "3869d05e88f1c7e978989f035ca1942fdafccb9b3611f39bbe2f013a07375f5c"
+                 },
+    "commands":  [
+                     {
+                         "command":  [
+                                         "go",
+                                         "build",
+                                         "-o",
+                                         "bin/atlas.exe",
+                                         "./cmd/atlas"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "go",
+                                         "test",
+                                         "-race",
+                                         "-json",
+                                         "-count=1",
+                                         "./..."
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "1048a6f3de24d74cc76308f2093aed27c1bf0e216358572b0e213130d545a373",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "packages":  [
+                                          "github.com/DevChiniwala/atlas/internal/conflicts",
+                                          "github.com/DevChiniwala/atlas/internal/sandbox",
+                                          "github.com/DevChiniwala/atlas/internal/scratch",
+                                          "github.com/DevChiniwala/atlas/internal/connections",
+                                          "github.com/DevChiniwala/atlas/scripts/archive",
+                                          "github.com/DevChiniwala/atlas/internal/coordination",
+                                          "github.com/DevChiniwala/atlas/internal/ledger",
+                                          "github.com/DevChiniwala/atlas/internal/graph",
+                                          "github.com/DevChiniwala/atlas/internal/history",
+                                          "github.com/DevChiniwala/atlas/internal/dependencies",
+                                          "github.com/DevChiniwala/atlas/internal/agents",
+                                          "github.com/DevChiniwala/atlas/cmd/atlas",
+                                          "github.com/DevChiniwala/atlas/internal/verification",
+                                          "github.com/DevChiniwala/atlas/internal/api",
+                                          "github.com/DevChiniwala/atlas/internal/board",
+                                          "github.com/DevChiniwala/atlas/internal/gitops"
+                                      ],
+                         "test_passes":  197,
+                         "skipped":  [
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestContainerDenialsAndIsolation"
+                                         },
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestExpiredContainerRecovery"
+                                         },
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestExactInputContainer"
+                                         },
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestRunnerOutputCannotImpersonateControl"
+                                         }
+                                     ],
+                         "failed":  [
+
+                                    ]
+                     },
+                     {
+                         "command":  [
+                                         "go",
+                                         "vet",
+                                         "./..."
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     }
+                 ],
+    "go_packages":  16,
+    "go_test_subtest_passes":  197,
+    "go_failures":  [
+
+                    ],
+    "local_container_skip_count":  4,
+    "local_container_skips":  [
+                                  {
+                                      "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                      "test":  "TestContainerDenialsAndIsolation"
+                                  },
+                                  {
+                                      "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                      "test":  "TestExpiredContainerRecovery"
+                                  },
+                                  {
+                                      "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                      "test":  "TestExactInputContainer"
+                                  },
+                                  {
+                                      "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                      "test":  "TestRunnerOutputCannotImpersonateControl"
+                                  }
+                              ],
+    "web_smoke":  {
+                      "command":  "node scripts/web-smoke.mjs",
+                      "result":  "PASS",
+                      "checks":  12,
+                      "scope":  "UI workflow with approved fixture; not local container execution"
+                  },
+    "a11y_smoke":  {
+                       "command":  "node scripts/a11y-smoke.mjs",
+                       "result":  "PASS",
+                       "checks":  9
+                   },
+    "web_build":  {
+                      "command":  "pnpm --filter @atlas/web build",
+                      "result":  "PASS",
+                      "static_export":  true
+                  },
+    "scope":  "Local Windows source-only regression; current-branch Linux/macOS/Windows and real-container CI still required. No production/API/dependency/release/hosted payload change."
+}

@@ -4,6 +4,24 @@ Updated 2026-12-05. Earlier milestone/test records are preserved in
 [the prior status](handoffs/2026-12-05-pre-beta2-IMPLEMENTATION_STATUS.md).
 This file distinguishes implemented code, observed execution and external limits.
 
+## Current source-only hardening
+
+The current follow-up is [PR #37](https://github.com/DevChiniwala/atlas/pull/37).
+Use that PR's final-head CI/integration state; prior source checks do not replace it.
+
+Post-merge a4ea67c CI run 47488148912 passes all four platform/security jobs.
+The new Git execution-boundary regression covers repository, temporary global-file
+and process-environment custom drivers with a real native-Git positive control.
+All three cases pass locally; an unsafe-root mutation is caught and production
+bytes are restored exactly. Full local Go race checks pass 16 packages with 197
+test/subtest results, zero failures and four container tests skipped because
+Docker Desktop is unavailable. `go vet ./...` passes. Current-branch CI must
+verify all platforms and explicit Linux container checks before integration.
+There is no shipped runtime, API, dependency, release or hosted-site change.
+Static export, web smoke12 and accessibility9 also pass locally using the
+approved fixture. UI checks do not establish local container execution.
+Exact commands and scope: [local evidence](evidence/git-driver-regression-local.json).
+
 ## Current release gate
 
 Released source 89dda699 includes normal PR #35 integration with exact tested

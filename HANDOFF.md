@@ -33,6 +33,20 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
 ## Codex completed work
 
+- Post-merge CI run 47488148912 on a4ea67c passed Linux, macOS, Windows and
+  security. `pr36-master-ci-final.json` records the exact jobs. The earlier
+  pending post-merge observation is superseded; do not repeat PR #36 or deployment.
+- New source-only follow-up: `internal/gitops/driver_test.go` automates the Git
+  merge-driver audit for repository, global-file and environment settings. All
+  three cases and real native-Git positive controls pass locally. A deliberately
+  unsafe-root mutation failed as expected; `git.go` was restored byte-for-byte.
+  No production, dependency, API, website or release asset change is included.
+  Current-branch CI must separately verify portability/container coverage. Local
+  Docker Desktop is unavailable; do not turn skipped container tests into PASS.
+  Full local race run: 16 packages, 197 test/subtest passes, four explicit
+  container skips, zero failures; vet/static build/web12/a11y9 pass. Exact source,
+  command and log hashes: docs/evidence/git-driver-regression-local.json.
+
 - The new hosted-integrity selector supports explicit version-bound local proofs,
   bounded/path-validated input and a separate current-manifest file; historical
   manifests remain intact. Invalid arguments clear stale success without echoing
@@ -78,6 +92,9 @@ Use only DevChiniwala for GitHub actions; do not switch global authentication.
 - atlas-beta2-launch-record / codex/beta2-launch-record owns this documentation
   cleanup and subsequent measured publication records. Its prior documents are
   archived intact. Do not push placeholders as completed evidence.
+- atlas-git-driver-regression / codex/git-driver-regression owns source-only
+  PR #37 and its execution-boundary tests. No runtime release or Site update is
+  needed for this branch. Its final-head CI remains authoritative for integration.
 - atlas-site-preview / codex/site-security-headers is a DIFFERENT source repo.
   Preserve .openai/hosting.json project_id appgprj_6b0829817a648191b0ca4966bd0e4e1d,
   the existing public audience, Worker builder and locked V2 design. Copy only
@@ -124,9 +141,10 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-Check PR #36's current GitHub state for final-head CI and integration. If it is
+Check PR #37's current GitHub state for final-head CI and integration. If it is
 still open, finish those checks and integrate normally with expected head and
-fresh protection/base checks. If merged, do not repeat it. The release and Site
+fresh protection/base checks. If merged, do not repeat it. PR #36 and its
+post-merge CI are complete. The release and Site
 are already public/verified; do not retag or redeploy for bookkeeping. Optional provider/OpenCrawl trials
 remain separate and require the outstanding approval/endpoint.
 This beta is not a production certification or a real-agent productivity claim.
