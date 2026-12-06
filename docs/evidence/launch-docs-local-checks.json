@@ -1,0 +1,204 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-06T07:18:54.094Z",
+  "source_base": "3ae8422cde87f3c8df5511017607f092381dbe3b",
+  "source_dirty": true,
+  "scope": "Local Windows documentation correction; no runtime/API/dependency or deployment change. Real provider/OpenCrawl behavior stays unverified.",
+  "commands": [
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "--filter",
+        "@atlas/web",
+        "build"
+      ],
+      "exit_code": 0,
+      "static_export": true
+    },
+    {
+      "command": [
+        "node",
+        "scripts/demo.mjs"
+      ],
+      "exit_code": 0,
+      "classifications": [
+        "CONTRACT_BREAK",
+        "NO_DETECTED_CONFLICT"
+      ],
+      "gates": [
+        "NOT_VERIFIED",
+        "NOT_VERIFIED"
+      ],
+      "reason": "No verification image selected; no host fallback"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "edc6afc05762a59ef3e85ce41c46748d364c77311bc2f97be9a38cfedb09d32a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "packages": [
+        "github.com/DevChiniwala/atlas/internal/conflicts",
+        "github.com/DevChiniwala/atlas/scripts/archive",
+        "github.com/DevChiniwala/atlas/internal/connections",
+        "github.com/DevChiniwala/atlas/internal/sandbox",
+        "github.com/DevChiniwala/atlas/internal/scratch",
+        "github.com/DevChiniwala/atlas/internal/coordination",
+        "github.com/DevChiniwala/atlas/internal/ledger",
+        "github.com/DevChiniwala/atlas/internal/graph",
+        "github.com/DevChiniwala/atlas/internal/history",
+        "github.com/DevChiniwala/atlas/internal/dependencies",
+        "github.com/DevChiniwala/atlas/internal/agents",
+        "github.com/DevChiniwala/atlas/cmd/atlas",
+        "github.com/DevChiniwala/atlas/internal/api",
+        "github.com/DevChiniwala/atlas/internal/verification",
+        "github.com/DevChiniwala/atlas/internal/board",
+        "github.com/DevChiniwala/atlas/internal/gitops"
+      ],
+      "test_passes": 197,
+      "skipped": [
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestContainerDenialsAndIsolation"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExpiredContainerRecovery"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExactInputContainer"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestRunnerOutputCannotImpersonateControl"
+        }
+      ],
+      "failed": []
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "--test",
+        "analyzers/typescript/*.test.mjs",
+        "adapters/opencrawl/*.test.mjs",
+        "adapters/mcp/*.test.mjs",
+        "pkg/protocol/*.test.mjs",
+        "benchmarks/*.test.mjs",
+        "scripts/scenario.test.mjs",
+        "scripts/package.test.mjs",
+        "scripts/licenses.test.mjs",
+        "scripts/publication.test.mjs",
+        "scripts/release.test.mjs",
+        "scripts/web-notices.test.mjs",
+        "scripts/next.test.mjs",
+        "scripts/ci-evidence.test.mjs",
+        "scripts/site-worker.test.mjs",
+        "scripts/published-release.test.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "19ec71a76c221a1a787eb1a98ca60dbf26b1d5636bc02aab6be866193bdd0a2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 139",
+        "# pass 139",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 53462.1688"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "scripts/web-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "checks": 12,
+      "page_errors": 0,
+      "report_sha256": "2104a5ccd9c2dda7df7c09a3f32e2bca8bebfeaa39f4e7fd76bb902249199fee",
+      "scope": "Approved fixture UI workflow, not proof of local container execution"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "checks": 9,
+      "report_sha256": "1ec04aee94b65e4caefbdc1d765369ed2f8565bec61a79b774c82afd9bc0121b"
+    }
+  ],
+  "node_suite_note": "The exact package.json test command was invoked directly with pinned Node; CI invokes pnpm test.",
+  "local_container_skips": "Four Go container tests skipped without ATLAS_TEST_IMAGE. Exact test names are retained above; Linux CI image execution is separate.",
+  "documentation_review": {
+    "recorded_at": "2026-12-06T07:18:54.039Z",
+    "source_base": "3ae8422cde87f3c8df5511017607f092381dbe3b",
+    "files": [
+      "README.md",
+      "HANDOFF.md",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/RELEASE_AUDIT.md",
+      "docs/WEBSITE_IMPLEMENTATION_STATUS.md",
+      "docs/WEBSITE_DEPLOYMENT.md",
+      "docs/handoffs/2026-12-06-pre-launch-WEBSITE_IMPLEMENTATION_STATUS.md"
+    ],
+    "relative_links_checked": 39,
+    "relative_link_scope": "Six current documents; archived links retain original historical location",
+    "archive_git_blob": "a6dcf3f2235d9624293b7ec2645e2c669d3f1d1b",
+    "archived_blob_identical": true,
+    "current_release_assets_matched": 8,
+    "current_readme_publication_claims_consistent": true,
+    "post_merge_ci_jobs_verified": 4,
+    "scope": "One-off documentation and metadata review; no new production test or live provider call",
+    "initial_review_note": "Initial link check treated the verbatim moved archive as a current document; current-link validation is now separate from exact archived-blob preservation."
+  },
+  "retained_setup_corrections": [
+    {
+      "stage": "dependency setup",
+      "initial_result": "ERR_PNPM_NO_PKG_MANIFEST because the workspace initializer selected D:/OpenSource",
+      "correction": "Explicitly selected the owned repository after initialization; frozen install succeeded"
+    },
+    {
+      "stage": "one-off link review",
+      "initial_result": "Verbatim historical snapshot links were interpreted relative to its new archive folder",
+      "correction": "Current-document links validated separately; archived Git blob remains identical to its original"
+    }
+  ],
+  "privacy": "Raw UI/log artifacts remain private. No credentials, model calls, session upload, board post or global configuration change."
+}

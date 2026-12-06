@@ -1,0 +1,63 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-06T07:11:52.755Z",
+  "source_base": "3ae8422cde87f3c8df5511017607f092381dbe3b",
+  "release": {
+    "id": 469970584,
+    "tag": "v0.1.0-beta.2",
+    "url": "https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2",
+    "published_at": "2026-12-05T03:00:11Z",
+    "draft": false,
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "atlas-0.1.0-beta.2-darwin-amd64.tar.gz",
+        "bytes": 6025189,
+        "sha256": "3b5faa6b8bfcad0e03ff8838aafa450d78e66f408658266b3c6214a2b1496b37"
+      },
+      {
+        "name": "atlas-0.1.0-beta.2-darwin-arm64.tar.gz",
+        "bytes": 5677578,
+        "sha256": "f50052bedefaef6358ccb6e73e099954fd21e59642e1d64675d196a7822cd732"
+      },
+      {
+        "name": "atlas-0.1.0-beta.2-linux-amd64.tar.gz",
+        "bytes": 6041986,
+        "sha256": "87c89e86e8b7623e4bfd55b002a450f34b8db63d8456f9872efe071269bdc26d"
+      },
+      {
+        "name": "atlas-0.1.0-beta.2-linux-arm64.tar.gz",
+        "bytes": 5590853,
+        "sha256": "1ab882d4e8ef7214f323c294ceaf5f729315b9136b4bf91d9015c21f7eb45fc4"
+      },
+      {
+        "name": "atlas-0.1.0-beta.2-windows-amd64.zip",
+        "bytes": 6506746,
+        "sha256": "fdea847377193f20f3df46b7e0628a1bb3a50c63284e9567b574fe75403083be"
+      },
+      {
+        "name": "manifest.json",
+        "bytes": 104206,
+        "sha256": "1c7910734df52bd2b111861f4abd01db9a3156d9fecf8aab7c0cdd2b70c17770"
+      },
+      {
+        "name": "sbom.cdx.json",
+        "bytes": 58002,
+        "sha256": "cfdc67f8f946d7a1a9e37ecc8dbf5e2555aefc7437a7ad5b6dbd9f1eda836456"
+      },
+      {
+        "name": "SHA256SUMS",
+        "bytes": 521,
+        "sha256": "db688417f01a3e0a135a7707ed176014f8eab207b5bcc963b356d9b9de3f95bb"
+      }
+    ]
+  },
+  "anonymous_site_head": {
+    "url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site/",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "cache_control": "public, max-age=0, must-revalidate, no-transform",
+    "x_frame_options": "DENY"
+  },
+  "scope": "Current GitHub metadata and anonymous HTTP HEAD availability observation only. Asset identities are compared locally with beta2-release-verification.json; prior full downloads, attestations and hosted browser/hash QA remain separately dated evidence. No redeployment, model call or OpenCrawl request."
+}

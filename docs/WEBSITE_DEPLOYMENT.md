@@ -1,8 +1,24 @@
 # Static website deployment
 
+## Current public deployment
+
+Site version 5 is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site.
+It deployed successfully on 2026-12-05 from Site source
+d7b0080d47d17f2947a11e84612175bcced40872 and links the published beta.2 packages.
+Anonymous availability was rechecked on 2026-12-06. The complete prior hosted QA
+checks all 97 original assets/headers, routes/themes/mobile/downloads and dashboard
+credential isolation; it is separate from that new availability observation.
+See [deployment](evidence/beta2-site-deployment.json),
+[hosted smoke](evidence/beta2-hosted-smoke.json) and
+[integrity](evidence/beta2-hosted-integrity.json) records.
+
+Reuse the existing Site identity and preserve its public audience. The version-1
+owner-private and version-2 missing-header observations below are historical.
+The Go engine and real project data stay on the user's machine.
+
 ## Static Worker hardening
 
-Public Site version 4 uses the documented Sites Worker ESM format. Next.js
+Public Site version 5 uses the documented Sites Worker ESM format. Next.js
 still uses `output: 'export'`: the wrapper embeds the existing static bytes,
 adding no SSR, Next API routes or Go API. Preserve the Site ID/URL/audience and
 97 original assets. Only the separate Site manifest omits `static`. No runtime
@@ -27,7 +43,7 @@ five headers on public pages, crawler/notices files and 404s. Version-2 missing
 headers remain historical in beta-hosted-smoke.json. Do not infer hosted headers
 from local tests. The Site source includes the builder and original Apache license.
 
-Version 4 source 4d838556ab6114527b16e8e531d3cb41f20cc954 deployed successfully
+Historical version 4 source 4d838556ab6114527b16e8e531d3cb41f20cc954 deployed successfully
 at 2026-12-04T20:00:54Z. Both live checks pass: the hosted page smoke above and
 `node scripts/hosted-integrity-smoke.mjs`. The latter anonymously checks all 97
 actual asset hashes/headers, HTTP conditional/HEAD/write/redirect behavior and
@@ -61,12 +77,14 @@ hosted checks pass all 12 public routes, metadata, crawler files, notices, real
 dashboard credential clearing/zero API requests. See beta-site-publication.json
 and beta-hosted-smoke.json; rerun with `node scripts/hosted-smoke.mjs`.
 
-Actual host responses omit HSTS, CSP, X-Content-Type-Options, Referrer-Policy and
-Permissions-Policy. Available Sites configuration does not document a custom-header
+At that version-2 checkpoint, host responses omitted HSTS, CSP,
+X-Content-Type-Options, Referrer-Policy and Permissions-Policy. The then-reviewed
+Sites configuration did not document a custom-header
 field. [Cloudflare's `_headers` documentation](https://developers.cloudflare.com/workers/static-assets/headers/)
 applies to its static-asset integration and explicitly excludes Worker-generated
 responses; that does not establish support in Sites. No unverified setting was
-deployed. This remains a hosting hardening item, separate from local Go API headers.
+deployed at that checkpoint. The Worker hardening above subsequently resolved
+that item; its actual hosted checks remain separate from local Go API headers.
 
 For the local dashboard and development packages, leave `ATLAS_PUBLIC_ORIGIN`
 unset. The export then has no public canonical links, tells crawlers not to index
@@ -106,10 +124,10 @@ Before approval to publish, review the rendered home/demo/docs/dashboard routes
 at mobile and desktop widths, and confirm the target hosting project and domain.
 After deployment, check direct nested links, assets, missing-page status,
 canonical URLs, the sitemap, HTTPS and response headers on that actual host.
-The current owner-only deployment is recorded below. Public sharing/custom-domain
-verification requires the corresponding user request; authenticated hosted visual
-QA remains unverified. CI's `https://atlas.example.invalid` is a test origin,
-not a deployed site.
+The current public deployment and actual anonymous QA are recorded above.
+The older owner-private preview below is historical. A custom domain still
+requires its own authorization and ownership/TLS verification. CI's
+`https://atlas.example.invalid` is a test origin, not a deployed site.
 
 Restore a local export before packaging or serving the local engine:
 
@@ -173,4 +191,5 @@ identity/reference: docs/hosting/preview.json. Exact deployment/archive records:
 docs/evidence/hosted-preview-deployment.json. Future updates should rebuild from
 the desired ATLAS source, copy only the static export/notices to this Site source,
 validate, and use the documented Sites helper/native deployment flow. Preserve
-owner-only audience until the user requests a sharing change.
+the current public audience; the owner-only access described above applies only
+to historical version 1.

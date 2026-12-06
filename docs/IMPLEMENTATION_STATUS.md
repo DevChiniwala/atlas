@@ -1,13 +1,16 @@
 # Implementation status
 
-Updated 2026-12-05. Earlier milestone/test records are preserved in
+Updated 2026-12-06. Earlier milestone/test records are preserved in
 [the prior status](handoffs/2026-12-05-pre-beta2-IMPLEMENTATION_STATUS.md).
 This file distinguishes implemented code, observed execution and external limits.
 
 ## Current source-only hardening
 
-The current follow-up is [PR #37](https://github.com/DevChiniwala/atlas/pull/37).
-Use that PR's final-head CI/integration state; prior source checks do not replace it.
+[PR #37](https://github.com/DevChiniwala/atlas/pull/37) merged normally at
+3ae8422cde87f3c8df5511017607f092381dbe3b with tested/merged tree a9130572.
+Its final-head run 47501568207 and post-merge run 47504114008 both passed all
+four required platform/security jobs. Exact post-merge jobs and coverage:
+[CI record](evidence/pr37-master-ci-final.json).
 
 Post-merge a4ea67c CI run 47488148912 passes all four platform/security jobs.
 The new Git execution-boundary regression covers repository, temporary global-file
@@ -15,12 +18,24 @@ and process-environment custom drivers with a real native-Git positive control.
 All three cases pass locally; an unsafe-root mutation is caught and production
 bytes are restored exactly. Full local Go race checks pass 16 packages with 197
 test/subtest results, zero failures and four container tests skipped because
-Docker Desktop is unavailable. `go vet ./...` passes. Current-branch CI must
-verify all platforms and explicit Linux container checks before integration.
+Docker Desktop was unavailable for that local run. `go vet ./...` passes.
+The completed Linux CI separately runs explicit container checks and the browser
+suite; local skips are retained rather than relabeled as executed tests.
 There is no shipped runtime, API, dependency, release or hosted-site change.
 Static export, web smoke12 and accessibility9 also pass locally using the
 approved fixture. UI checks do not establish local container execution.
 Exact commands and scope: [local evidence](evidence/git-driver-regression-local.json).
+
+The launch-documentation audit corrects stale README/private-preview and release
+publication claims, updates website/deployment status, and preserves the
+earlier website status verbatim. Public beta.2 metadata and all eight asset
+digests still match the recorded release, and anonymous Site HTTP returns 200
+on 2026-12-06. This availability observation does not replace the dated full
+97-asset hosted QA. Current documentation-branch checks are tracked in its PR.
+Local validation passes CLI/static builds, Go race (16 packages, 197 test/subtest
+passes, four explicit no-image container skips), vet, all 139 Node tests, web12
+and accessibility9. [Exact local commands/evidence](evidence/launch-docs-local-checks.json)
+include the corrected workspace setup and historical-archive review scope.
 
 ## Current release gate
 
@@ -92,8 +107,6 @@ failed/superseded runs are retained. Actual release checks remain separate.
   actual adapter model calls await explicit quota approval. No calls/credits used.
 - Real OpenCrawl: no supplied endpoint; CI uses local MCP mocks. No remote upload
   or board write is claimed. Core stays offline-capable when it is unavailable.
-- Ops follow-up: [PR #36](https://github.com/DevChiniwala/atlas/pull/36) is authoritative
-  for its final-head CI/integration; local tests do not establish that remote result.
 - Cross-machine coordination, PostgreSQL, cross-repository/language analysis,
   autonomous repair and automatic board retry are roadmap work, not shipped features.
 - SQLite leases are local advisory coordination; hooks are bypassable. A local
@@ -105,7 +118,9 @@ failed/superseded runs are retained. Actual release checks remain separate.
 
 ## Next milestone
 
-Check PR #36's current state; finish normal protected integration if still open.
-Current evidence records actual beta.2 publication, all native targets and Site version 5 QA.
+PR #36 and PR #37 integration and post-merge CI are complete. Finish the separate
+documentation follow-up through its normal protected PR checks if still open;
+do not repeat a completed merge or create an evidence-only follow-up.
+Current evidence records beta.2 publication, all native targets and Site version 5 QA.
 Optional external trials need the outstanding approval/endpoint, not another
 security-inbox confirmation. No public announcement or paid provider call is implied.

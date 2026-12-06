@@ -149,7 +149,7 @@ node scripts/package.mjs
 node scripts/package-smoke.mjs
 ```
 
-All five verified binaries, the built dashboard and a complete notice inventory are required. Linux/macOS receive `.tar.gz` with executable permissions; Windows receives ZIP, independently of the build host. `dist/packages/` contains archives, SHA256SUMS and a payload manifest. The smoke test extracts and runs the native target only; cross-compilation is not native execution evidence. Extracted packages install dependencies with `pnpm install --prod --frozen-lockfile --ignore-scripts`. See [package instructions](docs/PACKAGE_README.md). Checksums are integrity checks, not publisher signatures. No signed/public release is claimed.
+All five verified binaries, the built dashboard and a complete notice inventory are required. Linux/macOS receive `.tar.gz` with executable permissions; Windows receives ZIP, independently of the build host. `dist/packages/` contains archives, SHA256SUMS and a payload manifest. The smoke test extracts and runs the native target only; cross-compilation is not native execution evidence. Extracted packages install dependencies with `pnpm install --prod --frozen-lockfile --ignore-scripts`. See [package instructions](docs/PACKAGE_README.md). Checksums establish integrity; published beta.2 assets also have verified GitHub provenance attestations. Local packaging creates development archives. Use [GitHub Releases](https://github.com/DevChiniwala/atlas/releases) for published assets and their evidence.
 
 ## Test and explore
 
@@ -163,9 +163,9 @@ pnpm bench
 
 After the web build, `./bin/atlas --repo /path/to/project open` serves the dashboard. Open the private URL it prints. Public pages use a labeled simulation; dashboard data comes from the local ledger. No source, transcript or telemetry upload is enabled by default.
 
-For public static hosting, see the [deployment guide](docs/WEBSITE_DEPLOYMENT.md). Local builds discourage indexing; an explicit validated `ATLAS_PUBLIC_ORIGIN` enables public canonical URLs and the sitemap. The dashboard remains noindex. No public deployment is configured by default.
+For public static hosting, see the [deployment guide](docs/WEBSITE_DEPLOYMENT.md). Local builds discourage indexing; an explicit validated `ATLAS_PUBLIC_ORIGIN` enables public canonical URLs and the sitemap. The dashboard remains noindex. Publishing is a separate explicit operation.
 
-An [owner-only hosted preview](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) is deployed through Sites. Sign in with the owner's ChatGPT account. Its dashboard uses labeled fixture data; run the Go engine locally for real project operations. This is a private preview, not a public product release.
+The [public website](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) is accessible without signing in. Its dashboard uses labeled fixture data; run the Go engine locally for real project operations. Site version 5 links the published beta.2 packages. Deployment, hosted checks and earlier private-preview history are documented in the [deployment guide](docs/WEBSITE_DEPLOYMENT.md).
 
 The local API exposes resource-scoped endpoints: `/api/v1/tasks`, `/api/v1/agents`, `/api/v1/changesets`, `/api/v1/decisions`, plus graph queries at `/api/v1/graph/*`.
 

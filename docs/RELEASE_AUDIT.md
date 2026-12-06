@@ -1,6 +1,6 @@
 # Release acceptance audit
 
-Updated 2026-12-05. The [previous audit](handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md)
+Updated 2026-12-06. The [previous audit](handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md)
 retains historical checkpoints. PASS means the stated scope was actually checked;
 it does not mean arbitrary projects, languages or providers are supported.
 
@@ -37,10 +37,10 @@ See [security update](SECURITY_UPDATE_2026-12-05.md).
 | Optional OpenCrawl | Runtime discovery, failures/schema variation/injection/consent/ambiguous-delivery mocks; no real endpoint | PASS mock; real UNVERIFIED |
 | Sensitive history defaults | Metadata-only events, capture/upload off, bounded opt-in consent/redaction | PASS documented scope |
 | Responsive website/dashboard | Locked V2, themes, local/fixture states, graph and jobs; Site version 5 actual 97 hashes/five headers/12 routes and blocked-inline control; public tokens cleared/zero API calls | PASS beta.2 hosted |
-| Current-source CI | PR #35 all nine PASS; tag47467657185 all four source checks/publisher PASS; ops follow-up final-head PR #36 checks separate | PASS released source; follow-up CI tracked in PR |
+| Current-source CI | PR #35 all nine PASS; tag47467657185 source checks/publisher PASS; PR #36 and #37 final-head and post-merge runs PASS. Observed master3ae8422 run47504114008 passes all four required jobs | PASS observed source; documentation follow-up CI tracked in its PR |
 | Reproducible benchmarks | 24 labeled synthetic fixtures, real Git/path/compiler/approved-container outputs; no agent productivity claim | PASS synthetic |
 | Third-party notices | Source audits, original license texts, Next bundled notices and browser notice artifact | PASS audit; not legal certification |
-| Accurate docs/status | Current concise records with intact historical archives; final publication facts still require observed outputs | IN PROGRESS |
+| Accurate docs/status | README, website/deployment and status records match public beta.2 / Site version 5; historical private-preview records retained. Release metadata/eight asset digests and anonymous HTTP availability rechecked 2026-12-06 | PASS published-state review; no live-provider claim |
 
 ## Remaining external and production limits
 
@@ -58,6 +58,9 @@ work, not blockers concealed as shipped behavior. This is an early beta.
 
 ## Next required evidence
 
-Finish PR #36 final-head checks and normal integration. Release/native/hosted
-proof is already recorded. Do not retag/redeploy for documentation, replace
+PR #36 and #37 final-head checks, normal integrations and post-merge CI are
+complete. The documentation correction uses its own required PR checks; those
+results must be read from that PR before integration. Release/native/hosted
+proof is already recorded. Optional real provider/OpenCrawl trials still need
+the separate approval/endpoint. Do not retag/redeploy for documentation, replace
 beta.1 assets or relabel old/native/candidate results as beta.2.

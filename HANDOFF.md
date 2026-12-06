@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-05. This is the current coordination record. Older checkpoints
+Updated 2026-12-06. This is the current coordination record. Older checkpoints
 are preserved verbatim in [the prior handoff](docs/handoffs/2026-12-05-pre-beta2-HANDOFF.md).
 Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
@@ -33,6 +33,21 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
 ## Codex completed work
 
+- PR #37 merged normally at 3ae8422cde87f3c8df5511017607f092381dbe3b.
+  Its tree a9130572 matches the tested PR candidate. Both final-head run
+  47501568207 and post-merge run 47504114008 passed all four required checks,
+  including real Linux Docker/browser suites. See
+  [the CI record](docs/evidence/pr37-master-ci-final.json).
+- The launch-documentation follow-up corrects README claims that still called
+  the public Site a private preview and denied a public release. Website status,
+  deployment instructions and acceptance records now distinguish public beta.2 /
+  Site version 5 from historical versions. Original website status is archived
+  intact. Current release metadata/digests and anonymous HTTP availability were
+  rechecked; the prior full hosted QA remains separately dated evidence.
+  Local CLI/static builds, race16 packages/197 pass records, vet, Node139,
+  web12 and accessibility9 pass. Four local container tests are explicitly
+  skipped without a selected image; current-branch CI remains separate.
+  Exact commands/hashes and setup retries: docs/evidence/launch-docs-local-checks.json.
 - Post-merge CI run 47488148912 on a4ea67c passed Linux, macOS, Windows and
   security. `pr36-master-ci-final.json` records the exact jobs. The earlier
   pending post-merge observation is superseded; do not repeat PR #36 or deployment.
@@ -41,8 +56,8 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
   three cases and real native-Git positive controls pass locally. A deliberately
   unsafe-root mutation failed as expected; `git.go` was restored byte-for-byte.
   No production, dependency, API, website or release asset change is included.
-  Current-branch CI must separately verify portability/container coverage. Local
-  Docker Desktop is unavailable; do not turn skipped container tests into PASS.
+  Final-head and post-merge CI verify portability/container coverage. Local
+  Docker Desktop was unavailable for that original run; do not relabel skips as PASS.
   Full local race run: 16 packages, 197 test/subtest passes, four explicit
   container skips, zero failures; vet/static build/web12/a11y9 pass. Exact source,
   command and log hashes: docs/evidence/git-driver-regression-local.json.
@@ -94,7 +109,10 @@ Use only DevChiniwala for GitHub actions; do not switch global authentication.
   archived intact. Do not push placeholders as completed evidence.
 - atlas-git-driver-regression / codex/git-driver-regression owns source-only
   PR #37 and its execution-boundary tests. No runtime release or Site update is
-  needed for this branch. Its final-head CI remains authoritative for integration.
+  needed for this branch. Its normal merge and post-merge CI are complete.
+- atlas-launch-docs-dec06 / codex/launch-docs-dec06 owns the published-state
+  documentation correction and PR #37 final CI record. Use its associated PR's
+  current-head checks for integration; do not infer them from PR #37's results.
 - atlas-site-preview / codex/site-security-headers is a DIFFERENT source repo.
   Preserve .openai/hosting.json project_id appgprj_6b0829817a648191b0ca4966bd0e4e1d,
   the existing public audience, Worker builder and locked V2 design. Copy only
@@ -141,10 +159,11 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-Check PR #37's current GitHub state for final-head CI and integration. If it is
-still open, finish those checks and integrate normally with expected head and
-fresh protection/base checks. If merged, do not repeat it. PR #36 and its
-post-merge CI are complete. The release and Site
-are already public/verified; do not retag or redeploy for bookkeeping. Optional provider/OpenCrawl trials
-remain separate and require the outstanding approval/endpoint.
+PR #36 and PR #37, including post-merge CI, are complete. For the documentation
+follow-up on codex/launch-docs-dec06, inspect its associated PR and finish normal
+expected-head integration only if still open and all required checks pass.
+If merged, do not repeat it or open another evidence-only bookkeeping PR.
+The release and Site are already public/verified; do not retag or redeploy.
+Optional provider/OpenCrawl trials remain separate and require the outstanding
+approval/endpoint. The existing notification inbox confirmation is complete.
 This beta is not a production certification or a real-agent productivity claim.
