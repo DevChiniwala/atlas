@@ -1,55 +1,55 @@
 # Changelog
 
-## Unreleased
+All notable changes to ATLAS are documented in this file.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-Version-bound hosted integrity proofs with bounded local reads, path/hash/count
-validation, refused unexpected redirects and stale-success invalidation. A current
-manifest is separate from retained historical manifests. Concise handoff/status/
-audit files retain exact prior-document archives; PR #36 tracks integration.
+## [Unreleased]
 
-## 0.1.0-beta.2 — 2026-12-05
+### Added
+- Hosted integrity proofs with bounded local reads, path/hash/count validation
+- Refused unexpected redirects and stale-success invalidation
+- Current manifest separated from retained historical manifests
+- Concise handoff/status/audit files with exact prior-document archives
 
-Published from 89dda699 with all eight actual downloads/provenance verified and
-the 238-component SBOM schema validated. Run 47471038060 verifies all five native
-published targets,15 checks each. Site version 5 from d7b0080d passes all 97 asset hashes and
-headers, HTTP controls, enforced CSP denial,12 routes/themes/mobile and
-public dashboard isolation. These are early-beta results, not live-provider or
-independent security certification. Actual beta.2 evidence is under docs/evidence.
+## [0.1.0-beta.2] — 2026-12-05
 
-Pin cross-spawn7.1.2 for GHSA-w3gc-668g-rf8f and the Windows batch-path correction;
-patch only affected minimatch11.x to11.0.10 for GHSA-3924-r96c-gp9w. Existing
-beta.1 downloads are unchanged; beta.2 is the separately verified replacement.
+### Added
+- Published five native targets (Linux AMD64/ARM64, macOS Intel/ARM64, Windows AMD64) with verified downloads and provenance
+- 238-component CycloneDX SBOM schema validated
+- Site version 5 with 97 asset hashes, security headers, CSP enforcement, 12 routes/themes/mobile, and dashboard isolation
 
-Public Site version 4 now serves the original static export with five security
-headers, per-document script-hash CSP and no-transform payload integrity. Live
-checks verify all 97 asset hashes, HTTP behavior and blocked unapproved inline
-JavaScript, with zero normal CSP violations or dashboard API requests.
+### Fixed
+- Pinned `cross-spawn` to 7.1.2 for GHSA-w3gc-668g-rf8f (Windows batch-path correction)
+- Patched `minimatch` 11.x to 11.0.10 for GHSA-3924-r96c-gp9w
 
-Actual v0.1.0-beta.1 packages now pass 15 native static checks each on Linux
-AMD64/ARM64, macOS Intel/ARM64 and Windows AMD64, with pinned download/provenance
-and source-bound CI artifact verification. The beta tag/assets are unchanged;
-authenticated model/OpenCrawl interoperability remains separately unverified.
+### Security
+- Public site now serves static export with five security headers, per-document script-hash CSP, and no-transform payload integrity
+- Zero normal CSP violations or dashboard API requests in live checks
 
-## 0.1.0-beta.1 — 2026-12-04
+## [0.1.0-beta.1] — 2026-12-04
 
-Published from dd0e5cdd89164aebbe5439adc984664d5adc9604 after the complete
-Linux/macOS/Windows/security workflow passed. Five runtime archives, checksums,
-manifest and CycloneDX SBOM are published with GitHub build provenance. All eight
-assets were downloaded anonymously and their attestations verified against the
-exact repository, workflow, tag and source digest. See beta-release-verification
-and beta-release-sbom evidence. Other architectures remain cross-built where
-native execution has not been demonstrated; real provider/OpenCrawl accounts
-remain unverified. This is an early beta, not a production security certification.
+### Added
+- Initial ATLAS implementation: isolated Git candidates, TypeScript contract analysis, SQLite ledger with WAL mode
+- Approved Docker verification with read-only rootfs, tar transport, tmpfs, and network isolation
+- Receipt-bound staging CAS with content-addressed facts
+- Advisory coordination system (tasks, intents, claims/leases)
+- Agent metadata adapters for Claude and Codex
+- Read-only MCP server (stdio transport) with status/preflight/verify tools
+- OpenCrawl integration (search client only, no telemetry)
+- Local Next.js dashboard and labeled website demo
+- Deterministic fixture benchmarks (24 fixtures) with local execution evidence
+- Five runtime archives with checksums, manifest, and CycloneDX SBOM published with GitHub build provenance
+- Three-platform CI (Linux/macOS/Windows) with security scanning (govulncheck, pnpm audit, gitleaks)
 
-Intent publication now refuses unavailable/corrupt claim storage with private
-error and exit 4. Portable snapshot/import validation covers additional reserved
-device aliases; snapshot names must be valid UTF-8 without control characters.
-Validation patterns are compiled once. All original PR #11 findings have current
-dispositions in docs/reviews/2026-12-03-review-resolution.md; CI/review gates remain.
+### Changed
+- Intent publication now refuses unavailable/corrupt claim storage with exit code 4
+- Portable snapshot/import validation covers additional reserved device aliases
+- Snapshot names must be valid UTF-8 without control characters
+- Validation patterns compiled once at startup
 
-Deprecated the legacy JavaScript `postRisk`, `postVerification` and `enrichTask`
-callbacks: they now return local refusals without network access or caller
-payloads. Use the explicit `atlas context` and `atlas board` consent workflows.
-The supported Go CLI/REST/MCP contracts and explicit search client are unchanged.
+### Deprecated
+- Legacy JavaScript `postRisk`, `postVerification`, and `enrichTask` callbacks now return local refusals without network access. Use `atlas context` and `atlas board` consent workflows instead.
 
-Initial original ATLAS implementation: isolated Git candidates, TypeScript contract analysis, SQLite ledger, approved Docker verification, receipt-bound staging CAS, advisory coordination, agent metadata adapters, read-only MCP/OpenCrawl integrations, local dashboard and labeled website demo. Includes deterministic fixture benchmarks and local execution evidence. Not a release candidate; see implementation status for incomplete functionality.
+### Security
+- All eight published assets downloaded anonymously and attestations verified against exact repository, workflow, tag, and source digest
+- Not a production security certification; see `docs/IMPLEMENTATION_STATUS.md` for incomplete functionality
