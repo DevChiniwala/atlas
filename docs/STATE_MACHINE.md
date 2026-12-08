@@ -28,7 +28,7 @@ Staleness is derived at read time without rewriting history. Forget is a count
 preview until --apply atomically deletes task context and records metadata only.
 There is no context-to-PASS or context-to-landing transition.
 
-Task creation records an open task. Publishing an intent creates a new version tied to the task/agent/scope and current base SHA. General task completion and replanning transitions are not yet implemented.
+Task creation records an open task. Publishing an intent creates a new version tied to the task/agent/scope and current base SHA. Task lifecycle transitions: open -> in_progress | completed | failed; in_progress -> completed | failed | open; failed -> open (retry). Completed is a terminal state. Transitions are validated and recorded as task.transition events with from/to status.
 
 A claim is acquired only when absent, released or expired. Acquire increments its epoch. Renew/release must match owner and epoch and occur before expiry. A persisted high-water clock detects rollback and fences active claims; claims do not grant landing authority.
 

@@ -41,6 +41,57 @@ func (s Service) Task(title string) (string, error) {
 	_, e := s.Store.DB.Exec("INSERT INTO tasks VALUES(?,?,?,?)", id, title, "open", now)
 	return id, e
 }
+var validTransitions = map[string][]string{
+	"open":        {"in_progress", "completed", "failed"},
+	"in_progress": {"completed", "failed", "open"},
+	"completed":   {},
+	"failed":      {"open"},
+}
+
+func (s Service) TaskUpdate(id, status string) error {
+	if !valid(id) || !valid(status) {
+		return errors.New("task id and status required")
+	}
+	allowed := validTransitions[status]
+	if allowed == nil && status != "open" && status != "in_progress" && status != "completed" && status != "failed" {
+		return fmt.Errorf("status must be open, in_progress, completed, or failed")
+	}
+	tx, e := s.Store.DB.Begin()
+	if e != nil {
+		return e
+	}
+	defer tx.Rollback()
+	var current string
+	if e = tx.QueryRow("SELECT status FROM tasks WHERE id=?", id).Scan(&current); e != nil {
+		if errors.Is(e, sql.ErrNoRows) {
+			return fmt.Errorf("task %s not found", id)
+		}
+		return e
+	}
+	targets := validTransitions[current]
+	ok := false
+	for _, t := range targets {
+		if t == status {
+			ok = true
+			break
+		}
+	}
+	if !ok {
+		return fmt.Errorf("cannot transition task from %s to %s", current, status)
+	}
+	now := s.now().UTC().Format(time.RFC3339Nano)
+	if _, e = tx.Exec("UPDATE tasks SET status=? WHERE id=?", status, id); e != nil {
+		return e
+	}
+	payload, _ := json.Marshal(map[string]string{"task_id": id, "from": current, "to": status})
+	_, e = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?)",
+		ledger.Hash([]string{"task.transition", id, status, now}), "task.transition", string(payload), now)
+	if e != nil {
+		return e
+	}
+	return tx.Commit()
+}
+
 func (s Service) Intent(task, agent, scope, operation, base string) (string, error) {
 	if !valid(agent) || !valid(scope) {
 		return "", errors.New("agent and scope required")

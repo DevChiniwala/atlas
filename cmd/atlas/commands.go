@@ -113,7 +113,8 @@ func command(ctx context.Context, args []string) int {
   board publish ID --expect HASH --accept-workspace-visibility | board status ID
   board reconcile ID [--message-id NUMBER] [--expect HASH --accept-read]
   board observations ID
-  task create TITLE | intent publish TASK AGENT SCOPE OPERATION
+  task create TITLE | task update ID STATUS
+  intent publish TASK AGENT SCOPE OPERATION
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]
   agents run codex PROMPT | agent-event claude | agent-event codex SESSION
@@ -402,6 +403,13 @@ func coordinate(ctx context.Context, r gitops.Repository, s *ledger.Store, pos [
 		output(map[string]string{"id": id})
 		return 0
 	}
+	if pos[0] == "task" && len(pos) == 4 && pos[1] == "update" {
+		if e := service.TaskUpdate(pos[2], pos[3]); e != nil {
+			return failure(e, 2)
+		}
+		output(map[string]string{"id": pos[2], "status": pos[3]})
+		return 0
+	}
 	if pos[0] == "intent" && len(pos) == 6 && pos[1] == "publish" {
 		head, e := gitops.Run(ctx, r.Root, nil, "rev-parse", "--verify", "HEAD")
 		if e != nil {
@@ -441,7 +449,7 @@ func coordinate(ctx context.Context, r gitops.Repository, s *ledger.Store, pos [
 		output(c)
 		return 0
 	}
-	return failure(fmt.Errorf("task create TITLE | intent publish TASK AGENT SCOPE OPERATION | claim acquire AGENT SCOPE TTL"), 2)
+	return failure(fmt.Errorf("task create TITLE | task update ID STATUS | intent publish TASK AGENT SCOPE OPERATION | claim acquire AGENT SCOPE TTL"), 2)
 }
 
 type limitedOutput struct {
