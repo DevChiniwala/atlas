@@ -1,29 +1,29 @@
-"use client";
-import { useRef, useState } from "react";
+'use client';
+import { useRef, useState } from 'react';
 const stages = [
   [
-    "Detect",
-    "Trace exported contracts to consumers across branches.",
-    "atlas preflight agent/a agent/b",
-    "CONTRACT_BREAK: consumer expects removed userId",
+    'Detect',
+    'Trace exported contracts to consumers across branches.',
+    'atlas preflight agent/a agent/b',
+    'CONTRACT_BREAK: consumer expects removed userId',
   ],
   [
-    "Coordinate",
-    "Review affected sessions and publish a revised intent.",
-    "atlas graph affected auth.ts AuthResponse",
-    "Agent intent is advisory; it cannot authorize landing.",
+    'Coordinate',
+    'Review affected sessions and publish a revised intent.',
+    'atlas graph affected auth.ts AuthResponse',
+    'Agent intent is advisory; it cannot authorize landing.',
   ],
   [
-    "Verify",
-    "Execute the approved checks on the exact combined tree.",
-    "atlas verify agent/a agent/b",
-    "Missing, failed or skipped required checks prevent PASS.",
+    'Verify',
+    'Execute the approved checks on the exact combined tree.',
+    'atlas verify agent/a agent/b',
+    'Missing, failed or skipped required checks prevent PASS.',
   ],
   [
-    "Land",
-    "Use a matching passing receipt for explicit staging integration.",
-    "atlas land --receipt ID --target refs/heads/atlas/staging",
-    "Changed inputs, target or policy invalidate the receipt.",
+    'Land',
+    'Use a matching passing receipt for explicit staging integration.',
+    'atlas land --receipt ID --target refs/heads/atlas/staging',
+    'Changed inputs, target or policy invalidate the receipt.',
   ],
 ];
 export default function Workflow() {
@@ -31,11 +31,7 @@ export default function Workflow() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   return (
     <>
-      <div
-        role="tablist"
-        aria-label="Integration workflow"
-        className="workflow-cards"
-      >
+      <div role="tablist" aria-label="Integration workflow" className="workflow-cards">
         {stages.map(([name], i) => (
           <button
             role="tab"
@@ -50,10 +46,10 @@ export default function Workflow() {
             onClick={() => setActive(i)}
             onKeyDown={(e) => {
               let next = i;
-              if (e.key === "ArrowRight") next = (i + 1) % 4;
-              else if (e.key === "ArrowLeft") next = (i + 3) % 4;
-              else if (e.key === "Home") next = 0;
-              else if (e.key === "End") next = 3;
+              if (e.key === 'ArrowRight') next = (i + 1) % 4;
+              else if (e.key === 'ArrowLeft') next = (i + 3) % 4;
+              else if (e.key === 'Home') next = 0;
+              else if (e.key === 'End') next = 3;
               else return;
               e.preventDefault();
               setActive(next);

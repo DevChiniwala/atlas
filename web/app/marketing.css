@@ -176,7 +176,7 @@
   padding: 8px;
   font-size: 12px;
 }
-.preview-layout nav button[aria-pressed="true"] {
+.preview-layout nav button[aria-pressed='true'] {
   background: #cbf83318;
   color: var(--good);
 }
@@ -212,7 +212,7 @@
   gap: 5px;
   flex-wrap: wrap;
 }
-.preview-graph button[aria-pressed="true"] {
+.preview-graph button[aria-pressed='true'] {
   border-color: var(--good);
 }
 .preview-evidence {
@@ -351,7 +351,7 @@
   padding: 8px;
   font-size: 12px;
 }
-.preview-chapters button[aria-pressed="true"] {
+.preview-chapters button[aria-pressed='true'] {
   border-color: var(--good);
   color: var(--good);
 }
@@ -386,7 +386,7 @@
   border-radius: 16px;
   color: var(--text);
 }
-.workflow-cards > button[aria-selected="true"] {
+.workflow-cards > button[aria-selected='true'] {
   border-color: var(--good);
 }
 .workflow-detail {

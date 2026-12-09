@@ -1,4 +1,4 @@
-import type { State } from "../types";
+import type { State } from '../types';
 export default function SettingsTab({ state }: { state: State }) {
   return (
     <div className="panel">

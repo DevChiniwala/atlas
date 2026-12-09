@@ -1,12 +1,12 @@
-import { Header } from "../components";
-import type { ReactNode } from "react";
+import { Header } from '../components';
+import type { ReactNode } from 'react';
 export const guideLinks = [
-  ["Getting started", "getting-started"],
-  ["Concepts", "concepts"],
-  ["CLI", "cli"],
-  ["Integrations", "integrations"],
-  ["OpenCrawl", "opencrawl"],
-  ["Security", "security"],
+  ['Getting started', 'getting-started'],
+  ['Concepts', 'concepts'],
+  ['CLI', 'cli'],
+  ['Integrations', 'integrations'],
+  ['OpenCrawl', 'opencrawl'],
+  ['Security', 'security'],
 ];
 export default function Guide({
   title,
@@ -34,9 +34,8 @@ export default function Guide({
         </nav>
         {children}
         <p className="guide-callout">
-          Local-first. No model credentials are needed for preflight or the
-          deterministic fixture. See Downloads for publication status and
-          runtime requirements.
+          Local-first. No model credentials are needed for preflight or the deterministic fixture.
+          See Downloads for publication status and runtime requirements.
         </p>
       </main>
     </>

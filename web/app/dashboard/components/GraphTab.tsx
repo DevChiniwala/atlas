@@ -1,8 +1,8 @@
-"use client";
-import GraphEvidence from "./GraphEvidence";
-import { useState } from "react";
-import type { GraphView } from "../types";
-import "./graph.css";
+'use client';
+import GraphEvidence from './GraphEvidence';
+import { useState } from 'react';
+import type { GraphView } from '../types';
+import './graph.css';
 
 /** Render only recorded edges; proximity never implies a dependency. */
 export default function GraphTab({
@@ -14,8 +14,8 @@ export default function GraphTab({
   fixture: boolean;
   token?: string;
 }) {
-  const [selected, setSelected] = useState("");
-  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState('');
+  const [query, setQuery] = useState('');
   const [zoom, setZoom] = useState(1);
   const symbols = graph.symbols || [],
     sessions = graph.sessions || [],
@@ -26,10 +26,7 @@ export default function GraphTab({
   );
   const sessionHeight = Math.ceil(sessions.length / 3) * 110;
   const sessionPositions = new Map(
-    sessions.map((s, i) => [
-      s.id,
-      { x: 40 + (i % 3) * 260, y: 30 + Math.floor(i / 3) * 110 },
-    ]),
+    sessions.map((s, i) => [s.id, { x: 40 + (i % 3) * 260, y: 30 + Math.floor(i / 3) * 110 }]),
   );
   const activeSession = sessions.find((s) => `session:${s.id}` === selected);
   const positions = new Map(
@@ -42,20 +39,17 @@ export default function GraphTab({
     ]),
   );
   const active = symbols.find((s) => s.id === selected);
-  const changeset = (graph.changesets || []).find(
-    (c) => c.id === active?.changeset_id,
-  );
+  const changeset = (graph.changesets || []).find((c) => c.id === active?.changeset_id);
   const session = sessions.find((s) => s.id === changeset?.session_id);
-  const height =
-    sessionHeight + Math.max(220, Math.ceil(visible.length / 3) * 120 + 50);
+  const height = sessionHeight + Math.max(220, Math.ceil(visible.length / 3) * 120 + 50);
   return (
     <>
       <div className="stats graph-stats">
         {[
-          ["Agent sessions", sessions.length],
-          ["Contract symbols", symbols.length],
-          ["Dependencies", edges.length],
-          ["Stale decisions", stale.length],
+          ['Agent sessions', sessions.length],
+          ['Contract symbols', symbols.length],
+          ['Dependencies', edges.length],
+          ['Stale decisions', stale.length],
         ].map(([name, count]) => (
           <div key={name}>
             <span>{name}</span>
@@ -65,16 +59,14 @@ export default function GraphTab({
       </div>
       {stale.length > 0 && (
         <div className="notice bad" role="alert">
-          {stale.length} decisions reference changed contracts. Re-verify
-          affected branches.
+          {stale.length} decisions reference changed contracts. Re-verify affected branches.
         </div>
       )}
       <div className="panel">
         <h2>Contract dependency graph</h2>
         <p className="fine">
-          Select a contract to inspect its recorded provenance. Arrows follow
-          the ledger's source-to-target direction. Dashed lines link sessions
-          through recorded changesets.
+          Select a contract to inspect its recorded provenance. Arrows follow the ledger's
+          source-to-target direction. Dashed lines link sessions through recorded changesets.
         </p>
         <div className="graph-toolbar">
           <label>
@@ -104,7 +96,7 @@ export default function GraphTab({
           <button
             onClick={() => {
               setZoom(1);
-              setQuery("");
+              setQuery('');
             }}
           >
             Reset view
@@ -141,10 +133,8 @@ export default function GraphTab({
                 </marker>
               </defs>
               {visible.map((symbol) => {
-                const change = (graph.changesets || []).find(
-                  (c) => c.id === symbol.changeset_id,
-                );
-                const a = sessionPositions.get(change?.session_id || ""),
+                const change = (graph.changesets || []).find((c) => c.id === symbol.changeset_id);
+                const a = sessionPositions.get(change?.session_id || ''),
                   b = positions.get(symbol.id);
                 return a && b ? (
                   <path
@@ -172,7 +162,7 @@ export default function GraphTab({
                     className="contract-node"
                     onClick={() => setSelected(`session:${session.id}`)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
+                      if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         setSelected(`session:${session.id}`);
                       }
@@ -210,9 +200,7 @@ export default function GraphTab({
               {visible.map((s) => {
                 const pos = positions.get(s.id)!;
                 const isStale = stale.some(
-                  (d) =>
-                    d.contract_path === s.path &&
-                    d.contract_name === s.qualified_name,
+                  (d) => d.contract_path === s.path && d.contract_name === s.qualified_name,
                 );
                 return (
                   <g
@@ -222,10 +210,10 @@ export default function GraphTab({
                     tabIndex={0}
                     aria-label={`Inspect ${s.qualified_name} in ${s.path}`}
                     aria-pressed={selected === s.id}
-                    className={`contract-node ${isStale ? "stale-node" : ""}`}
+                    className={`contract-node ${isStale ? 'stale-node' : ''}`}
                     onClick={() => setSelected(s.id)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
+                      if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         setSelected(s.id);
                       }
@@ -234,15 +222,15 @@ export default function GraphTab({
                     <rect width="220" height="70" rx="10" />
                     <text x="12" y="25">
                       {s.qualified_name.length > 25
-                        ? s.qualified_name.slice(0, 22) + "..."
+                        ? s.qualified_name.slice(0, 22) + '...'
                         : s.qualified_name}
                     </text>
                     <text x="12" y="47" className="node-path">
-                      {s.path.length > 29 ? "..." + s.path.slice(-26) : s.path}
+                      {s.path.length > 29 ? '...' + s.path.slice(-26) : s.path}
                     </text>
                     <title>
                       {s.snapshot} / {s.kind}
-                      {isStale ? " / STALE DECISION" : ""}
+                      {isStale ? ' / STALE DECISION' : ''}
                     </title>
                   </g>
                 );
@@ -252,8 +240,8 @@ export default function GraphTab({
         ) : (
           <p role="status">
             {symbols.length
-              ? "No contracts match this filter."
-              : "No contract graph recorded. Run atlas verify to collect evidence."}
+              ? 'No contracts match this filter.'
+              : 'No contract graph recorded. Run atlas verify to collect evidence.'}
           </p>
         )}
       </div>
@@ -276,17 +264,9 @@ export default function GraphTab({
                   to = symbols.find((s) => s.id === edge.to_symbol_id);
                 return (
                   <tr key={edge.id}>
-                    <td>
-                      {from
-                        ? `${from.path}: ${from.qualified_name}`
-                        : edge.from_symbol_id}
-                    </td>
+                    <td>{from ? `${from.path}: ${from.qualified_name}` : edge.from_symbol_id}</td>
                     <td>{edge.edge_kind}</td>
-                    <td>
-                      {to
-                        ? `${to.path}: ${to.qualified_name}`
-                        : edge.to_symbol_id}
-                    </td>
+                    <td>{to ? `${to.path}: ${to.qualified_name}` : edge.to_symbol_id}</td>
                     <td>{edge.confidence}</td>
                   </tr>
                 );
@@ -334,7 +314,7 @@ export default function GraphTab({
               <dl>
                 <dt>Source</dt>
                 <dd>
-                  {active.path}:{active.source_line || "unknown"}
+                  {active.path}:{active.source_line || 'unknown'}
                 </dd>
                 <dt>Snapshot</dt>
                 <dd>{active.snapshot}</dd>
@@ -346,10 +326,10 @@ export default function GraphTab({
                 <dd>
                   {session
                     ? `${session.agent} / ${session.branch_ref}`
-                    : "No linked session recorded"}
+                    : 'No linked session recorded'}
                 </dd>
                 <dt>Receipt</dt>
-                <dd>{changeset?.receipt_id || "No linked receipt recorded"}</dd>
+                <dd>{changeset?.receipt_id || 'No linked receipt recorded'}</dd>
               </dl>
             </>
           ) : (
@@ -374,8 +354,7 @@ export default function GraphTab({
             <div key={d.id} className="event">
               <b>{d.contract_name}</b>
               <span>{d.assessment}</span>
-              {(d.superseded_by ||
-                stale.some((s) => s.decision_id === d.id)) && (
+              {(d.superseded_by || stale.some((s) => s.decision_id === d.id)) && (
                 <strong className="bad">STALE</strong>
               )}
               <p>{d.reason}</p>
@@ -385,8 +364,7 @@ export default function GraphTab({
       </div>
       {fixture && (
         <p className="fine">
-          Fixture graph. No live agent activity; launch atlas open for your
-          local ledger.
+          Fixture graph. No live agent activity; launch atlas open for your local ledger.
         </p>
       )}
     </>

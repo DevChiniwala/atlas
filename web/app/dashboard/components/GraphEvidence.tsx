@@ -1,5 +1,5 @@
-﻿"use client";
-import { useEffect, useState } from "react";
+﻿'use client';
+import { useEffect, useState } from 'react';
 export default function GraphEvidence({
   token,
   path,
@@ -10,12 +10,12 @@ export default function GraphEvidence({
   name: string;
 }) {
   const [value, setValue] = useState<unknown>(),
-    [error, setError] = useState("");
+    [error, setError] = useState('');
   useEffect(() => {
     const c = new AbortController();
     const query = new URLSearchParams({ path, name });
     Promise.all(
-      ["affected", "coverage"].map(async (route) => {
+      ['affected', 'coverage'].map(async (route) => {
         const r = await fetch(`/api/v1/graph/${route}?${query}`, {
           headers: { Authorization: `Bearer ${token}` },
           signal: c.signal,
@@ -40,9 +40,7 @@ export default function GraphEvidence({
       ) : (
         <p>Loading recorded relationships…</p>
       )}
-      <p>
-        These are recorded relationships, not a guarantee of complete coverage.
-      </p>
+      <p>These are recorded relationships, not a guarantee of complete coverage.</p>
     </details>
   );
 }

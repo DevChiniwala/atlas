@@ -1,48 +1,30 @@
-import { publicMetadataFor } from "../publication.mjs";
-import { Header, Demo } from "./components";
-import Workflow from "./experience/Workflow";
-import HeroPreview from "./experience/HeroPreview";
-import "./marketing.css";
+import { publicMetadataFor } from '../publication.mjs';
+import { Header, Demo } from './components';
+import Workflow from './experience/Workflow';
+import HeroPreview from './experience/HeroPreview';
+import './marketing.css';
 const problems = [
-  ["Duplicate work", "Agents can independently implement the same change."],
-  ["Stale context", "A decision can outlive the contract it was based on."],
+  ['Duplicate work', 'Agents can independently implement the same change.'],
+  ['Stale context', 'A decision can outlive the contract it was based on.'],
+  ['Semantic conflicts', 'Different files can contain incompatible assumptions.'],
   [
-    "Semantic conflicts",
-    "Different files can contain incompatible assumptions.",
-  ],
-  [
-    "Clean merges, broken builds",
-    "Git combines text. Combined checks establish what actually passes.",
+    'Clean merges, broken builds',
+    'Git combines text. Combined checks establish what actually passes.',
   ],
 ];
 
 const features = [
+  ['Semantic contract detection', 'TypeScript compiler evidence across separate files.'],
   [
-    "Semantic contract detection",
-    "TypeScript compiler evidence across separate files.",
+    'Isolated Git candidates',
+    'Inspect committed branch combinations without changing your checkout.',
   ],
-  [
-    "Isolated Git candidates",
-    "Inspect committed branch combinations without changing your checkout.",
-  ],
-  [
-    "Verification receipts",
-    "Checks tied to an exact tree, policy and execution image.",
-  ],
-  [
-    "Temporal evidence",
-    "Trace contract signatures, dependencies and prior decisions.",
-  ],
-  [
-    "Local event ledger",
-    "Inspect recorded events and integration evidence locally.",
-  ],
-  [
-    "Optional OpenCrawl",
-    "Retrieve untrusted supporting context through discovered MCP tools.",
-  ],
+  ['Verification receipts', 'Checks tied to an exact tree, policy and execution image.'],
+  ['Temporal evidence', 'Trace contract signatures, dependencies and prior decisions.'],
+  ['Local event ledger', 'Inspect recorded events and integration evidence locally.'],
+  ['Optional OpenCrawl', 'Retrieve untrusted supporting context through discovered MCP tools.'],
 ];
-export const metadata = publicMetadataFor("/");
+export const metadata = publicMetadataFor('/');
 export default function Home() {
   return (
     <>
@@ -61,9 +43,8 @@ export default function Home() {
               <em>main.</em>
             </h1>
             <p>
-              ATLAS coordinates parallel coding agents, detects risky
-              dependencies, verifies their combined code, and keeps unverified
-              changes out of its controlled landing flow.
+              ATLAS coordinates parallel coding agents, detects risky dependencies, verifies their
+              combined code, and keeps unverified changes out of its controlled landing flow.
             </p>
             <div className="actions">
               <a className="primary" href="/demo/">
@@ -145,12 +126,12 @@ export default function Home() {
               <a
                 href={
                   [
-                    "/docs/concepts/",
-                    "/docs/concepts/",
-                    "/docs/cli/",
-                    "/docs/concepts/",
-                    "/docs/security/",
-                    "/docs/opencrawl/",
+                    '/docs/concepts/',
+                    '/docs/concepts/',
+                    '/docs/cli/',
+                    '/docs/concepts/',
+                    '/docs/security/',
+                    '/docs/opencrawl/',
                   ][index]
                 }
                 key={title}
@@ -171,8 +152,8 @@ export default function Home() {
               Evidence you can inspect.
             </h2>
             <p>
-              Both branches pass alone. Git sees no textual conflict. See why
-              the combined result still needs verification.
+              Both branches pass alone. Git sees no textual conflict. See why the combined result
+              still needs verification.
             </p>
             <a className="text-link" href="/docs/">
               Run the local CLI fixture
@@ -191,23 +172,20 @@ export default function Home() {
               Keep the evidence.
             </h2>
             <p>
-              Deterministic fixtures are not real-agent productivity
-              measurements. No speculative speedup or success-rate claims.
+              Deterministic fixtures are not real-agent productivity measurements. No speculative
+              speedup or success-rate claims.
             </p>
           </div>
           <div className="metric-grid">
             {[
-              "Integrated check outcomes",
-              "Conflict precision and recall",
-              "Verification overhead",
-              "Cost per accepted change",
+              'Integrated check outcomes',
+              'Conflict precision and recall',
+              'Verification overhead',
+              'Cost per accepted change',
             ].map((title) => (
               <article key={title}>
                 <h3>{title}</h3>
-                <p>
-                  Evaluation dimension. See the recorded corpus and its
-                  limitations.
-                </p>
+                <p>Evaluation dimension. See the recorded corpus and its limitations.</p>
               </article>
             ))}
           </div>

@@ -1,5 +1,5 @@
-﻿"use client";
-import { useEffect, useState } from "react";
+﻿'use client';
+import { useEffect, useState } from 'react';
 type Policy = {
   status: string;
   approved: boolean;
@@ -9,10 +9,10 @@ type Policy = {
 };
 export default function PolicyView({ token }: { token: string }) {
   const [policy, setPolicy] = useState<Policy>(),
-    [error, setError] = useState("");
+    [error, setError] = useState('');
   useEffect(() => {
     const c = new AbortController();
-    fetch("/api/v1/policy", {
+    fetch('/api/v1/policy', {
       headers: { Authorization: `Bearer ${token}` },
       signal: c.signal,
     })
@@ -20,11 +20,11 @@ export default function PolicyView({ token }: { token: string }) {
         if (!r.ok) throw Error(`Policy returned ${r.status}`);
         const p = await r.json();
         if (
-          !["valid", "invalid", "missing"].includes(p.status) ||
-          typeof p.approved !== "boolean" ||
-          (p.status === "valid" &&
-            (typeof p.policy_hash !== "string" ||
-              typeof p.image !== "string" ||
+          !['valid', 'invalid', 'missing'].includes(p.status) ||
+          typeof p.approved !== 'boolean' ||
+          (p.status === 'valid' &&
+            (typeof p.policy_hash !== 'string' ||
+              typeof p.image !== 'string' ||
               !Array.isArray(p.checks) ||
               !p.checks.every(
                 (c: Record<string, unknown>) =>
@@ -34,7 +34,7 @@ export default function PolicyView({ token }: { token: string }) {
                   Number.isInteger(c.argument_count),
               )))
         )
-          throw Error("Invalid policy response");
+          throw Error('Invalid policy response');
         setPolicy(p);
       })
       .catch((e) => {
@@ -52,8 +52,8 @@ export default function PolicyView({ token }: { token: string }) {
       ) : (
         <>
           <p>
-            Status: {policy.status}. Local approval:{" "}
-            {policy.approved ? "approved" : "not approved"}.
+            Status: {policy.status}. Local approval: {policy.approved ? 'approved' : 'not approved'}
+            .
           </p>
           {policy.policy_hash && (
             <p className="wrap">
@@ -67,14 +67,12 @@ export default function PolicyView({ token }: { token: string }) {
           )}
           {policy.checks?.map((c) => (
             <p key={c.index}>
-              Check {c.index + 1}: {c.timeout_seconds}s limit,{" "}
-              {c.argument_count} arguments.
+              Check {c.index + 1}: {c.timeout_seconds}s limit, {c.argument_count} arguments.
             </p>
           ))}
           <p>
-            Command names and arguments are withheld because they can contain
-            credentials. Review .atlas/config.json locally; policy approval
-            remains an explicit CLI action.
+            Command names and arguments are withheld because they can contain credentials. Review
+            .atlas/config.json locally; policy approval remains an explicit CLI action.
           </p>
         </>
       )}

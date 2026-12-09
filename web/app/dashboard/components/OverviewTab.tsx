@@ -1,5 +1,5 @@
-import ReceiptCard from "./ReceiptCard";
-import type { State } from "../types";
+import ReceiptCard from './ReceiptCard';
+import type { State } from '../types';
 export default function OverviewTab({
   state,
   selected,
@@ -9,8 +9,7 @@ export default function OverviewTab({
   selected: string;
   setSelected: (id: string) => void;
 }) {
-  const receipt =
-    state.receipts.find((r) => r.id === selected) || state.receipts[0];
+  const receipt = state.receipts.find((r) => r.id === selected) || state.receipts[0];
   return (
     <>
       <div className="stats">
@@ -20,15 +19,11 @@ export default function OverviewTab({
         </div>
         <div>
           <span>Failed checks</span>
-          <strong>
-            {state.receipts.filter((r) => r.verdict === "FAIL").length}
-          </strong>
+          <strong>{state.receipts.filter((r) => r.verdict === 'FAIL').length}</strong>
         </div>
         <div>
           <span>Active claims</span>
-          <strong>
-            {state.claims.filter((c) => c.state === "active").length}
-          </strong>
+          <strong>{state.claims.filter((c) => c.state === 'active').length}</strong>
         </div>
       </div>
       <div className="run-layout">
@@ -45,9 +40,7 @@ export default function OverviewTab({
                 <b>{r.report.classification}</b>
                 <small>{r.id.slice(0, 24)}</small>
               </span>
-              <span className={r.verdict === "PASS" ? "good" : "bad"}>
-                {r.verdict}
-              </span>
+              <span className={r.verdict === 'PASS' ? 'good' : 'bad'}>{r.verdict}</span>
             </button>
           ))}
           {!state.receipts.length && (

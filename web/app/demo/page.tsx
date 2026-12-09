@@ -1,8 +1,8 @@
-import { publicMetadataFor } from "../../publication.mjs";
-import { Header } from "../components";
-import HeroPreview from "../experience/HeroPreview";
-import "../marketing.css";
-export const metadata = publicMetadataFor("/demo/");
+import { publicMetadataFor } from '../../publication.mjs';
+import { Header } from '../components';
+import HeroPreview from '../experience/HeroPreview';
+import '../marketing.css';
+export const metadata = publicMetadataFor('/demo/');
 export default function Page() {
   return (
     <>
@@ -15,8 +15,8 @@ export default function Page() {
           One failing integration.
         </h1>
         <p>
-          This deterministic illustration runs no agents, tests or repository
-          actions in your browser.
+          This deterministic illustration runs no agents, tests or repository actions in your
+          browser.
         </p>
         <HeroPreview />
       </main>
