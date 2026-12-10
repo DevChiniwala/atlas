@@ -1,6 +1,6 @@
 # Release acceptance audit
 
-Updated 2026-12-06. The [previous audit](handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md)
+Updated 2026-12-10. The [previous audit](handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md)
 retains historical checkpoints. PASS means the stated scope was actually checked;
 it does not mean arbitrary projects, languages or providers are supported.
 
@@ -44,6 +44,12 @@ See [security update](SECURITY_UPDATE_2026-12-05.md).
 
 ## Remaining external and production limits
 
+The launch-hardening follow-up requires explicit manual native-release inputs,
+pins PR checks to beta.2, and integrates support templates/current policy fixes.
+Its local checks and before/after regression are in evidence/launch-hardening-local.json;
+four core/security plus five native-package CI jobs must pass on its actual head.
+These source/tooling changes do not publish replacement runtime packages.
+
 Authenticated Claude/Codex calls await the separate quota approval. No real
 OpenCrawl endpoint was supplied. Neither is required for offline core use;
 mock success is not live proof. No transcripts/history upload, board write or
@@ -58,8 +64,8 @@ work, not blockers concealed as shipped behavior. This is an early beta.
 
 ## Next required evidence
 
-PR #36 and #37 final-head checks, normal integrations and post-merge CI are
-complete. The documentation correction uses its own required PR checks; those
+PR #36 through #38 final-head checks, normal integrations and post-merge CI are
+complete. Launch hardening uses its own nine relevant PR checks; those
 results must be read from that PR before integration. Release/native/hosted
 proof is already recorded. Optional real provider/OpenCrawl trials still need
 the separate approval/endpoint. Do not retag/redeploy for documentation, replace

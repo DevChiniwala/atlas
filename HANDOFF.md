@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-06. This is the current coordination record. Older checkpoints
+Updated 2026-12-10. This is the current coordination record. Older checkpoints
 are preserved verbatim in [the prior handoff](docs/handoffs/2026-12-05-pre-beta2-HANDOFF.md).
 Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
@@ -33,6 +33,23 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
 ## Codex completed work
 
+- PR #38 merged normally at c1b98740dbb256e5dce78db11f01fa36c44b478f.
+  Its tested/merged tree is 24f48361. Final-head run 47622344059 and post-merge
+  run 47624674208 passed all four required jobs. Do not repeat that integration.
+- Launch hardening requires an explicit published-release tag/source pair before
+  Git/network access; manual dispatch has no default, and PR native checks pin
+  beta.2. The regression failed before the fix (5PASS/1FAIL) and passes after it.
+  Existing beta.1 identity, pure-helper fixtures and immutable assets are retained.
+  Security/conduct and release instructions now reflect observed public status.
+- Support forms/PR template integrate Claude's committed project work from
+  911723006f41af773ef6c61ea0dee6866d34eeba, adapted with sanitized reproduction,
+  explicit test/skips and private vulnerability guidance. Claude's branch and its
+  unrelated backend/UI work are preserved. No dependency or license is added.
+  Focused10, Go race16 packages/197 pass records (four explicit no-image container
+  skips), vet/build, Node139, static export, web12/a11y9 pass locally. Exact raw-log
+  hashes and limitations are recorded in docs/evidence/launch-hardening-local.json.
+  Current-head core/security and all five native-package jobs still govern this
+  branch's integration; local/previous-source results do not replace them.
 - PR #37 merged normally at 3ae8422cde87f3c8df5511017607f092381dbe3b.
   Its tree a9130572 matches the tested PR candidate. Both final-head run
   47501568207 and post-merge run 47504114008 passed all four required checks,
@@ -111,8 +128,11 @@ Use only DevChiniwala for GitHub actions; do not switch global authentication.
   PR #37 and its execution-boundary tests. No runtime release or Site update is
   needed for this branch. Its normal merge and post-merge CI are complete.
 - atlas-launch-docs-dec06 / codex/launch-docs-dec06 owns the published-state
-  documentation correction and PR #37 final CI record. Use its associated PR's
-  current-head checks for integration; do not infer them from PR #37's results.
+  documentation correction and PR #37 final CI record. PR #38 integration and
+  post-merge CI are complete.
+- atlas-launch-hardening-dec09 / codex/launch-hardening-dec09 owns explicit native
+  release selection, support templates and current policy/runbook corrections.
+  Require its four core/security and five native checks before normal merging.
 - atlas-site-preview / codex/site-security-headers is a DIFFERENT source repo.
   Preserve .openai/hosting.json project_id appgprj_6b0829817a648191b0ca4966bd0e4e1d,
   the existing public audience, Worker builder and locked V2 design. Copy only
@@ -159,11 +179,13 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-PR #36 and PR #37, including post-merge CI, are complete. For the documentation
-follow-up on codex/launch-docs-dec06, inspect its associated PR and finish normal
-expected-head integration only if still open and all required checks pass.
+PR #36 through #38, including post-merge CI, are complete. For launch hardening
+on codex/launch-hardening-dec09, inspect its associated PR and finish normal
+expected-head integration only if still open and all nine relevant checks pass.
 If merged, do not repeat it or open another evidence-only bookkeeping PR.
 The release and Site are already public/verified; do not retag or redeploy.
-Optional provider/OpenCrawl trials remain separate and require the outstanding
-approval/endpoint. The existing notification inbox confirmation is complete.
+Next review the provider subprocess lifecycle with offline crash/cancellation
+fixtures and fix reproduced defects. Authenticated provider/OpenCrawl trials
+remain separate and require the outstanding quota approval/endpoint. The existing
+notification inbox confirmation is complete; do not repeat it.
 This beta is not a production certification or a real-agent productivity claim.

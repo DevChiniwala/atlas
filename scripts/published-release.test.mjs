@@ -135,7 +135,7 @@ test("explicit later release download uses only the fixed repository and selecte
   }
 });
 
-test("invalid or incomplete explicit release selection refuses before download or reporting values", () => {
+test("missing, invalid or incomplete release selection refuses before Git/download or reporting values", () => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-release-denial-"));
   const script = path.join(temp, "scripts/published-release-smoke.mjs");
   const output = path.join(
@@ -155,19 +155,46 @@ test("invalid or incomplete explicit release selection refuses before download o
       alias,
       process.platform === "win32" ? "junction" : "dir",
     );
-    for (const selection of [
-      {
-        ATLAS_PUBLISHED_RELEASE_TAG: "../PRIVATE_SENTINEL",
-        ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
-      },
-      {
-        ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.2",
-        ATLAS_PUBLISHED_SOURCE_SHA: "",
-      },
-      {
-        ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.1",
-        ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
-      },
+    for (const [selection, message] of [
+      [
+        { ATLAS_PUBLISHED_RELEASE_TAG: "", ATLAS_PUBLISHED_SOURCE_SHA: "" },
+        "Explicit release selection requires both tag and source SHA",
+      ],
+      [
+        {
+          ATLAS_PUBLISHED_RELEASE_TAG: "",
+          ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
+        },
+        "Explicit release selection requires both tag and source SHA",
+      ],
+      [
+        {
+          ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.2",
+          ATLAS_PUBLISHED_SOURCE_SHA: "",
+        },
+        "Explicit release selection requires both tag and source SHA",
+      ],
+      [
+        {
+          ATLAS_PUBLISHED_RELEASE_TAG: "../PRIVATE_SENTINEL",
+          ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
+        },
+        "Invalid release tag/source selection",
+      ],
+      [
+        {
+          ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.2",
+          ATLAS_PUBLISHED_SOURCE_SHA: "PRIVATE_SENTINEL",
+        },
+        "Invalid release tag/source selection",
+      ],
+      [
+        {
+          ATLAS_PUBLISHED_RELEASE_TAG: "v0.1.0-beta.1",
+          ATLAS_PUBLISHED_SOURCE_SHA: "b".repeat(40),
+        },
+        "Original beta source cannot be replaced",
+      ],
     ]) {
       for (const entry of [script, path.join(alias, path.basename(script))]) {
         fs.writeFileSync(
@@ -182,7 +209,11 @@ test("invalid or incomplete explicit release selection refuses before download o
         });
         assert.equal(result.status, 1);
         assert.equal(result.stdout, "");
-        assert.ok(!result.stderr.includes("../PRIVATE_SENTINEL"));
+        assert.ok(
+          result.stderr.includes(message),
+          "selection must fail before a Git/download attempt",
+        );
+        assert.ok(!result.stderr.includes("PRIVATE_SENTINEL"));
         assert.equal(
           JSON.parse(fs.readFileSync(output, "utf8")).completed,
           false,

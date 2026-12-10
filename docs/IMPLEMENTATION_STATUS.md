@@ -1,8 +1,33 @@
 # Implementation status
 
-Updated 2026-12-06. Earlier milestone/test records are preserved in
+Updated 2026-12-10. Earlier milestone/test records are preserved in
 [the prior status](handoffs/2026-12-05-pre-beta2-IMPLEMENTATION_STATUS.md).
 This file distinguishes implemented code, observed execution and external limits.
+
+## Launch support and explicit native verification
+
+Published native verification refuses missing/empty/incomplete tag/source inputs
+before Git/network access and invalidates prior successful reports. Manual
+dispatch has no release default; PR compatibility jobs pin actual beta.2. The
+before-fix regression records 5PASS/1FAIL; after-fix focused checks pass10/10.
+Historical beta.1 assets/identity and pure helper fixtures are preserved.
+
+Security policy reflects the published beta and confirmed monitored inbox without
+claiming actual report delivery. Support forms and the PR template integrate
+existing Claude project work with privacy/evidence guidance; conduct and release
+instructions distinguish current policy from historical publication commands.
+Claude's separate branch and unrelated changes are untouched.
+
+Local 2026-12-09 checks pass: Go race16 packages/197 test-subtest records, vet,
+CLI/static builds, Node139, web12 and accessibility9. Four container tests are
+explicitly skipped without a selected image; UI evidence is separate from Docker
+execution. The native workflow passes actionlint and issue-form syntax was parsed
+with Prettier. Hosted GitHub form rendering is not yet verified. Exact commands,
+source hashes and limits: [local record](evidence/launch-hardening-local.json).
+Current-branch four core/security and five native-package jobs remain required.
+
+PR #38 merged at c1b9874 with exact tested tree24f48361. Final-head47622344059 and
+post-merge47624674208 both pass all four required jobs; no repeat merge is needed.
 
 ## Current source-only hardening
 
@@ -118,9 +143,11 @@ failed/superseded runs are retained. Actual release checks remain separate.
 
 ## Next milestone
 
-PR #36 and PR #37 integration and post-merge CI are complete. Finish the separate
-documentation follow-up through its normal protected PR checks if still open;
+PR #36 through #38 integration and post-merge CI are complete. Finish the launch
+hardening follow-up through its nine relevant protected PR checks if still open;
 do not repeat a completed merge or create an evidence-only follow-up.
 Current evidence records beta.2 publication, all native targets and Site version 5 QA.
+Next review provider subprocess cancellation/crash handling with offline fixtures,
+then fix confirmed defects before planning any runtime replacement release.
 Optional external trials need the outstanding approval/endpoint, not another
 security-inbox confirmation. No public announcement or paid provider call is implied.

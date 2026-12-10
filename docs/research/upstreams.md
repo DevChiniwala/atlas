@@ -317,3 +317,14 @@ Git execution-boundary regression (checked 2026-12-05 UTC):
   before a negative result can count as valid. ATLAS must retain the conflict
   without invoking that helper or changing the active checkout. Real user/global
   configuration is not edited. No upstream code was copied or dependency added.
+
+## GitHub launch support / workflow review — 2026-12-09
+
+Confirmed issue-form input/validation syntax and workflow_dispatch input behavior
+against [GitHub issue-form syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)
+and [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs).
+Use required explicit manual tag/SHA inputs, with a separately pinned PR pair;
+the Node entrypoint independently rejects missing selections. Templates reuse
+existing project work from Claude commit 911723006f41af773ef6c61ea0dee6866d34eeba;
+no external code or dependency was added. These checks do not claim that a
+GitHub-hosted issue form was rendered before merge or that a model was called.

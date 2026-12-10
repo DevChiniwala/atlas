@@ -33,9 +33,9 @@ function validateSelection(tag, source) {
 function selectedRelease() {
   const tag = process.env.ATLAS_PUBLISHED_RELEASE_TAG;
   const source = process.env.ATLAS_PUBLISHED_SOURCE_SHA;
-  if (!!tag !== !!source)
+  if (!tag || !source)
     throw Error("Explicit release selection requires both tag and source SHA");
-  return validateSelection(tag || releaseTag, source || releaseSource);
+  return validateSelection(tag, source);
 }
 
 export function releaseProofFromMetadata(metadata, tag, source) {

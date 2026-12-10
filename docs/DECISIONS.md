@@ -186,3 +186,13 @@ This requires no Node installation, third-party helper or platform-specific shel
 script. The fixture uses spaces, Unicode and a quoted marker path. A temporary
 unsafe-root mutation must fail the regression; production bytes are restored
 exactly and that mutation is never committed or released.
+
+17. Published native verification requires an explicit tag/source pair at its
+executable boundary. Missing inputs must refuse before Git/network access and
+invalidate stale success; manual dispatch has no default. PR checks use the
+reviewed beta.2 pair, while legacy pure helper defaults and beta.1's immutable
+identity remain available for historical fixtures. Dispatch protected master
+to execute the corrected harness, not an older tag's immutable implementation.
+Support templates reuse committed Claude work from 911723006f41af773ef6c61ea0dee6866d34eeba,
+with privacy/reproduction guidance adapted here. This integration changes neither
+that branch nor its unrelated task/API/UI work; no new dependency or license is added.
