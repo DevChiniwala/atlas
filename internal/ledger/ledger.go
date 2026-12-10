@@ -62,7 +62,7 @@ func Open(common string) (*Store, error) {
 	if e = db.QueryRow("PRAGMA user_version").Scan(&version); e != nil {
 		return fail(e)
 	}
-	if version > 4 {
+	if version > 5 {
 		return fail(errors.New("ledger schema is newer than this binary"))
 	}
 	if version == 0 {
@@ -187,6 +187,29 @@ ALTER TABLE graph_edges ADD COLUMN source_sha TEXT NOT NULL DEFAULT '';
 ALTER TABLE graph_edges ADD COLUMN analyzer_version TEXT NOT NULL DEFAULT '';
 CREATE TABLE graph_projections(receipt_id TEXT PRIMARY KEY REFERENCES receipts(id),projected_at TEXT NOT NULL);
 PRAGMA user_version=4;`)
+		if e != nil {
+			tx.Rollback()
+			return fail(e)
+		}
+		if e = tx.Commit(); e != nil {
+			return fail(e)
+		}
+	}
+	if version < 5 {
+		tx, e := db.Begin()
+		if e != nil {
+			return fail(e)
+		}
+		_, e = tx.Exec(`CREATE INDEX IF NOT EXISTS idx_graph_edges_changeset ON graph_edges(changeset_id);
+CREATE INDEX IF NOT EXISTS idx_graph_edges_from ON graph_edges(from_symbol_id);
+CREATE INDEX IF NOT EXISTS idx_intents_lookup ON intents(task_id, agent, scope, version);
+CREATE INDEX IF NOT EXISTS idx_events_prune ON events(type, recorded_at);
+CREATE INDEX IF NOT EXISTS idx_sessions_task ON sessions(task_id);
+CREATE INDEX IF NOT EXISTS idx_changesets_session ON changesets(session_id);
+CREATE INDEX IF NOT EXISTS idx_changesets_receipt ON changesets(receipt_id);
+CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
+CREATE INDEX IF NOT EXISTS idx_decisions_changeset ON decisions(changeset_id);
+PRAGMA user_version=5;`)
 		if e != nil {
 			tx.Rollback()
 			return fail(e)

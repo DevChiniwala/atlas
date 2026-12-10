@@ -155,7 +155,7 @@ func TestMigrationRollbackFutureVersionAndAtomicEvent(t *testing.T) {
 	}
 	var core int
 	s.DB.QueryRow("PRAGMA user_version").Scan(&core)
-	if core != 4 {
+	if core != 5 {
 		t.Fatal("changed core schema version")
 	}
 }
