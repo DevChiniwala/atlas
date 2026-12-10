@@ -90,7 +90,7 @@ func command(ctx context.Context, args []string) int {
 	}
 	switch pos[0] {
 	case "version", "--version":
-		fmt.Println("atlas 0.1.0-dev")
+		fmt.Println("atlas", version)
 		return 0
 	case "--help", "help":
 		fmt.Println(`atlas [--repo PATH] COMMAND

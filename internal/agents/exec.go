@@ -8,6 +8,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/ledger"
 	"io"
 	"os/exec"
+	"time"
 )
 
 // RunCodex is explicit controlled execution, never invoked by status/preflight.
@@ -22,13 +23,27 @@ func RunCodex(ctx context.Context, root, repo, prompt string, store *ledger.Stor
 
 func ingestCodex(ctx context.Context, cmd *exec.Cmd, root, repo string, store *ledger.Store) error {
 	cmd.Stderr = io.Discard
-	stdout, e := cmd.StdoutPipe()
-	if e != nil {
-		return e
-	}
-	if e = cmd.Start(); e != nil {
+	// Let Cmd own the OS pipes so WaitDelay can bound inherited descriptors.
+	// Our pipe carries only the bounded JSON stream into the metadata scanner.
+	stdout, stream := io.Pipe()
+	defer stdout.Close()
+	defer stream.Close()
+	cmd.Stdout = stream
+	cmd.WaitDelay = time.Second
+	if e := cmd.Start(); e != nil {
+		if ctx.Err() != nil {
+			return errors.New("Codex run cancelled or timed out")
+		}
 		return errors.New("Codex executable unavailable")
 	}
+	stop := context.AfterFunc(ctx, func() { _ = stdout.Close() })
+	defer stop()
+	wait := make(chan error, 1)
+	go func() {
+		err := cmd.Wait()
+		_ = stream.Close()
+		wait <- err
+	}()
 	scanner := bufio.NewScanner(stdout)
 	scanner.Buffer(make([]byte, 65536), 1<<20)
 	session := ""
@@ -70,7 +85,12 @@ func ingestCodex(ctx context.Context, cmd *exec.Cmd, root, repo string, store *l
 	if ingestErr != nil {
 		cmd.Process.Kill()
 	}
-	e = cmd.Wait()
+	// A parser failure stops reading; release any copy goroutine blocked writing.
+	_ = stdout.Close()
+	e := <-wait
+	if ctx.Err() != nil {
+		ingestErr = errors.New("Codex run cancelled or timed out")
+	}
 	if session != "" {
 		status := "completed"
 		if e != nil || ingestErr != nil || !completed {

@@ -44,11 +44,21 @@ See [security update](SECURITY_UPDATE_2026-12-05.md).
 
 ## Remaining external and production limits
 
-The launch-hardening follow-up requires explicit manual native-release inputs,
-pins PR checks to beta.2, and integrates support templates/current policy fixes.
-Its local checks and before/after regression are in evidence/launch-hardening-local.json;
-four core/security plus five native-package CI jobs must pass on its actual head.
-These source/tooling changes do not publish replacement runtime packages.
+Launch hardening requires explicit manual native-release inputs, pins PR checks
+to beta.2, and integrates support templates/current policy fixes. PR #41 merged
+normally at d4693be after all nine jobs passed; tested and merged tree23248ebc
+match. Actual five native reports were downloaded and source/digest-bound.
+See evidence/pr41-integration.json; this does not publish a runtime replacement.
+
+The beta.3 candidate fixes reproduced Codex inherited-pipe hangs and ignored
+linked CLI versions, and pins Go1.27.5 / Node22.24.0 security releases. Final local
+race16 packages/205 pass records (four no-image skips), vet, Node139, web12/a11y9,
+five cross-builds, Windows15-check package and nonroot WSL7-check archive pass.
+Actual source/log/tool/archive identities: evidence/runtime-hardening-local.json.
+Final-head CI and the new verifier image execution remain separate gates.
+No beta.3 tag/archive/hosted execution is claimed. The new release, actual eight
+assets/provenance/SBOM, five native archives and existing Site QA remain gates.
+See [the runtime update](RUNTIME_UPDATE_2026-12-10.md).
 
 Authenticated Claude/Codex calls await the separate quota approval. No real
 OpenCrawl endpoint was supplied. Neither is required for offline core use;
@@ -64,9 +74,9 @@ work, not blockers concealed as shipped behavior. This is an early beta.
 
 ## Next required evidence
 
-PR #36 through #38 final-head checks, normal integrations and post-merge CI are
-complete. Launch hardening uses its own nine relevant PR checks; those
-results must be read from that PR before integration. Release/native/hosted
-proof is already recorded. Optional real provider/OpenCrawl trials still need
-the separate approval/endpoint. Do not retag/redeploy for documentation, replace
-beta.1 assets or relabel old/native/candidate results as beta.2.
+PR #41's normal integration and nine relevant PR checks are complete. Finish the
+runtime candidate's current-head CI and normal integration, then
+its new release/native/hosted gates. Existing beta.2/Site5 proof remains dated
+historical publication evidence. Optional real provider/OpenCrawl trials still
+need the separate approval/endpoint. Do not replace either prior tag/assets or
+relabel local, old or cross-built results as actual beta.3 native execution.

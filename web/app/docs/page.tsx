@@ -10,7 +10,7 @@ export default function Docs() {
         <span className="eyebrow">LOCAL DEVELOPMENT GUIDE</span>
         <h1>Run the evidence.</h1>
         <p className="lead">
-          Use the source checkout. Go 1.27.4, Node 22.23.5, pnpm 10.33.2, and
+          Use the source checkout. Go 1.27.5, Node 22.24.0, pnpm 10.33.2, and
           modern Git are required. Docker is needed for execution verification.
         </p>
         <nav aria-label="Documentation sections">

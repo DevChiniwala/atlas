@@ -1,5 +1,12 @@
 # Roadmap
 
+Next release candidate: beta.3 fixes reproduced Codex inherited-pipe hangs and
+incorrect linked CLI version reporting, and pins Go1.27.5 after its security
+release. Finish pinned-compiler/current-head CI, protected integration, a new
+immutable release with actual eight-asset/native-five proof, then update the
+existing Site and repeat hosted QA. It is not published yet. Exact scope and
+remaining gates: [runtime update](RUNTIME_UPDATE_2026-12-10.md).
+
 Security replacement completed: v0.1.0-beta.2 is published from 89dda699 with the
 cross-spawn7.1.2 / targeted minimatch11.0.10 patch. Eight actual assets/provenance,
 the 238-component SBOM, all five native targets and actual public Site version 5 QA pass.

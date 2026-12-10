@@ -1,0 +1,256 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-10T19:02:22.551Z",
+  "source_base": "c1b98740dbb256e5dce78db11f01fa36c44b478f",
+  "source_dirty": true,
+  "started_at": "2026-12-10T18:34:59.500Z",
+  "completed_at": "2026-12-10T18:43:15.217Z",
+  "tools": {
+    "go": "go1.27.4 windows/amd64",
+    "node": "v22.23.5",
+    "pnpm": "10.33.2"
+  },
+  "scope": "Initial offline runtime fix validation before the new compiler/Node security pins and PR41 integration; not final-source, Docker, live-provider or published beta.3 evidence",
+  "tested_runtime_sources": [
+    {
+      "path": "cmd/atlas/main.go",
+      "sha256": "4b19a330d4750f2d2a6bc28a24ce0e80f89d4c48ff99d75e8f5a66b85144a49d"
+    },
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "7778b5863aff800db807a305bf4dccf62cdcada7d43c27afecd90c675bd05a7d"
+    },
+    {
+      "path": "cmd/atlas/version_test.go",
+      "sha256": "2cc5d5706384926c299047d38d9ae909591cb467e6235976b0c03f932cbb63e1"
+    },
+    {
+      "path": "internal/agents/exec.go",
+      "sha256": "3b94f834b19dec4247503fc69f8b11695f68b2aa396a272be85caa86fe8caeb4"
+    },
+    {
+      "path": "internal/agents/pipe_test.go",
+      "sha256": "159138d3a25bcf1ac961e4f97f66119108d8308bb7195c35d28d91a73f847a55"
+    },
+    {
+      "path": "scripts/package-smoke.mjs",
+      "sha256": "76ed26b0505c19b2c6021dc6e83dd5c998aa283e9d1c4ec227a715c97b5493d2"
+    }
+  ],
+  "regression": {
+    "before": {
+      "base_production": "c1b98740dbb256e5dce78db11f01fa36c44b478f",
+      "failed_cases": [
+        "cancel while descendant retains stdout/stderr",
+        "parent exit after turn.completed while descendant retains stdout/stderr",
+        "malformed output while descendant retains stdout/stderr",
+        "linked version outside Git: version",
+        "linked version outside Git: --version"
+      ],
+      "log_sha256": "90097a02c63e0d2036be8d64c7b1715f4d8f33271eb47d4466e9ed69559936d9"
+    },
+    "after": {
+      "focused_race": "PASS; existing process success/failure controls, three inherited-pipe cases and both linked-version spellings",
+      "log_sha256": "53c4a6c16c6903467a5239b34a0900ac726ca232c9dbc7c5ce992f12fe20cc09"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "eb5ecd04945f63900a9097092f57b041d6c6848c840f3760b76debe68b4d35d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "packages": [
+        "github.com/DevChiniwala/atlas/internal/conflicts",
+        "github.com/DevChiniwala/atlas/internal/sandbox",
+        "github.com/DevChiniwala/atlas/internal/connections",
+        "github.com/DevChiniwala/atlas/scripts/archive",
+        "github.com/DevChiniwala/atlas/internal/scratch",
+        "github.com/DevChiniwala/atlas/internal/coordination",
+        "github.com/DevChiniwala/atlas/internal/ledger",
+        "github.com/DevChiniwala/atlas/internal/graph",
+        "github.com/DevChiniwala/atlas/internal/history",
+        "github.com/DevChiniwala/atlas/internal/dependencies",
+        "github.com/DevChiniwala/atlas/internal/verification",
+        "github.com/DevChiniwala/atlas/cmd/atlas",
+        "github.com/DevChiniwala/atlas/internal/api",
+        "github.com/DevChiniwala/atlas/internal/board",
+        "github.com/DevChiniwala/atlas/internal/agents",
+        "github.com/DevChiniwala/atlas/internal/gitops"
+      ],
+      "passed": 205,
+      "skipped": [
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestContainerDenialsAndIsolation"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExpiredContainerRecovery"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExactInputContainer"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestRunnerOutputCannotImpersonateControl"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "analyzers/typescript/*.test.mjs",
+        "adapters/opencrawl/*.test.mjs",
+        "adapters/mcp/*.test.mjs",
+        "pkg/protocol/*.test.mjs",
+        "benchmarks/*.test.mjs",
+        "scripts/scenario.test.mjs",
+        "scripts/package.test.mjs",
+        "scripts/licenses.test.mjs",
+        "scripts/publication.test.mjs",
+        "scripts/release.test.mjs",
+        "scripts/web-notices.test.mjs",
+        "scripts/next.test.mjs",
+        "scripts/ci-evidence.test.mjs",
+        "scripts/site-worker.test.mjs",
+        "scripts/published-release.test.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3f5e3655ebffb3997c0bf440fb2da5d39dc4a2bb4fffd9efd9d1dbebbf6ea40a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 139",
+        "# pass 139",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 54687.7112"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "scripts/next.mjs",
+        "build"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "425673a7e807b5270097ba748a9f5a23665e1de7e2f75decff9b7cb8d276d8cd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/web-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "236e1ae9d3707decd873f159c5f51a91f37f03baefe77323a66d78e0199d93bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "10c4d57c76665165fa4d582c0613fcf9deaf5c33c84cdcf451db3904d886bce1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/build.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fe2e7f8217a122b532d6cf016ca31687a4eb7d530c5108293ab270adba874580",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/package.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ff948773ca22f69ab01d77035125a2cf355edb33adff6f9b16188ca9e93bd93f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/package-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4662f2ee5d6483ae09f4c7923dd87decb945e2d70aa88ea26f1121f73b591435",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "web_smoke": {
+    "checks": 12,
+    "stdout_sha256": "236e1ae9d3707decd873f159c5f51a91f37f03baefe77323a66d78e0199d93bd"
+  },
+  "accessibility": {
+    "checks": 9,
+    "stdout_sha256": "10c4d57c76665165fa4d582c0613fcf9deaf5c33c84cdcf451db3904d886bce1"
+  },
+  "native_package": {
+    "version": "0.1.0-runtime-fixture",
+    "target": "windows/amd64",
+    "source": "c1b98740dbb256e5dce78db11f01fa36c44b478f",
+    "source_dirty": true,
+    "archive_sha256": "63f6229f4fb8c0dae888f1e1c65e4af180ecdca62f29ff24f5cfd9965c5d9bd4",
+    "logical_checks": 15,
+    "commands": 14,
+    "version_assertions": [
+      {
+        "argument": "version",
+        "exit_code": 0,
+        "output": "atlas 0.1.0-runtime-fixture"
+      },
+      {
+        "argument": "--version",
+        "exit_code": 0,
+        "output": "atlas 0.1.0-runtime-fixture"
+      }
+    ],
+    "docker": false
+  },
+  "limitations": [
+    "Four explicit ATLAS_TEST_IMAGE skips retained in the race record",
+    "Other targets are cross-builds, not native execution",
+    "UI uses an existing approved fixture; it does not establish local Docker execution",
+    "No actual provider/model/OpenCrawl call, session upload or board write",
+    "Bounded I/O does not establish detached descendant or remote-request termination"
+  ]
+}

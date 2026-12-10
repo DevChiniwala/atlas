@@ -11,10 +11,15 @@ attributed to their Next.js container version when individual versions are absen
 This broad bundle includes build/test components; it does not claim every listed
 component runs in the browser.
 
-Active beta builds now use Go 1.27.4; its unchanged BSD-3-Clause LICENSE/PATENTS
-are copied from the selected SDK and included in archives. Node 22.23.5 is the
+The beta.3 candidate uses Go 1.27.5; its unchanged BSD-3-Clause LICENSE/PATENTS
+are copied from the selected SDK and included in archives. Node 22.24.0 is the
 documented runtime and pinned official verifier base. Runtime archives do not
 redistribute Node itself. Earlier versions below describe historical artifacts.
+
+The subprocess/version regressions and fixes are original ATLAS code using the
+Go standard library. No provider SDK, upstream implementation or dependency is
+copied. Keep earlier Go notice files for historical inventory references; the
+selected compiler's exact notices are regenerated for new archives.
 
 The bounded policy reader is original ATLAS implementation using the existing
 Go standard library. Public Root/file APIs were inspected, not copied. No new

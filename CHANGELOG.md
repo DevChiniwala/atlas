@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+Beta.3 is an unpublished candidate. Bound inherited Codex output pipes on
+cancellation, parent exit and malformed JSON; incomplete/forced-closure runs
+project failed sessions. Read the linker's CLI version and test both spellings
+in a compiled fixture and extracted native package. Pin Go1.27.5 for local/CI/
+release builds and the checksum-pinned verifier builder following the December8
+standard-library security fixes. Pin supported Node22.24.0 and its verifier image
+after the Node security release; align installation/WSL/native instructions.
+Preserve earlier release assets and proofs.
+These fixes have offline regressions; actual beta.3 source/release/native/Site
+gates remain separate. Detached descendants and remote requests are not covered
+by the I/O bound; no live-provider success or quota refund is claimed.
+
 Native published-release verification now requires an explicit tag and source
 SHA before Git/network access. Manual dispatch has no release default; PR checks
 pin beta.2. Historical beta.1 identity and assets remain immutable. The security

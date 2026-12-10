@@ -61,7 +61,7 @@ export default function Downloads() {
       )}
       <h2>Install the runtime dependencies</h2>
       <p>
-        Use Git with <code>merge-tree --write-tree</code>, Node 22.23.5 and pnpm
+        Use Git with <code>merge-tree --write-tree</code>, Node 22.24.0 and pnpm
         10.33.2. These are runtime packages, not a single standalone executable.
         Keep their directories together. Go is required only when building
         source.

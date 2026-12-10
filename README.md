@@ -6,7 +6,11 @@
 The [published beta.2](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2)
 has verified downloads, checksums and exact-source provenance. Native and hosted
 coverage is recorded separately in [implementation status](docs/IMPLEMENTATION_STATUS.md).
-This source declares beta.2 and pins patched Windows spawn/matcher dependencies.
+This source prepares **beta.3**, with bounded Codex stream handling, correct
+linked CLI versions and Go 1.27.5 / Node 22.24.0 security pins. It retains the patched Windows
+spawn/matcher dependencies. Beta.3 is a candidate until its release workflow,
+actual downloads/provenance and native package checks complete; the existing
+public Site still serves beta.2. See the [runtime update and remaining gates](docs/RUNTIME_UPDATE_2026-12-10.md).
 [GitHub Releases](https://github.com/DevChiniwala/atlas/releases) is authoritative
 for publication, assets and provenance; a local build does not publish a release. Existing
 [beta.1 assets](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1)
@@ -34,7 +38,7 @@ ATLAS detects incompatible TypeScript changes across Git branches and verifies t
 
 ## Build and try it locally
 
-Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.4, Node 22.23.5, pnpm 10.33.2. Source and beta packages are public. Install dependencies once; preflight and the fixture then work offline without providers or API keys. Start in the source checkout; extracted runtime packages do not require Go.
+Prerequisites: Git with `merge-tree --write-tree`, Go 1.27.5, Node 22.24.0, pnpm 10.33.2. Source and beta packages are public. Install dependencies once; preflight and the fixture then work offline without providers or API keys. Start in the source checkout; extracted runtime packages do not require Go.
 
 ```sh
 git clone https://github.com/DevChiniwala/atlas.git
