@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+Native published-release verification now requires an explicit tag and source
+SHA before Git/network access. Manual dispatch has no release default; PR checks
+pin beta.2. Historical beta.1 identity and assets remain immutable. The security
+policy reflects public beta status and confirmed inbox monitoring. Repository
+issue forms and a PR template integrate the existing Claude contribution with
+sanitized reproduction/evidence guidance. These are source/tooling changes,
+not a new runtime release or live-provider verification.
+
 Version-bound hosted integrity proofs with bounded local reads, path/hash/count
 validation, refused unexpected redirects and stale-success invalidation. A current
 manifest is separate from retained historical manifests. Concise handoff/status/

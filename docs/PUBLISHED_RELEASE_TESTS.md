@@ -1,8 +1,10 @@
 # Native published-beta checks
 
-`published-beta-native` executes actual v0.1.0-beta.1 assets on standard public
+`published-beta-native` executes explicitly selected published assets on standard public
 GitHub runners: Ubuntu 24.04 AMD64/ARM64, macOS 15 Intel/ARM64, Windows 2025 AMD64.
-Node's architecture must match its matrix target. The documented Intel label
+PR compatibility checks pin v0.1.0-beta.2 to source
+89dda6996e6107e34f4e992b48f5677302b00d30. Manual dispatch requires both inputs
+and has no default release. Node's architecture must match its matrix target. The documented Intel label
 needs an allowlist for the older actionlint catalog; this is not a paid runner.
 The job has contents/attestations read permissions. It never releases, replaces
 assets, pushes, changes billing or invokes models. It runs for implementation
@@ -12,12 +14,24 @@ Reproduce on a supported native platform using Node 22.23.5, pnpm 10.33.2, Git,
 GitHub CLI and configured read authentication for the provenance API:
 
 ```sh
+git fetch origin tag v0.1.0-beta.2
+ATLAS_PUBLISHED_RELEASE_TAG=v0.1.0-beta.2 ATLAS_PUBLISHED_SOURCE_SHA=89dda6996e6107e34f4e992b48f5677302b00d30 \
 node scripts/published-release-smoke.mjs
 ```
 
-Default checks intentionally retain the original beta.1 identity and remain
-historical functional proof. To test a later published beta, explicitly supply
-both ATLAS_PUBLISHED_RELEASE_TAG and ATLAS_PUBLISHED_SOURCE_SHA. The tag must
+PowerShell uses the same explicit pair:
+
+```powershell
+$env:ATLAS_PUBLISHED_RELEASE_TAG = 'v0.1.0-beta.2'
+$env:ATLAS_PUBLISHED_SOURCE_SHA = '89dda6996e6107e34f4e992b48f5677302b00d30'
+node scripts/published-release-smoke.mjs
+```
+
+Missing, empty or incomplete selections fail before Git or network access and
+invalidate any prior successful report. There is no implicit selection of the
+affected beta.1 release. Historical beta.1 checks remain available by explicitly
+supplying its original tag and source; they remain functional history, not a
+dependency security clearance. The selected tag must
 resolve locally to that exact commit before any release query. The read-only
 GitHub release API must advertise the expected eight unique assets with bounded
 sizes and SHA256 digests; draft/stable/wrong-name/incomplete results are refused.
@@ -29,11 +43,12 @@ After protected integration and actual publication, dispatch the native workflow
 with the real immutable source SHA, for example:
 
 ```sh
-gh workflow run published-release.yml --ref v0.1.0-beta.2 -f release_tag=v0.1.0-beta.2 -f source_sha=89dda6996e6107e34f4e992b48f5677302b00d30
+gh workflow run published-release.yml --ref master -f release_tag=v0.1.0-beta.2 -f source_sha=89dda6996e6107e34f4e992b48f5677302b00d30
 ```
 
 This immutable tag/source pair is the actual beta.2 selection used by run
-47471038060. The command executes the
+47471038060. Select protected master for the corrected verifier; dispatching at
+an older immutable tag runs that tag's older workflow and harness. The command executes the
 read-only five-target workflow; it does not publish a release. Invalid/incomplete
 selections fail before downloads and do not echo their values. Native results
 do not clear dependency advisories or imply authenticated provider behavior.

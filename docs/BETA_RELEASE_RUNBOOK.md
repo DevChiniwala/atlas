@@ -8,28 +8,31 @@ passes all five targets, 15 checks each. Site version 5 is public from d7b0080d 
 97-asset/header,12-route/browser and CSP denial-control proof. Historical beta.1
 records are not substitutes for these results.
 
-## Beta.2 security candidate
+## Beta.2 publication checkpoint (complete)
 
-Prepare v0.1.0-beta.2 after the dependency patch in #34 and this version/notes
-change pass their own protected integration checks. Keep beta.1 immutable and
-retain its public security note. The owner notification gate below is already
-cleared; do not ask for another inbox test or invent a vulnerability report.
+Beta.2 was published after the dependency patch and version/notes changes passed
+their protected integration checks. Keep beta.1 immutable and retain its public
+security note. The owner notification gate below is already cleared; do not ask
+for another inbox test or invent a vulnerability report.
 
 This preparation/publication is complete. The new annotated tag object
 1f89671204991df1dc96776bc5522daefbe34227 points to exact master89dda699.
-Do not recreate it or replace its assets. The remaining native/hosted checks
-must use actual beta.2 bytes. The procedure below remains for future releases.
+Do not recreate it or replace its assets. The recorded native/hosted checks use
+actual beta.2 bytes. Future releases require a new declared version and their own
+source/package/hosted evidence; historical commands below are not instructions
+to republish either existing tag.
 
-Use a fresh checkout of the resulting exact master commit. Audit the frozen
-dependencies, build/package with ATLAS_VERSION=0.1.0-beta.2 and verify clean build
-provenance before creating the new annotated tag. The tag-triggered release
+For a future release, use a fresh checkout of the tested exact master commit.
+Review the new declared version and notes through a PR, audit frozen dependencies,
+build/package with that ATLAS_VERSION and verify clean build provenance before
+creating its new annotated tag. The tag-triggered release
 workflow reruns all source/platform/security checks before publication; do not
 manually replace files or bypass it. Its source check requires the declared tag,
 checkout and current remote master to match.
 
-After publication, independently download/attest all eight beta.2 files, validate
-the actual SBOM and execute the exact published native archives. Existing beta.1
-hashes/native reports cannot stand in for those results. Only then rebuild the
+After publication, independently download/attest all eight files for that release,
+validate its actual SBOM and execute the exact published native archives. Existing
+release hashes/native reports cannot stand in for those results. Only then rebuild the
 existing public Site with its unchanged origin and publication flag, update its
 version-bound asset proof and repeat header/integrity/browser tests. Keep the
 Site audience, source identity and original brand/design. A local candidate is
@@ -58,8 +61,8 @@ submission. Do not record an email address or private inbox content in evidence.
 ## Integrate the tested source
 
 Use only DevChiniwala, a `codex/*` branch and a separate worktree. Preserve the
-original master and Claude checkouts. Integrate #20, #21, #22 and #23 normally,
-checking the expected head and current base before each merge. #20–#23 and #32 are
+original master and Claude checkouts. Integrate only a currently open PR after
+checking its expected head, current base and required checks. Historical #20–#23 and #32 are
 merged normally into dd0e5cd with matching tested/merged trees. #32 PR and post-merge
 CI passed all four jobs. Any subsequent source change still requires its own checks.
 
@@ -114,7 +117,8 @@ gh attestation verify <archive> --repo DevChiniwala/atlas
 
 Also check anonymous access, the prerelease flag and exact versioned asset URLs.
 Keep platform scope honest: only the CI runner's actual architecture is native
-runtime evidence. Other targets remain cross-built/experimental. Authenticated
+runtime evidence. Beta.2 has recorded native results for all five advertised
+targets; additional targets require their own execution evidence. Authenticated
 agent/OpenCrawl behavior remains unverified; no paid calls are needed for release.
 
 ## Publish the existing website
@@ -167,7 +171,8 @@ This is an explicitly online test of the canonical Site, separate from offline
 core tests. It uses synthetic dashboard tokens, makes no privileged API call and
 writes reports/screenshots under ignored `dist/`. Chrome is the default browser;
 use the existing `ATLAS_BROWSER_CHANNEL=bundled` convention with installed
-Playwright Chromium if needed. Header gaps are recorded rather than reported fixed.
+Playwright Chromium if needed. Record actual failures; historical missing-header
+observations must not be relabeled as the current hosted result.
 
 The integrity checker reads the version-bound `docs/evidence/site-current-build.json`.
 Keep earlier beta-specific manifests intact. To check an explicitly selected

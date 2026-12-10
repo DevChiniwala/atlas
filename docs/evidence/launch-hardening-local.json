@@ -1,0 +1,236 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-10T18:12:42.730Z",
+  "source_base": "c1b98740dbb256e5dce78db11f01fa36c44b478f",
+  "source_dirty": true,
+  "tested_at": "2026-12-09T18:06:08.641Z",
+  "completed_at": "2026-12-09T18:10:10.787Z",
+  "tested_sources": [
+    {
+      "path": "scripts/published-release-smoke.mjs",
+      "sha256": "75d292a4749a543570967bff53c6ad13d2ad1e20b2ba681139b06cd6f88e829b"
+    },
+    {
+      "path": "scripts/published-release.test.mjs",
+      "sha256": "779ca61b1e91abba90afba438447d9bef3553765082008dfe32f635755758e74"
+    },
+    {
+      "path": ".github/workflows/published-release.yml",
+      "sha256": "a03fce1415a7aff1059a8912d2d79af736f9bd1d12c1ee45c55c61de13c00ad7"
+    }
+  ],
+  "regression": {
+    "before": {
+      "command": [
+        "node",
+        "--test",
+        "scripts/published-release.test.mjs"
+      ],
+      "expected_failure": true,
+      "tests": 6,
+      "pass": 5,
+      "fail": 1,
+      "message": "selection must fail before a Git/download attempt",
+      "raw_log_sha256": "5197465fe9a96b77110e7cb123541fe09827df83d82c18c325f7d6314e2d3d79"
+    },
+    "after": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "raw_log_sha256": "e501b74f6a9e0b8ba076403c27ba1b1c612acac64d6cac621c255af6799c4e2c"
+    },
+    "denial_cases": 6,
+    "entry_paths_per_case": 2,
+    "assertions": [
+      "Missing both values rejected before Git/network",
+      "Partial or invalid selection refused",
+      "Input values not reflected into errors/reports",
+      "Original beta.1 source cannot be replaced",
+      "Stale success invalidated on canonical and aliased entry paths"
+    ]
+  },
+  "commands": [
+    {
+      "command": [
+        "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "--test",
+        "scripts/published-release.test.mjs",
+        "scripts/release.test.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "24cadd925870a41554ac6b2147698e92ba2a17c1274139f951c7ddf43f316ce3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 10",
+        "# pass 10",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 3053.7334"
+      ]
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "59c8477635ae0eec9f19da3061a62bca8e2cca864cd9139d35bfbb757d08564c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "packages": [
+        "github.com/DevChiniwala/atlas/internal/sandbox",
+        "github.com/DevChiniwala/atlas/internal/scratch",
+        "github.com/DevChiniwala/atlas/scripts/archive",
+        "github.com/DevChiniwala/atlas/internal/conflicts",
+        "github.com/DevChiniwala/atlas/internal/connections",
+        "github.com/DevChiniwala/atlas/internal/coordination",
+        "github.com/DevChiniwala/atlas/internal/ledger",
+        "github.com/DevChiniwala/atlas/internal/graph",
+        "github.com/DevChiniwala/atlas/internal/history",
+        "github.com/DevChiniwala/atlas/internal/agents",
+        "github.com/DevChiniwala/atlas/internal/dependencies",
+        "github.com/DevChiniwala/atlas/internal/verification",
+        "github.com/DevChiniwala/atlas/cmd/atlas",
+        "github.com/DevChiniwala/atlas/internal/api",
+        "github.com/DevChiniwala/atlas/internal/board",
+        "github.com/DevChiniwala/atlas/internal/gitops"
+      ],
+      "test_passes": 197,
+      "skipped": [
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestContainerDenialsAndIsolation"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExpiredContainerRecovery"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExactInputContainer"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestRunnerOutputCannotImpersonateControl"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "--test",
+        "analyzers/typescript/*.test.mjs",
+        "adapters/opencrawl/*.test.mjs",
+        "adapters/mcp/*.test.mjs",
+        "pkg/protocol/*.test.mjs",
+        "benchmarks/*.test.mjs",
+        "scripts/scenario.test.mjs",
+        "scripts/package.test.mjs",
+        "scripts/licenses.test.mjs",
+        "scripts/publication.test.mjs",
+        "scripts/release.test.mjs",
+        "scripts/web-notices.test.mjs",
+        "scripts/next.test.mjs",
+        "scripts/ci-evidence.test.mjs",
+        "scripts/site-worker.test.mjs",
+        "scripts/published-release.test.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "49f2f45265ec46e0ac4eabe4075ffba340d442a1842802dea6536cd555a53baf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 139",
+        "# pass 139",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 100112.2635"
+      ]
+    },
+    {
+      "command": [
+        "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "D:\\OpenSource\\repositories\\atlas-launch-hardening-dec09\\scripts\\next.mjs",
+        "build"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "43950cf9fa5c48ca7562f1750809d1db9f1052a72ef53fc591dede97140bf2d7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "scripts/web-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "71ee46925eb2ee4dda3d238c77bf63fb8d0014e46d0037de83b7a895757473c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "D:\\OpenSource\\toolchains\\windows\\desktop-node22-dec04\\node-v22.23.5-win-x64\\node.exe",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1bab74ed446aa6e6097c227234992006863642c844ea181c784363c5787fe8c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "workflow_validation": {
+    "command": [
+      "actionlint",
+      ".github/workflows/published-release.yml"
+    ],
+    "result": "PASS",
+    "manual_defaults": "none",
+    "pull_request_selection": {
+      "tag": "v0.1.0-beta.2",
+      "source": "89dda6996e6107e34f4e992b48f5677302b00d30"
+    }
+  },
+  "support_templates": {
+    "source_commit": "911723006f41af773ef6c61ea0dee6866d34eeba",
+    "source": "Existing Claude project contribution",
+    "integration": "Four committed template files reused and adapted; original branch and unrelated runtime/UI changes preserved",
+    "syntax": "Parsed by pinned Prettier and manually reviewed against official GitHub schema",
+    "hosted_form_rendering": "UNVERIFIED before merge"
+  },
+  "web_smoke": {
+    "checks": 12,
+    "page_errors": 0,
+    "report_sha256": "3eb957ea576588955a7010dd5a994b87cec685fdacf81a8cafb49c67d496faa1",
+    "scope": "Approved fixture UI workflow; no local container execution inferred"
+  },
+  "a11y": {
+    "checks": 9,
+    "report_sha256": "535924f363e16c0b841cb92998910802c9542bdf543cdae47cd5e321a1d921b0"
+  },
+  "execution_scope": "Local Windows checks only. Four Go container tests skipped without a selected image; explicit Linux Docker CI remains separate. Exact package test script and Next build wrapper invoked directly with pinned Node. No live provider/OpenCrawl calls, API/dependency/runtime-release or Site changes. Current head still requires four core/security plus five actual native-package CI jobs."
+}

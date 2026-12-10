@@ -1,0 +1,83 @@
+name: Bug Report
+description: Report a bug or unexpected behavior
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe a minimal reproduction using a disposable repository where possible.
+        This issue is public: omit credentials, private source, transcripts and sensitive logs.
+        Report suspected vulnerabilities through [private reporting](https://github.com/DevChiniwala/atlas/security/advisories/new).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps to reproduce the behavior.
+      placeholder: |
+        1. Run `atlas preflight branch-a branch-b`
+        2. Observe error in output
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened. Include sanitized output or receipt/report identifiers where useful.
+    validations:
+      required: true
+
+  - type: input
+    id: atlas-version
+    attributes:
+      label: ATLAS Version
+      description: Release tag, or exact commit SHA for a source build.
+      placeholder: "0.1.0-beta.2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Windows with WSL2
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: Git and Node versions; Docker client/engine if verifying; Go only for source builds.
+      placeholder: |
+        Git:
+        Node: 22.23.5
+        Docker client/engine: not used
+        Go: not used (runtime package)
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Optional sanitized context or screenshots. Exclude tokens, provider transcripts and private code.
