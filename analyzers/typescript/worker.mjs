@@ -1,24 +1,22 @@
-import ts from "typescript";
-import { createHash } from "node:crypto";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { snapshotFS, loadSolution, ROOT } from "./project.mjs";
-import { buildSolution } from "./solution.mjs";
-import { dependencyContext } from "./context.mjs";
+import ts from 'typescript';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { snapshotFS, loadSolution, ROOT } from './project.mjs';
+import { buildSolution } from './solution.mjs';
+import { dependencyContext } from './context.mjs';
 
-const hash = (x) =>
-  createHash("sha256").update(JSON.stringify(x)).digest("hex");
+const hash = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const libRoot = path.resolve(path.dirname(ts.getDefaultLibFilePath({})));
-const normalize = (p) => p.replaceAll("\\", "/");
+const normalize = (p) => p.replaceAll('\\', '/');
 export function analyze(files) {
-  const root = ROOT + "/";
+  const root = ROOT + '/';
   const limitations = [];
   const fs = snapshotFS(files, limitations),
     project = loadSolution(fs, limitations);
   const { options, names } = project;
   const allowedLib = (p) =>
-    path.resolve(p).startsWith(libRoot + path.sep) &&
-    /^lib\..*\.d\.ts$/.test(path.basename(p));
+    path.resolve(p).startsWith(libRoot + path.sep) && /^lib\..*\.d\.ts$/.test(path.basename(p));
   const readLibrary = (p) => (allowedLib(p) ? ts.sys.readFile(p) : undefined);
   const read = (p) => fs.readFile(p) ?? readLibrary(p);
   const host = {
@@ -31,15 +29,13 @@ export function analyze(files) {
     readDirectory: fs.readDirectory,
     getDirectories: fs.getDirectories,
     writeFile: () => {
-      throw Error("emit disabled");
+      throw Error('emit disabled');
     },
     directoryExists: fs.directoryExists,
     realpath: (p) => fs.canonical(p) || normalize(p),
     getSourceFile: (p, lang) => {
       const s = read(p);
-      return s === undefined
-        ? undefined
-        : ts.createSourceFile(p, s, lang, true);
+      return s === undefined ? undefined : ts.createSourceFile(p, s, lang, true);
     },
   };
   host.trace = () => {}; // Repository traceResolution must not corrupt the JSON channel.
@@ -56,24 +52,20 @@ export function analyze(files) {
     ...result.programs.flatMap((p) => ts.getPreEmitDiagnostics(p)),
   ].map((d) => {
     const loc =
-      d.file && d.start !== undefined
-        ? d.file.getLineAndCharacterOfPosition(d.start)
-        : null;
+      d.file && d.start !== undefined ? d.file.getLineAndCharacterOfPosition(d.start) : null;
     return {
       code: d.code,
-      path: d.file
-        ? normalize(d.file.fileName).replace(root, "")
-        : "tsconfig.json",
+      path: d.file ? normalize(d.file.fileName).replace(root, '') : 'tsconfig.json',
       line: loc ? loc.line + 1 : 0,
       column: loc ? loc.character + 1 : 0,
-      message: ts.flattenDiagnosticMessageText(d.messageText, "\n"),
+      message: ts.flattenDiagnosticMessageText(d.messageText, '\n'),
     };
   });
   const diagnostics = [
     ...new Map(diagnosticFacts.map((d) => [JSON.stringify(d), d])).values(),
   ].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
   if (diagnostics.some((d) => [2307, 2688, 6053, 2318].includes(d.code)))
-    limitations.push("Missing modules, files or type dependencies");
+    limitations.push('Missing modules, files or type dependencies');
   const original = (sf) =>
     sf.fileName.startsWith(root) &&
     fs.virtual.has(fs.canonical(sf.fileName)) &&
@@ -89,7 +81,7 @@ export function analyze(files) {
     ),
   ].sort();
   if (programFiles.some((p) => /\.[cm]?jsx?$/.test(p)))
-    limitations.push("JavaScript sources are not supported by this analyzer");
+    limitations.push('JavaScript sources are not supported by this analyzer');
   const symbols = [],
     dependencies = [],
     scopes = new Map();
@@ -97,14 +89,14 @@ export function analyze(files) {
     const sf = n.getSourceFile(),
       loc = sf.getLineAndCharacterOfPosition(n.getStart());
     return {
-      path: normalize(sf.fileName).replace(root, ""),
+      path: normalize(sf.fileName).replace(root, ''),
       line: loc.line + 1,
       column: loc.character + 1,
     };
   };
   const identity = (decl, fallback) => {
     const loc = location(decl),
-      name = decl.name?.getText?.() || fallback || "<module>";
+      name = decl.name?.getText?.() || fallback || '<module>';
     const parents = [];
     for (let p = decl.parent; p && !ts.isSourceFile(p); p = p.parent)
       if (
@@ -116,7 +108,7 @@ export function analyze(files) {
         ].includes(p.kind)
       )
         parents.unshift(p.name.getText());
-    const qualified_name = [...parents, name].join("."),
+    const qualified_name = [...parents, name].join('.'),
       symbol_key = hash([loc.path, qualified_name, loc.line, loc.column]);
     return { name, qualified_name, symbol_key, ...loc };
   };
@@ -132,7 +124,7 @@ export function analyze(files) {
           ts.isTypeAliasDeclaration(p))
       )
         return identity(p);
-    return identity(n.getSourceFile(), "<module>");
+    return identity(n.getSourceFile(), '<module>');
   };
   // Compiler binding targets a freshly emitted declaration. Map it back only
   // when its declaration-name lineage identifies one immutable source node.
@@ -162,14 +154,14 @@ export function analyze(files) {
     const parts = [];
     for (let p = n; p && !ts.isSourceFile(p); p = p.parent)
       if (namedDeclaration(p)) parts.unshift(p.name.getText());
-    return parts.join("/");
+    return parts.join('/');
   };
   const declarations = new Map();
   for (const program of result.programs)
     for (const sf of program.getSourceFiles().filter(original)) {
       const visit = (n) => {
         if (namedDeclaration(n)) {
-          const key = sf.fileName + ":" + lineage(n);
+          const key = sf.fileName + ':' + lineage(n);
           if (!declarations.has(key)) declarations.set(key, new Map());
           declarations.get(key).set(identity(n).symbol_key, n);
         }
@@ -178,12 +170,10 @@ export function analyze(files) {
       visit(sf);
     }
   const targetIdentity = (d, fallback) => {
-    const generated = result.generated.get(
-      fs.canonical(d.getSourceFile().fileName),
-    );
+    const generated = result.generated.get(fs.canonical(d.getSourceFile().fileName));
     if (!generated) return { target: identity(d, fallback) };
     const source = generated.source_files[0],
-      matches = declarations.get(root + source + ":" + lineage(d));
+      matches = declarations.get(root + source + ':' + lineage(d));
     if (!matches || matches.size !== 1) {
       limitations.push(
         `Generated declaration cannot be uniquely mapped to source: ${generated.path}`,
@@ -196,7 +186,7 @@ export function analyze(files) {
         declaration_path: generated.path,
         declaration_sha256: generated.sha256,
         project: generated.project,
-        source_mapping: "unique-declaration-name",
+        source_mapping: 'unique-declaration-name',
       },
     };
   };
@@ -206,10 +196,7 @@ export function analyze(files) {
       if (!original(sf)) continue;
       const mod = checker.getSymbolAtLocation(sf);
       for (const exp of mod ? checker.getExportsOfModule(mod) : []) {
-        const s =
-          exp.flags & ts.SymbolFlags.Alias
-            ? checker.getAliasedSymbol(exp)
-            : exp;
+        const s = exp.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exp) : exp;
         const decl = s.declarations?.[0];
         if (!decl) continue;
         const type =
@@ -233,19 +220,9 @@ export function analyze(files) {
           .sort((a, b) => a.name.localeCompare(b.name));
         const signatures = type
           .getCallSignatures()
-          .map((s) =>
-            checker.signatureToString(
-              s,
-              undefined,
-              ts.TypeFormatFlags.NoTruncation,
-            ),
-          );
+          .map((s) => checker.signatureToString(s, undefined, ts.TypeFormatFlags.NoTruncation));
         const signature = {
-          type: checker.typeToString(
-            type,
-            undefined,
-            ts.TypeFormatFlags.NoTruncation,
-          ),
+          type: checker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation),
           properties,
           signatures,
         };
@@ -258,26 +235,19 @@ export function analyze(files) {
       }
       function visit(n) {
         if (
-          ((ts.isImportDeclaration(n) && n.importClause) ||
-            ts.isExportDeclaration(n)) &&
+          ((ts.isImportDeclaration(n) && n.importClause) || ts.isExportDeclaration(n)) &&
           n.moduleSpecifier &&
           ts.isStringLiteralLike(n.moduleSpecifier) &&
           !checker.getSymbolAtLocation(n.moduleSpecifier)?.declarations?.length
         ) {
           const at = location(n);
-          limitations.push(
-            `Unresolved or untyped module binding: ${at.path}:${at.line}`,
-          );
+          limitations.push(`Unresolved or untyped module binding: ${at.path}:${at.line}`);
         }
         if (ts.isIdentifier(n)) {
           let s = checker.getSymbolAtLocation(n);
           if (s?.flags & ts.SymbolFlags.Alias) s = checker.getAliasedSymbol(s);
           const d = s?.declarations?.[0];
-          if (
-            d &&
-            d.getSourceFile() !== sf &&
-            d.getSourceFile().fileName.startsWith(root)
-          ) {
+          if (d && d.getSourceFile() !== sf && d.getSourceFile().fileName.startsWith(root)) {
             const mapped = targetIdentity(d, s.name);
             if (!mapped) {
               ts.forEachChild(n, visit);
@@ -288,13 +258,13 @@ export function analyze(files) {
             scopes.set(scope.symbol_key, {
               ...scope,
               signature: {
-                type: scope.name === "<module>" ? "module" : "scope",
+                type: scope.name === '<module>' ? 'module' : 'scope',
               },
               signature_hash: hash(scope),
             });
             scopes.set(target.symbol_key, {
               ...target,
-              signature: { type: "declaration" },
+              signature: { type: 'declaration' },
               signature_hash: hash(target),
             });
             dependencies.push({
@@ -306,10 +276,8 @@ export function analyze(files) {
                 declaration_column: scope.column,
               },
               to: target,
-              kind: "reference",
-              confidence: via
-                ? "compiler-bound-declaration; source-name-mapped"
-                : "compiler-bound",
+              kind: 'reference',
+              confidence: via ? 'compiler-bound-declaration; source-name-mapped' : 'compiler-bound',
               ...(via ? { via } : {}),
             });
           }
@@ -329,15 +297,11 @@ export function analyze(files) {
     interpretations.set(s.symbol_key, s.signature_hash);
   }
   symbols.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
-  const unique = (values) => [
-    ...new Map(values.map((v) => [JSON.stringify(v), v])).values(),
-  ];
+  const unique = (values) => [...new Map(values.map((v) => [JSON.stringify(v), v])).values()];
   return {
     diagnostics,
     symbols: unique(symbols),
-    scopes: [...scopes.values()].sort((a, b) =>
-      a.symbol_key.localeCompare(b.symbol_key),
-    ),
+    scopes: [...scopes.values()].sort((a, b) => a.symbol_key.localeCompare(b.symbol_key)),
     dependencies: unique(dependencies).sort((a, b) =>
       JSON.stringify(a).localeCompare(JSON.stringify(b)),
     ),
@@ -353,11 +317,7 @@ export function analyze(files) {
         : {}),
       program_files: programFiles,
       unselected_typescript_files: [...fs.virtual.keys()]
-        .filter(
-          (p) =>
-            /\.(tsx?|mts|cts)$/.test(p) &&
-            !programFiles.includes(p.slice(root.length)),
-        )
+        .filter((p) => /\.(tsx?|mts|cts)$/.test(p) && !programFiles.includes(p.slice(root.length)))
         .map((p) => p.slice(root.length))
         .sort(),
     },
@@ -365,40 +325,30 @@ export function analyze(files) {
   };
 }
 export function compare(snapshots) {
-  const states = Object.fromEntries(
-    Object.entries(snapshots).map(([k, v]) => [k, analyze(v)]),
-  );
+  const states = Object.fromEntries(Object.entries(snapshots).map(([k, v]) => [k, analyze(v)]));
   const key = (d) => `${d.path}:${d.code}:${d.message}`;
   const existing = new Set(
-    ["base", "left", "right"].flatMap((k) => states[k].diagnostics.map(key)),
+    ['base', 'left', 'right'].flatMap((k) => states[k].diagnostics.map(key)),
   );
-  const introduced = states.candidate.diagnostics.filter(
-    (d) => !existing.has(key(d)),
-  );
-  const limitations = [
-    ...new Set(Object.values(states).flatMap((s) => s.limitations)),
-  ];
+  const introduced = states.candidate.diagnostics.filter((d) => !existing.has(key(d)));
+  const limitations = [...new Set(Object.values(states).flatMap((s) => s.limitations))];
   const candidateFiles = new Set(states.candidate.configuration.program_files);
   const previousFiles = new Set(
-    ["base", "left", "right"].flatMap(
-      (k) => states[k].configuration.program_files,
-    ),
+    ['base', 'left', 'right'].flatMap((k) => states[k].configuration.program_files),
   );
   for (const file of [...previousFiles].sort())
     if (Object.hasOwn(snapshots.candidate, file) && !candidateFiles.has(file))
       limitations.push(
         `Candidate configuration omits previously analyzed TypeScript source: ${file}`,
       );
-  if (["base", "left", "right"].some((k) => states[k].diagnostics.length))
+  if (['base', 'left', 'right'].some((k) => states[k].diagnostics.length))
     limitations.push(
-      "Baseline or individual branch has compiler errors; combination attribution is limited",
+      'Baseline or individual branch has compiler errors; combination attribution is limited',
     );
   const changes = [];
-  for (const side of ["left", "right"])
+  for (const side of ['left', 'right'])
     for (const old of states.base.symbols) {
-      const current = states[side].symbols.find(
-        (s) => s.name === old.name && s.path === old.path,
-      );
+      const current = states[side].symbols.find((s) => s.name === old.name && s.path === old.path);
       if (!current || current.signature_hash !== old.signature_hash) {
         const scopeChanged =
           !current &&
@@ -412,44 +362,39 @@ export function compare(snapshots) {
           before: old.signature,
           after: current?.signature ?? null,
           ...(scopeChanged ? { scope_changed: true } : {}),
-          consumers: states[
-            side === "left" ? "right" : "left"
-          ].dependencies.filter(
+          consumers: states[side === 'left' ? 'right' : 'left'].dependencies.filter(
             (d) => d.to.name === old.name && d.to.path === old.path,
           ),
         });
       }
     }
   return {
-    schema_version: "1",
+    schema_version: '1',
     analyzer_version: `atlas-ts/5 typescript/${ts.version}`,
     classification: limitations.length
-      ? "UNKNOWN"
+      ? 'UNKNOWN'
       : introduced.length
-        ? "CONTRACT_BREAK"
-        : "NO_DETECTED_CONFLICT",
+        ? 'CONTRACT_BREAK'
+        : 'NO_DETECTED_CONFLICT',
     introduced,
     changes,
     states,
     limitations,
   };
 }
-if (
-  process.argv[1] &&
-  fileURLToPath(import.meta.url) === path.resolve(process.argv[1])
-) {
-  if (process.argv[2] === "--health")
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  if (process.argv[2] === '--health')
     process.stdout.write(
       JSON.stringify({
-        schema_version: "1",
+        schema_version: '1',
         analyzer_version: `atlas-ts/5 typescript/${ts.version}`,
       }),
     );
   else {
-    let data = "";
+    let data = '';
     for await (const chunk of process.stdin) {
       data += chunk;
-      if (data.length > 128 * 1024 * 1024) throw Error("input limit exceeded");
+      if (data.length > 128 * 1024 * 1024) throw Error('input limit exceeded');
     }
     process.stdout.write(JSON.stringify(compare(JSON.parse(data))));
   }

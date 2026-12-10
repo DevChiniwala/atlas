@@ -22,7 +22,12 @@ export function sourceContext(directory, env) {
   const inside = run(['rev-parse', '--is-inside-work-tree']);
   const prefix = run(['rev-parse', '--show-prefix']);
 
-  if (inside.status !== 0 || inside.stdout.trim() !== 'true' || prefix.status !== 0 || prefix.stdout.trim() !== '') {
+  if (
+    inside.status !== 0 ||
+    inside.stdout.trim() !== 'true' ||
+    prefix.status !== 0 ||
+    prefix.stdout.trim() !== ''
+  ) {
     return { source_commit: null, source_dirty: null };
   }
 
@@ -93,8 +98,10 @@ export function oracle(files) {
   };
   const inside = (p) => p === virtual.slice(0, -1) || p.startsWith(virtual);
 
-  host.readFile = (p) => (inside(p) ? files[p.slice(virtual.length)] : trusted(p) ? read(p) : undefined);
-  host.fileExists = (p) => (inside(p) ? Object.hasOwn(files, p.slice(virtual.length)) : trusted(p) && exists(p));
+  host.readFile = (p) =>
+    inside(p) ? files[p.slice(virtual.length)] : trusted(p) ? read(p) : undefined;
+  host.fileExists = (p) =>
+    inside(p) ? Object.hasOwn(files, p.slice(virtual.length)) : trusted(p) && exists(p);
   host.directoryExists = (p) =>
     inside(p) || path.resolve(p) === libRoot || (trusted(p) && ts.sys.directoryExists(p));
   host.getCurrentDirectory = () => virtual;
@@ -164,7 +171,13 @@ export function benchmark(args = process.argv.slice(2)) {
     });
     const ms = performance.now() - start;
     if (record) {
-      commands.push({ command: path.basename(cmd), args, cwd, exit_code: r.status, elapsed_ms: ms });
+      commands.push({
+        command: path.basename(cmd),
+        args,
+        cwd,
+        exit_code: r.status,
+        elapsed_ms: ms,
+      });
     }
     assert.ok(
       allowed.includes(r.status),
@@ -197,9 +210,13 @@ export function benchmark(args = process.argv.slice(2)) {
     configuration: {
       repetitions: config.repetitions,
       image: image || null,
-      oracle: 'pinned TypeScript Compiler API, strict explicit generated files; no configuration or execution gate',
-      execution_consent: image ? 'explicit ATLAS_BENCH_TEST_IMAGE' : 'absent; execution must remain NOT_VERIFIED',
-      network: 'no provider/model/registry calls; Docker verification uses local image with network disabled',
+      oracle:
+        'pinned TypeScript Compiler API, strict explicit generated files; no configuration or execution gate',
+      execution_consent: image
+        ? 'explicit ATLAS_BENCH_TEST_IMAGE'
+        : 'absent; execution must remain NOT_VERIFIED',
+      network:
+        'no provider/model/registry calls; Docker verification uses local image with network disabled',
     },
     environment: {
       platform: os.platform(),
@@ -228,7 +245,11 @@ export function benchmark(args = process.argv.slice(2)) {
     }
     const temp = config.output + '.' + process.pid + '.tmp';
     try {
-      fs.writeFileSync(temp, JSON.stringify({ ...report, summary: summarize(rows) }, null, 2) + '\n', { flag: 'wx' });
+      fs.writeFileSync(
+        temp,
+        JSON.stringify({ ...report, summary: summarize(rows) }, null, 2) + '\n',
+        { flag: 'wx' },
+      );
       fs.renameSync(temp, config.output);
     } finally {
       if (fs.existsSync(temp)) fs.unlinkSync(temp);
@@ -269,9 +290,7 @@ export function benchmark(args = process.argv.slice(2)) {
         left: { ...fixture.base, ...fixture.left },
         right: { ...fixture.base, ...fixture.right },
       };
-      const oracles = Object.fromEntries(
-        Object.entries(snapshots).map(([k, f]) => [k, oracle(f)]),
-      );
+      const oracles = Object.fromEntries(Object.entries(snapshots).map(([k, f]) => [k, oracle(f)]));
       const samples = [];
       let merged, files, preflight;
 
@@ -279,12 +298,16 @@ export function benchmark(args = process.argv.slice(2)) {
         merged = invoke('git', ['merge-tree', '--write-tree', 'a', 'b'], dir, { allowed: [0, 1] });
         const diffStart = performance.now();
         const paths = ['a', 'b'].map((ref) =>
-          changedPaths(invoke('git', ['diff', '--name-only', '-z', '--no-renames', base, ref], dir).stdout),
+          changedPaths(
+            invoke('git', ['diff', '--name-only', '-z', '--no-renames', base, ref], dir).stdout,
+          ),
         );
         files = { left: paths[0], right: paths[1], overlap: overlap(...paths) };
         const fileMs = performance.now() - diffStart;
 
-        const result = invoke(binary, ['--repo', dir, 'preflight', 'a', 'b'], root, { allowed: [0, 1, 3] });
+        const result = invoke(binary, ['--repo', dir, 'preflight', 'a', 'b'], root, {
+          allowed: [0, 1, 3],
+        });
         preflight = JSON.parse(result.stdout);
         assert.equal(preflight.classification, fixture.expected.classification, fixture.id);
         assert.equal(merged.exit_code === 0, fixture.expected.git_clean, fixture.id);
@@ -352,7 +375,9 @@ export function benchmark(args = process.argv.slice(2)) {
         invoke(binary, ['--repo', dir, 'config', 'approve', '--accept-execution'], root);
       }
 
-      const result = invoke(binary, ['--repo', dir, 'verify', 'a', 'b'], root, { allowed: [0, 1, 3] });
+      const result = invoke(binary, ['--repo', dir, 'verify', 'a', 'b'], root, {
+        allowed: [0, 1, 3],
+      });
       const receipt = JSON.parse(result.stdout);
       const summary = receiptSummary(receipt, {
         tree: preflight.candidate_tree_oid,
@@ -384,7 +409,12 @@ export function benchmark(args = process.argv.slice(2)) {
           limitations: preflight.evidence?.limitations ?? [],
         },
         samples,
-        verification: { elapsed_ms: result.elapsed_ms, exit_code: result.exit_code, summary, receipt },
+        verification: {
+          elapsed_ms: result.elapsed_ms,
+          exit_code: result.exit_code,
+          summary,
+          receipt,
+        },
         expected_gate: expected,
         expectations_met: summary.verdict === expected,
       };
@@ -397,13 +427,18 @@ export function benchmark(args = process.argv.slice(2)) {
         'fixture checkout mutated',
       );
       save();
-      console.error(`${rows.length}/${corpus.length} ${fixture.id}: ${preflight.classification} / ${summary.verdict}`);
+      console.error(
+        `${rows.length}/${corpus.length} ${fixture.id}: ${preflight.classification} / ${summary.verdict}`,
+      );
     }
 
     report.completed = true;
     report.expectations_met = rows.every((r) => r.expectations_met);
     save();
-    assert.ok(report.expectations_met, 'verification expectations failed; inspect retained NOT_VERIFIED/FAIL evidence');
+    assert.ok(
+      report.expectations_met,
+      'verification expectations failed; inspect retained NOT_VERIFIED/FAIL evidence',
+    );
     return { output: config.output, summary: summarize(rows), completed: true };
   } catch (e) {
     report.error = String(e.message).slice(0, 1200);

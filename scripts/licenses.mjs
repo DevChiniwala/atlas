@@ -1,9 +1,9 @@
-import { supplementLibvips } from "./license-notices.mjs";
-import fs from "node:fs";
-import path from "node:path";
-import { execFileSync } from "node:child_process";
-const root = path.resolve(import.meta.dirname, ".."),
-  dest = path.join(root, "docs/licenses");
+import { supplementLibvips } from './license-notices.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+const root = path.resolve(import.meta.dirname, '..'),
+  dest = path.join(root, 'docs/licenses');
 fs.mkdirSync(dest, { recursive: true });
 const records = [];
 function collect(name, version, dir, license) {
@@ -11,13 +11,12 @@ function collect(name, version, dir, license) {
     .readdirSync(dir)
     .filter(
       (p) =>
-        /^(license|licence|copying|notice|patents|thirdpartynoticetext)([.-]|$)/i.test(
-          p,
-        ) && fs.statSync(path.join(dir, p)).isFile(),
+        /^(license|licence|copying|notice|patents|thirdpartynoticetext)([.-]|$)/i.test(p) &&
+        fs.statSync(path.join(dir, p)).isFile(),
     );
   const saved = [];
   for (const file of files) {
-    const out = `${name.replaceAll("/", "_").replaceAll("@", "")}-${version}-${file}`;
+    const out = `${name.replaceAll('/', '_').replaceAll('@', '')}-${version}-${file}`;
     const target = path.join(dest, out);
     if (fs.existsSync(target)) fs.chmodSync(target, 0o644);
     fs.writeFileSync(target, fs.readFileSync(path.join(dir, file)));
@@ -26,48 +25,46 @@ function collect(name, version, dir, license) {
   const record = {
     name,
     version,
-    license: license || "inspect bundled license",
+    license: license || 'inspect bundled license',
     notices: saved,
   };
   supplementLibvips(record, dir, dest);
   records.push(record);
 }
-const goRoot = execFileSync(process.env.ATLAS_GO || "go", ["env", "GOROOT"], {
+const goRoot = execFileSync(process.env.ATLAS_GO || 'go', ['env', 'GOROOT'], {
   cwd: root,
-  encoding: "utf8",
+  encoding: 'utf8',
 }).trim();
-const goVersion = execFileSync(
-  process.env.ATLAS_GO || "go",
-  ["env", "GOVERSION"],
-  { cwd: root, encoding: "utf8" },
-)
+const goVersion = execFileSync(process.env.ATLAS_GO || 'go', ['env', 'GOVERSION'], {
+  cwd: root,
+  encoding: 'utf8',
+})
   .trim()
-  .replace(/^go/, "");
-collect("go-standard-library", goVersion, goRoot, "BSD-3-Clause");
-const modules = execFileSync(
-  "go",
-  ["list", "-m", "-f", "{{.Path}}|{{.Version}}|{{.Dir}}", "all"],
-  { cwd: root, encoding: "utf8" },
-)
+  .replace(/^go/, '');
+collect('go-standard-library', goVersion, goRoot, 'BSD-3-Clause');
+const modules = execFileSync('go', ['list', '-m', '-f', '{{.Path}}|{{.Version}}|{{.Dir}}', 'all'], {
+  cwd: root,
+  encoding: 'utf8',
+})
   .trim()
-  .split("\n");
+  .split('\n');
 for (const line of modules) {
-  const [name, version, dir] = line.trim().split("|");
+  const [name, version, dir] = line.trim().split('|');
   if (version && dir) collect(name, version, dir);
 }
 const visited = new Set();
-for (const wrapper of fs.readdirSync(path.join(root, "node_modules/.pnpm"))) {
-  const nm = path.join(root, "node_modules/.pnpm", wrapper, "node_modules");
+for (const wrapper of fs.readdirSync(path.join(root, 'node_modules/.pnpm'))) {
+  const nm = path.join(root, 'node_modules/.pnpm', wrapper, 'node_modules');
   if (!fs.existsSync(nm)) continue;
   for (const name of fs.readdirSync(nm)) {
-    const packages = name.startsWith("@")
+    const packages = name.startsWith('@')
       ? fs.readdirSync(path.join(nm, name)).map((p) => `${name}/${p}`)
       : [name];
     for (const pkg of packages) {
       const dir = path.join(nm, pkg),
-        manifest = path.join(dir, "package.json");
+        manifest = path.join(dir, 'package.json');
       if (!fs.existsSync(manifest)) continue;
-      const data = JSON.parse(fs.readFileSync(manifest, "utf8"));
+      const data = JSON.parse(fs.readFileSync(manifest, 'utf8'));
       const key = `${data.name}@${data.version}`;
       if (visited.has(key)) continue;
       visited.add(key);
@@ -76,12 +73,12 @@ for (const wrapper of fs.readdirSync(path.join(root, "node_modules/.pnpm"))) {
   }
 }
 for (const record of records.filter((r) => !r.notices.length)) {
-  const upstream = record.name.startsWith("@next/")
-    ? "next"
-    : record.name === "client-only"
-      ? "react"
-      : record.name.startsWith("@oxc-parser/")
-        ? "oxc-parser"
+  const upstream = record.name.startsWith('@next/')
+    ? 'next'
+    : record.name === 'client-only'
+      ? 'react'
+      : record.name.startsWith('@oxc-parser/')
+        ? 'oxc-parser'
         : null;
   if (upstream) {
     const parent = records.find((r) => r.name === upstream);
@@ -92,32 +89,28 @@ for (const record of records.filter((r) => !r.notices.length)) {
   }
 }
 for (const record of records.filter((r) => !r.notices.length)) {
-  const file = ["puppeteer-core", "@puppeteer/browsers"].includes(record.name)
-    ? "puppeteer-LICENSE"
-    : record.name === "speedline-core"
-      ? "speedline-LICENSE"
+  const file = ['puppeteer-core', '@puppeteer/browsers'].includes(record.name)
+    ? 'puppeteer-LICENSE'
+    : record.name === 'speedline-core'
+      ? 'speedline-LICENSE'
       : null;
   if (file && fs.existsSync(path.join(dest, file))) {
     record.notices = [file];
-    record.notice_source =
-      "Versioned upstream repository license; see THIRD_PARTY_NOTICES.md";
+    record.notice_source = 'Versioned upstream repository license; see THIRD_PARTY_NOTICES.md';
   }
 }
 records.sort((a, b) => a.name.localeCompare(b.name));
+fs.writeFileSync(path.join(dest, 'inventory.json'), JSON.stringify(records, null, 2));
 fs.writeFileSync(
-  path.join(dest, "inventory.json"),
-  JSON.stringify(records, null, 2),
-);
-fs.writeFileSync(
-  path.join(dest, "README.md"),
-  "# Dependency notice inventory\n\nGenerated by `node scripts/licenses.mjs`. Includes development/build dependencies. License texts are retained unchanged. Next subpackages and client-only use their upstream project MIT notice when the package omits its own copy. Packages without notices require review before release. Platform-specific packages for other release targets require regenerating this inventory on those targets.\n\n" +
+  path.join(dest, 'README.md'),
+  '# Dependency notice inventory\n\nGenerated by `node scripts/licenses.mjs`. Includes development/build dependencies. License texts are retained unchanged. Next subpackages and client-only use their upstream project MIT notice when the package omits its own copy. Packages without notices require review before release. Platform-specific packages for other release targets require regenerating this inventory on those targets.\n\n' +
     records
       .map(
         (r) =>
-          `- ${r.name} ${r.version}: ${typeof r.license === "string" ? r.license : JSON.stringify(r.license)}; ${r.notices.length ? r.notices.map((n) => `[${n}](${encodeURIComponent(n)})`).join(", ") : "NO NOTICE FILE"}`,
+          `- ${r.name} ${r.version}: ${typeof r.license === 'string' ? r.license : JSON.stringify(r.license)}; ${r.notices.length ? r.notices.map((n) => `[${n}](${encodeURIComponent(n)})`).join(', ') : 'NO NOTICE FILE'}`,
       )
-      .join("\n") +
-    "\n",
+      .join('\n') +
+    '\n',
 );
 console.log(
   JSON.stringify(

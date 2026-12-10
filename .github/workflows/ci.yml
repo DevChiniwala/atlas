@@ -33,7 +33,11 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: go test -race ./...
       - run: go vet ./...
+      - name: Lint Go code
+        run: go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8 && golangci-lint run ./...
       - run: go build -o bin/atlas${{ runner.os == 'Windows' && '.exe' || '' }} ./cmd/atlas
+      - run: npx eslint .
+      - run: npx prettier --check "adapters/**/*.mjs" "analyzers/**/*.mjs" "scripts/**/*.mjs" "benchmarks/**/*.mjs" "pkg/**/*.mjs"
       - run: pnpm test
       - run: node scripts/mcp-smoke.mjs
       - run: node scripts/context-smoke.mjs

@@ -20,6 +20,8 @@ test:
 lint:
 	$(GO) vet ./...
 	golangci-lint run ./...
+	npx eslint .
+	npx prettier --check "adapters/**/*.mjs" "analyzers/**/*.mjs" "scripts/**/*.mjs" "benchmarks/**/*.mjs" "pkg/**/*.mjs"
 	pnpm format:web:check
 
 fmt:
