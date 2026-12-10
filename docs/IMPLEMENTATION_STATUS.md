@@ -1,8 +1,31 @@
 # Implementation status
 
-Updated 2026-12-10. Earlier milestone/test records are preserved in
+Updated 2026-12-11. Earlier milestone/test records are preserved in
 [the prior status](handoffs/2026-12-05-pre-beta2-IMPLEMENTATION_STATUS.md).
 This file distinguishes implemented code, observed execution and external limits.
+
+## Runtime beta.3 candidate — implemented, not published
+
+Codex output ingestion now bounds inherited descriptors on cancellation, parent
+exit and malformed input, projecting failed sessions rather than hanging. CLI
+version output now reads the release linker's value. New compiled-process and
+native-package assertions reproduce both original defects and test the fixes.
+Bounded I/O does not establish detached-descendant termination, remote request
+cancellation or refunded provider quota. No model is called by these fixtures.
+
+The final Go1.27.5 / Node22.24.0 local run passes race16 packages/205 test-subtest
+records, zero failures, four explicit no-image container skips; vet, CLI/static
+builds, Node139, web12/a11y9, all five cross-builds and native Windows15-check
+extraction. Nonroot WSL2 executes the actual development Linux archive with seven
+static checks and both version spellings. Frozen dependency audit reports zero
+advisories;237 local components retain notices. Exact commands, tested source,
+archive/toolchain hashes and scope: [final local proof](evidence/runtime-hardening-local.json).
+It is dirty-source development evidence, not published-archive proof. The
+[initial Go1.27.4 run](evidence/runtime-initial-local.json) retains original
+failing cases and focused after-fix log hashes. New security pins/image execution
+and final-head CI remain separate gates. Source declares beta.3; no new
+tag/uploaded archive/Site is claimed.
+[Fixes and remaining gates](RUNTIME_UPDATE_2026-12-10.md).
 
 ## Launch support and explicit native verification
 
@@ -24,7 +47,12 @@ explicitly skipped without a selected image; UI evidence is separate from Docker
 execution. The native workflow passes actionlint and issue-form syntax was parsed
 with Prettier. Hosted GitHub form rendering is not yet verified. Exact commands,
 source hashes and limits: [local record](evidence/launch-hardening-local.json).
-Current-branch four core/security and five native-package jobs remain required.
+All nine final-head jobs subsequently passed (core48614120890/native48614120798).
+PR #41 merged normally at d4693be with exact tested/merged tree23248ebc. The five
+downloaded native reports match archive digests, clean harness source/script,
+beta.2 source/tag and15 checks each. [Integration proof](evidence/pr41-integration.json)
+separates these actual beta.2 static/mock package results from Docker/provider
+coverage and the unpublished beta.3 candidate. Post-merge CI remains separate.
 
 PR #38 merged at c1b9874 with exact tested tree24f48361. Final-head47622344059 and
 post-merge47624674208 both pass all four required jobs; no repeat merge is needed.
@@ -143,11 +171,11 @@ failed/superseded runs are retained. Actual release checks remain separate.
 
 ## Next milestone
 
-PR #36 through #38 integration and post-merge CI are complete. Finish the launch
-hardening follow-up through its nine relevant protected PR checks if still open;
-do not repeat a completed merge or create an evidence-only follow-up.
-Current evidence records beta.2 publication, all native targets and Site version 5 QA.
-Next review provider subprocess cancellation/crash handling with offline fixtures,
-then fix confirmed defects before planning any runtime replacement release.
+PR #41 is integrated after nine passing jobs. Complete the runtime fixes' pinned
+current-head CI and normal integration. Then publish a separately
+verified beta.3 from clean tested master and check all eight assets/provenance,
+actual SBOM and five native archives before updating the existing Site. Preserve
+beta.1/beta.2 and Site5 evidence. Do not repeat a completed merge or create an
+evidence-only follow-up. Current published proof remains beta.2/Site5.
 Optional external trials need the outstanding approval/endpoint, not another
 security-inbox confirmation. No public announcement or paid provider call is implied.

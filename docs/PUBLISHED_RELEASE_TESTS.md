@@ -10,7 +10,7 @@ The job has contents/attestations read permissions. It never releases, replaces
 assets, pushes, changes billing or invokes models. It runs for implementation
 PR changes or explicit manual dispatch after integration.
 
-Reproduce on a supported native platform using Node 22.23.5, pnpm 10.33.2, Git,
+Reproduce on a supported native platform using Node 22.24.0, pnpm 10.33.2, Git,
 GitHub CLI and configured read authentication for the provenance API:
 
 ```sh

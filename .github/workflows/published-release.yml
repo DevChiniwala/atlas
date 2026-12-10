@@ -47,7 +47,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "22.23.5"
+          node-version: "22.24.0"
       - run: npm install --global pnpm@10.33.2
       - name: Verify provenance and execute actual published native package
         env:

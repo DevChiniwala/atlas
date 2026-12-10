@@ -18,6 +18,19 @@ Only normalized metadata is retained: phase, tool name or item type. Raw transcr
 
 Fake subprocess tests cover normal completion, incomplete streams, malformed JSON, nonzero exit, event deduplication and non-retention of provider text. Settings writes use a local exclusive lock and a fully written temporary file; an abandoned lock is deliberately refused until inspected.
 
+Controlled Codex execution also bounds inherited output descriptors. Cancellation,
+parent exit with a descendant holding stdout/stderr, and malformed input cannot
+leave ATLAS waiting indefinitely for those descriptors. The adapter uses Go-owned
+copy pipes with a one-second WaitDelay; incomplete output or forced pipe closure
+is a failed run, even if a turn.completed event was observed. Regression fixtures
+run only local test executables and check the failed session projection without
+retaining their private payloads.
+
+This bounds ATLAS's stream handling and reaps its controlled subprocess. It does
+not establish termination of every detached descendant, cancellation of a remote
+provider request, or a refund of provider quota. Provider execution remains an
+explicit operation with the configured client's permissions and sandbox.
+
 Both adapters report supportsTaskIntent=false: the separate manual intent CLI is not a provider-native capability. Neither adapter claims pre-write blocking.
 
 Normalized events and session projection commit atomically. Session worktree,

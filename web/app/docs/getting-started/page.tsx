@@ -14,7 +14,7 @@ export default function Page() {
     >
       <h2>1. Build the local tools</h2>
       <p>
-        Use Go 1.27.4, Node 22.23.5 and pnpm 10.33.2. Git must support
+        Use Go 1.27.5, Node 22.24.0 and pnpm 10.33.2. Git must support
         merge-tree --write-tree. Published packages need Node and pnpm but do
         not need Go. Check <a href="/downloads/">Downloads</a> for beta
         availability.

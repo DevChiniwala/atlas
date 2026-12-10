@@ -1,6 +1,6 @@
 # ATLAS coordination handoff
 
-Updated 2026-12-10. This is the current coordination record. Older checkpoints
+Updated 2026-12-11. This is the current coordination record. Older checkpoints
 are preserved verbatim in [the prior handoff](docs/handoffs/2026-12-05-pre-beta2-HANDOFF.md).
 Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
@@ -33,6 +33,27 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
 
 ## Codex completed work
 
+- PR #41 merged normally at d4693be521d2e3459b596f7a1dfc26041f3f8944 after all
+  nine relevant checks passed: core48614120890 and native48614120798. The actual
+  merge has expected parents c1b9874/6bb56a3 and tree23248ebc, identical to the
+  tested candidate. All five downloaded native artifact digests/source/script
+  identities and15-check results pass. See docs/evidence/pr41-integration.json.
+  Post-merge CI is a separately dated observation; do not repeat this merge.
+- The runtime follow-up reproduces and fixes inherited Codex output pipes that
+  hung cancellation, parent exit or malformed-output handling. Failed/truncated
+  streams close the observed session as failed. It also fixes the linker version
+  ignored by both CLI version spellings, with actual binary/package assertions.
+  Before-fix tests fail; focused after-fix race tests pass. Final Go1.27.5 /
+  Node22.24.0 local checks pass16 packages/205 pass records (four explicit
+  container skips), vet, Node139, static export, web12/a11y9, five cross-builds
+  and extracted Windows15-check package. Nonroot WSL2 runs the actual development
+  Linux archive with seven static checks and both linked-version assertions.
+  Frozen dependency audit reports zero advisories;237 components retain notices.
+  Exact source/log/package/toolchain hashes: docs/evidence/runtime-hardening-local.json.
+  Earlier Go1.27.4/Node22.23.5 regression proof remains in runtime-initial-local.json.
+  New official compiler/runtime security pins and both image digests are reviewed;
+  new verifier execution/current-head CI remain required before integration.
+  Source declares beta.3 as an unpublished candidate; Site5 remains beta.2.
 - PR #38 merged normally at c1b98740dbb256e5dce78db11f01fa36c44b478f.
   Its tested/merged tree is 24f48361. Final-head run 47622344059 and post-merge
   run 47624674208 passed all four required jobs. Do not repeat that integration.
@@ -48,8 +69,8 @@ Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md before changing implementation.
   Focused10, Go race16 packages/197 pass records (four explicit no-image container
   skips), vet/build, Node139, static export, web12/a11y9 pass locally. Exact raw-log
   hashes and limitations are recorded in docs/evidence/launch-hardening-local.json.
-  Current-head core/security and all five native-package jobs still govern this
-  branch's integration; local/previous-source results do not replace them.
+  All nine PR #41 jobs subsequently passed before normal integration; the
+  exact merge/tree and downloaded native-artifact checks are recorded above.
 - PR #37 merged normally at 3ae8422cde87f3c8df5511017607f092381dbe3b.
   Its tree a9130572 matches the tested PR candidate. Both final-head run
   47501568207 and post-merge run 47504114008 passed all four required checks,
@@ -132,7 +153,11 @@ Use only DevChiniwala for GitHub actions; do not switch global authentication.
   post-merge CI are complete.
 - atlas-launch-hardening-dec09 / codex/launch-hardening-dec09 owns explicit native
   release selection, support templates and current policy/runbook corrections.
-  Require its four core/security and five native checks before normal merging.
+  PR #41 is merged; its branch stays frozen at6bb56a3. Do not repeat the merge.
+- atlas-provider-lifecycle-dec10 / codex/provider-lifecycle-dec10 owns the bounded
+  stream/version fixes, their tests and beta.3 preparation. It normally integrated
+  protected master d4693be without touching original/Claude work. Build and test
+  this candidate separately; no beta.3 tag/package/Site result is implied yet.
 - atlas-site-preview / codex/site-security-headers is a DIFFERENT source repo.
   Preserve .openai/hosting.json project_id appgprj_6b0829817a648191b0ca4966bd0e4e1d,
   the existing public audience, Worker builder and locked V2 design. Copy only
@@ -159,7 +184,7 @@ Capture/upload/board posting remain opt-in and consent-bound.
 
 ## Validation commands and evidence
 
-Use the pinned Go1.27.4, Node22.23.5 and pnpm10.33.2. On Windows dot-source
+Use the pinned Go1.27.5, Node22.24.0 and pnpm10.33.2. On Windows dot-source
 D:/OpenSource/Enter-OpenSource.ps1 and select the owned worktree explicitly.
 
 - go build -o bin/atlas ./cmd/atlas (bin/atlas.exe on Windows), then
@@ -179,13 +204,14 @@ credentials and synthetic browser-token strings out of public records.
 
 ## Next action
 
-PR #36 through #38, including post-merge CI, are complete. For launch hardening
-on codex/launch-hardening-dec09, inspect its associated PR and finish normal
-expected-head integration only if still open and all nine relevant checks pass.
-If merged, do not repeat it or open another evidence-only bookkeeping PR.
-The release and Site are already public/verified; do not retag or redeploy.
-Next review the provider subprocess lifecycle with offline crash/cancellation
-fixtures and fix reproduced defects. Authenticated provider/OpenCrawl trials
-remain separate and require the outstanding quota approval/endpoint. The existing
-notification inbox confirmation is complete; do not repeat it.
+PR #41's normal integration is complete. The runtime follow-up's local final
+compiler/runtime pair is tested. Finish its associated PR's current-head protected
+CI, then integrate normally. Do not replace those jobs with PR #41's checks.
+Actual runtime changes require a new immutable beta.3 from tested protected
+master, all eight actual assets/attestations/SBOM, and all five native archive
+checks. Only then update the existing Site and repeat hosted QA. Do not replace
+either prior release or relabel its proof. See docs/RUNTIME_UPDATE_2026-12-10.md.
+Authenticated provider/OpenCrawl trials remain separate and require the
+outstanding quota approval/endpoint. The existing notification inbox confirmation
+is complete; do not repeat it. Do not open evidence-only bookkeeping PRs.
 This beta is not a production certification or a real-agent productivity claim.

@@ -85,7 +85,7 @@ self-hosted runners. The source candidate may remain public without a beta.
 ## Tag and verify the beta
 
 Use a fresh clone of the integrated master in an owned directory on D: (or a
-separate native Linux checkout), with Go 1.27.4, Node 22.23.5 and pnpm 10.33.2.
+separate native Linux checkout), with Go 1.27.5, Node 22.24.0 and pnpm 10.33.2.
 Run the README quickstart there. Verify that its HEAD is the currently tested
 remote master, all tracked source is clean, and the declared version in
 web/release.mjs is unchanged. Inspect any existing tag/release before proceeding;

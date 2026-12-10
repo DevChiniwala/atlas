@@ -24,7 +24,9 @@ adding no SSR, Next API routes or Go API. Preserve the Site ID/URL/audience and
 97 original assets. Only the separate Site manifest omits `static`. No runtime
 dependencies, upstream requests, credentials, storage or environment bindings.
 
-Reproduce using Node 22.23.5, the validated public export and existing Site ID:
+The recorded Site5 build used Node22.23.5. For new candidate exports use the
+supported Node22.24.0, the validated export and existing Site ID. A new build
+requires its own manifest and hosted proof; do not relabel Site5's bytes.
 
 ```sh
 node scripts/site-worker.mjs /path/to/validated/out dist/site-worker EXISTING_SITE_ID
