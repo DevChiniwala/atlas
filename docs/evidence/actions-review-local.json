@@ -1,0 +1,417 @@
+{
+  "schema_version": "1",
+  "source_base": "f8464a7cd145aca0f21d3ba681a322954b4be8f7",
+  "source_dirty": true,
+  "started_at": "2026-12-11T04:57:05.844Z",
+  "completed": true,
+  "commands": [
+    {
+      "name": "go-version",
+      "command": [
+        "go",
+        "version"
+      ],
+      "started_at": "2026-12-11T04:57:05.932Z",
+      "completed_at": "2026-12-11T04:57:06.025Z",
+      "exit_code": 0,
+      "stdout_sha256": "ae6afb6c7b44e3a75ea1cc0bedfb09ec50e8883e673e3bc87aca5b6303088868",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node-version",
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "started_at": "2026-12-11T04:57:06.026Z",
+      "completed_at": "2026-12-11T04:57:06.077Z",
+      "exit_code": 0,
+      "stdout_sha256": "cc81d30e1d9d91a96c9d7b2f6a583c202b8d8a17351b0b659c5b728f66d8280a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "focused-release",
+      "command": [
+        "node.exe",
+        "--test",
+        "scripts/published-release.test.mjs",
+        "scripts/release.test.mjs"
+      ],
+      "started_at": "2026-12-11T04:57:06.078Z",
+      "completed_at": "2026-12-11T04:57:08.796Z",
+      "exit_code": 0,
+      "stdout_sha256": "8c19f7b497b0363b2b2ca040457dfa30c582bab53346eff777e8cece1375c32e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 10",
+        "# pass 10",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 2634.3647"
+      ]
+    },
+    {
+      "name": "go-race",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "started_at": "2026-12-11T04:57:08.797Z",
+      "completed_at": "2026-12-11T04:57:40.363Z",
+      "exit_code": 0,
+      "stdout_sha256": "a76df158ec1fa0a865b6c7aef93b72fb651c06e712ca88f265cd6c5b1695b48c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "packages": [
+        "github.com/DevChiniwala/atlas/internal/sandbox",
+        "github.com/DevChiniwala/atlas/internal/conflicts",
+        "github.com/DevChiniwala/atlas/scripts/archive",
+        "github.com/DevChiniwala/atlas/internal/connections",
+        "github.com/DevChiniwala/atlas/internal/scratch",
+        "github.com/DevChiniwala/atlas/internal/coordination",
+        "github.com/DevChiniwala/atlas/internal/ledger",
+        "github.com/DevChiniwala/atlas/internal/graph",
+        "github.com/DevChiniwala/atlas/internal/history",
+        "github.com/DevChiniwala/atlas/internal/dependencies",
+        "github.com/DevChiniwala/atlas/internal/verification",
+        "github.com/DevChiniwala/atlas/internal/agents",
+        "github.com/DevChiniwala/atlas/internal/api",
+        "github.com/DevChiniwala/atlas/internal/board",
+        "github.com/DevChiniwala/atlas/cmd/atlas",
+        "github.com/DevChiniwala/atlas/internal/gitops"
+      ],
+      "passed": 205,
+      "skipped": [
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestContainerDenialsAndIsolation"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExpiredContainerRecovery"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExactInputContainer"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestRunnerOutputCannotImpersonateControl"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "started_at": "2026-12-11T04:57:40.366Z",
+      "completed_at": "2026-12-11T04:57:41.870Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cli-build",
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "started_at": "2026-12-11T04:57:41.870Z",
+      "completed_at": "2026-12-11T04:57:43.878Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node",
+      "command": [
+        "node.exe",
+        "--test",
+        "analyzers/typescript/*.test.mjs",
+        "adapters/opencrawl/*.test.mjs",
+        "adapters/mcp/*.test.mjs",
+        "pkg/protocol/*.test.mjs",
+        "benchmarks/*.test.mjs",
+        "scripts/scenario.test.mjs",
+        "scripts/package.test.mjs",
+        "scripts/licenses.test.mjs",
+        "scripts/publication.test.mjs",
+        "scripts/release.test.mjs",
+        "scripts/web-notices.test.mjs",
+        "scripts/next.test.mjs",
+        "scripts/ci-evidence.test.mjs",
+        "scripts/site-worker.test.mjs",
+        "scripts/published-release.test.mjs"
+      ],
+      "started_at": "2026-12-11T04:57:43.879Z",
+      "completed_at": "2026-12-11T04:59:13.239Z",
+      "exit_code": 0,
+      "stdout_sha256": "8d1cd8635eab650346cfe9e25a4d65b5f388b747c20f4cfc325febcbca73dab5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 139",
+        "# pass 139",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 89255.9286"
+      ]
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "node.exe",
+        "<checkout>/scripts/next.mjs",
+        "build"
+      ],
+      "started_at": "2026-12-11T04:59:13.240Z",
+      "completed_at": "2026-12-11T04:59:27.180Z",
+      "exit_code": 0,
+      "stdout_sha256": "ae0573b4f13a75f49a353481e69dd426a70b0ecce9660061709d26b85f8d21ba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "web-smoke",
+      "command": [
+        "node.exe",
+        "scripts/web-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T04:59:27.180Z",
+      "completed_at": "2026-12-11T04:59:41.369Z",
+      "exit_code": 0,
+      "stdout_sha256": "ead9378914287a22286942910d008f0807b1cb4e705e4a669664bb8d51d79dfd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "a11y",
+      "command": [
+        "node.exe",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T04:59:41.369Z",
+      "completed_at": "2026-12-11T04:59:44.614Z",
+      "exit_code": 0,
+      "stdout_sha256": "abd16f471cfa30390280ba73d2b903be2f847c886dadfe0f783e261be80c7cc3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actionlint",
+      "command": [
+        "actionlint.exe",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/published-release.yml"
+      ],
+      "started_at": "2026-12-11T04:59:44.614Z",
+      "completed_at": "2026-12-11T04:59:44.686Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "workflow-format",
+      "command": [
+        "node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/published-release.yml"
+      ],
+      "started_at": "2026-12-11T04:59:44.686Z",
+      "completed_at": "2026-12-11T04:59:44.928Z",
+      "exit_code": 0,
+      "stdout_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at": "2026-12-11T04:59:44.928Z",
+      "completed_at": "2026-12-11T04:59:45.007Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tested_sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "a9dfdd6254b12931181e4edd34eec79a1309f4974a56a55125dafb6e72eb6183"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "f42798813df0f05bcb52d57fae0cc1f88479660aa9c29886b1bf358ed25cc207"
+    },
+    {
+      "path": ".github/workflows/published-release.yml",
+      "sha256": "27126fca5d62c52f4f9bdc808f5107a19884e406eada46202d5bad5511783530"
+    },
+    {
+      "path": "scripts/published-release-smoke.mjs",
+      "sha256": "75d292a4749a543570967bff53c6ad13d2ad1e20b2ba681139b06cd6f88e829b"
+    },
+    {
+      "path": "scripts/published-release.test.mjs",
+      "sha256": "779ca61b1e91abba90afba438447d9bef3553765082008dfe32f635755758e74"
+    },
+    {
+      "path": "scripts/release.test.mjs",
+      "sha256": "b087e5dc0d5f8674e3244adbe0715bb1415025003278b286a7207bca838606b1"
+    }
+  ],
+  "generated_reports_restored": [
+    "docs/evidence/web-smoke.json",
+    "docs/evidence/a11y-smoke.json",
+    "docs/evidence/website-desktop.png",
+    "docs/evidence/website-light.png",
+    "docs/evidence/website-mobile.png",
+    "docs/evidence/dashboard-live.png"
+  ],
+  "completed_at": "2026-12-11T04:59:45.014Z",
+  "upstreams": [
+    {
+      "name": "checkout",
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "tag_matches": true,
+      "runtime": "node24",
+      "license": "MIT",
+      "license_url": "https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE",
+      "action_url": "https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/action.yml"
+    },
+    {
+      "name": "setup-go",
+      "version": "v7.1.0",
+      "sha": "d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+      "tag_matches": true,
+      "runtime": "node24",
+      "license": "MIT",
+      "license_url": "https://github.com/actions/setup-go/blob/d8cbb8045d7f43706b9177cceb36c1f91a6644d5/LICENSE",
+      "action_url": "https://github.com/actions/setup-go/blob/d8cbb8045d7f43706b9177cceb36c1f91a6644d5/action.yml"
+    },
+    {
+      "name": "setup-node",
+      "version": "v7.2.0",
+      "sha": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "tag_matches": true,
+      "runtime": "node24",
+      "license": "MIT",
+      "license_url": "https://github.com/actions/setup-node/blob/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/LICENSE",
+      "action_url": "https://github.com/actions/setup-node/blob/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/action.yml"
+    },
+    {
+      "name": "upload-artifact",
+      "version": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "tag_matches": true,
+      "runtime": "node24",
+      "license": "MIT",
+      "license_url": "https://github.com/actions/upload-artifact/blob/cf430e030ddbb5b0abf93d22962f4752f3646cd9/LICENSE",
+      "action_url": "https://github.com/actions/upload-artifact/blob/cf430e030ddbb5b0abf93d22962f4752f3646cd9/action.yml"
+    }
+  ],
+  "integrated_original_heads": {
+    "24": "df97be8b1aabd6d83b8c5241805ebd96ba5a6741",
+    "25": "962c72a2cff425d2a53180794c50fd616cb2af94",
+    "26": "10784bf9fb6a4d4dfc5f349f7aff0880a757f02a",
+    "27": "847174871f7f8b9e374c839b55fe17eacd73a8f7"
+  },
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/published-release.yml",
+    ".github/workflows/release.yml",
+    "HANDOFF.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/DECISIONS.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/research/upstreams.md",
+    "docs/evidence/actions-review-local.json"
+  ],
+  "changed_content": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "a9dfdd6254b12931181e4edd34eec79a1309f4974a56a55125dafb6e72eb6183"
+    },
+    {
+      "path": ".github/workflows/published-release.yml",
+      "sha256": "27126fca5d62c52f4f9bdc808f5107a19884e406eada46202d5bad5511783530"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "f42798813df0f05bcb52d57fae0cc1f88479660aa9c29886b1bf358ed25cc207"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "9159122ac07456368e5dff5b3123970b9ed8abc59f5a1758cda8a2bf78a48b8b"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "386bbf521349b05a97bef4ac58e031915f174d1ceae34e09b34abd4952f446aa"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "0cdffdaaced67bb3961febfbee70bff90b9707f1b4945edce998e715a50317ae"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "c6d3a7ac984247840a5a65d7f74c2f6e2698491150e189dd8408ebf8d07f1905"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "c26cc36517bf7b7e16482faa781dd3bca1ff0ed9dcaa9ebce0e69f4e5b5aa8c2"
+    }
+  ],
+  "web": {
+    "executed_at": "2026-12-11T04:59:41.124Z",
+    "browser": "158.0.8127.108",
+    "checks": [
+      "desktop website",
+      "demo toggle",
+      "light theme",
+      "mobile overflow",
+      "live ledger dashboard",
+      "approval disabled by default",
+      "explicit verification job completion",
+      "verification job cancellation",
+      "events",
+      "docs",
+      "keyboard skip link",
+      "unauthorized API denied"
+    ],
+    "page_errors": []
+  },
+  "accessibility": {
+    "executed_at": "2026-12-11T04:59:44.431Z",
+    "browser": "158.0.8127.108",
+    "checks": [
+      "landing-h1-exists",
+      "images-have-alt",
+      "skip-link-exists",
+      "html-lang",
+      "buttons-accessible-names",
+      "focus-styles-exist",
+      "dashboard-buttons-accessible",
+      "color-contrast-basic",
+      "theme-toggle-preserves-structure"
+    ],
+    "passed": 9
+  },
+  "scope": "Local combined action-update candidate: Go1.27.5/Node22.24.0, focused10, Go race16 packages/205 pass records with four explicit no-image container skips, vet/build, Node139, static build, web12/a11y9, all three workflow lint/format checks. Original heads retained, no runtime dependency update, no provider or remote history call. Current-head hosted action execution and native-five are separate mandatory gates. Raw logs retained privately by SHA256; generated historical evidence restored exactly.",
+  "setup_retry": "Initial Windows node -e quoting failure occurred before the harness or product tests started. Corrected to a file-based helper; subsequent13 commands completed successfully."
+}

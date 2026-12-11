@@ -138,3 +138,19 @@ this ops/docs batch. Then prioritize reproducible user/adversarial feedback and
 separately authorized provider/OpenCrawl trials. Do not create evidence-only PR
 loops or relabel old proof. This is a public early beta, not production certification
 or measured real-agent productivity.
+
+## Current review batch — 2026-12-11
+
+PR #43 is already merged normally at f8464a7 with all nine relevant PR jobs passed
+and identical tested/merged tree ec65da07. Do not repeat its promotion or merge.
+Its automatic post-merge CI is separately observed; earlier pending records are dated.
+
+User explicitly authorized review, fixes and normal merges of the open PRs.
+codex/review-actions-dec11 owns the combined #24–#27 action candidate and its
+research/notices/evidence. Original bot heads are preserved in ancestry. Require
+its final combined core/security/native checks before normal integration.
+codex/review-infrastructure-dec11 separately owns fixes to remote PR #40;
+the original dirty master and Claude foundation-wave-a worktree are untouched.
+Do not merge TypeScript7 merely to clear the queue: old PR #30 has real missing
+Compiler API failures and upstream7.0 documents that no compatible API ships.
+Live provider calls/OpenCrawl endpoint remain unverified and separately consent-bound.

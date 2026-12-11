@@ -214,3 +214,13 @@ native/source/release workflows and installation guidance, and test separately
 from earlier22.23.5 runs. This stays on supported22.x rather than upgrading TypeScript or
 MCP SDK upgrade. Runtime archives do not redistribute Node; user execution
 policies remain explicit and old approved-image receipts are not rewritten.
+
+## 2026-12-11 — review related CI action majors as one candidate
+
+Integrate original heads of PRs #24–#27 into a codex review branch and test the
+combined workflows once through normal protected CI. This preserves ancestry and
+avoids treating four independent green runs as proof of their combination.
+Retain full SHA pins, runtime/security policy and existing public runner matrix.
+Make go.sum cache keys, disabled Node package caching and ZIP artifact format
+explicit to preserve the verifier/proof collection boundaries across action majors.
+No release tag, asset replacement or Site deployment is part of this update.

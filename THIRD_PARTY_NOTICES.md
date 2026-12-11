@@ -84,3 +84,12 @@ The Go 1.27.1 standard library/runtime is distributed under its BSD-3-Clause lic
 ## Pinned libvips build dependency notices (2026-11-26)
 
 The published @img/sharp-libvips-darwin-arm64 1.3.4 archive omits license text and declares LGPL-3.0-or-later. Its SHA512 integrity matches pnpm-lock.yaml. We retain the unchanged published README, the v1.3.4 upstream THIRD-PARTY-NOTICES.md, and canonical GNU LGPLv3/GPLv3 texts. This is a version-specific supplement, not a general missing-license exemption; other missing notices still fail the audit. Native Sharp/libvips binaries and node_modules are excluded from ATLAS runtime archives. This does not waive obligations if those native libraries are redistributed separately. Sources and file hashes: docs/evidence/libvips-license-provenance.json.
+
+### GitHub Actions workflow references (reviewed 2026-12-11)
+
+CI invokes actions/checkout v7.0.1, actions/setup-go v7.1.0,
+actions/setup-node v7.2.0 and actions/upload-artifact v7.0.2 at immutable full
+commit pins recorded in docs/research/upstreams.md. Each is MIT licensed,
+copyright GitHub, Inc. and contributors. Their LICENSE files were checked at
+those exact commits. These remote workflow actions are not included in runtime
+archives or the website; ATLAS does not claim authorship of their implementations.

@@ -116,3 +116,14 @@ needed. Then collect reproducible user/adversarial feedback and separately
 authorized authenticated provider/OpenCrawl evidence. Security inbox monitoring
 is confirmed; do not request it again or create a dummy report. No public
 announcement or paid provider call is implied. Avoid evidence-only PR loops.
+
+## Open-PR action review — 2026-12-11
+
+The #24–#27 candidate updates four remotely executed MIT GitHub Actions with
+verified upstream tag/commit bindings. The product remains Go1.27.5/Node22.24.0.
+Explicit go.sum cache keys, disabled Node package-manager caches and ZIP artifacts
+preserve existing proof/privilege boundaries. Original PR head commits are retained.
+Local checks and current-head hosted execution are distinct; require completed
+combined platform/security/native jobs before merging. This does not publish a
+runtime or redeploy the Site. Exact local commands are recorded in
+[action review evidence](evidence/actions-review-local.json).
