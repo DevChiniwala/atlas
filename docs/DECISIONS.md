@@ -240,3 +240,13 @@ Retain full SHA pins, runtime/security policy and existing public runner matrix.
 Make go.sum cache keys, disabled Node package caching and ZIP artifact format
 explicit to preserve the verifier/proof collection boundaries across action majors.
 No release tag, asset replacement or Site deployment is part of this update.
+
+## 2026-12-11 — review the actual combined dependency and product source
+
+Keep React and DOM on identical19.3.1, group future React proposals, keep supported
+Node22 typings and preserve TypeScript6.0.3 Compiler API. PR28/30 remain held with
+reproducible reasons; do not include their incompatible heads merely to close them.
+Original29/31/39/40 heads are retained, with reviewed fixes and accurate guides.
+Root-relative init follows the same observed-alias boundary as policy reads.
+Published beta.3 assets and Site6 are immutable separate sources. New source
+changes need their own clean build, local checks and normal protected CI.

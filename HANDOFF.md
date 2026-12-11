@@ -182,3 +182,16 @@ the original dirty master and Claude foundation-wave-a worktree are untouched.
 Do not merge TypeScript7 merely to clear the queue: old PR #30 has real missing
 Compiler API failures and upstream7.0 documents that no compatible API ships.
 Live provider calls/OpenCrawl endpoint remain unverified and separately consent-bound.
+
+### Codex completed work — current review batch
+
+PR44 normally merged0df94bb, identical tested tree d873cc43, all nine jobs PASS;
+five native artifact ZIP digests/source/script/timing bindings checked. Original
+24–27 are indirectly merged. Current product candidate preserves original29,31,39,40
+heads plus review fixes. It retains current runtime/privacy/landing controls, fixes
+task event collisions, API diagnostics and init aliases, adds real React rendering
+regression, corrects guides and retains the approved logo. Five README diagrams
+parse/render and were visually inspected in both themes. No public release/Site
+is changed. Full combined source checks and protected integration remain pending.
+Claude foundation-wave-a and original dirty master are untouched. PR28/30 remain
+unmerged; no paid provider/OpenCrawl call, upload, board post or announcement.

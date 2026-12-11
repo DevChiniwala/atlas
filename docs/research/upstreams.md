@@ -393,3 +393,22 @@ Inputs/permissions, exact-source checks and runtime versions are otherwise retai
 No action implementation is copied into ATLAS distributions. Combined CI/native
 execution remains a separate merge requirement; upstream compatibility notes are
 not execution evidence.
+
+## 2026-12-11 — reviewed dependency proposals
+
+Exact anonymous registry metadata/integrities and license declarations are retained
+in [dependency proof](../evidence/dependency-review.json). React and ReactDOM must
+match exactly: the real19.3.1/19.2.3 renderer fails, and matching19.3.1 renders.
+See [official React guidance](https://react.dev/warnings/version-mismatch).
+Playwright1.65.2 supports Node>=20, including pinned22.24.0;
+[release notes](https://playwright.dev/docs/release-notes). Node typings use
+supported22.20.8, not proposed26.x. TypeScript remains6.0.3: the
+[official7.0 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0)
+documents the missing compatible Compiler API. A native analyzer migration needs
+a separate tested implementation, not a package-only bump. Dependabot groups React,
+DOM and their typings together; no security-update ignore rule was added.
+
+Five README Mermaid sources parse/render in both themes using private QA-only
+MIT Mermaid12.4.1 with strict mode and no HTML labels. See
+[local diagram proof](../evidence/readme-diagrams-local.json). This is local
+rendering, not an observed GitHub UI render. No diagram runtime is added to ATLAS.

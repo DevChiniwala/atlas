@@ -1,5 +1,15 @@
 # Third-party notices
 
+## Reviewed development dependencies (2026-12-11, unreleased source)
+
+React and ReactDOM 19.3.1, Scheduler 0.28.0, @types/react 19.3.3 and
+@types/node 22.20.8 retain their upstream MIT notices in docs/licenses.
+Playwright, playwright-core and @playwright/test 1.65.2 retain their Apache-2.0
+LICENSE and NOTICE files there. Registry integrity/license metadata was checked
+against the exact pinned packages; no upstream product code was rebranded.
+TypeScript remains 6.0.3; the TypeScript7 CLI lacks the Compiler API used here.
+Node22 typings match the supported runtime. Old dated notices remain retained.
+
 Public-beta security preparation (2026-12-04): the existing MIT-licensed
 cross-spawn transitive dependency is pinned to 7.1.0. Its unchanged license is
 retained in docs/licenses and the regenerated inventory. No upstream source was

@@ -156,6 +156,15 @@
     ]
   },
   {
+    "name": "@playwright/test",
+    "version": "1.65.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "playwright_test-1.65.2-LICENSE",
+      "playwright_test-1.65.2-NOTICE"
+    ]
+  },
+  {
     "name": "@puppeteer/browsers",
     "version": "3.2.7",
     "license": "Apache-2.0",
@@ -237,11 +246,27 @@
     ]
   },
   {
+    "name": "@types/node",
+    "version": "22.20.8",
+    "license": "MIT",
+    "notices": [
+      "types_node-22.20.8-LICENSE"
+    ]
+  },
+  {
     "name": "@types/react",
     "version": "19.2.7",
     "license": "MIT",
     "notices": [
       "types_react-19.2.7-LICENSE"
+    ]
+  },
+  {
+    "name": "@types/react",
+    "version": "19.3.3",
+    "license": "MIT",
+    "notices": [
+      "types_react-19.3.3-LICENSE"
     ]
   },
   {
@@ -427,7 +452,7 @@
     "version": "0.0.1",
     "license": "MIT",
     "notices": [
-      "react-19.2.3-LICENSE"
+      "react-19.3.1-LICENSE"
     ],
     "notice_source": "react repository MIT license; package metadata identifies the same upstream project"
   },
@@ -1394,12 +1419,30 @@
     ]
   },
   {
+    "name": "playwright",
+    "version": "1.65.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "playwright-1.65.2-LICENSE",
+      "playwright-1.65.2-NOTICE"
+    ]
+  },
+  {
     "name": "playwright-core",
     "version": "1.58.2",
     "license": "Apache-2.0",
     "notices": [
       "playwright-core-1.58.2-LICENSE",
       "playwright-core-1.58.2-NOTICE"
+    ]
+  },
+  {
+    "name": "playwright-core",
+    "version": "1.65.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "playwright-core-1.65.2-LICENSE",
+      "playwright-core-1.65.2-NOTICE"
     ]
   },
   {
@@ -1469,10 +1512,26 @@
   },
   {
     "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "notices": [
+      "react-19.3.1-LICENSE"
+    ]
+  },
+  {
+    "name": "react",
     "version": "19.2.3",
     "license": "MIT",
     "notices": [
       "react-19.2.3-LICENSE"
+    ]
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "notices": [
+      "react-dom-19.3.1-LICENSE"
     ]
   },
   {
@@ -1529,6 +1588,14 @@
     "license": "MIT",
     "notices": [
       "scheduler-0.27.0-LICENSE"
+    ]
+  },
+  {
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT",
+    "notices": [
+      "scheduler-0.28.0-LICENSE"
     ]
   },
   {
