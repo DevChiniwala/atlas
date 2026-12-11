@@ -1,5 +1,15 @@
 # Third-party notices
 
+## Homepage typeface
+
+The homepage self-hosts the unmodified Geist Sans variable WOFF2 distributed
+in the [geist 1.4.2 package](https://www.npmjs.com/package/geist/v/1.4.2).
+Geist is made by Vercel and Basement Studio under the SIL Open Font License
+1.1. Its original copyright and complete license are retained with the file in
+[web/public/fonts/geist-OFL.txt](web/public/fonts/geist-OFL.txt), served at
+[/fonts/geist-OFL.txt](/fonts/geist-OFL.txt). No browser fetch to a font
+provider is required.
+
 ## Reviewed development dependencies (2026-12-11, unreleased source)
 
 React and ReactDOM 19.3.1, Scheduler 0.28.0, @types/react 19.3.3 and

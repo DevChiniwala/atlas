@@ -18,7 +18,10 @@ const base=`http://127.0.0.1:${server.address().port}`;
 let browser;
 const checks=[],errors=[];
 try{
-  browser=await chromium.launch({...(process.env.ATLAS_BROWSER_CHANNEL==='bundled'?{}:{channel:process.env.ATLAS_BROWSER_CHANNEL||'chrome'}),headless:true});
+  const browserOptions=process.env.ATLAS_BROWSER_EXECUTABLE
+    ? {executablePath:process.env.ATLAS_BROWSER_EXECUTABLE}
+    : process.env.ATLAS_BROWSER_CHANNEL==='bundled' ? {} : {channel:process.env.ATLAS_BROWSER_CHANNEL||'chrome'};
+  browser=await chromium.launch({...browserOptions,headless:true});
   const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
   page.on('pageerror',e=>errors.push(e.message));
   for(const theme of ['dark','light']){
@@ -32,6 +35,17 @@ try{
     await page.setViewportSize({width:1440,height:1000});
     await page.screenshot({path:path.join(root,`docs/evidence/website-v2-${theme}.png`),fullPage:true});
   }
+  await page.getByRole('heading',{level:1,name:/Parallel agents.*One verified result/}).waitFor();
+  const hero=page.locator('#product');
+  assert.equal(await hero.getByRole('link',{name:'Try the interactive demo'}).getAttribute('href'),'/demo/');
+  assert.equal(await hero.getByRole('link',{name:'Quickstart'}).getAttribute('href'),'/docs/getting-started/');
+  await hero.getByText('CONTRACT_BREAK',{exact:false}).waitFor();
+  await hero.getByRole('button',{name:'Without ATLAS'}).click();
+  await hero.getByText('Combined typecheck failed',{exact:false}).waitFor();
+  assert.equal(await hero.getByRole('button',{name:'Without ATLAS'}).getAttribute('aria-pressed'),'true');
+  await hero.getByRole('button',{name:'With ATLAS'}).press('Enter');
+  await hero.getByText('Integration blocked',{exact:false}).waitFor();
+  checks.push('terminal-first hero links and keyboard comparison states');
   await page.setViewportSize({width:390,height:844});
   await page.getByRole('button',{name:'Menu',exact:true}).click();
   await page.getByRole('dialog',{name:'Site navigation'}).waitFor();
