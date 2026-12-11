@@ -412,3 +412,13 @@ Five README Mermaid sources parse/render in both themes using private QA-only
 MIT Mermaid12.4.1 with strict mode and no HTML labels. See
 [local diagram proof](../evidence/readme-diagrams-local.json). This is local
 rendering, not an observed GitHub UI render. No diagram runtime is added to ATLAS.
+
+## 2026-12-11 — beta.4 release procedure refresh
+
+Verified the current [GitHub release-create manual](https://cli.github.com/manual/gh_release_create)
+for verify-tag/draft/prerelease behavior and the [attestation verifier](https://cli.github.com/manual/gh_attestation_verify)
+for exact signer-workflow/source-ref/source-digest and deny-self-hosted enforcement.
+These existing controls remain; checksums/provenance are not project correctness
+or security certification. Keep structural validation pinned to the existing
+[CycloneDX1.6 reference](https://cyclonedx.org/docs/1.6/json/), with format assertions
+disclosed separately. No dependency or upstream implementation source is added.

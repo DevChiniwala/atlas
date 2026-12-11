@@ -1,0 +1,633 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-11T10:16:46.344Z",
+  "completed": true,
+  "commands": [
+    {
+      "name": "go-version",
+      "command": [
+        "go",
+        "version"
+      ],
+      "started_at": "2026-12-11T10:16:50.264Z",
+      "completed_at": "2026-12-11T10:16:50.333Z",
+      "exit_code": 0,
+      "stdout_sha256": "ae6afb6c7b44e3a75ea1cc0bedfb09ec50e8883e673e3bc87aca5b6303088868",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node-version",
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "started_at": "2026-12-11T10:16:50.334Z",
+      "completed_at": "2026-12-11T10:16:50.375Z",
+      "exit_code": 0,
+      "stdout_sha256": "cc81d30e1d9d91a96c9d7b2f6a583c202b8d8a17351b0b659c5b728f66d8280a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "focused-release",
+      "command": [
+        "node.exe",
+        "--test",
+        "scripts/release.test.mjs",
+        "scripts/published-release.test.mjs"
+      ],
+      "started_at": "2026-12-11T10:16:50.375Z",
+      "completed_at": "2026-12-11T10:16:52.795Z",
+      "exit_code": 0,
+      "stdout_sha256": "5ca84ab0d497abd1c65cf2a21b7f27375b41407801b686b640e6169f35b12e67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "go-race",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "started_at": "2026-12-11T10:16:52.795Z",
+      "completed_at": "2026-12-11T10:17:31.093Z",
+      "exit_code": 0,
+      "stdout_sha256": "9c48d90c45610d6299c9cf4c3daf7dbaf65799fcb15ee2c1adf4dfdd12b9aab6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "packages": [
+        "github.com/DevChiniwala/atlas/internal/conflicts",
+        "github.com/DevChiniwala/atlas/scripts/archive",
+        "github.com/DevChiniwala/atlas/internal/scratch",
+        "github.com/DevChiniwala/atlas/internal/sandbox",
+        "github.com/DevChiniwala/atlas/internal/connections",
+        "github.com/DevChiniwala/atlas/internal/ledger",
+        "github.com/DevChiniwala/atlas/internal/coordination",
+        "github.com/DevChiniwala/atlas/internal/graph",
+        "github.com/DevChiniwala/atlas/internal/history",
+        "github.com/DevChiniwala/atlas/internal/dependencies",
+        "github.com/DevChiniwala/atlas/internal/verification",
+        "github.com/DevChiniwala/atlas/internal/agents",
+        "github.com/DevChiniwala/atlas/internal/board",
+        "github.com/DevChiniwala/atlas/internal/api",
+        "github.com/DevChiniwala/atlas/cmd/atlas",
+        "github.com/DevChiniwala/atlas/internal/gitops"
+      ],
+      "passed": 220,
+      "skipped": [
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestContainerDenialsAndIsolation"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExpiredContainerRecovery"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExactInputContainer"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestRunnerOutputCannotImpersonateControl"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "started_at": "2026-12-11T10:17:31.095Z",
+      "completed_at": "2026-12-11T10:17:32.772Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cli-build",
+      "command": [
+        "go",
+        "build",
+        "-ldflags",
+        "-X main.version=0.1.0-beta.4",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "started_at": "2026-12-11T10:17:32.772Z",
+      "completed_at": "2026-12-11T10:17:34.425Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cli-version",
+      "command": [
+        "<checkout>/bin/atlas.exe",
+        "version"
+      ],
+      "started_at": "2026-12-11T10:17:34.426Z",
+      "completed_at": "2026-12-11T10:17:34.562Z",
+      "exit_code": 0,
+      "stdout_sha256": "0051b655e9026a5b7e79d60af09c204129351043f1579af118c79dc198d32d9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cli-version-flag",
+      "command": [
+        "<checkout>/bin/atlas.exe",
+        "--version"
+      ],
+      "started_at": "2026-12-11T10:17:34.562Z",
+      "completed_at": "2026-12-11T10:17:34.595Z",
+      "exit_code": 0,
+      "stdout_sha256": "0051b655e9026a5b7e79d60af09c204129351043f1579af118c79dc198d32d9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node",
+      "command": [
+        "node.exe",
+        "--test",
+        "analyzers/typescript/*.test.mjs",
+        "adapters/opencrawl/*.test.mjs",
+        "adapters/mcp/*.test.mjs",
+        "pkg/protocol/*.test.mjs",
+        "benchmarks/*.test.mjs",
+        "scripts/scenario.test.mjs",
+        "scripts/package.test.mjs",
+        "scripts/licenses.test.mjs",
+        "scripts/publication.test.mjs",
+        "scripts/release.test.mjs",
+        "scripts/web-notices.test.mjs",
+        "scripts/next.test.mjs",
+        "scripts/ci-evidence.test.mjs",
+        "scripts/site-worker.test.mjs",
+        "scripts/published-release.test.mjs",
+        "scripts/react-runtime.test.mjs"
+      ],
+      "started_at": "2026-12-11T10:17:34.595Z",
+      "completed_at": "2026-12-11T10:18:45.671Z",
+      "exit_code": 0,
+      "stdout_sha256": "3b654a636c05530167e6660085fa59e6ca730a50f37248da4b6fe9a910a088bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 140",
+        "# pass 140",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 70986.1045"
+      ]
+    },
+    {
+      "name": "web-format",
+      "command": [
+        "node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "web/app/**/*.{ts,tsx,css}"
+      ],
+      "started_at": "2026-12-11T10:18:45.673Z",
+      "completed_at": "2026-12-11T10:18:47.891Z",
+      "exit_code": 0,
+      "stdout_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "node.exe",
+        "<checkout>/scripts/next.mjs",
+        "build"
+      ],
+      "started_at": "2026-12-11T10:18:47.891Z",
+      "completed_at": "2026-12-11T10:19:21.985Z",
+      "exit_code": 0,
+      "stdout_sha256": "95039022f7fe57d9163d1ba3f58fc30c60429967f2872af69e55082c77a74d19",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "web-smoke",
+      "command": [
+        "node.exe",
+        "scripts/web-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T10:19:21.985Z",
+      "completed_at": "2026-12-11T10:19:35.265Z",
+      "exit_code": 0,
+      "stdout_sha256": "48060599c8045eeed3f8d34d739ba6f6057b9f4120e932e7e7c2b8108807423c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "a11y",
+      "command": [
+        "node.exe",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T10:19:35.265Z",
+      "completed_at": "2026-12-11T10:19:37.231Z",
+      "exit_code": 0,
+      "stdout_sha256": "640cca78a03add76be56a601edd18d605c91439d8dfc5815240d37e393eca53c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actionlint",
+      "command": [
+        "actionlint.exe",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/published-release.yml"
+      ],
+      "started_at": "2026-12-11T10:19:37.370Z",
+      "completed_at": "2026-12-11T10:19:37.741Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-build",
+      "command": [
+        "node.exe",
+        "scripts/build.mjs"
+      ],
+      "started_at": "2026-12-11T10:19:37.741Z",
+      "completed_at": "2026-12-11T10:19:56.649Z",
+      "exit_code": 0,
+      "stdout_sha256": "2c14958a863a87d223e6ad30c8078daa3b5d32267bd0cff2d60b37327fb55e01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clean-build-provenance",
+      "command": [
+        "node.exe",
+        "scripts/check-build-provenance.mjs"
+      ],
+      "started_at": "2026-12-11T10:19:56.649Z",
+      "completed_at": "2026-12-11T10:19:56.782Z",
+      "exit_code": 0,
+      "stdout_sha256": "108d4c7c75eb8771732770e18fc1e7f18a9630fd899d16b73fdf917bb293fe3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "packages",
+      "command": [
+        "node.exe",
+        "scripts/package.mjs"
+      ],
+      "started_at": "2026-12-11T10:19:56.782Z",
+      "completed_at": "2026-12-11T10:20:17.512Z",
+      "exit_code": 0,
+      "stdout_sha256": "f799bf55a409900531b8b2cd45586f8bf2865ffc0e573c051db89eea727e4da1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sbom-generate",
+      "command": [
+        "node.exe",
+        "scripts/release-sbom.mjs"
+      ],
+      "started_at": "2026-12-11T10:20:17.512Z",
+      "completed_at": "2026-12-11T10:20:17.618Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sbom-schema",
+      "command": [
+        "node.exe",
+        "check-sbom.mjs"
+      ],
+      "started_at": "2026-12-11T10:20:17.618Z",
+      "completed_at": "2026-12-11T10:20:18.131Z",
+      "exit_code": 0,
+      "stdout_sha256": "69890159fb7373351ba4c83b41b949a2eb2628c397502f92d397045d14d46464",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-package",
+      "command": [
+        "node.exe",
+        "scripts/package-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T10:20:18.131Z",
+      "completed_at": "2026-12-11T10:26:00.636Z",
+      "exit_code": 0,
+      "stdout_sha256": "7f8bca98130e3e3a849c23a795141845d9c664f75b1a60252375e4402c7e9574",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "publication",
+      "command": [
+        "node.exe",
+        "scripts/publication-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T10:26:00.636Z",
+      "completed_at": "2026-12-11T10:26:01.451Z",
+      "exit_code": 0,
+      "stdout_sha256": "6459004a5053851961794de8d3127a96cd7f5395c3545789af076df1acdaefd5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at": "2026-12-11T10:26:01.451Z",
+      "completed_at": "2026-12-11T10:26:01.536Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_commit": "059a92060e79de58c04e90360d26482f62844cab",
+  "source_tree": "31dafdce244a6123fdd32943996e56329dd7cac6",
+  "historical_evidence_restored": true,
+  "completed_at": "2026-12-11T10:26:01.611Z",
+  "final_status": "",
+  "version": "0.1.0-beta.4",
+  "tested_source_files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "1b570ad80701a5b525cf7c301137479bb6e23fa2a78fa1b93b9a20e8eb84b7fb"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "0c95b5f2fb751f98a9eaec203ca80ef1662ddfedb2d2dd4b297702b3efc7eb34"
+    },
+    {
+      "path": "README.md",
+      "sha256": "897c00f595d97beb0fa35e5ca4d33addbe5c0c25b87340e09f7b421d4e1687c1"
+    },
+    {
+      "path": "docs/BETA_RELEASE_NOTES.md",
+      "sha256": "2096b18f999d75daeb18f20a93b4f2e2494b22705d5fd7bf0ff49df1ed27bb1f"
+    },
+    {
+      "path": "docs/BETA_RELEASE_RUNBOOK.md",
+      "sha256": "6a66d43fa27c631a6d0ccc44c80b8e7eae495b47fa49710f8e94c0f05c59827c"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "3ac3e44c9b37c9c9f008caacfdbb9bf169da97478c4d8f9a0f85a7161b9d7082"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "3fe85978b62ff00ef1eba8c1e9a39a81686db8df8574b63d5c4f9b45fd10a650"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT.md",
+      "sha256": "f6f239bdaeecc32238da46503b1b3f98928d987d3f0becb42ea0ed9be84814c6"
+    },
+    {
+      "path": "docs/evidence/pre-beta4-document-archives.json",
+      "sha256": "46ec4207be6c1745be47bc2d9a4a31474a4802fa77f0045a25fa0ce4a15a8d13"
+    },
+    {
+      "path": "docs/handoffs/2026-12-11-pre-beta4-HANDOFF.md",
+      "sha256": "9aa73bbe838383db24ac8ba82d7438e745320e938d17e8c76ab310ae18503ed9"
+    },
+    {
+      "path": "docs/handoffs/2026-12-11-pre-beta4-IMPLEMENTATION_STATUS.md",
+      "sha256": "bb89546af198bbb52ceb7fe5023b68703126e67bfedc669c5e876d7d7affe835"
+    },
+    {
+      "path": "docs/handoffs/2026-12-11-pre-beta4-RELEASE_AUDIT.md",
+      "sha256": "992b86e96ed1ab3819245fd701fc823e71ab0ec466a97efeee3dc8ad571ed883"
+    },
+    {
+      "path": "docs/licenses/README.md",
+      "sha256": "8bda2f3a6e09ed5b4f892353d9b1ad76dc485849ee02f502d18ccb44db15c42b"
+    },
+    {
+      "path": "docs/licenses/inventory.json",
+      "sha256": "930db0fa5f3300c2275422356e63841c4672527f39b70ad1a86464562f138aa9"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "3f21a4c0f6e63825236fd219274d1677d923fda1fe3ed6b0130ab5b8c8d2ee45"
+    },
+    {
+      "path": "web/release.mjs",
+      "sha256": "31de5d973b56515e38bc8fb3f369c882987909ffce78527ea9ef2d705e2f1e63"
+    }
+  ],
+  "web": {
+    "executed_at": "2026-12-11T10:19:35.075Z",
+    "browser": "158.0.8127.108",
+    "checks": [
+      "desktop website",
+      "demo toggle",
+      "light theme",
+      "mobile overflow",
+      "live ledger dashboard",
+      "approval disabled by default",
+      "explicit verification job completion",
+      "verification job cancellation",
+      "events",
+      "docs",
+      "keyboard skip link",
+      "unauthorized API denied"
+    ],
+    "page_errors": []
+  },
+  "accessibility": {
+    "executed_at": "2026-12-11T10:19:37.068Z",
+    "browser": "158.0.8127.108",
+    "checks": [
+      "landing-h1-exists",
+      "images-have-alt",
+      "skip-link-exists",
+      "html-lang",
+      "buttons-accessible-names",
+      "focus-styles-exist",
+      "dashboard-buttons-accessible",
+      "color-contrast-basic",
+      "theme-toggle-preserves-structure"
+    ],
+    "passed": 9
+  },
+  "sbom": {
+    "schema_version": "1",
+    "recorded_at": "2026-12-11T10:20:18.117Z",
+    "valid": true,
+    "version": "0.1.0-beta.4",
+    "components": 237,
+    "sbom_sha256": "d00b4b9b3a07baf79d4b39a21f34708541f8c7768ef36a4fc76cc97cf90b7626",
+    "format_assertions": false,
+    "schemas": [
+      {
+        "name": "spdx.schema.json",
+        "sha256": "baa9d3bd1ed57b6751b0887edead6b5063ff53ff7429cf85d476c6c94af0166e"
+      },
+      {
+        "name": "jsf-0.82.schema.json",
+        "sha256": "8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae"
+      },
+      {
+        "name": "bom-1.6.schema.json",
+        "sha256": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93"
+      }
+    ],
+    "scope": "Actual local candidate SBOM validates against retained versioned CycloneDX1.6 structural schemas. Format annotations are not asserted; this is not a downloaded published asset or OS/container inventory."
+  },
+  "native_package": {
+    "source_commit": "059a92060e79de58c04e90360d26482f62844cab",
+    "source_dirty": false,
+    "archive": "atlas-0.1.0-beta.4-windows-amd64.zip",
+    "sha256": "f81471a5bf642606f580ebcf1b024a342c491c0728da9ce7de2f2b04a4796e50",
+    "checks": [
+      "archive checksum",
+      "native extraction",
+      "dashboard and notices retained",
+      "production dependency installation",
+      "native doctor",
+      "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+      "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+      "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+      "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+      "packaged local-config inheritance, alias and file-selection fixture",
+      "packaged project-reference build and original-source consumer evidence",
+      "packaged Git-snapshot config/type packages with versioned fingerprints",
+      "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+      "narrowed configuration cannot authorize unverified integration",
+      "offline static demo conflict/control with NOT_VERIFIED"
+    ],
+    "commands": [
+      {
+        "command": "tar",
+        "args": [
+          "-xf",
+          "<checkout>/dist/packages/atlas-0.1.0-beta.4-windows-amd64.zip",
+          "-C",
+          "atlas-extracted-package-XiLMhR"
+        ],
+        "exit_code": 0,
+        "duration_ms": 264
+      },
+      {
+        "command": "cmd.exe",
+        "args": [
+          "d",
+          "s",
+          "c",
+          "pnpm install --prod --frozen-lockfile --ignore-scripts"
+        ],
+        "exit_code": 0,
+        "duration_ms": 1996
+      },
+      {
+        "command": "atlas.exe",
+        "args": [
+          "version"
+        ],
+        "exit_code": 0,
+        "duration_ms": 77
+      },
+      {
+        "command": "atlas.exe",
+        "args": [
+          "--version"
+        ],
+        "exit_code": 0,
+        "duration_ms": 31
+      },
+      {
+        "command": "atlas.exe",
+        "args": [
+          "doctor"
+        ],
+        "exit_code": 0,
+        "duration_ms": 967
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/mcp-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 13933
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/context-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 21914
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/board-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 19656
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 23866
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "benchmarks/run.mjs",
+          "--cases",
+          "rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration"
+        ],
+        "exit_code": 0,
+        "duration_ms": 65837
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--project-config"
+        ],
+        "exit_code": 0,
+        "duration_ms": 40379
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--project-references"
+        ],
+        "exit_code": 0,
+        "duration_ms": 53278
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--snapshot-packages"
+        ],
+        "exit_code": 0,
+        "duration_ms": 46072
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--imported-packages"
+        ],
+        "exit_code": 0,
+        "duration_ms": 51860
+      }
+    ]
+  },
+  "archives_verified": true,
+  "scope": "Actual clean local beta.4 candidate source059a920: focused10, Go race16 packages/220 test-subtest pass records with four explicit no-image skips, vet, both linked CLI version spellings, Node140, formatter/static build, web12/a11y9, actionlint, five cross-builds and versioned packages, native Windows15 checks/14 commands and237-component structural CycloneDX1.6 SBOM. No tag/upload/attestation/native-five/hosted result inferred. Current final-head protected CI and actual release/native gates remain mandatory; raw logs are retained privately by hash and historical tracked reports restored byte-for-byte."
+}

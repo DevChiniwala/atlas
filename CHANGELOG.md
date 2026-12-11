@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.4 — candidate, 2026-12-11
+
+Prepared after the normal PR44/45 integrations. Publication/native evidence is
+pending; this heading is not a release claim. Existing beta.3 assets remain intact.
 
 Confine policy initialization using root-relative handles and reject observed
 symlink/junction aliases before ledger initialization. Preserve existing regular

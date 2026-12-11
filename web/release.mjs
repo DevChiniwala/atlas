@@ -1,4 +1,4 @@
-export const betaVersion = "0.1.0-beta.3";
+export const betaVersion = "0.1.0-beta.4";
 export const repository = "https://github.com/DevChiniwala/atlas";
 export const betaTag = `v${betaVersion}`;
 export const betaRelease = `${repository}/releases/tag/${betaTag}`;

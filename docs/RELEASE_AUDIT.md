@@ -1,5 +1,18 @@
 # Release acceptance audit
 
+## Beta.4 candidate — gates not yet completed
+
+Merged source 102405f contains the reviewed init/task/API-log/React fixes. Its PR
+checks and source-bound artifacts pass; automatic master 48758587724 now passes all
+four jobs. Local22 candidate commands and structural SBOM checks pass with scoped
+limits in [new evidence](evidence/beta4-candidate-local.json). Beta.4 version and notes are now prepared, not released.
+New candidate checks, clean build, protected integration, exact new-tag workflow,
+eight actual downloads/provenance/SBOM and all five native archives are mandatory
+gates. Existing Site 6 still links beta.3. The beta.3 table below describes that
+released version; none of its results are promoted to beta.4. See
+[current status](IMPLEMENTATION_STATUS.md) and [release runbook](BETA_RELEASE_RUNBOOK.md).
+
+
 Updated 2026-12-11. The [previous audit](handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md)
 retains historical checkpoints. PASS means the stated scope was actually checked;
 it does not mean arbitrary projects, languages or providers are supported.
@@ -28,7 +41,7 @@ Prior tags/assets/proofs remain unchanged. Beta.1 remains affected by its
 
 | Criterion | Observed evidence / practical limit | State |
 |---|---|---|
-| Clone and build | Actual clean83f4d80 clone/build/doctor/offline demo, five local clean-provenance builds and exact-source published artifacts | PASS |
+| Clone and build | Actual clean 83f4d80 clone/build/doctor/offline demo, five local clean-provenance builds and exact-source published artifacts | PASS |
 | Doctor | Actual executable/adapter/container checks; configured client auth is not authenticated interoperability | PASS documented scope |
 | Offline preflight | No network/model key required; deterministic static fixtures | PASS |
 | Git-clean semantic conflict | AuthResponse userId/subjectId cross-file contract evidence and compiler locations | PASS |
@@ -52,7 +65,7 @@ Prior tags/assets/proofs remain unchanged. Beta.1 remains affected by its
 Runtime regressions reproduce/fix inherited Codex pipe hangs and ignored linked
 versions. Final Go 1.27.5/Node 22.24.0 local checks pass race 16 packages/205 test-subtest
 records (four explicit no-image skips), vet, Node 139, web 12/a11y 9, five cross-builds,
-native Windows15 checks and nonroot WSL7 static checks. Released-source Linux CI
+native Windows 15 checks and nonroot WSL7 static checks. Released-source Linux CI
 separately executes the new verifier and full Docker/browser suites.
 [Local scope](evidence/runtime-hardening-local.json), [runtime update](RUNTIME_UPDATE_2026-12-10.md).
 Native PR compatibility now selects beta.3/source 83f4d80; this tooling/docs batch

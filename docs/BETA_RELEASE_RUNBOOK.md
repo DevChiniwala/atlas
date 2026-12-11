@@ -1,5 +1,18 @@
 # Beta release runbook
 
+## Beta.4 preparation — current
+
+The owner requested the next verified beta after PR45 integrated102405f. The
+declared candidate is0.1.0-beta.4; no new tag/assets/native result is claimed yet.
+Complete its own protected PR checks and clean source build before creating the
+new annotated tag. Never replace beta.1/beta.2/beta.3 refs or assets. The unchanged
+release workflow checks exact tag/checkout/current master, reruns all source and
+security jobs, and publishes a new prerelease. Verify all eight anonymous files
+and exact-source attestations, validate its actual SBOM, then dispatch the native
+workflow at that exact beta.4 tag/source. Only verified published data can support
+a later native PR-pin or Site promotion. Historical beta.3 gates below stay dated.
+
+
 Published runtime/security version: [v0.1.0-beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3),
 source 83f4d80a97777f1b4633a90dc7e86ec5e1159173. Tag workflow 48635198699 passes
 source/platform/security/publisher. Eight actual asset checksums/attestations
