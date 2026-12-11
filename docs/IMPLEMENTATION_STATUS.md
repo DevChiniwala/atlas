@@ -1,122 +1,63 @@
 # Implementation status
 
-Updated 2026-12-11. Earlier milestone/test records are preserved in
-[the prior status](handoffs/2026-12-05-pre-beta2-IMPLEMENTATION_STATUS.md).
-This file distinguishes implemented code, observed execution and external limits.
+Updated 2026-12-11. Earlier milestones/failures/commands are preserved in
+[the pre-beta.3 status](handoffs/2026-12-11-pre-beta3-IMPLEMENTATION_STATUS.md).
+Complete means the stated scope has evidence, not arbitrary-project/provider support.
 
-## Runtime beta.3 candidate — implemented, not published
+## Current published release and website
 
-Codex output ingestion now bounds inherited descriptors on cancellation, parent
-exit and malformed input, projecting failed sessions rather than hanging. CLI
-version output now reads the release linker's value. New compiled-process and
-native-package assertions reproduce both original defects and test the fixes.
-Bounded I/O does not establish detached-descendant termination, remote request
-cancellation or refunded provider quota. No model is called by these fixtures.
+**Beta.3 is published** from 83f4d80a97777f1b4633a90dc7e86ec5e1159173 after normal
+PR #42 integration. All nine relevant jobs passed; tested/merged tree 94d20d04
+matches. Post-merge 48633195486 passes all four required jobs.
+[Integration](evidence/pr42-integration.json), [post-merge CI](evidence/pr42-master-ci-final.json).
 
-The final Go1.27.5 / Node22.24.0 local run passes race16 packages/205 test-subtest
-records, zero failures, four explicit no-image container skips; vet, CLI/static
-builds, Node139, web12/a11y9, all five cross-builds and native Windows15-check
-extraction. Nonroot WSL2 executes the actual development Linux archive with seven
-static checks and both version spellings. Frozen dependency audit reports zero
-advisories;237 local components retain notices. Exact commands, tested source,
-archive/toolchain hashes and scope: [final local proof](evidence/runtime-hardening-local.json).
-It is dirty-source development evidence, not published-archive proof. The
-[initial Go1.27.4 run](evidence/runtime-initial-local.json) retains original
-failing cases and focused after-fix log hashes. New security pins/image execution
-and final-head CI remain separate gates. Source declares beta.3; no new
-tag/uploaded archive/Site is claimed.
-[Fixes and remaining gates](RUNTIME_UPDATE_2026-12-10.md).
+Annotated tag 426bb1e7 resolves to that source. Tag run 48635198699 passes three
+platforms, security and publisher; release 477290732 published 2026-12-10T20:37:56Z.
+All eight actual anonymous assets/checksums and exact-source attestations pass,
+self-hosted runners denied. The actual 238-component SBOM passes CycloneDX 1.6
+structural schema; **format annotations are not asserted**.
+[Release](evidence/beta3-release-verification.json), [release CI](evidence/beta3-release-ci-final.json).
 
-## Launch support and explicit native verification
+Native run 48642936020 passes all five actual beta.3 archives, 15 logical checks/
+14 commands each, including both linked version spellings. Downloaded reports
+match digests, clean source/script and timing. Static/mock native checks are
+separate from actual Linux CI approved-container/browser execution and do not
+prove authenticated providers. [Native proof](evidence/beta3-native-published-five.json).
 
-Published native verification refuses missing/empty/incomplete tag/source inputs
-before Git/network access and invalidates prior successful reports. Manual
-dispatch has no release default; PR compatibility jobs pin actual beta.2. The
-before-fix regression records 5PASS/1FAIL; after-fix focused checks pass10/10.
-Historical beta.1 assets/identity and pure helper fixtures are preserved.
+Site version 6 deployed successfully2026-12-11T03:53:13Z from separate source 0afa6f7f.
+Anonymous hosted QA passes 97 byte hashes/five headers, HTTP304/HEAD/405/308,
+12 routes, themes 320–3840px, mobile navigation, five beta.3 links and six fixture
+tabs. Normal CSP/page errors and API requests are zero; injected inline script
+is blocked. Existing identity/public audience/design/builder are preserved; only
+static output/notices are deployed. Current manifest describes6; prior manifests,
+beta.1/beta.2 tags/assets and dated proofs remain intact.
+[Deployment](evidence/beta3-site-deployment.json), [browser](evidence/beta3-hosted-smoke.json),
+[integrity](evidence/beta3-hosted-integrity.json).
 
-Security policy reflects the published beta and confirmed monitored inbox without
-claiming actual report delivery. Support forms and the PR template integrate
-existing Claude project work with privacy/evidence guidance; conduct and release
-instructions distinguish current policy from historical publication commands.
-Claude's separate branch and unrelated changes are untouched.
+## Runtime fixes and exact local evidence
 
-Local 2026-12-09 checks pass: Go race16 packages/197 test-subtest records, vet,
-CLI/static builds, Node139, web12 and accessibility9. Four container tests are
-explicitly skipped without a selected image; UI evidence is separate from Docker
-execution. The native workflow passes actionlint and issue-form syntax was parsed
-with Prettier. Hosted GitHub form rendering is not yet verified. Exact commands,
-source hashes and limits: [local record](evidence/launch-hardening-local.json).
-All nine final-head jobs subsequently passed (core48614120890/native48614120798).
-PR #41 merged normally at d4693be with exact tested/merged tree23248ebc. The five
-downloaded native reports match archive digests, clean harness source/script,
-beta.2 source/tag and15 checks each. [Integration proof](evidence/pr41-integration.json)
-separates these actual beta.2 static/mock package results from Docker/provider
-coverage and the unpublished beta.3 candidate. Post-merge CI remains separate.
+Inherited Codex descriptors are bounded on cancellation, parent exit and malformed
+input; incomplete streams project failed sessions. Compiled fixtures hold inherited
+pipes open past assertions and reproduce original failures without provider calls.
+Both CLI spellings now read the linker version, tested in actual compiled binaries
+and extracted packages. I/O bounds do not establish detached-descendant termination,
+remote cancellation or refunded quota. [Runtime scope](RUNTIME_UPDATE_2026-12-10.md).
 
-PR #38 merged at c1b9874 with exact tested tree24f48361. Final-head47622344059 and
-post-merge47624674208 both pass all four required jobs; no repeat merge is needed.
+Final Go 1.27.5/Node 22.24.0 local checks pass race 16 packages/205 test-subtest records,
+zero failures/four explicit no-image container skips; vet, CLI/static builds,
+Node 139, web 12/a11y 9, five cross-builds and Windows15-check package. Nonroot WSL2
+runs the actual development Linux archive with seven static checks/both versions.
+Frozen audit reports zero advisories;237 local components retain notices. Scanner
+data predating official December security releases does not clear those fixes;
+official tool/image pins and license texts are separately recorded.
+[Final local proof](evidence/runtime-hardening-local.json),
+[original failures/earlier tools](evidence/runtime-initial-local.json).
 
-## Current source-only hardening
-
-[PR #37](https://github.com/DevChiniwala/atlas/pull/37) merged normally at
-3ae8422cde87f3c8df5511017607f092381dbe3b with tested/merged tree a9130572.
-Its final-head run 47501568207 and post-merge run 47504114008 both passed all
-four required platform/security jobs. Exact post-merge jobs and coverage:
-[CI record](evidence/pr37-master-ci-final.json).
-
-Post-merge a4ea67c CI run 47488148912 passes all four platform/security jobs.
-The new Git execution-boundary regression covers repository, temporary global-file
-and process-environment custom drivers with a real native-Git positive control.
-All three cases pass locally; an unsafe-root mutation is caught and production
-bytes are restored exactly. Full local Go race checks pass 16 packages with 197
-test/subtest results, zero failures and four container tests skipped because
-Docker Desktop was unavailable for that local run. `go vet ./...` passes.
-The completed Linux CI separately runs explicit container checks and the browser
-suite; local skips are retained rather than relabeled as executed tests.
-There is no shipped runtime, API, dependency, release or hosted-site change.
-Static export, web smoke12 and accessibility9 also pass locally using the
-approved fixture. UI checks do not establish local container execution.
-Exact commands and scope: [local evidence](evidence/git-driver-regression-local.json).
-
-The launch-documentation audit corrects stale README/private-preview and release
-publication claims, updates website/deployment status, and preserves the
-earlier website status verbatim. Public beta.2 metadata and all eight asset
-digests still match the recorded release, and anonymous Site HTTP returns 200
-on 2026-12-06. This availability observation does not replace the dated full
-97-asset hosted QA. Current documentation-branch checks are tracked in its PR.
-Local validation passes CLI/static builds, Go race (16 packages, 197 test/subtest
-passes, four explicit no-image container skips), vet, all 139 Node tests, web12
-and accessibility9. [Exact local commands/evidence](evidence/launch-docs-local-checks.json)
-include the corrected workspace setup and historical-archive review scope.
-
-## Current release gate
-
-Released source 89dda699 includes normal PR #35 integration with exact tested
-tree 9acd83d3. All nine final-head checks passed, including Linux Docker/browser;
-see evidence/pr35-integration.json. Actual beta.2 release 469970584 published at
-2026-12-05T03:00:11Z from that exact source. All eight downloaded artifacts and
-their exact-source attestations pass; actual 238-component SBOM schema PASS.
-
-The annotated beta.2 tag 1f896712 now points to that exact source. Tag workflow
-47467657185 passed four source/security checks and publisher. Native run 47471038060
-passes all five actual published archives,15 checks each, with downloaded artifact
-digests/source/script/timing verified. Site version 5 deployed successfully from d7b0080d
-at 2026-12-05T05:29:00Z. Actual anonymous hosted checks pass97 original byte hashes,
-five headers, HTTP304/HEAD/405/308, enforced CSP denial control and12 routes,
-both themes/mobile/downloads/dashboard token isolation with zero API/page errors.
-Exact deployment and QA evidence is in beta2-site-deployment / beta2-hosted-*.
-
-The ops-only integrity-selector follow-up has local 139 PASS/no failures/skips,
-5 Worker / 12 web / 9 accessibility checks and actual existing Site version 4 all 97 asset/header regression PASS.
-It keeps historical manifests intact and records the explicitly selected proof
-hash. Initial missing-CLI setup failure is retained in
-evidence/beta2-hosted-checker-regression.json; this is not a release/runtime result.
-
-Published beta.1 remains immutable and affected by the disclosed dependency
-advisory. Its native15-check results are functional history, not a vulnerability
-clearance. See [the security update](SECURITY_UPDATE_2026-12-05.md). Site version 5 now
-links the verified beta.2 replacement; the original release remains unchanged.
+Fresh anonymous protected-master clone passes all 16 build/preparation commands,
+five clean-provenance packages and native Windows extraction. This development
+proof is separate from published native archives. Public-mode local export passes
+all 10 preparation commands before Site packaging.
+[Clean source](evidence/beta3-clean-source-build.json), [export](evidence/beta3-public-export.json).
 
 ## Implemented and tested
 
@@ -130,29 +71,27 @@ links the verified beta.2 replacement; the original release remains unchanged.
 | Local API / MCP | Token/origin/path boundaries, explicit asynchronous approved verification, status/cancellation; mock process-error recovery | Complete within documented contract |
 | Claude / Codex adapters | Local explicit install/uninstall preserving unrelated settings, metadata normalization, honest capability flags | Complete local/mock; live UNVERIFIED |
 | Optional OpenCrawl | Runtime discovery, bounded explicit context/board consent, untrusted history, ambiguous-delivery fence and read-only reconciliation | Complete mock; real UNVERIFIED |
-| Website / dashboard | Locked V2 static export, both themes, interactive fixture/live local graph and jobs, docs/downloads, public token isolation | Complete local/hosted beta.2 |
-| Static hosting | Exact97 assets in supported Worker, five headers, per-document script CSP, no-transform, HEAD/304/404/405/308 | Site version 5 actual hosted PASS |
-| Packaging / provenance | Actual five beta.2 runtime archives, eight exact-source attestations,238-component SBOM schema and all five native15-check results validated | Published/verified |
+| Website / dashboard | Locked V2 static export, both themes, interactive fixture/live local graph and jobs, docs/downloads, public token isolation | Complete local/hosted beta.3 |
+| Static hosting | Exact97 assets in supported Worker, five headers, per-document script CSP, no-transform, HEAD/304/404/405/308 | Site version 6 actual hosted PASS |
+| Packaging / provenance | Actual five beta.3 runtime archives, eight exact-source attestations, 238-component structural SBOM schema and all five native15-check results validated | Published/verified |
 | Benchmark harness | 24 deterministic labeled synthetic cases, real Git/path/compiler/optional-container comparisons and raw results | Complete synthetic; no agent-effectiveness claim |
 
-## Latest local correction and exact commands
+## Integration tooling and documentation
 
-PR #35's initial macOS source job 145481908092 failed a release-selection denial:
-Node canonicalized /var through /private/var but the argv entry guard did not.
-A local junction reproduced 5PASS/1FAIL. Canonicalizing both paths fixes actual
-CLI execution; denial assertions still test direct and aliased paths.
+Native verification requires explicit tag/source inputs before Git/network access
+and invalidates stale successful reports. Manual dispatch has no default. PR
+compatibility now pins verified beta.3/source 83f4d80; this promotion batch needs its
+own passing current-head jobs before normal integration. Historical beta.1 identity
+and helper fixtures remain intact. [Reproduction](PUBLISHED_RELEASE_TESTS.md).
 
-- node --test scripts/published-release.test.mjs scripts/release.test.mjs:
-  10PASS, zero failures/skips, 2936.0894ms.
-- pnpm test: 138PASS, zero failures/skips, 102683.1228ms.
-- node scripts/web-smoke.mjs: 12PASS with approved fixture.
-- node scripts/a11y-smoke.mjs: 9PASS.
-- actionlint .github/workflows/published-release.yml: PASS.
-- gitleaks all-ref scan: 84commits/16.04MB, no findings.
+Earlier PR #41/#38/#37 support/native-selection/docs/Git-driver changes completed
+normal integration and source-bound CI; original failures and local container
+skips remain in the archived status. Do not repeat those merges.
 
-[Exact regression evidence](evidence/beta2-release-entry-regression.json).
-All nine current-head CI checks subsequently passed before normal integration;
-failed/superseded runs are retained. Actual release checks remain separate.
+The beta.3 pin/publication-record batch passes focused 10, Go race 16 packages/
+205 pass records (four explicit no-image skips), vet/CLI build, Node 139, static
+export, web 12/a11y 9, actionlint and workflow formatting. Historical generated
+reports are restored exactly. [Commands and scope](evidence/beta3-promotion-local.json).
 
 ## Partial, blocked and unverified
 
@@ -171,11 +110,9 @@ failed/superseded runs are retained. Actual release checks remain separate.
 
 ## Next milestone
 
-PR #41 is integrated after nine passing jobs. Complete the runtime fixes' pinned
-current-head CI and normal integration. Then publish a separately
-verified beta.3 from clean tested master and check all eight assets/provenance,
-actual SBOM and five native archives before updating the existing Site. Preserve
-beta.1/beta.2 and Site5 evidence. Do not repeat a completed merge or create an
-evidence-only follow-up. Current published proof remains beta.2/Site5.
-Optional external trials need the outstanding approval/endpoint, not another
-security-inbox confirmation. No public announcement or paid provider call is implied.
+Complete this native-pin/publication-record promotion through its own checks and
+normal protected integration. No runtime tag/asset replacement/Site deployment is
+needed. Then collect reproducible user/adversarial feedback and separately
+authorized authenticated provider/OpenCrawl evidence. Security inbox monitoring
+is confirmed; do not request it again or create a dummy report. No public
+announcement or paid provider call is implied. Avoid evidence-only PR loops.

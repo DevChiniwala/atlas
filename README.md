@@ -2,15 +2,16 @@
 
 **Parallel agents. One verified result.**
 
-**ATLAS v0.1.0-beta.2 — security update.**
-The [published beta.2](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2)
-has verified downloads, checksums and exact-source provenance. Native and hosted
-coverage is recorded separately in [implementation status](docs/IMPLEMENTATION_STATUS.md).
-This source prepares **beta.3**, with bounded Codex stream handling, correct
-linked CLI versions and Go 1.27.5 / Node 22.24.0 security pins. It retains the patched Windows
-spawn/matcher dependencies. Beta.3 is a candidate until its release workflow,
-actual downloads/provenance and native package checks complete; the existing
-public Site still serves beta.2. See the [runtime update and remaining gates](docs/RUNTIME_UPDATE_2026-12-10.md).
+**ATLAS v0.1.0-beta.3 — runtime and security update.**
+The [published beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3)
+has verified downloads, checksums and exact-source provenance. All five actual
+published native packages pass their static/mock checks, including both linked
+CLI version spellings. The public website now links these packages; its actual
+97-asset integrity and browser checks pass. Exact evidence and scope are recorded
+in [implementation status](docs/IMPLEMENTATION_STATUS.md).
+Beta.3 fixes bounded Codex stream handling and linked CLI versions, pins
+Go 1.27.5 / Node 22.24.0 and retains the patched Windows spawn/matcher dependencies.
+See the [runtime update and limits](docs/RUNTIME_UPDATE_2026-12-10.md).
 [GitHub Releases](https://github.com/DevChiniwala/atlas/releases) is authoritative
 for publication, assets and provenance; a local build does not publish a release. Existing
 [beta.1 assets](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1)
@@ -169,7 +170,7 @@ After the web build, `./bin/atlas --repo /path/to/project open` serves the dashb
 
 For public static hosting, see the [deployment guide](docs/WEBSITE_DEPLOYMENT.md). Local builds discourage indexing; an explicit validated `ATLAS_PUBLIC_ORIGIN` enables public canonical URLs and the sitemap. The dashboard remains noindex. Publishing is a separate explicit operation.
 
-The [public website](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) is accessible without signing in. Its dashboard uses labeled fixture data; run the Go engine locally for real project operations. Site version 5 links the published beta.2 packages. Deployment, hosted checks and earlier private-preview history are documented in the [deployment guide](docs/WEBSITE_DEPLOYMENT.md).
+The [public website](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) is accessible without signing in. Its dashboard uses labeled fixture data; run the Go engine locally for real project operations. Site version 6 links the published beta.3 packages. Deployment, hosted checks and earlier private-preview history are documented in the [deployment guide](docs/WEBSITE_DEPLOYMENT.md).
 
 The local API exposes resource-scoped endpoints: `/api/v1/tasks`, `/api/v1/agents`, `/api/v1/changesets`, `/api/v1/decisions`, plus graph queries at `/api/v1/graph/*`.
 

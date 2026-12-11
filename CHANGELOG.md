@@ -2,16 +2,29 @@
 
 ## Unreleased
 
-Beta.3 is an unpublished candidate. Bound inherited Codex output pipes on
+Promote native PR compatibility to the verified beta.3/source 83f4d80 pair, preserve
+explicit manual inputs and record actual release/native/Site version 6 proof. This ops/docs
+change does not create another runtime tag or modify existing release assets.
+
+## 0.1.0-beta.3 — 2026-12-10
+
+Published from 83f4d80 through tag workflow 48635198699. All eight actual downloads,
+checksums and exact-source attestations pass; actual 238-component SBOM passes
+structural CycloneDX 1.6 schema (format annotations not asserted). Native 48642936020
+passes all five actual archives, 15 logical checks/14 commands each, including
+both CLI versions. Site version 6 deployed2026-12-11 with actual 97-asset/header/12-route/
+browser/CSP-control QA. Dated proof is under docs/evidence/beta3-*.
+
+Bound inherited Codex output pipes on
 cancellation, parent exit and malformed JSON; incomplete/forced-closure runs
 project failed sessions. Read the linker's CLI version and test both spellings
-in a compiled fixture and extracted native package. Pin Go1.27.5 for local/CI/
+in a compiled fixture and extracted native package. Pin Go 1.27.5 for local/CI/
 release builds and the checksum-pinned verifier builder following the December8
-standard-library security fixes. Pin supported Node22.24.0 and its verifier image
+standard-library security fixes. Pin supported Node 22.24.0 and its verifier image
 after the Node security release; align installation/WSL/native instructions.
 Preserve earlier release assets and proofs.
-These fixes have offline regressions; actual beta.3 source/release/native/Site
-gates remain separate. Detached descendants and remote requests are not covered
+Offline regressions and actual source/release/native/Site proofs are separately
+recorded; their scopes must not be conflated. Detached descendants and remote requests are not covered
 by the I/O bound; no live-provider success or quota refund is claimed.
 
 Native published-release verification now requires an explicit tag and source
@@ -31,8 +44,8 @@ audit files retain exact prior-document archives; PR #36 tracks integration.
 
 Published from 89dda699 with all eight actual downloads/provenance verified and
 the 238-component SBOM schema validated. Run 47471038060 verifies all five native
-published targets,15 checks each. Site version 5 from d7b0080d passes all 97 asset hashes and
-headers, HTTP controls, enforced CSP denial,12 routes/themes/mobile and
+published targets, 15 checks each. Site version 5 from d7b0080d passes all 97 asset hashes and
+headers, HTTP controls, enforced CSP denial, 12 routes/themes/mobile and
 public dashboard isolation. These are early-beta results, not live-provider or
 independent security certification. Actual beta.2 evidence is under docs/evidence.
 

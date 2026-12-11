@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11 03:53:13 UTC",
+  "project_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d",
+  "version_id": "appgprj_6b0829817a648191b0ca4966bd0e4e1d~appgver_731ccfb05c708191a2dfb4d7256bf145",
+  "version_number": 6,
+  "deployment_id": "appgdep_6b1b739dfc808191923685bdbfaf0dc5",
+  "status": "succeeded",
+  "updated_at": "2026-12-11T03:53:13.275850+00:00",
+  "url": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "site_source": "0afa6f7fe0f29056517a78e5b877f95c0ff0be74",
+  "release_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+  "release_tag": "v0.1.0-beta.3",
+  "worker_sha256": "00ba35559eb050a70bb76e7f1d96da1b4afeb90383203fa6d3cdaafa50422054",
+  "worker_bytes": 3137511,
+  "assets": 97,
+  "static_bytes": 2318752,
+  "audience": "public (preserved)",
+  "archive_input": {
+    "format": "tar.gz",
+    "sha256": "7594cbe3d3e5296cb470e43e8c0542e8ea4ae4127d7c926650fab7d7a22257aa",
+    "bytes": 813306
+  },
+  "saved_archive": {
+    "format": "tar",
+    "content_hash": "sha256:275e32dc7876065d6ae5ab54941a48b526874fe8c6709a4f7d0df5f23de7758a",
+    "bytes": 3153920,
+    "files": 3
+  },
+  "retained_builder_sha256": "56de467c3b1ee252ae3a613d589fc836c8bb51acfd9ca579ce6dd81f5feb444e",
+  "retained_builder_output_matches_core": true,
+  "scope": "Existing Site identity/audience and locked design retained; static output only. Native tool terminal success and separate actual anonymous byte/header/browser evidence; no engine, local state, sessions or credentials deployed."
+}
