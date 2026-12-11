@@ -1,5 +1,18 @@
 # Upstream audit — 2026-11-24
 
+## 2026-12-12 — font and dependency-major policy review
+
+The pinned Geist1.4.2 npm archive was SHA512-verified against official registry
+metadata. Its original variable WOFF2 and LICENSE.TXT match the checked-in font
+and full OFL1.1 notice ([byte proof](../evidence/geist-font-verification.json)).
+Sources: https://registry.npmjs.org/geist/1.4.2 and
+https://www.npmjs.com/package/geist/v/1.4.2. No implementation source is copied.
+
+GitHub's [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
+confirms dependency-specific ignore rules with version-update:semver-major.
+Apply this to runtime typings/Compiler API majors; patch/minor proposals remain
+eligible. No provider API is added or invoked.
+
 Inspected official repository files, releases and documentation during this build.
 
 ## Hosted response headers — 2026-12-04

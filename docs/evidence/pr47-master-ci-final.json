@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T19:01:20.980Z",
+  "source_commit": "b2daacd5d1b2aeb3dec525a2b5e6f12d74597fb0",
+  "run_id": 48830315667,
+  "url": "https://github.com/DevChiniwala/atlas/actions/runs/48830315667",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 150142632085,
+      "name": "test (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150142632824,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150142632884,
+      "name": "test (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 150142632992,
+      "name": "security",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Actual automatic post-PR47 master workflow; all four jobs pass. Original PR47 nine-job artifact proof is separate."
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 355" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">ATLAS — 4-Stage Integration Pipeline</title>
+  <desc id="desc">Four stages of ATLAS integration: Detect with preflight, Coordinate via graph and leases, Verify inside a tmpfs container, and Land via staging CAS.</desc>
+  <defs>
+    <pattern id="grid-pipe-light" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E6E3D8" stroke-width="0.9"/>
+  </pattern>
+  </defs>
+  <style>
+    text { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow-rail { stroke-dasharray: 6 9; animation: atlasFlow 1.8s linear infinite; }
+      .flow-rail-slow { stroke-dasharray: 5 9; animation: atlasFlow 2.6s linear infinite; }
+      .pulse-dot { animation: atlasPulse 2.4s ease-in-out infinite; }
+      .cursor-blink { animation: atlasBlink 1.1s step-end infinite; }
+    }
+    @keyframes atlasFlow { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+    @keyframes atlasPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
+    @keyframes atlasBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    
+  </style>
+  
+  <rect x="0.75" y="0.75" width="1198.5" height="353.5" rx="18" fill="#F7F5EF" stroke="#D5D5CB" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="353" rx="18" fill="url(#grid-pipe-light)" opacity="0.45"/>
+  
+  <g transform="translate(40, 32)">
+    <circle cx="5" cy="5" r="4" fill="#3B6200"/>
+    <text x="18" y="9" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#545D56" letter-spacing="1.6">HOW ATLAS WORKS · CONTROLLED INTEGRATION</text>
+    <text x="0" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#10140E" letter-spacing="-0.6">Four explicit stages from parallel branches to verified staging</text>
+    
+  </g>
+  <g transform="translate(40, 118)">
+      <rect width="258" height="174" rx="14" fill="#FFFFFF" stroke="#D5D5CB" stroke-width="1.2"/>
+      <text x="18" y="28" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#3B6200">01</text>
+      <g transform="translate(220, 14) scale(0.8333333333333334)"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#545D56" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="#545D56" stroke-width="2" stroke-linecap="round"/></g>
+      <text x="44" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#10140E">Detect</text>
+      <rect x="14" y="44" width="230" height="28" rx="7" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="24" y="62" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#3B6200">$ atlas preflight a b</text>
+      <text x="18" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Private bare ODB merge-tree</text><text x="18" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· TS 6.0.3 closed virtual FS</text><text x="18" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Flags CONTRACT_BREAK or</text><text x="18" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· UNKNOWN on missing context</text>
+    </g><line x1="298" y1="205" x2="327" y2="205" stroke="#C7C9BC" stroke-width="2"/>
+        <line x1="298" y1="205" x2="327" y2="205" stroke="#3B6200" stroke-width="2" class="flow-rail"/>
+        <path d="M321 200l6 5-6 5" fill="none" stroke="#3B6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(327, 118)">
+      <rect width="258" height="174" rx="14" fill="#FFFFFF" stroke="#D5D5CB" stroke-width="1.2"/>
+      <text x="18" y="28" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#3B6200">02</text>
+      <g transform="translate(220, 14) scale(0.8333333333333334)"><circle cx="6" cy="7" r="2.5" fill="none" stroke="#545D56" stroke-width="1.8"/><circle cx="18" cy="7" r="2.5" fill="none" stroke="#545D56" stroke-width="1.8"/><circle cx="12" cy="18" r="2.5" fill="none" stroke="#545D56" stroke-width="1.8"/><path d="M8.3 8.2L10.8 15.8M15.7 8.2L13.2 15.8M8.5 7h7" stroke="#545D56" stroke-width="1.6" stroke-linecap="round"/></g>
+      <text x="44" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#10140E">Coordinate</text>
+      <rect x="14" y="44" width="230" height="28" rx="7" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="24" y="62" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#3B6200">$ atlas graph / claim</text>
+      <text x="18" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Advisory epoch-fenced leases</text><text x="18" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Intent overlap risk checks</text><text x="18" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Affected consumers, stale</text><text x="18" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· decisions &amp; receipt coverage</text>
+    </g><line x1="585" y1="205" x2="614" y2="205" stroke="#C7C9BC" stroke-width="2"/>
+        <line x1="585" y1="205" x2="614" y2="205" stroke="#3B6200" stroke-width="2" class="flow-rail"/>
+        <path d="M608 200l6 5-6 5" fill="none" stroke="#3B6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(614, 118)">
+      <rect width="258" height="174" rx="14" fill="#EDF6D3" stroke="#84A92C" stroke-width="1.5"/>
+      <text x="18" y="28" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#3B6200">03</text>
+      <g transform="translate(220, 14) scale(0.8333333333333334)"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.5-7.5 9.8-4.4-1.3-7.5-5.2-7.5-9.8V6L12 3z" fill="none" stroke="#3B6200" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2.1 2.1L15.3 10" fill="none" stroke="#3B6200" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="44" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#10140E">Verify</text>
+      <rect x="14" y="44" width="230" height="28" rx="7" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="24" y="62" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#3B6200">$ atlas verify a b</text>
+      <text x="18" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Requires approved policy SHA</text><text x="18" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Streams blobs to tmpfs runner</text><text x="18" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· network=none, nonroot 65534</text><text x="18" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Binds immutable receipt hash</text>
+    </g><line x1="872" y1="205" x2="901" y2="205" stroke="#C7C9BC" stroke-width="2"/>
+        <line x1="872" y1="205" x2="901" y2="205" stroke="#3B6200" stroke-width="2" class="flow-rail"/>
+        <path d="M895 200l6 5-6 5" fill="none" stroke="#3B6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(901, 118)">
+      <rect width="258" height="174" rx="14" fill="#FFFFFF" stroke="#D5D5CB" stroke-width="1.2"/>
+      <text x="18" y="28" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#3B6200">04</text>
+      <g transform="translate(220, 14) scale(0.8333333333333334)"><circle cx="7" cy="6" r="2.3" fill="none" stroke="#545D56" stroke-width="1.8"/><circle cx="17" cy="8" r="2.3" fill="none" stroke="#545D56" stroke-width="1.8"/><circle cx="7" cy="18" r="2.3" fill="none" stroke="#545D56" stroke-width="1.8"/><path d="M7 8.5v7M17 10.5c0 4-3.5 4.5-10 4.5" fill="none" stroke="#545D56" stroke-width="1.8" stroke-linecap="round"/></g>
+      <text x="44" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#10140E">Land</text>
+      <rect x="14" y="44" width="230" height="28" rx="7" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="24" y="62" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#3B6200">$ atlas land --receipt ID</text>
+      <text x="18" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Re-derives manifest &amp; OIDs</text><text x="18" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Verifies PASS &amp; check exits</text><text x="18" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Atomic git update-ref CAS</text><text x="18" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Writes refs/heads/atlas/* only</text>
+    </g>
+  <rect x="40" y="304" width="1120" height="34" rx="9" fill="#F1EEE5" stroke="#D5D5CB"/>
+  <text x="56" y="325" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#545D56">EXIT CODES:</text>
+  <circle cx="166" cy="322" r="4" fill="#3B6200"/>
+      <text x="176" y="326" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#10140E">0</text>
+      <text x="189" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Success / no conflict</text><circle cx="358.5" cy="322" r="4" fill="#A72E1C"/>
+      <text x="368.5" y="326" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#10140E">1</text>
+      <text x="381.5" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Conflict / FAIL / refused</text><circle cx="577" cy="322" r="4" fill="#9A5B00"/>
+      <text x="587" y="326" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#10140E">2</text>
+      <text x="600" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Invalid args or policy</text><circle cx="776" cy="322" r="4" fill="#9A5B00"/>
+      <text x="786" y="326" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#10140E">3</text>
+      <text x="799" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">UNKNOWN / NOT_VERIFIED</text><circle cx="975" cy="322" r="4" fill="#A72E1C"/>
+      <text x="985" y="326" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#10140E">4</text>
+      <text x="998" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Execution / env error</text>
+</svg>

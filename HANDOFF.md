@@ -1,5 +1,31 @@
 # ATLAS coordination handoff
 
+## Current review batch — 2026-12-12
+
+PR47 merged at b2daacd5d1b2aeb3dec525a2b5e6f12d74597fb0; automatic master
+CI48830315667 passes all four jobs. [Actual result](docs/evidence/pr47-master-ci-final.json).
+Do not repeat its release/native/Site7 work. Published beta.4 and Site7 remain
+at their separate sources below; the new homepage is not deployed.
+
+The owner requested all open PRs reviewed/integrated and clean working trees.
+codex/pr-review-dec12 preserves original PR48 c338a1b and PR49 5431d10 ancestry
+in one candidate. PR48 Linux fails on an old heading; update all four consumers.
+Apply/test the declared Geist font. The README terminal must label its output
+illustrative, configure a valid policy before approval and use distinct compatible
+control refs. Correct graph API paths. Verify original font bytes/license and
+benchmark diagram claims. The candidate still needs local and protected CI checks.
+
+PR28 (Node26 definitions against supported Node22) and PR30 (incompatible TS7
+Compiler API) are closed with reasons, not merged. Dependabot major exclusions
+retain patch/minor proposals and require explicit runtime/API major migrations.
+
+All 11 unfinished files in original master and beta-release-dec04 were preserved
+in byte-verified private backups and named local stashes. Restore instructions
+and exact OIDs: D:/OpenSource/reviews/atlas-pr-cleanup-2026-12-12/RESTORE-WIP.md.
+No unfinished payload was pushed. Claude foundation-wave-a remains clean and
+unpublished at1bcdf8a. Prune only known merged/rejected refs after a recoverable
+archive and exact head checks. No force update or protection bypass.
+
 Updated 2026-12-11. Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md first.
 [Exact pre-publication records](docs/evidence/pre-beta4-publication-archives.json)
 retain earlier pending states; do not repeat completed merges/tags/dispatches/deployments.
@@ -74,9 +100,9 @@ this batch. atlas-beta4-release-dec11 is frozen at 27fb5bd; the independent rele
 checkout atlas-beta4-build-dec11 is frozen at 619f3e4. The separate Site repo owns
 216d4a33b80430aa76890f721021e4f6f686c316; preserve its project ID and audience.
 
-Original master 8a549ba has three tracked edits and untracked scripts/ci-step.mjs;
-Claude foundation-wave-a at 1bcdf8a is unpublished. Never reset, clean, rebase or
-concurrently edit these worktrees. Use normal expected-head PR merges; no direct
+Original master 8a549ba's unfinished files are privately backed up and stashed
+under the owner's cleanup request, with original bytes recoverable. Claude
+foundation-wave-a at1bcdf8a stays unpublished and preserved. Use normal expected-head PR merges; no direct
 master push, force update, tag/asset replacement or protection bypass. Four strict
 Actions-app-bound checks include admins and resolved conversations. Review count
 zero is not independent human approval.
@@ -120,3 +146,21 @@ the existing recorded approved fixture, not current-image execution evidence.
 [Exact commands and output hashes](docs/evidence/beta4-promotion-local.json).
 The later documentation commit needs its own final-head protected CI; check the
 promotion PR's state before repeating integration. Tags and Site 7 stay immutable.
+
+## Combined review checks — 2026-12-12
+
+All 20 recorded commands passed at clean afb7234: Go race across16 packages,
+vet, Node140, formatting/static build, static conflict/control, Chromium
+dashboard19, homepage32 (including actual Geist loading/application), web12,
+a11y9, axe32 selected states with zero violations, publication metadata and
+strict-CSP Worker checks. Existing local approved browser fixture tests job
+lifecycle only; static demo remains NOT_VERIFIED without an image. Current
+protected CI must supply its own Docker/multi-browser proof.
+
+All16 SVGs passed XML/accessibility-title/text-bounds checks and local browser
+renders, with63 existing README paths. The benchmark plate matches its dated
+Nov27 synthetic evidence; it is not a current speed or real-agent result.
+Standalone SVG screenshot capture timed out; the successful render uses HTML
+embedding, matching README presentation. One private test cleanup allowlist
+omission was corrected after preserving all successful reports.
+[Exact commands, output hashes and scope](docs/evidence/pr48-49-local.json).

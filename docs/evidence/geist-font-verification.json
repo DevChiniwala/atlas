@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-11T18:58:41.708Z",
+  "version": "1.4.2",
+  "source": "https://registry.npmjs.org/geist/-/geist-1.4.2.tgz",
+  "registry_integrity": "sha512-OQUga/KUc8ueijck6EbtT07L4tZ5+TZgjw8PyWfxo16sL5FWk7gNViPNU8hgCFjy6bJi9yuTP+CRpywzaGN8zw==",
+  "archive_sha256": "6e060718c2c3e681848773b09764a1c22161bad34bc9d52cea369b10c83bbfea",
+  "font_entry": "package/dist/fonts/geist-sans/Geist-Variable.woff2",
+  "font_sha256": "46525b05bbf4527d263f8624ca7024c7d0dce3c64430267d30c31c6dd3821e4d",
+  "license_entry": "package/LICENSE.TXT",
+  "license_sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+  "unmodified_font": true,
+  "complete_original_license": true
+}

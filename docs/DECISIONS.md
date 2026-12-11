@@ -1,5 +1,18 @@
 # Engineering decisions
 
+## 2026-12-12 — combined PR review and recoverable cleanup
+
+Preserve original PR48/49 commits in a codex integration branch and check their
+combination. Update every stale headline consumer instead of weakening browser
+checks. Apply the declared font and prove it loads; verify exact Geist1.4.2 bytes
+and its full OFL notice. Terminal diagrams are illustrations, not API captures:
+approval needs configured checks/image, and conflicting refs cannot pass without
+new compatible inputs. Close unsupported Node26/TS7 proposals and exclude their
+automatic major migrations while retaining patch/minor proposals. Preserve local
+unfinished bytes/patches in private backups and named stashes before cleaning
+working trees. Keep unmerged work recoverable; prune only verified merged or
+explicitly rejected refs after an archive and exact ref checks.
+
 26. CI artifacts must describe the current job, not checked-in historical files.
 Use a fresh, ignored job-start marker and require matching source, time,
 platform, successful commands and static/Docker phase before collecting native

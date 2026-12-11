@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — reviewed homepage and README
+
+Review PR48/49 together: terminal-led responsive homepage, self-hosted Geist1.4.2
+with original OFL notice, themed README SVGs and factual CLI/sandbox guides. Fix
+all stale headline consumers and actually apply/test the font. Label terminal
+illustrations, require configured policy approval and use distinct compatible
+control refs. Close unsupported Node26/TS7 proposals and exclude automatic major
+updates until migration is reviewed. This does not replace beta.4 or deploy Site8.
+
 ## 0.1.0-beta.4 — 2026-12-11
 
 Published from 619f3e4 after normal PR44/45/46 integration. Tag 48770868495

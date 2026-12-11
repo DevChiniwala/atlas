@@ -1,5 +1,19 @@
 # Implementation status
 
+## Review checkpoint — 2026-12-12
+
+Completed: PR47 integrated at b2daacd; automatic master CI48830315667 passes all
+four jobs ([evidence](evidence/pr47-master-ci-final.json)). PR28/30 are closed as
+incompatible with Node22/TypeScript6.0.3, with review reasons. All 11 unfinished
+files in two worktrees are privately backed up and stashed under the owner's
+cleanup request; unpublished Claude work is preserved.
+
+Partially completed: review PR48/49 together; fix stale homepage assertions,
+font application and misleading README terminal steps; verify SVG claims/font
+licensing, run local checks and normal protected integration. Prune only known
+merged/rejected refs after a history archive. The redesign remains source-only;
+published beta.4 and Site7 remain unchanged. New test results need separate proof.
+
 Updated 2026-12-11. [Exact earlier records](evidence/pre-beta4-publication-archives.json)
 retain commands, failures and dated pending states. Completed means the stated
 scope has evidence, not arbitrary-project safety.
@@ -108,3 +122,21 @@ the existing recorded approved fixture, not current-image execution evidence.
 [Exact commands and output hashes](evidence/beta4-promotion-local.json).
 The later documentation commit needs its own final-head protected CI; check the
 promotion PR's state before repeating integration. Tags and Site 7 stay immutable.
+
+## Combined review checks — 2026-12-12
+
+All 20 recorded commands passed at clean afb7234: Go race across16 packages,
+vet, Node140, formatting/static build, static conflict/control, Chromium
+dashboard19, homepage32 (including actual Geist loading/application), web12,
+a11y9, axe32 selected states with zero violations, publication metadata and
+strict-CSP Worker checks. Existing local approved browser fixture tests job
+lifecycle only; static demo remains NOT_VERIFIED without an image. Current
+protected CI must supply its own Docker/multi-browser proof.
+
+All16 SVGs passed XML/accessibility-title/text-bounds checks and local browser
+renders, with63 existing README paths. The benchmark plate matches its dated
+Nov27 synthetic evidence; it is not a current speed or real-agent result.
+Standalone SVG screenshot capture timed out; the successful render uses HTML
+embedding, matching README presentation. One private test cleanup allowlist
+omission was corrected after preserving all successful reports.
+[Exact commands, output hashes and scope](evidence/pr48-49-local.json).
