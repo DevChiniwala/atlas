@@ -1,5 +1,17 @@
 # Release acceptance audit
 
+## Beta.4 candidate — gates not yet completed
+
+Merged source102405f contains the reviewed init/task/API-log/React fixes. Its PR
+checks and source-bound artifacts pass; automatic master48758587724 has its own
+final observation pending. Beta.4 version and notes are now prepared, not released.
+New candidate checks, clean build, protected integration, exact new-tag workflow,
+eight actual downloads/provenance/SBOM and all five native archives are mandatory
+gates. Existing Site6 still links beta.3. The beta.3 table below describes that
+released version; none of its results are promoted to beta.4. See
+[current status](IMPLEMENTATION_STATUS.md) and [release runbook](BETA_RELEASE_RUNBOOK.md).
+
+
 Updated 2026-12-11. The [previous audit](handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md)
 retains historical checkpoints. PASS means the stated scope was actually checked;
 it does not mean arbitrary projects, languages or providers are supported.

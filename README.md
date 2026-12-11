@@ -4,9 +4,9 @@
 
 **Parallel agents. One verified result.**
 
-Current source adds unreleased task lifecycle commands and contributor improvements.
-Use a source build for those additions; published beta.3 packages remain bound to
-83f4d80 and the public website remains the separately verified Site version6.
+Beta.4 is being prepared with the reviewed initialization, task, diagnostic and
+React runtime fixes. It is not published yet; use a source build for these additions.
+Published beta.3 remains bound to83f4d80, and the public website remains Site6.
 
 **ATLAS v0.1.0-beta.3 — runtime and security update.**
 The [published beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3)

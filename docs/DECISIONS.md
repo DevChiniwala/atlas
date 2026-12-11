@@ -250,3 +250,12 @@ Original29/31/39/40 heads are retained, with reviewed fixes and accurate guides.
 Root-relative init follows the same observed-alias boundary as policy reads.
 Published beta.3 assets and Site6 are immutable separate sources. New source
 changes need their own clean build, local checks and normal protected CI.
+
+## 2026-12-11 — new beta for the reviewed product fixes
+
+Declare beta.4 in its own codex worktree after PR45, preserve all old tags/assets,
+and use the unchanged protected/new-tag release workflow. New source evidence
+cannot replace published checksums, exact-source attestations or native execution.
+Keep the beta.3 PR compatibility pin until beta.4 has actual native-five evidence.
+Public-site identity/design/audience and Site6 proof remain separate. Paid provider
+trials and remote context remain opt-in/unverified; no dependency major is added.

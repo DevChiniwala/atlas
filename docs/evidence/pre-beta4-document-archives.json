@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T10:11:56.880Z",
+  "source_commit": "102405f81b0812c48c5862a278b0b97658a80f31",
+  "scope": "Verbatim source snapshots; dated pending states and relative links are retained, not promoted to new evidence.",
+  "archives": [
+    {
+      "original": "HANDOFF.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta4-HANDOFF.md",
+      "bytes": 14343,
+      "sha256": "9aa73bbe838383db24ac8ba82d7438e745320e938d17e8c76ab310ae18503ed9"
+    },
+    {
+      "original": "docs/IMPLEMENTATION_STATUS.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta4-IMPLEMENTATION_STATUS.md",
+      "bytes": 12841,
+      "sha256": "bb89546af198bbb52ceb7fe5023b68703126e67bfedc669c5e876d7d7affe835"
+    },
+    {
+      "original": "docs/RELEASE_AUDIT.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta4-RELEASE_AUDIT.md",
+      "bytes": 6228,
+      "sha256": "992b86e96ed1ab3819245fd701fc823e71ab0ec466a97efeee3dc8ad571ed883"
+    }
+  ]
+}
