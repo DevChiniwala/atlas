@@ -230,3 +230,13 @@ installer, unbounded clean target and unexecuted ESLint/golangci configurations;
 they must not be represented as validated tooling. Complete runtime packages are
 the supported installation layout. Broader lint adoption needs its own pinned
 tool/version audit and actual execution, not configuration-only scaffolding.
+
+## 2026-12-11 — review related CI action majors as one candidate
+
+Integrate original heads of PRs #24–#27 into a codex review branch and test the
+combined workflows once through normal protected CI. This preserves ancestry and
+avoids treating four independent green runs as proof of their combination.
+Retain full SHA pins, runtime/security policy and existing public runner matrix.
+Make go.sum cache keys, disabled Node package caching and ZIP artifact format
+explicit to preserve the verifier/proof collection boundaries across action majors.
+No release tag, asset replacement or Site deployment is part of this update.

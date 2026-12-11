@@ -136,5 +136,15 @@ directory/file aliases, including Windows junctions, before initializing the led
 Two real Windows cases fail before and pass after (zero skips); existing regular
 policy content is preserved and newly created policy remains unapproved. This is
 not a same-privilege filesystem transaction. Full combined-source checks remain
-pending. See [exact regression](docs/evidence/init-alias-regression.json) from the
-root, or `docs/evidence/init-alias-regression.json`. Published beta.3/Site6 unchanged.
+pending. See [exact regression](evidence/init-alias-regression.json). Published beta.3/Site6 unchanged.
+
+## Open-PR action review — 2026-12-11
+
+The #24–#27 candidate updates four remotely executed MIT GitHub Actions with
+verified upstream tag/commit bindings. The product remains Go1.27.5/Node22.24.0.
+Explicit go.sum cache keys, disabled Node package-manager caches and ZIP artifacts
+preserve existing proof/privilege boundaries. Original PR head commits are retained.
+Local checks and current-head hosted execution are distinct; require completed
+combined platform/security/native jobs before merging. This does not publish a
+runtime or redeploy the Site. Exact local commands are recorded in
+[action review evidence](evidence/actions-review-local.json).

@@ -368,3 +368,28 @@ docker-node revisionb2c4882ec26580c99b471818debd76e04aac40d7. Keep earlier Node
 results dated; the new pair needs its own tests. No npm dependency/module major,
 paid provider call or user policy is changed by this pin. Node remains external
 to runtime archives; the official container base retains its bundled notices.
+
+## Reviewed GitHub Actions updates — 2026-12-11
+
+PRs #24–#27 are integrated as one combined candidate, preserving their original
+head commits. Exact upstream tags resolve to these full commits, verified through
+the GitHub API. All four licenses are MIT and their action runtime is Node24;
+the ATLAS runtime remains pinned to Node22.24.0 and Go1.27.5.
+
+| Action | Version / verified commit | Primary source |
+|---|---|---|
+| checkout | v7.0.1 / 3d3c42e5aac5ba805825da76410c181273ba90b1 | https://github.com/actions/checkout/tree/v7.0.1 |
+| setup-go | v7.1.0 / d8cbb8045d7f43706b9177cceb36c1f91a6644d5 | https://github.com/actions/setup-go/tree/v7.1.0 |
+| setup-node | v7.2.0 / 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce | https://github.com/actions/setup-node/tree/v7.2.0 |
+| upload-artifact | v7.0.2 / cf430e030ddbb5b0abf93d22962f4752f3646cd9 | https://github.com/actions/upload-artifact/tree/v7.0.2 |
+
+Checkout's credential location changed to runner temporary storage; ATLAS does
+not mount those credentials into verifier containers. These workflows use
+standard hosted runners, not a new self-hosted runner. setup-go now explicitly
+keys caches from go.sum. Automatic package-manager caches are disabled explicitly
+for setup-node, including the privileged release job. Artifact uploads explicitly
+retain ZIP archives because the proof collectors verify downloaded archive digests.
+Inputs/permissions, exact-source checks and runtime versions are otherwise retained.
+No action implementation is copied into ATLAS distributions. Combined CI/native
+execution remains a separate merge requirement; upstream compatibility notes are
+not execution evidence.
