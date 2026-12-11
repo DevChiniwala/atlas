@@ -68,6 +68,12 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
 
+- PR50 run48857640974 passed security/Windows/macOS but Linux benchmark fixture
+  rename-field returned NOT_VERIFIED (expected FAIL); other23 matched. Its full
+  report was not uploaded by the former success-only artifact step; root cause
+  remains unverified. Preserve the current untracked benchmark report after
+  failure and print failed fixture verdict/reason/check metadata. No gate or
+  expectation is weakened. Updated head needs all four green checks to merge.
 - Reviewed and normally merged PR #44 at 0df94bb (originals 24–27) and PR #45 at
   102405f (originals 29/31/39/40). Only #28/#30 remain held: Node 26 typings
   mismatch supported Node 22, and TS7 lacks the compatible Compiler API.

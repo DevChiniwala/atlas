@@ -1,5 +1,12 @@
 # Implementation status
 
+PR50 run48857640974: security/Windows/macOS PASS; Linux benchmark rename-field
+returned NOT_VERIFIED instead of expected FAIL, with other23 expectations met.
+Full failing report was lost to the former success-only artifact condition.
+Cause is unverified. CI now preserves its current benchmark attempt on failure and the
+benchmark logs failed verdict/reason/check metadata. This is observability,
+not a verified runtime fix. Require the updated head's complete checks to pass.
+
 ## Review checkpoint — 2026-12-12
 
 Completed: PR47 integrated at b2daacd; automatic master CI48830315667 passes all
