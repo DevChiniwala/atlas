@@ -1,0 +1,347 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T09:26:19.378Z",
+  "completed": true,
+  "files": [
+    "README.md",
+    "HANDOFF.md",
+    "CONTRIBUTING.md",
+    "docs/API_REFERENCE.md",
+    "docs/QUICKSTART.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/DECISIONS.md",
+    "docs/research/upstreams.md"
+  ],
+  "checked": [
+    {
+      "file": "README.md",
+      "target": "docs/IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/RUNTIME_UPDATE_2026-12-10.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/SECURITY_UPDATE_2026-12-05.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BENCHMARKS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/RELEASE_AUDIT.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BOARD_NOTIFICATIONS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/PROTOCOL.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/TYPESCRIPT_ANALYZER.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/DEPENDENCY_IMPORT.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/BOARD_NOTIFICATIONS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/OPENCRAWL.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/PACKAGE_README.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/WEBSITE_DEPLOYMENT.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/WEBSITE_DEPLOYMENT.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/AGENT_ADAPTERS.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/OPENCRAWL.md"
+    },
+    {
+      "file": "README.md",
+      "target": "THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "file": "README.md",
+      "target": "CONTRIBUTING.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/PROTOCOL.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/ARCHITECTURE.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/API_REFERENCE.md"
+    },
+    {
+      "file": "README.md",
+      "target": "docs/QUICKSTART.md"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/pre-beta3-document-archives.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/pr42-integration.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/pr42-master-ci-final.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-release-verification.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-release-ci-final.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-native-published-five.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-site-deployment.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-hosted-smoke.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-hosted-integrity.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/SECURITY_UPDATE_2026-12-05.md"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/product-review-local.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/runtime-hardening-local.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-clean-source-build.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/beta3-promotion-local.json"
+    },
+    {
+      "file": "HANDOFF.md",
+      "target": "docs/evidence/init-alias-regression.json"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "target": "docs/PACKAGE_README.md"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "target": "README.md"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "target": "docs/ARCHITECTURE.md"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "target": "docs/PROTOCOL.md"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "target": "docs/IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "target": "SECURITY.md"
+    },
+    {
+      "file": "docs/API_REFERENCE.md",
+      "target": "PROTOCOL.md"
+    },
+    {
+      "file": "docs/API_REFERENCE.md",
+      "target": "../pkg/protocol/contracts.schema.json"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "PACKAGE_README.md"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "../README.md#verify-the-exact-candidate"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "PROTOCOL.md#policy"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "ARCHITECTURE.md"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "API_REFERENCE.md"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "PROTOCOL.md"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "target": "AGENT_ADAPTERS.md"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "handoffs/2026-12-11-pre-beta3-IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/pr44-integration.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/product-review-local.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/infrastructure-regressions.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/init-alias-regression.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/dependency-review.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/readme-diagrams-local.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/product-review-links.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/pr42-integration.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/pr42-master-ci-final.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-release-verification.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-release-ci-final.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-native-published-five.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-site-deployment.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-hosted-smoke.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-hosted-integrity.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "RUNTIME_UPDATE_2026-12-10.md"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/runtime-hardening-local.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/runtime-initial-local.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-clean-source-build.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-public-export.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "PUBLISHED_RELEASE_TESTS.md"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/beta3-promotion-local.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/init-alias-regression.json"
+    },
+    {
+      "file": "docs/IMPLEMENTATION_STATUS.md",
+      "target": "evidence/actions-review-local.json"
+    },
+    {
+      "file": "docs/research/upstreams.md",
+      "target": "../evidence/dependency-review.json"
+    },
+    {
+      "file": "docs/research/upstreams.md",
+      "target": "../evidence/readme-diagrams-local.json"
+    }
+  ],
+  "errors": [],
+  "scope": "Local relative Markdown path and heading-anchor verification; external links are not asserted."
+}

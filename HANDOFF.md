@@ -43,6 +43,28 @@ Do not repeat completed merges, releases, dispatches or deployments.
 
 ## Codex completed work
 
+- Reviewed the open PR batch in isolated codex worktrees. PR44 merged normally at
+  0df94bb after all nine relevant jobs and all five native artifact bindings passed;
+  its post-merge48722928528 also passes all four jobs. Original24–27 are merged.
+- Product candidate codex/review-infrastructure-dec11 retains original29/31/39/40
+  heads with the reviewed corrections. All17 local commands pass at clean source
+  74b8015: Go race16 packages/220 pass records (four explicit no-image skips),
+  Node140, vet/build, formatter/static export, web12/a11y9, workflow lint, five
+  cross-builds/packages, clean provenance and actual Windows15 package checks.
+  [Commands, file hashes and limits](docs/evidence/product-review-local.json).
+- Fixed repeated-clock task transitions, transaction rollback/error classification,
+  raw API query diagnostics and policy-init directory aliases. Symlink/junction
+  cases fail before and pass after with zero Windows skips. Existing policy bytes
+  remain intact; task completion remains advisory. Compatible React/DOM19.3.1 and
+  Playwright1.65.2 are tested; Node typings stay22.x and TypeScript stays6.0.3.
+- Retained the approved logo, corrected setup/API guides and parsed/rendered five
+  README diagrams in both themes, including visual inspection. Historical generated
+  reports are restored byte-for-byte. PR28/30 remain held with reproduced reasons.
+  The candidate PR's GitHub state is authoritative for current-head CI/integration;
+  check it before taking action and never repeat a completed merge. Published
+  beta.3/Site6 are separate immutable sources. Original dirty master and Claude's
+  unpublished foundation-wave-a work remain untouched.
+
 - Bounded inherited Codex stdout/stderr on cancellation, parent exit and malformed
   JSON; failed/truncated streams project failed sessions. Compiled fake-process
   tests hold inherited pipes open past assertions and reproduce original failures

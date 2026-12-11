@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Confine policy initialization using root-relative handles and reject observed
+symlink/junction aliases before ledger initialization. Preserve existing regular
+policy content; new policies remain incomplete and unapproved. Match React and
+ReactDOM19.3.1, retain supported Node22 typings and TypeScript6.0.3, update
+Playwright1.65.2, group future React proposals and retain dependency notices.
+Add locally verified README diagrams using the approved existing brand asset.
+
 Add source-only task lifecycle updates and focused CLI command files. Review fixes
 clock-independent transition lineage, atomic event rollback, private API query
 diagnostics and task error exits. Correct contributor/API/setup examples. These
