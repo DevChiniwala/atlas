@@ -140,3 +140,14 @@ Standalone SVG screenshot capture timed out; the successful render uses HTML
 embedding, matching README presentation. One private test cleanup allowlist
 omission was corrected after preserving all successful reports.
 [Exact commands, output hashes and scope](evidence/pr48-49-local.json).
+
+## Scanner control correction — 2026-12-12
+
+PR50 initial security job48856274645 failed because a random hexadecimal
+synthetic key fell below the pinned generic rule entropy3.5. Reproduced the exact
+missing generic-api-key assertion with controlled randomness, then fixed the
+generator using distinct-character base62 permutations. Both scanner detection
+assertions, same-line SHA exception and redaction check stay intact; rules are
+unchanged. Focused beforeFAIL/afterPASS and normal scanner controls pass with
+gitleaks8.30.1. [Evidence](evidence/security-control-entropy.json).
+The updated PR50 head needs fresh protected CI; old failed security is retained.
