@@ -1,0 +1,20 @@
+# Default owner for everything
+* @DevChiniwala
+
+# Go core
+/cmd/ @DevChiniwala
+/internal/ @DevChiniwala
+
+# TypeScript analyzer and adapters
+/analyzers/ @DevChiniwala
+/adapters/ @DevChiniwala
+
+# Web dashboard and website
+/web/ @DevChiniwala
+
+# CI and release
+/.github/ @DevChiniwala
+/scripts/ @DevChiniwala
+
+# Documentation
+/docs/ @DevChiniwala

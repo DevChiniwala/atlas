@@ -57,7 +57,7 @@
   fill: var(--muted);
   font-size: 11px;
 }
-.contract-node[aria-pressed="true"] rect,
+.contract-node[aria-pressed='true'] rect,
 .contract-node:focus-visible rect {
   stroke: var(--good);
   stroke-width: 3;

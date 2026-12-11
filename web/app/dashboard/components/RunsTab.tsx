@@ -1,26 +1,16 @@
-import type { State, GraphView } from "../types";
-export default function RunsTab({
-  state,
-  graph,
-}: {
-  state: State;
-  graph?: GraphView;
-}) {
+import type { State, GraphView } from '../types';
+export default function RunsTab({ state, graph }: { state: State; graph?: GraphView }) {
   return (
     <div className="panel">
       <h2>Recorded sessions</h2>
-      <p>
-        This view shows the bounded local projection, not a complete audit
-        export.
-      </p>
+      <p>This view shows the bounded local projection, not a complete audit export.</p>
       {(graph?.sessions || []).map((session) => (
         <details key={session.id}>
           <summary>
             {session.agent} / {session.branch_ref} / {session.status}
           </summary>
           <p>
-            Started: {session.started_at}. Ended:{" "}
-            {session.ended_at || "not recorded"}.
+            Started: {session.started_at}. Ended: {session.ended_at || 'not recorded'}.
           </p>
           {(graph?.changesets || [])
             .filter((c) => c.session_id === session.id)
@@ -31,7 +21,7 @@ export default function RunsTab({
                 <dt>Head commit</dt>
                 <dd className="wrap">{c.head_sha}</dd>
                 <dt>Receipt ID</dt>
-                <dd>{c.receipt_id || "No receipt recorded"}</dd>
+                <dd>{c.receipt_id || 'No receipt recorded'}</dd>
               </dl>
             ))}
         </details>
@@ -47,9 +37,7 @@ export default function RunsTab({
           </div>
         ))
       ) : (
-        <p>
-          No events in this view. Fixture mode does not invent agent sessions.
-        </p>
+        <p>No events in this view. Fixture mode does not invent agent sessions.</p>
       )}
     </div>
   );

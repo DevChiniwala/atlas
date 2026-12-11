@@ -1,4 +1,4 @@
-@import url("data:text/css,");
+@import url('data:text/css,');
 :root {
   --bg: #0b0d0c;
   --surface: #131613;
@@ -16,7 +16,7 @@
 html {
   scroll-behavior: smooth;
 }
-html[data-theme="light"] {
+html[data-theme='light'] {
   --bg: #f7f5ef;
   --surface: #fffef9;
   --text: #10140e;
@@ -139,7 +139,7 @@ h1 {
 h1 span {
   color: var(--lime);
 }
-html[data-theme="light"] h1 span {
+html[data-theme='light'] h1 span {
   color: #507b00;
 }
 h2 {
@@ -256,7 +256,7 @@ h3 {
   padding: 7px 12px;
   font-size: 11px;
 }
-.switch button[aria-pressed="true"] {
+.switch button[aria-pressed='true'] {
   background: var(--text);
   color: var(--bg);
 }
@@ -426,7 +426,7 @@ footer {
   margin-right: 15px;
   font: 10px monospace;
 }
-.dashboard nav button[aria-current="page"] {
+.dashboard nav button[aria-current='page'] {
   background: var(--surface);
   color: var(--good);
   border-left: 2px solid var(--lime);
@@ -524,7 +524,7 @@ footer {
   margin-top: 8px;
   color: var(--muted);
 }
-.receipt-row[aria-pressed="true"] {
+.receipt-row[aria-pressed='true'] {
   border-left: 2px solid var(--lime);
   padding-left: 12px;
 }
@@ -751,7 +751,7 @@ dd {
   align-items: center;
   gap: 12px;
 }
-.dashboard input:not([type="checkbox"]),
+.dashboard input:not([type='checkbox']),
 .dashboard select {
   background: var(--bg);
   color: var(--text);
@@ -976,7 +976,7 @@ dd {
   padding: 12px 0;
 }
 
-.dashboard input:not([type="checkbox"]),
+.dashboard input:not([type='checkbox']),
 .dashboard select {
   font: inherit;
   min-width: 0;
@@ -992,6 +992,6 @@ dd {
   flex-wrap: wrap;
 }
 .verify-form select,
-.verify-form input:not([type="checkbox"]) {
+.verify-form input:not([type='checkbox']) {
   flex: 1 1 12rem;
 }

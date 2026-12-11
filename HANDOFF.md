@@ -43,6 +43,28 @@ Do not repeat completed merges, releases, dispatches or deployments.
 
 ## Codex completed work
 
+- Reviewed the open PR batch in isolated codex worktrees. PR44 merged normally at
+  0df94bb after all nine relevant jobs and all five native artifact bindings passed;
+  its post-merge48722928528 also passes all four jobs. Original24–27 are merged.
+- Product candidate codex/review-infrastructure-dec11 retains original29/31/39/40
+  heads with the reviewed corrections. All17 local commands pass at clean source
+  74b8015: Go race16 packages/220 pass records (four explicit no-image skips),
+  Node140, vet/build, formatter/static export, web12/a11y9, workflow lint, five
+  cross-builds/packages, clean provenance and actual Windows15 package checks.
+  [Commands, file hashes and limits](docs/evidence/product-review-local.json).
+- Fixed repeated-clock task transitions, transaction rollback/error classification,
+  raw API query diagnostics and policy-init directory aliases. Symlink/junction
+  cases fail before and pass after with zero Windows skips. Existing policy bytes
+  remain intact; task completion remains advisory. Compatible React/DOM19.3.1 and
+  Playwright1.65.2 are tested; Node typings stay22.x and TypeScript stays6.0.3.
+- Retained the approved logo, corrected setup/API guides and parsed/rendered five
+  README diagrams in both themes, including visual inspection. Historical generated
+  reports are restored byte-for-byte. PR28/30 remain held with reproduced reasons.
+  The candidate PR's GitHub state is authoritative for current-head CI/integration;
+  check it before taking action and never repeat a completed merge. Published
+  beta.3/Site6 are separate immutable sources. Original dirty master and Claude's
+  unpublished foundation-wave-a work remain untouched.
+
 - Bounded inherited Codex stdout/stderr on cancellation, parent exit and malformed
   JSON; failed/truncated streams project failed sessions. Compiled fake-process
   tests hold inherited pipes open past assertions and reproduce original failures
@@ -139,6 +161,34 @@ separately authorized provider/OpenCrawl trials. Do not create evidence-only PR
 loops or relabel old proof. This is a public early beta, not production certification
 or measured real-agent productivity.
 
+## Reviewed source improvements — unreleased
+
+PR #43 is already normally merged at f8464a7; its post-merge48714899555 now passes
+all four jobs, including real Linux Docker/browser suites. Do not repeat it.
+See docs/evidence/pr43-master-ci-final.json. Beta.3/source83f and Site6 remain
+the published versions; the following new task command requires a source build.
+
+codex/review-infrastructure-dec11 reviews remote PR40 head784ac466 in its own
+worktree. Current master's version/stream/security fixes and privacy templates
+are retained. Two real PR40 regressions are reproduced and fixed: repeated-clock
+retry events collided, and API query failures logged raw request values. State
+and event remain one transaction; completion stays advisory. Focused3 cases and
+two CLI classification/authority tests pass; full current-head checks are pending.
+Unsupported config-only linters and the broken binary-only installer are removed
+from this candidate rather than called verified tooling. Guides follow actual
+17-route Go API and absolute in-image policy commands. See infrastructure-regressions.
+Original master/Claude foundation-wave-a worktree and unpushed commits are untouched.
+
+### Init path confinement — unreleased source
+
+The reviewed init path now uses root-relative handles and rejects observed policy
+directory/file aliases, including Windows junctions, before initializing the ledger.
+Two real Windows cases fail before and pass after (zero skips); existing regular
+policy content is preserved and newly created policy remains unapproved. This is
+not a same-privilege filesystem transaction. Full combined-source checks remain
+pending. See [exact regression](docs/evidence/init-alias-regression.json) from the
+root, or `docs/evidence/init-alias-regression.json`. Published beta.3/Site6 unchanged.
+
 ## Current review batch — 2026-12-11
 
 PR #43 is already merged normally at f8464a7 with all nine relevant PR jobs passed
@@ -154,3 +204,16 @@ the original dirty master and Claude foundation-wave-a worktree are untouched.
 Do not merge TypeScript7 merely to clear the queue: old PR #30 has real missing
 Compiler API failures and upstream7.0 documents that no compatible API ships.
 Live provider calls/OpenCrawl endpoint remain unverified and separately consent-bound.
+
+### Codex completed work — current review batch
+
+PR44 normally merged0df94bb, identical tested tree d873cc43, all nine jobs PASS;
+five native artifact ZIP digests/source/script/timing bindings checked. Original
+24–27 are indirectly merged. Current product candidate preserves original29,31,39,40
+heads plus review fixes. It retains current runtime/privacy/landing controls, fixes
+task event collisions, API diagnostics and init aliases, adds real React rendering
+regression, corrects guides and retains the approved logo. Five README diagrams
+parse/render and were visually inspected in both themes. No public release/Site
+is changed. Full combined source checks and protected integration remain pending.
+Claude foundation-wave-a and original dirty master are untouched. PR28/30 remain
+unmerged; no paid provider/OpenCrawl call, upload, board post or announcement.

@@ -1,5 +1,5 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
+'use client';
+import { useEffect, useRef, useState } from 'react';
 export function Logo() {
   return (
     <a href="/" className="wordmark" aria-label="atlas home">
@@ -19,17 +19,15 @@ export function Theme() {
   const [light, setLight] = useState(false);
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("atlas-theme");
-      if (saved === "light" || saved === "dark")
-        document.documentElement.dataset.theme = saved;
+      const saved = localStorage.getItem('atlas-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
     } catch {}
-    const sync = () =>
-      setLight(document.documentElement.dataset.theme === "light");
+    const sync = () => setLight(document.documentElement.dataset.theme === 'light');
     sync();
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-theme"],
+      attributeFilter: ['data-theme'],
     });
     return () => observer.disconnect();
   }, []);
@@ -38,15 +36,14 @@ export function Theme() {
       className="theme"
       aria-label="Toggle light and dark theme"
       onClick={() => {
-        const next =
-          document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
         document.documentElement.dataset.theme = next;
         try {
-          localStorage.setItem("atlas-theme", next);
+          localStorage.setItem('atlas-theme', next);
         } catch {}
       }}
     >
-      {light ? "◐ Dark" : "◑ Light"}
+      {light ? '◐ Dark' : '◑ Light'}
     </button>
   );
 }
@@ -70,28 +67,21 @@ export function Header() {
         <a href="/demo/">Demo</a>
         <Theme />
       </nav>
-      <button
-        className="mobile-menu-button theme"
-        onClick={() => menu.current?.showModal()}
-      >
+      <button className="mobile-menu-button theme" onClick={() => menu.current?.showModal()}>
         Menu
       </button>
       <dialog ref={menu} className="mobile-menu" aria-label="Site navigation">
-        <button
-          className="theme"
-          autoFocus
-          onClick={() => menu.current?.close()}
-        >
+        <button className="theme" autoFocus onClick={() => menu.current?.close()}>
           Close menu
         </button>
         <nav aria-label="Mobile navigation">
           {[
-            ["Product", "/#product"],
-            ["How it works", "/#how"],
-            ["Docs", "/docs/"],
-            ["Downloads", "/downloads/"],
-            ["Demo", "/demo/"],
-            ["Local dashboard", "/dashboard/"],
+            ['Product', '/#product'],
+            ['How it works', '/#how'],
+            ['Docs', '/docs/'],
+            ['Downloads', '/downloads/'],
+            ['Demo', '/demo/'],
+            ['Local dashboard', '/dashboard/'],
           ].map(([name, href]) => (
             <a key={name} href={href} onClick={() => menu.current?.close()}>
               {name}
@@ -123,10 +113,10 @@ export function Demo() {
       </div>
       <div className="terminal-body" aria-live="polite">
         <div className="command">
-          ${" "}
+          ${' '}
           {enabled
-            ? "atlas preflight agent/auth agent/client"
-            : "git merge agent/auth agent/client"}
+            ? 'atlas preflight agent/auth agent/client'
+            : 'git merge agent/auth agent/client'}
         </div>
         <div className="term-row">
           <span>agent/auth</span>
@@ -146,12 +136,10 @@ export function Demo() {
             <p className="bad">× CONTRACT_BREAK</p>
             <pre>
               {
-                "auth.ts       − userId: string\n              + subjectId: string\nconsumer.ts   → response.userId"
+                'auth.ts       − userId: string\n              + subjectId: string\nconsumer.ts   → response.userId'
               }
             </pre>
-            <p className="muted">
-              The consumer still depends on the removed contract.
-            </p>
+            <p className="muted">The consumer still depends on the removed contract.</p>
             <div className="outcome">
               Integration blocked <span>FAIL</span>
             </div>
@@ -159,12 +147,8 @@ export function Demo() {
         ) : (
           <>
             <p className="bad">× Combined typecheck failed</p>
-            <pre>
-              {"Property 'userId' does not exist\non type 'AuthResponse'."}
-            </pre>
-            <p className="muted">
-              A clean Git merge did not establish compatibility.
-            </p>
+            <pre>{"Property 'userId' does not exist\non type 'AuthResponse'."}</pre>
+            <p className="muted">A clean Git merge did not establish compatibility.</p>
             <div className="outcome">
               Failure found after combining <span>NO GATE</span>
             </div>
@@ -172,8 +156,7 @@ export function Demo() {
         )}
       </div>
       <p className="terminal-foot">
-        Illustrative replay of the automated fixture. No agents or model calls
-        run here.
+        Illustrative replay of the automated fixture. No agents or model calls run here.
       </p>
     </div>
   );

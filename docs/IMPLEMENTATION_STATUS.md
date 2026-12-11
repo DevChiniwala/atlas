@@ -4,6 +4,40 @@ Updated 2026-12-11. Earlier milestones/failures/commands are preserved in
 [the pre-beta.3 status](handoffs/2026-12-11-pre-beta3-IMPLEMENTATION_STATUS.md).
 Complete means the stated scope has evidence, not arbitrary-project/provider support.
 
+## Completed review batch and current source candidate
+
+PR44 merged normally at 0df94bb after all nine relevant jobs and verified five-target
+native artifact bindings. Its post-merge48722928528 passes all four jobs. Original
+PRs24–27 are merged. [Integration](evidence/pr44-integration.json).
+
+The codex/review-infrastructure-dec11 candidate retains original29/31/39/40 with
+reviewed fixes. All17 local commands pass at clean source74b8015: Go race16
+packages/220 pass records, four explicit no-image container skips, Node140,
+vet/build, formatter/static export, web12/a11y9, workflow lint, five development
+cross-builds/packages, clean provenance and native Windows15 package checks.
+[Exact commands, file hashes and results](evidence/product-review-local.json).
+Its current-head GitHub PR CI/integration state is authoritative; earlier local
+results do not replace the protected gate. Do not repeat completed merges.
+
+Completed source fixes: task transition lineage and rollback, correct error exits,
+API query-log privacy and root-relative policy initialization. Real Windows
+symlink/junction cases fail before and pass after; policy content is preserved.
+React/DOM19.3.1 render together, Playwright1.65.2 passes local browser checks,
+Node22 typings match the runtime, and all245 collected dependencies retain notices.
+Five README diagrams render in both themes;82 relative links across8 documents
+pass. Detailed [regressions](evidence/infrastructure-regressions.json),
+[init evidence](evidence/init-alias-regression.json),
+[dependencies](evidence/dependency-review.json),
+[diagrams](evidence/readme-diagrams-local.json) and
+[links](evidence/product-review-links.json) retain their exact scopes.
+
+Held: PR28's Node26 typings and PR30's TypeScript7 incompatible Compiler API.
+Unverified: authenticated provider/OpenCrawl trials; no credentials/cost approval
+was supplied. Local skips are not Docker passes; candidate CI must exercise the
+Linux Docker/browser suites. New source fixes are unreleased; beta.3 and Site6
+remain unchanged. Claude's unpublished foundation-wave-a work is a separate review.
+The dated sections below retain their original pre-integration/pending scope.
+
 ## Current published release and website
 
 **Beta.3 is published** from 83f4d80a97777f1b4633a90dc7e86ec5e1159173 after normal
@@ -116,6 +150,27 @@ needed. Then collect reproducible user/adversarial feedback and separately
 authorized authenticated provider/OpenCrawl evidence. Security inbox monitoring
 is confirmed; do not request it again or create a dummy report. No public
 announcement or paid provider call is implied. Avoid evidence-only PR loops.
+
+## Reviewed infrastructure candidate — unreleased
+
+The new task update command, CLI extraction and verbose operation diagnostics are
+source improvements, not part of the immutable beta.3 downloads or Site6. The
+review fixes repeated-clock event collisions, excludes raw query values from
+logs and distinguishes rejected task updates (exit2) from storage failures (exit4).
+Task completion never creates verification receipts. Actual before2FAIL/1PASS and
+after3PASS evidence is in infrastructure-regressions.json; new CLI denial/authority
+fixtures pass separately. Full-suite/current-head CI remains a separate gate.
+Unexecuted linter configs and the binary-only installer are excluded. Core schema,
+API routes, receipt authorization and published artifacts are unchanged.
+
+### Init path confinement — unreleased source
+
+The reviewed init path now uses root-relative handles and rejects observed policy
+directory/file aliases, including Windows junctions, before initializing the ledger.
+Two real Windows cases fail before and pass after (zero skips); existing regular
+policy content is preserved and newly created policy remains unapproved. This is
+not a same-privilege filesystem transaction. Full combined-source checks remain
+pending. See [exact regression](evidence/init-alias-regression.json). Published beta.3/Site6 unchanged.
 
 ## Open-PR action review — 2026-12-11
 

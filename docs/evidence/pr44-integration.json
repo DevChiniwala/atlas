@@ -1,0 +1,72 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T09:25:35.200Z",
+  "pr": 44,
+  "head": "44c5535dfb5b6dc8a60aa8996ad6b767e05cb841",
+  "tested_merge": "affb91c05eca4ad36b0b9d80bd136526f5b98a80",
+  "merge": "0df94bbf505d368f53c269293e5d6f9a1377ddc5",
+  "tree": "d873cc436fbeeabaabc046289887ce38f61e2c0f",
+  "core_run": 48718224087,
+  "core_jobs": "4 success",
+  "native_run": 48718224010,
+  "native_proofs": [
+    {
+      "artifact_id": 16489385685,
+      "artifact_name": "published-beta-linux-amd64",
+      "archive_sha256": "sha256:866cc8d09364a6c6863e81b7e7699c69b8aa1c572b3c306bd81924b223890eaf",
+      "original_report_sha256": "1c746cdc12c4f442cbc068b37136e66a6a7532a3d5d8cbfa7eedc75bfd136466",
+      "job_id": 149757931970
+    },
+    {
+      "artifact_id": 16488059638,
+      "artifact_name": "published-beta-linux-arm64",
+      "archive_sha256": "sha256:e90d644e2b506fef34333e82b3db279e9b745104f89d6d9977133822ca4f7161",
+      "original_report_sha256": "dd3e5a70b1c5e32b15a9d6ef722139e6eec17a29b7355fdb6dfac5c7bb4d38a1",
+      "job_id": 149757931416
+    },
+    {
+      "artifact_id": 16488812547,
+      "artifact_name": "published-beta-darwin-amd64",
+      "archive_sha256": "sha256:5dc6ac915a81c0e5dff8bf57a6ed21f74b9eec0278bcdb4d6008613a4f81a502",
+      "original_report_sha256": "12ab9f5f52a0452b8bf48c30ff94af39089bbbc91cc07066aede570779d6dfbd",
+      "job_id": 149757931817
+    },
+    {
+      "artifact_id": 16488314845,
+      "artifact_name": "published-beta-darwin-arm64",
+      "archive_sha256": "sha256:543ca9a88cce151ef2cf8adcf83894b14d68c6652576f2943483c384c80ad5d8",
+      "original_report_sha256": "d81f70c847d5b7b1edd9728170a24bf3cc3f05f5cef671c5c191c6f7fd8b3b5a",
+      "job_id": 149757931865
+    },
+    {
+      "artifact_id": 16489865923,
+      "artifact_name": "published-beta-windows-amd64",
+      "archive_sha256": "sha256:f36af6ce41d41d31382a67cec0e4b0aa664a19b51c455fb6d7409fd61f195fb6",
+      "original_report_sha256": "9e13d90a97330ba4be2ea9a00088094718bc9b8e889e5e10da2abcafa0d47e41",
+      "job_id": 149757931837
+    }
+  ],
+  "original_prs": [
+    24,
+    25,
+    26,
+    27
+  ],
+  "original_prs_indirectly_merged": true,
+  "protection": {
+    "strict": true,
+    "actions_app": 15368,
+    "required_checks": [
+      "test (ubuntu-24.04)",
+      "test (macos-latest)",
+      "test (windows-latest)",
+      "security"
+    ],
+    "enforce_admins": true,
+    "resolve_conversations": true,
+    "force": false,
+    "deletion": false,
+    "required_reviews": 0
+  },
+  "scope": "Normal expected-head merge; actual tested/merged tree and parents match. All nine relevant PR jobs passed and native archive digests/source/script/timing bindings verified. Original24–27 are merged through preserved ancestry. This is action compatibility, not new product-release/native proof or independent human approval."
+}

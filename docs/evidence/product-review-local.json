@@ -1,0 +1,869 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-11T05:46:55.446Z",
+  "completed": true,
+  "commands": [
+    {
+      "name": "go-version",
+      "command": [
+        "go",
+        "version"
+      ],
+      "started_at": "2026-12-11T05:47:00.050Z",
+      "completed_at": "2026-12-11T05:47:00.169Z",
+      "exit_code": 0,
+      "stdout_sha256": "ae6afb6c7b44e3a75ea1cc0bedfb09ec50e8883e673e3bc87aca5b6303088868",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node-version",
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "started_at": "2026-12-11T05:47:00.170Z",
+      "completed_at": "2026-12-11T05:47:00.235Z",
+      "exit_code": 0,
+      "stdout_sha256": "cc81d30e1d9d91a96c9d7b2f6a583c202b8d8a17351b0b659c5b728f66d8280a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "go-race",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "started_at": "2026-12-11T05:47:00.236Z",
+      "completed_at": "2026-12-11T05:47:51.444Z",
+      "exit_code": 0,
+      "stdout_sha256": "16cb7ea4e7bd8b086084a0bc1727d26d07ddc953174590cc0917774b8f0b45d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "packages": [
+        "github.com/DevChiniwala/atlas/internal/sandbox",
+        "github.com/DevChiniwala/atlas/internal/scratch",
+        "github.com/DevChiniwala/atlas/internal/connections",
+        "github.com/DevChiniwala/atlas/internal/conflicts",
+        "github.com/DevChiniwala/atlas/scripts/archive",
+        "github.com/DevChiniwala/atlas/internal/coordination",
+        "github.com/DevChiniwala/atlas/internal/ledger",
+        "github.com/DevChiniwala/atlas/internal/graph",
+        "github.com/DevChiniwala/atlas/internal/history",
+        "github.com/DevChiniwala/atlas/internal/dependencies",
+        "github.com/DevChiniwala/atlas/internal/agents",
+        "github.com/DevChiniwala/atlas/internal/api",
+        "github.com/DevChiniwala/atlas/internal/verification",
+        "github.com/DevChiniwala/atlas/internal/board",
+        "github.com/DevChiniwala/atlas/cmd/atlas",
+        "github.com/DevChiniwala/atlas/internal/gitops"
+      ],
+      "passed": 220,
+      "skipped": [
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestContainerDenialsAndIsolation"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExpiredContainerRecovery"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestExactInputContainer"
+        },
+        {
+          "package": "github.com/DevChiniwala/atlas/internal/verification",
+          "test": "TestRunnerOutputCannotImpersonateControl"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "started_at": "2026-12-11T05:47:51.448Z",
+      "completed_at": "2026-12-11T05:47:54.875Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cli-build",
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "started_at": "2026-12-11T05:47:54.875Z",
+      "completed_at": "2026-12-11T05:47:57.562Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "node",
+      "command": [
+        "node.exe",
+        "--test",
+        "analyzers/typescript/*.test.mjs",
+        "adapters/opencrawl/*.test.mjs",
+        "adapters/mcp/*.test.mjs",
+        "pkg/protocol/*.test.mjs",
+        "benchmarks/*.test.mjs",
+        "scripts/scenario.test.mjs",
+        "scripts/package.test.mjs",
+        "scripts/licenses.test.mjs",
+        "scripts/publication.test.mjs",
+        "scripts/release.test.mjs",
+        "scripts/web-notices.test.mjs",
+        "scripts/next.test.mjs",
+        "scripts/ci-evidence.test.mjs",
+        "scripts/site-worker.test.mjs",
+        "scripts/published-release.test.mjs",
+        "scripts/react-runtime.test.mjs"
+      ],
+      "started_at": "2026-12-11T05:47:57.564Z",
+      "completed_at": "2026-12-11T05:50:02.226Z",
+      "exit_code": 0,
+      "stdout_sha256": "742ec97126b8543711e518e6b0b4ec63775574c72679581515ccecf64d4a0b3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [
+        "# tests 140",
+        "# pass 140",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 124516.0981"
+      ]
+    },
+    {
+      "name": "web-format",
+      "command": [
+        "node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "web/app/**/*.{ts,tsx,css}"
+      ],
+      "started_at": "2026-12-11T05:50:02.227Z",
+      "completed_at": "2026-12-11T05:50:04.034Z",
+      "exit_code": 0,
+      "stdout_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "node.exe",
+        "<checkout>/scripts/next.mjs",
+        "build"
+      ],
+      "started_at": "2026-12-11T05:50:04.034Z",
+      "completed_at": "2026-12-11T05:50:48.402Z",
+      "exit_code": 0,
+      "stdout_sha256": "1aaf52cf04284dc5ec246e1744854766fa84a2463cc0c2e517396f7ac63ce00e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "web-smoke",
+      "command": [
+        "node.exe",
+        "scripts/web-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T05:50:48.402Z",
+      "completed_at": "2026-12-11T05:51:04.360Z",
+      "exit_code": 0,
+      "stdout_sha256": "61b3b08b9abdce79f2ee4a6ebd6be32641dd1d0c609e51623780f9d1ec1eb488",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "a11y",
+      "command": [
+        "node.exe",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T05:51:04.361Z",
+      "completed_at": "2026-12-11T05:51:07.166Z",
+      "exit_code": 0,
+      "stdout_sha256": "11ac330aa9fc405d84983b183238be11725dac5111d663a25445ce2a002772f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actionlint",
+      "command": [
+        "actionlint.exe",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/published-release.yml"
+      ],
+      "started_at": "2026-12-11T05:51:07.413Z",
+      "completed_at": "2026-12-11T05:51:08.025Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-build",
+      "command": [
+        "node.exe",
+        "scripts/build.mjs"
+      ],
+      "started_at": "2026-12-11T05:51:08.025Z",
+      "completed_at": "2026-12-11T05:51:36.570Z",
+      "exit_code": 0,
+      "stdout_sha256": "2c14958a863a87d223e6ad30c8078daa3b5d32267bd0cff2d60b37327fb55e01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clean-build-provenance",
+      "command": [
+        "node.exe",
+        "scripts/check-build-provenance.mjs"
+      ],
+      "started_at": "2026-12-11T05:51:36.570Z",
+      "completed_at": "2026-12-11T05:51:36.776Z",
+      "exit_code": 0,
+      "stdout_sha256": "108d4c7c75eb8771732770e18fc1e7f18a9630fd899d16b73fdf917bb293fe3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "packages",
+      "command": [
+        "node.exe",
+        "scripts/package.mjs"
+      ],
+      "started_at": "2026-12-11T05:51:36.776Z",
+      "completed_at": "2026-12-11T05:52:03.481Z",
+      "exit_code": 0,
+      "stdout_sha256": "b5a4daa5cf138ad001e12e782552b9617a6cc684d0ff829371461b9932be4d1c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-package",
+      "command": [
+        "node.exe",
+        "scripts/package-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T05:52:03.482Z",
+      "completed_at": "2026-12-11T06:00:52.445Z",
+      "exit_code": 0,
+      "stdout_sha256": "d6c607eae65048b4644ab9c59db88812c48eaab6c45f2bad1c73e5c62dee8d53",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "publication",
+      "command": [
+        "node.exe",
+        "scripts/publication-smoke.mjs"
+      ],
+      "started_at": "2026-12-11T06:00:52.445Z",
+      "completed_at": "2026-12-11T06:00:53.152Z",
+      "exit_code": 0,
+      "stdout_sha256": "be98d089ec4cd184eec227eabba847eb227ac78087c8a4d5c2bb6eabecb18d55",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at": "2026-12-11T06:00:53.152Z",
+      "completed_at": "2026-12-11T06:00:53.281Z",
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_commit": "74b80152de97a91ab4d6b7a266fa1ea5899e2b76",
+  "source_tree": "1530541284e61c6874c0793107ccc521126653ac",
+  "historical_evidence_restored": true,
+  "completed_at": "2026-12-11T06:00:53.378Z",
+  "final_status": "",
+  "original_heads": {
+    "29": "5bed94a0f2801df194e61573fb5c5683820adef6",
+    "31": "ec0b6e52f8b865aa58b8c2972657b94c451df197",
+    "39": "ac1c14413a5dc34c7370f6b6a69a69f26a340b9e",
+    "40": "784ac466d621742bf42f2611f86703e60400580c"
+  },
+  "web": {
+    "executed_at": "2026-12-11T05:51:04.092Z",
+    "browser": "158.0.8127.108",
+    "checks": [
+      "desktop website",
+      "demo toggle",
+      "light theme",
+      "mobile overflow",
+      "live ledger dashboard",
+      "approval disabled by default",
+      "explicit verification job completion",
+      "verification job cancellation",
+      "events",
+      "docs",
+      "keyboard skip link",
+      "unauthorized API denied"
+    ],
+    "page_errors": []
+  },
+  "accessibility": {
+    "executed_at": "2026-12-11T05:51:06.903Z",
+    "browser": "158.0.8127.108",
+    "checks": [
+      "landing-h1-exists",
+      "images-have-alt",
+      "skip-link-exists",
+      "html-lang",
+      "buttons-accessible-names",
+      "focus-styles-exist",
+      "dashboard-buttons-accessible",
+      "color-contrast-basic",
+      "theme-toggle-preserves-structure"
+    ],
+    "passed": 9
+  },
+  "native_package": {
+    "source_commit": "74b80152de97a91ab4d6b7a266fa1ea5899e2b76",
+    "source_dirty": false,
+    "package": "atlas-0.1.0-dev-windows-amd64.zip",
+    "sha256": "36cf4b234b9059bca0aa81176d38e3fa62bea495554d275d234cb1dfba10024c",
+    "checks": [
+      "archive checksum",
+      "native extraction",
+      "dashboard and notices retained",
+      "production dependency installation",
+      "native doctor",
+      "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+      "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+      "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+      "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+      "packaged local-config inheritance, alias and file-selection fixture",
+      "packaged project-reference build and original-source consumer evidence",
+      "packaged Git-snapshot config/type packages with versioned fingerprints",
+      "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+      "narrowed configuration cannot authorize unverified integration",
+      "offline static demo conflict/control with NOT_VERIFIED"
+    ],
+    "commands": [
+      {
+        "command": "tar",
+        "args": [
+          "-xf",
+          "<checkout>/dist/packages/atlas-0.1.0-dev-windows-amd64.zip",
+          "-C",
+          "atlas-extracted-package-Z6b7rl"
+        ],
+        "exit_code": 0,
+        "duration_ms": 404
+      },
+      {
+        "command": "cmd.exe",
+        "args": [
+          "d",
+          "s",
+          "c",
+          "pnpm install --prod --frozen-lockfile --ignore-scripts"
+        ],
+        "exit_code": 0,
+        "duration_ms": 4072
+      },
+      {
+        "command": "atlas.exe",
+        "args": [
+          "version"
+        ],
+        "exit_code": 0,
+        "duration_ms": 123
+      },
+      {
+        "command": "atlas.exe",
+        "args": [
+          "--version"
+        ],
+        "exit_code": 0,
+        "duration_ms": 50
+      },
+      {
+        "command": "atlas.exe",
+        "args": [
+          "doctor"
+        ],
+        "exit_code": 0,
+        "duration_ms": 2388
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/mcp-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 21249
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/context-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 33959
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/board-smoke.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 33282
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs"
+        ],
+        "exit_code": 0,
+        "duration_ms": 36880
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "benchmarks/run.mjs",
+          "--cases",
+          "rename-field,independent-features,textual-conflict,individual-branch-error,unsupported-configuration"
+        ],
+        "exit_code": 0,
+        "duration_ms": 104127
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--project-config"
+        ],
+        "exit_code": 0,
+        "duration_ms": 61645
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--project-references"
+        ],
+        "exit_code": 0,
+        "duration_ms": 80081
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--snapshot-packages"
+        ],
+        "exit_code": 0,
+        "duration_ms": 70597
+      },
+      {
+        "command": "node.exe",
+        "args": [
+          "scripts/demo.mjs",
+          "--imported-packages"
+        ],
+        "exit_code": 0,
+        "duration_ms": 76620
+      }
+    ]
+  },
+  "changed_content": [
+    {
+      "path": ".github/CODEOWNERS",
+      "sha256": "c86f0a12a807c5e2e04a4dabaef3f524dd41dfdafb187f0556beb1c48ce01864"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "sha256": "c07f3509c678fec1035dd0c02f558bbee52ac206fb96ebe1af432acedf7cc09f"
+    },
+    {
+      "path": ".prettierrc",
+      "sha256": "8f111fd9d36e47bc1ab13a25eba09a02d56f546d3eae600d5f1524eca79a3669"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "d45dc633f4169a9536dc7efda4a34cca279dd71ecd03a705e57e3126aa2663dc"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "a2590da5f1ddeb87be3c43604028d8e46e8bc231913199253c1a46da6a5d7bc9"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "797196fa8774d3cb0d79bd1c2d14046ceba17029aa830066fbda28dcdf70884a"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "e70af3156875889dc4e4355b4d700d55be844df04f7f614039280c9924df1ca3"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e33336200fb2de5b5b8f0855424af862a43bbec71b0a2237ce2f3459125e0152"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "5df59244dcf4e25556f5d2291825ffd99fcecfe2f84eb48eab7fec87267655a8"
+    },
+    {
+      "path": "benchmarks/run.mjs",
+      "sha256": "7451ea6dec0ee0a7d69275b82bf84f77a13ed460c4dc837c19140641312a588c"
+    },
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "24b0db6db54632dc3f7e9a6e4ab51baf67ca688d17c6a6598a067c4e3e83e95c"
+    },
+    {
+      "path": "cmd/atlas/config_cmd.go",
+      "sha256": "3b4ebcf5f649dd4c080d0f570e92e1496ddea4041f10fbf867a15ea14e681992"
+    },
+    {
+      "path": "cmd/atlas/graph_cmd.go",
+      "sha256": "d71643858ff23eb0b458e95eaf1798821bb3147bed9420c6ef6863621f8d8630"
+    },
+    {
+      "path": "cmd/atlas/init_alias_test.go",
+      "sha256": "b30a2fa347db671a679f21871bc668c3fbb09d9af0d26ce2b152736d8c5e3a2a"
+    },
+    {
+      "path": "cmd/atlas/init_alias_windows_test.go",
+      "sha256": "5d6460585487e86166b8aa4be532064a6a3b0aaaedc24e96e4eb5049dbd594f0"
+    },
+    {
+      "path": "cmd/atlas/inspect_cmd.go",
+      "sha256": "fa92f4e9a4a94b71694cf742c0bc2ab972edec688e9953d20c39150ed3b9be7e"
+    },
+    {
+      "path": "cmd/atlas/recover_cmd.go",
+      "sha256": "2ed6b26e8ea7627f95b313981ec829967198b1b58ef9e465ee2d3e4bdce75aa4"
+    },
+    {
+      "path": "cmd/atlas/task_test.go",
+      "sha256": "339c52bd03fb2df07ced8ea70414e268a8154a131b619883c344438fbaa03e2d"
+    },
+    {
+      "path": "cmd/atlas/verify_cmd.go",
+      "sha256": "8c46fb6bc4f4330a646dbac315a95c4cca96956200112dacaf5fb7ffa5d8a86d"
+    },
+    {
+      "path": "docs/API_REFERENCE.md",
+      "sha256": "389df9103c9d5bd1589fd95735fbe10afdbfb0dcda594a807732832927eafe8b"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "9f7bdfe5db5378ed1ecd8d8c043448a00dbe849ae8276ddb9f956b711efe47a8"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "236932a2f909fd1153f6516e83c58b6c52303c172e03309af3d137dac5bf4678"
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "sha256": "bf3f45797942b2f7013ea9dc89b74eb0aefc07be5ce22c1becd0b242608b6b42"
+    },
+    {
+      "path": "docs/STATE_MACHINE.md",
+      "sha256": "83778eb20a72947fbe2db5c1ad486f4843e1f632d06852956b7d916da6ccf93f"
+    },
+    {
+      "path": "docs/evidence/dependency-review.json",
+      "sha256": "fa269037caed2dfd9342ef11c9c20a459762003881e8bd0c5951e6bae1e82703"
+    },
+    {
+      "path": "docs/evidence/infrastructure-regressions.json",
+      "sha256": "791a1ae7790b7e1ce8d2baae3ba9e5947a4dd35f4d68bc3775526a5b40313b67"
+    },
+    {
+      "path": "docs/evidence/init-alias-regression.json",
+      "sha256": "c7fbf6930d9a964bc7c09a417ea20d7df11946f7a92808d34e379ba3631fffcc"
+    },
+    {
+      "path": "docs/evidence/pr43-master-ci-final.json",
+      "sha256": "4d9c909d483a30b3b8df284059564e5ad87f3ecc101382f4d07568d9cc0e476f"
+    },
+    {
+      "path": "docs/evidence/readme-diagrams-local.json",
+      "sha256": "79d844b50aa33fccfff5c26d0b71967e519a1172280aa0fbb2d8c451fd24136c"
+    },
+    {
+      "path": "docs/licenses/README.md",
+      "sha256": "1d8144acf4fe06659edd9334801d20e02aed50fc2f40c87dfc4153b75bb43121"
+    },
+    {
+      "path": "docs/licenses/inventory.json",
+      "sha256": "1803701f36bcb0b2ac215c5c5f203ddcd6d06125dd338ec5ea3b64008e3c311d"
+    },
+    {
+      "path": "docs/licenses/playwright-1.65.2-LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "path": "docs/licenses/playwright-1.65.2-NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    },
+    {
+      "path": "docs/licenses/playwright-core-1.65.2-LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "path": "docs/licenses/playwright-core-1.65.2-NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    },
+    {
+      "path": "docs/licenses/playwright_test-1.65.2-LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "path": "docs/licenses/playwright_test-1.65.2-NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    },
+    {
+      "path": "docs/licenses/react-19.3.1-LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "docs/licenses/react-dom-19.3.1-LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "docs/licenses/scheduler-0.28.0-LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "docs/licenses/types_node-22.20.8-LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "docs/licenses/types_react-19.3.3-LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "docs/research/upstreams.md",
+      "sha256": "0f76bd3a3c1013a0c6fe25cb238f6b00645d8930f55395a9b00041fbc417438d"
+    },
+    {
+      "path": "internal/api/log_privacy_test.go",
+      "sha256": "0c9af4b7d7d5a28ccc216e79dc169cc8d1c6d3618dd8cb36dd492a50464c1979"
+    },
+    {
+      "path": "internal/api/server.go",
+      "sha256": "eee413334a1556a41ef974cc1438f9ab427f3baa186c8fc13d0160bbb08fc251"
+    },
+    {
+      "path": "internal/coordination/coordination.go",
+      "sha256": "ea51988516ea3f4f0d1e32b0eb585c6e2033fd4d88477fe52980a1be23b77333"
+    },
+    {
+      "path": "internal/coordination/task_recovery_test.go",
+      "sha256": "04e19c6a190a57fb6ef7ce10fcb3d22a42bbad5d65dd2dfeb3daa81ed97cfe5d"
+    },
+    {
+      "path": "internal/coordination/task_test.go",
+      "sha256": "6f2a7f086e3984a6a29783a28eac6870951adf419ab9ec51a8dc2b11042ffd8c"
+    },
+    {
+      "path": "internal/verification/policy_init.go",
+      "sha256": "a8705dd1c3e7dd28ebf2840cb6ba005af8abc66a9af3b9c23b3efeeb7de77729"
+    },
+    {
+      "path": "internal/verification/policy_init_test.go",
+      "sha256": "790a271e46abf6e842748526ebde3d62106e0756358e75a21aff498420a42e8f"
+    },
+    {
+      "path": "package.json",
+      "sha256": "02f51440f5c65ed085c30e78edbb876d873efe1c113ec268b2ff9cb55bcdea11"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "8f0262316bf0b29b7582383669e141a99108fc4e58e583b6448014732f32ae48"
+    },
+    {
+      "path": "scripts/react-runtime.test.mjs",
+      "sha256": "8c988f1098d059db33e949a8be390d033875d6f3bf05125ff58dba6525bb5679"
+    },
+    {
+      "path": "web/app/benchmarks/page.tsx",
+      "sha256": "58f432ac27e6f6c951b12b02dfd36ce3971df60838051bac26cc0ddf94baaca5"
+    },
+    {
+      "path": "web/app/components.tsx",
+      "sha256": "ef3465301f6b995132ed595779674746883b6c3336d5c5d06e7c5c9ee2c09294"
+    },
+    {
+      "path": "web/app/dashboard/components/ConflictEvidence.tsx",
+      "sha256": "72cd0d48426885f136b28aabdc17aa656e86e9d4ee1fa19a7e81449e852b744b"
+    },
+    {
+      "path": "web/app/dashboard/components/GraphEvidence.tsx",
+      "sha256": "fd9251ecb2f9eb2467b36d85c479c537702ca3bbab8510d1d1a59ad2d707622c"
+    },
+    {
+      "path": "web/app/dashboard/components/GraphTab.tsx",
+      "sha256": "b1db37c7082770b17e067acf5aee00ce805dd09d8b1f1580e100b89243fd68a8"
+    },
+    {
+      "path": "web/app/dashboard/components/InspectionTab.tsx",
+      "sha256": "ddfd6b3dcc0fe35f1c3095c6bd9a6f21b24524032180ce8ad7ad963ea707d9bb"
+    },
+    {
+      "path": "web/app/dashboard/components/OverviewTab.tsx",
+      "sha256": "92b277cd9e8a2c4349aa6a5e3005132ba39ada48747480f0cbcf1acf0cc8029d"
+    },
+    {
+      "path": "web/app/dashboard/components/PolicyView.tsx",
+      "sha256": "abb759f97e02b4313d5b302385a3bb68cca9bc754fa5a35f85ba0b141ea2fa68"
+    },
+    {
+      "path": "web/app/dashboard/components/ReceiptCard.tsx",
+      "sha256": "e38c04121793b7144fea95cc3f901a94c3438c2c82795a1b97fcc0e152ea6a8a"
+    },
+    {
+      "path": "web/app/dashboard/components/ReceiptLookup.tsx",
+      "sha256": "d327f4bbb823c533c5777f26c921af286f08ace934d1573db2b295d714d1c1f0"
+    },
+    {
+      "path": "web/app/dashboard/components/RunsTab.tsx",
+      "sha256": "628e306b79d4394d8db26a40bd4e6ec8d5efcdd4326ecee38e1da10ed4ed6f5d"
+    },
+    {
+      "path": "web/app/dashboard/components/SettingsTab.tsx",
+      "sha256": "6aa13a256826020e58bbd39150038856e3fb4ef2eb2e4889c73acd563c5bd481"
+    },
+    {
+      "path": "web/app/dashboard/components/Sidebar.tsx",
+      "sha256": "1888027a74b5e6463780b29c7519e8ad57c19a9fab752cd6f03dbf011684af78"
+    },
+    {
+      "path": "web/app/dashboard/components/VerificationTab.tsx",
+      "sha256": "ec7ca72872c5fcb077495bc7b34f1a16ecc4d78f76328246b6429bd64eb2f7f6"
+    },
+    {
+      "path": "web/app/dashboard/components/graph.css",
+      "sha256": "b8879f915604a5c93f2ac84425878d7c05a7fbb8316ca1ec7e16007070e51015"
+    },
+    {
+      "path": "web/app/dashboard/fixtures.ts",
+      "sha256": "d9b64bf1ad6c6e81c4931547d26e676ee30823d0ad7197d2c9f4da4e8e5006f4"
+    },
+    {
+      "path": "web/app/dashboard/layout.tsx",
+      "sha256": "6c5545a4ab7fc36950d5e48934aa2f27a3998f619d3e4353c55b5392cd791969"
+    },
+    {
+      "path": "web/app/dashboard/page.tsx",
+      "sha256": "83a5aefd6655f5c8b02b329d0f5221adf15a6b7396a7ec6c4ad50443dff859f0"
+    },
+    {
+      "path": "web/app/dashboard/useLocalLedger.ts",
+      "sha256": "706b607ff37e4a3cd2c5e9bbccc4716c61d664aa5ec75bd5859b783ab59fc8f1"
+    },
+    {
+      "path": "web/app/dashboard/validation.ts",
+      "sha256": "3c16f043794b388b2327a5237ed1eadcabd4f27a00e325719d4b58cab96d97ba"
+    },
+    {
+      "path": "web/app/demo/page.tsx",
+      "sha256": "6eb18a23c56f184b8bd6a4e77ddbdc2b54381f44213b56089d3991151e13f74f"
+    },
+    {
+      "path": "web/app/docs/Guide.tsx",
+      "sha256": "029a03d1aea11c6d6459e8482417d8b464056bf88f91d5ad4ebe7a91d22a40b5"
+    },
+    {
+      "path": "web/app/docs/cli/page.tsx",
+      "sha256": "7c081d906741f2953d15430d3dbd41c6207e17a942c3f6d4f9be1ed02555f1fd"
+    },
+    {
+      "path": "web/app/docs/concepts/page.tsx",
+      "sha256": "b279efa71a5be5f3363aa661de6b6d43b393689f97cdbe2836a538d369fcee4d"
+    },
+    {
+      "path": "web/app/docs/getting-started/page.tsx",
+      "sha256": "9f6671c3c8c43613f0108e4a902f449846d67aed25c58afd0ed2b4edff2f3f2a"
+    },
+    {
+      "path": "web/app/docs/integrations/page.tsx",
+      "sha256": "52ffc215200e55fb30ef5f4ef0d2ef5ffcdb1d942c10ef32deb622c1ec931514"
+    },
+    {
+      "path": "web/app/docs/opencrawl/page.tsx",
+      "sha256": "c457e69c0fcf9237ad02206b864dc05085cf61a51c943987173445f185efe301"
+    },
+    {
+      "path": "web/app/docs/page.tsx",
+      "sha256": "1f728ccd245ad53eba57806281c09686eab54061618fb5e518bd3c98b6ab2ad0"
+    },
+    {
+      "path": "web/app/docs/security/page.tsx",
+      "sha256": "acbad051f0eccb17dc75fa43f8be772d828c80a8575ccc959d0d47651c6a35ee"
+    },
+    {
+      "path": "web/app/downloads/page.tsx",
+      "sha256": "c13e05a368025d5e5f42de016040c90654e20f1c6ee872556a5688f2ddb286d9"
+    },
+    {
+      "path": "web/app/experience/HeroPreview.tsx",
+      "sha256": "c7aa56db8ab4be94e01dc30226e53846128ab2ea449dc07a43acbd27299b5a1c"
+    },
+    {
+      "path": "web/app/experience/ScenarioPanel.tsx",
+      "sha256": "4675570f89b12e067c86b018be34b4b33ab2851a05fa85875d3d90dcc9a05b6d"
+    },
+    {
+      "path": "web/app/experience/Workflow.tsx",
+      "sha256": "503fb73418fe314dd4096dc60ad6eadb32504de78228c688e20cfbfe52d849b1"
+    },
+    {
+      "path": "web/app/experience/scenario.ts",
+      "sha256": "bb0c49e3a06f4bb652b2fd6b88b29df0edd3b7aa8d6e66f27ac2ccd9a10e8ef7"
+    },
+    {
+      "path": "web/app/integrations/page.tsx",
+      "sha256": "b26168d15539828be92e29fb0c4132d09bb2085dd465616b1cc48e66dbfc5686"
+    },
+    {
+      "path": "web/app/layout.tsx",
+      "sha256": "6324ac82d9d6b11e89b8af5ad06c4279e42c2001fee7386f69fe0ef499c506a8"
+    },
+    {
+      "path": "web/app/marketing.css",
+      "sha256": "536b7ab36a782ada5ca555027e33c9f4107bed9c45dd94b18e3bed218d717f65"
+    },
+    {
+      "path": "web/app/page.tsx",
+      "sha256": "43bc644a0349e3c44bf3ca47368900c81c5f31d33ad0ce6dedd023d7cfd998a4"
+    },
+    {
+      "path": "web/app/robots.ts",
+      "sha256": "01be00d6e6ac2579225fc8bbbdfb8caba5b26bf464ad59170cc8e3bc4b17ebae"
+    },
+    {
+      "path": "web/app/sitemap.ts",
+      "sha256": "64f8917bc617f66e65379b5e446043f116f311177a90ea4301f7c016d6495894"
+    },
+    {
+      "path": "web/app/style.css",
+      "sha256": "21f724fe402a898c37725f8191afff7e42fd30606f5f3f27b68f48c8d3995a1c"
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "d8a02e641e5477e9056c6fe95d35add4df2eb3f90dd498212067e9d4db562708"
+    }
+  ],
+  "scope": "Unreleased combined source on Go1.27.5/Node22.24.0: Go race16 packages/220 test-subtest pass records; four explicit no-image container skips; Node140, vet/build, web formatter/static export, web12/a11y9, actionlint, five clean-source cross-builds/packages and actual native Windows15 static/mock checks. Current-head CI must separately exercise Linux Docker/browser suites; new macOS/ARM native execution is not claimed. Published beta.3 assets and Site6 remain unchanged. Raw command logs remain private with hashes; historical tracked generated evidence restored byte-for-byte.",
+  "test_setup_notes": [
+    "Initial preservation test confused Load with execution-policy Validate; assertion corrected and focused tests rerun.",
+    "Initial private link checker mixed Windows slash forms; normalized its own root, then74 relative links across8 documents passed. No product path was changed for that checker."
+  ]
+}

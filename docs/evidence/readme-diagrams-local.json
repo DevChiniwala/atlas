@@ -1,0 +1,96 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-11T05:44:32.351Z",
+  "completed": true,
+  "renderer": "mermaid@12.4.1",
+  "license": "MIT",
+  "security_level": "strict",
+  "remote_requests": [],
+  "results": [
+    {
+      "theme": "dark",
+      "diagrams": [
+        {
+          "title": "Integration workflow",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 8,
+          "has_script": false
+        },
+        {
+          "title": "Components and trust boundaries",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 10,
+          "has_script": false
+        },
+        {
+          "title": "The Git-clean contract fixture",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 7,
+          "has_script": false
+        },
+        {
+          "title": "Versioned evidence lineage",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 9,
+          "has_script": false
+        },
+        {
+          "title": "Verification isolation",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 6,
+          "has_script": false
+        }
+      ]
+    },
+    {
+      "theme": "default",
+      "diagrams": [
+        {
+          "title": "Integration workflow",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 8,
+          "has_script": false
+        },
+        {
+          "title": "Components and trust boundaries",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 10,
+          "has_script": false
+        },
+        {
+          "title": "The Git-clean contract fixture",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 7,
+          "has_script": false
+        },
+        {
+          "title": "Versioned evidence lineage",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 9,
+          "has_script": false
+        },
+        {
+          "title": "Verification isolation",
+          "parsed": true,
+          "rendered": true,
+          "nodes": 6,
+          "has_script": false
+        }
+      ]
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "page_errors": [],
+  "readme_sha256": "e33336200fb2de5b5b8f0855424af862a43bbec71b0a2237ce2f3459125e0152",
+  "scope": "Five actual README Mermaid sources parsed and rendered locally in both themes with pinned MIT Mermaid12.4.1, strict mode and HTML labels disabled. This verifies local syntax/rendering, not GitHub UI rendering or an accessibility certification. Private QA dependency only.",
+  "completed_at": "2026-12-11T05:44:35.901Z"
+}

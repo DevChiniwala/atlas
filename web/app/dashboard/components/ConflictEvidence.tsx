@@ -1,27 +1,19 @@
-﻿"use client";
-import { useState } from "react";
+﻿'use client';
+import { useState } from 'react';
 const object = (value: unknown): Record<string, unknown> =>
-  value && typeof value === "object" && !Array.isArray(value)
+  value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const text = (value: unknown) =>
-  typeof value === "string" || typeof value === "number"
-    ? String(value)
-    : "not recorded";
-export default function ConflictEvidence({
-  report,
-}: {
-  report: Record<string, unknown>;
-}) {
-  const [query, setQuery] = useState("");
+  typeof value === 'string' || typeof value === 'number' ? String(value) : 'not recorded';
+export default function ConflictEvidence({ report }: { report: Record<string, unknown> }) {
+  const [query, setQuery] = useState('');
   const evidence = object(report.evidence),
     diagnostics = list(evidence.introduced).map(object),
     changes = list(evidence.changes).map(object);
   const visible = diagnostics.filter((d) =>
-    `${text(d.path)} ${text(d.message)}`
-      .toLowerCase()
-      .includes(query.toLowerCase()),
+    `${text(d.path)} ${text(d.message)}`.toLowerCase().includes(query.toLowerCase()),
   );
   return (
     <>
@@ -43,7 +35,7 @@ export default function ConflictEvidence({
           <code>{text(report.candidate_tree_oid)}</code>
         </dd>
       </dl>
-      {typeof report.reason === "string" && <p>{report.reason}</p>}
+      {typeof report.reason === 'string' && <p>{report.reason}</p>}
       <h4>Combined-code diagnostics</h4>
       <label>
         Filter diagnostics
@@ -60,8 +52,8 @@ export default function ConflictEvidence({
       {!visible.length && (
         <p>
           {diagnostics.length
-            ? "No diagnostics match this filter."
-            : "No new compiler diagnostics recorded. This does not establish semantic safety."}
+            ? 'No diagnostics match this filter.'
+            : 'No new compiler diagnostics recorded. This does not establish semantic safety.'}
         </p>
       )}
       <h4>Changed contracts</h4>
@@ -74,11 +66,11 @@ export default function ConflictEvidence({
           <pre>{JSON.stringify(c.before, null, 2)}</pre>
           {c.scope_changed === true && (
             <p className="notice">
-              This file is outside this branch&apos;s selected TypeScript
-              program. Export removal has not been established.
+              This file is outside this branch&apos;s selected TypeScript program. Export removal
+              has not been established.
             </p>
           )}
-          <h5>{c.scope_changed === true ? "After (not analyzed)" : "After"}</h5>
+          <h5>{c.scope_changed === true ? 'After (not analyzed)' : 'After'}</h5>
           <pre>{JSON.stringify(c.after, null, 2)}</pre>
           <h5>Recorded consumers on the other branch</h5>
           {list(c.consumers).map((consumer, j) => {
@@ -104,9 +96,8 @@ export default function ConflictEvidence({
         </div>
       )}
       <p>
-        Review the reported contract and its consumers together, then rerun
-        preflight and the approved verification policy. This view never grants
-        landing authorization.
+        Review the reported contract and its consumers together, then rerun preflight and the
+        approved verification policy. This view never grants landing authorization.
       </p>
     </>
   );

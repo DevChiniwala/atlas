@@ -1,0 +1,108 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T05:46:13.246Z",
+  "upstreams": {
+    "schema_version": "1",
+    "fetched_at": "2026-12-11T05:17:48.387Z",
+    "anonymous": true,
+    "node_types_major": 22,
+    "components": [
+      {
+        "name": "@types/node",
+        "version": "22.20.8",
+        "license": "MIT",
+        "engines": null,
+        "peer_dependencies": {},
+        "integrity": "sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==",
+        "tarball": "https://registry.npmjs.org/@types/node/-/node-22.20.8.tgz",
+        "repository": {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+          "type": "git",
+          "directory": "types/node"
+        }
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "license": "MIT",
+        "engines": {
+          "node": ">=0.10.0"
+        },
+        "peer_dependencies": null,
+        "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+        "tarball": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+        "repository": {
+          "url": "git+https://github.com/react/react.git",
+          "type": "git",
+          "directory": "packages/react"
+        }
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "license": "MIT",
+        "engines": null,
+        "peer_dependencies": {
+          "react": "^19.3.1"
+        },
+        "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+        "tarball": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+        "repository": {
+          "url": "git+https://github.com/react/react.git",
+          "type": "git",
+          "directory": "packages/react-dom"
+        }
+      },
+      {
+        "name": "@types/react",
+        "version": "19.3.3",
+        "license": "MIT",
+        "engines": null,
+        "peer_dependencies": {},
+        "integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==",
+        "tarball": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+        "repository": {
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+          "type": "git",
+          "directory": "types/react"
+        }
+      },
+      {
+        "name": "@playwright/test",
+        "version": "1.65.2",
+        "license": "Apache-2.0",
+        "engines": {
+          "node": ">=20"
+        },
+        "peer_dependencies": null,
+        "integrity": "sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==",
+        "tarball": "https://registry.npmjs.org/@playwright/test/-/test-1.65.2.tgz",
+        "repository": {
+          "url": "git+https://github.com/microsoft/playwright.git",
+          "type": "git"
+        }
+      }
+    ]
+  },
+  "react_before": {
+    "schema_version": "1",
+    "recorded_at": "2026-12-11T05:20:06.346Z",
+    "node": "v22.24.0",
+    "phase": "before",
+    "react": "19.3.1",
+    "react_dom": "19.2.3",
+    "rendered": false,
+    "error": "Incompatible React versions: The \"react\" and \"react-dom\" packages must have the exact same version. Instead got:\n  - react:      19.3.1\n  - react-dom:  19.2.3\nLearn more: https://react.dev/warnings/version-mismatch"
+  },
+  "react_after": {
+    "schema_version": "1",
+    "recorded_at": "2026-12-11T05:24:06.886Z",
+    "node": "v22.24.0",
+    "phase": "after",
+    "react": "19.3.1",
+    "react_dom": "19.3.1",
+    "rendered": true,
+    "html": "<span>atlas-render-probe</span>"
+  },
+  "scope": "Actual renderer mismatch reproduced before matching ReactDOM19.3.1; positive render after matching. Playwright1.65.2, Node22 typings22.20.8; TS6.0.3 retained in root/web/verifier. Full combination checks are separate. No production or native-release certification."
+}
