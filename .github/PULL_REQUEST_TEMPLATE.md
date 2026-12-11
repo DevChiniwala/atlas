@@ -10,12 +10,15 @@
 
 ## Test Plan
 
-<!-- How was this tested? What commands did you run? -->
+<!-- List exact commands/results and CI evidence. Record failures/skips honestly;
+     check an item only when executed successfully. Required container checks
+     need an approved image; mock/static results are separate evidence. -->
 
-- [ ] `go test ./...` passes
+- [ ] `go test -race ./...` passes (record any local container skips)
 - [ ] `go vet ./...` passes
 - [ ] `pnpm test` passes
 - [ ] `pnpm --filter @atlas/web build` passes
+- [ ] `node scripts/web-smoke.mjs` and `node scripts/a11y-smoke.mjs` pass with the approved fixture
 
 ## Checklist
 

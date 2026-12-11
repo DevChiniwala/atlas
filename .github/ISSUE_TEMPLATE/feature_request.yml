@@ -5,7 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Have an idea for ATLAS? We'd love to hear it. Please describe the problem you're solving and your proposed solution.
+        Describe the user problem, expected outcome and proposed solution.
+        This issue is public; omit private source, credentials and provider transcripts.
+        Use [private reporting](https://github.com/DevChiniwala/atlas/security/advisories/new) for suspected vulnerabilities.
 
   - type: textarea
     id: problem

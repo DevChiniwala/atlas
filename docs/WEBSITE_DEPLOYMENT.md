@@ -2,15 +2,15 @@
 
 ## Current public deployment
 
-Site version 5 is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site.
-It deployed successfully on 2026-12-05 from Site source
-d7b0080d47d17f2947a11e84612175bcced40872 and links the published beta.2 packages.
-Anonymous availability was rechecked on 2026-12-06. The complete prior hosted QA
-checks all 97 original assets/headers, routes/themes/mobile/downloads and dashboard
-credential isolation; it is separate from that new availability observation.
-See [deployment](evidence/beta2-site-deployment.json),
-[hosted smoke](evidence/beta2-hosted-smoke.json) and
-[integrity](evidence/beta2-hosted-integrity.json) records.
+Site version 6 is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site.
+It returned terminal succeeded2026-12-11T03:53:13Z from Site source
+0afa6f7fe0f29056517a78e5b877f95c0ff0be74 and links actual published beta.3 packages
+from 83f4d80. Actual anonymous QA passes 97 original byte hashes/five headers,
+HTTP304/HEAD/405/308, 12 routes/themes/mobile/five download links, six fixture tabs,
+token clearing and an enforced CSP denial control. Normal page errors/API calls
+are zero. [Deployment](evidence/beta3-site-deployment.json),
+[browser](evidence/beta3-hosted-smoke.json), [integrity](evidence/beta3-hosted-integrity.json).
+Current manifest describes6; earlier beta-specific manifests remain intact.
 
 Reuse the existing Site identity and preserve its public audience. The version-1
 owner-private and version-2 missing-header observations below are historical.
@@ -18,13 +18,17 @@ The Go engine and real project data stay on the user's machine.
 
 ## Static Worker hardening
 
-Public Site version 5 uses the documented Sites Worker ESM format. Next.js
+Public Site version 6 uses the documented Sites Worker ESM format. Next.js
 still uses `output: 'export'`: the wrapper embeds the existing static bytes,
 adding no SSR, Next API routes or Go API. Preserve the Site ID/URL/audience and
 97 original assets. Only the separate Site manifest omits `static`. No runtime
 dependencies, upstream requests, credentials, storage or environment bindings.
 
-Reproduce using Node 22.23.5, the validated public export and existing Site ID:
+Site version 6 was built from released source with Node 22.24.0. The retained Site builder
+is unchanged; its emitted Worker/assets match the core builder exactly despite
+the core's later local-proof-reader helper. Existing hosting manifest/design and
+public audience are unchanged. Every new export needs its own manifest/hosted
+proof; do not relabel earlier Site bytes.
 
 ```sh
 node scripts/site-worker.mjs /path/to/validated/out dist/site-worker EXISTING_SITE_ID

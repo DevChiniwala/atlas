@@ -1,0 +1,490 @@
+{
+    "schema_version":  "1",
+    "recorded_at":  "2026-12-10T19:20:03.114Z",
+    "source_base":  "d4693be521d2e3459b596f7a1dfc26041f3f8944",
+    "source_dirty":  true,
+    "started_at":  "2026-12-10T19:11:30.982Z",
+    "completed_at":  "2026-12-10T19:19:07.875Z",
+    "scope":  "Final local beta.3 development candidate, not published-asset, current-head CI, Docker or real-provider evidence",
+    "tools":  {
+                  "go":  "go1.27.5 windows/amd64",
+                  "node":  "v22.24.0",
+                  "pnpm":  "10.33.2"
+              },
+    "tested_sources":  [
+                           {
+                               "path":  "cmd/atlas/main.go",
+                               "sha256":  "4b19a330d4750f2d2a6bc28a24ce0e80f89d4c48ff99d75e8f5a66b85144a49d"
+                           },
+                           {
+                               "path":  "cmd/atlas/commands.go",
+                               "sha256":  "7778b5863aff800db807a305bf4dccf62cdcada7d43c27afecd90c675bd05a7d"
+                           },
+                           {
+                               "path":  "cmd/atlas/version_test.go",
+                               "sha256":  "2cc5d5706384926c299047d38d9ae909591cb467e6235976b0c03f932cbb63e1"
+                           },
+                           {
+                               "path":  "internal/agents/exec.go",
+                               "sha256":  "3b94f834b19dec4247503fc69f8b11695f68b2aa396a272be85caa86fe8caeb4"
+                           },
+                           {
+                               "path":  "internal/agents/pipe_test.go",
+                               "sha256":  "159138d3a25bcf1ac961e4f97f66119108d8308bb7195c35d28d91a73f847a55"
+                           },
+                           {
+                               "path":  "scripts/package-smoke.mjs",
+                               "sha256":  "76ed26b0505c19b2c6021dc6e83dd5c998aa283e9d1c4ec227a715c97b5493d2"
+                           },
+                           {
+                               "path":  "scripts/verifier.Dockerfile",
+                               "sha256":  "71ce3e1446c2f57caf72c9d5bf54ea074afb77f6885a0ff2f27727e2cc30e1a3"
+                           },
+                           {
+                               "path":  "scripts/wsl-smoke.sh",
+                               "sha256":  "7eb1fcf087b6505c069102ee9f35346745a7c41264a26292993417c3f749e054"
+                           },
+                           {
+                               "path":  ".github/workflows/published-release.yml",
+                               "sha256":  "b62b11f1463e11519b5d1f7136bf732d41811c597cca069ca0e47579cf01c49c"
+                           },
+                           {
+                               "path":  "web/app/docs/page.tsx",
+                               "sha256":  "3fd5ddcb4ed16230050a2fcf8c42527b90173848bbb6207cbe4e9e7d7c6558a1"
+                           },
+                           {
+                               "path":  "web/app/docs/getting-started/page.tsx",
+                               "sha256":  "7450015c49ddc64703fb72f496339a6d0d616a9e01dfa8f0ae6e6e88e1c3b33b"
+                           },
+                           {
+                               "path":  "web/app/downloads/page.tsx",
+                               "sha256":  "5c59e914a323851c65042f39bbb8162481da1c7e44c4633121d25d586ecbd57e"
+                           },
+                           {
+                               "path":  "go.mod",
+                               "sha256":  "e3acf677498e7fccd58d79c6500837da002772beebfe6409a4a2248292568746"
+                           },
+                           {
+                               "path":  "web/release.mjs",
+                               "sha256":  "ed4907db88c29d10b41256a22ef5960c839e230ad4e4f8695cb55c07d879557d"
+                           },
+                           {
+                               "path":  ".github/workflows/ci.yml",
+                               "sha256":  "d5a8e941df07ecbd027a3d0cefa6900d846c65245e0de81a4a4701b445044841"
+                           },
+                           {
+                               "path":  ".github/workflows/release.yml",
+                               "sha256":  "5dca259271ed1269a156549182ed51522abc1da9b3a527a835fd74093d45b727"
+                           }
+                       ],
+    "commands":  [
+                     {
+                         "command":  [
+                                         "go",
+                                         "version"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "ae6afb6c7b44e3a75ea1cc0bedfb09ec50e8883e673e3bc87aca5b6303088868",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "--version"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "cc81d30e1d9d91a96c9d7b2f6a583c202b8d8a17351b0b659c5b728f66d8280a",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "go",
+                                         "test",
+                                         "-race",
+                                         "-json",
+                                         "-count=1",
+                                         "./..."
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "3102f28320cf406d0c56b6faea4ead6f37da9c398cfcf47ada32d15e977817d2",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "packages":  [
+                                          "github.com/DevChiniwala/atlas/internal/conflicts",
+                                          "github.com/DevChiniwala/atlas/internal/connections",
+                                          "github.com/DevChiniwala/atlas/scripts/archive",
+                                          "github.com/DevChiniwala/atlas/internal/sandbox",
+                                          "github.com/DevChiniwala/atlas/internal/scratch",
+                                          "github.com/DevChiniwala/atlas/internal/coordination",
+                                          "github.com/DevChiniwala/atlas/internal/ledger",
+                                          "github.com/DevChiniwala/atlas/internal/graph",
+                                          "github.com/DevChiniwala/atlas/internal/dependencies",
+                                          "github.com/DevChiniwala/atlas/internal/history",
+                                          "github.com/DevChiniwala/atlas/internal/api",
+                                          "github.com/DevChiniwala/atlas/internal/verification",
+                                          "github.com/DevChiniwala/atlas/cmd/atlas",
+                                          "github.com/DevChiniwala/atlas/internal/board",
+                                          "github.com/DevChiniwala/atlas/internal/agents",
+                                          "github.com/DevChiniwala/atlas/internal/gitops"
+                                      ],
+                         "passed":  205,
+                         "skipped":  [
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestContainerDenialsAndIsolation"
+                                         },
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestExpiredContainerRecovery"
+                                         },
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestExactInputContainer"
+                                         },
+                                         {
+                                             "package":  "github.com/DevChiniwala/atlas/internal/verification",
+                                             "test":  "TestRunnerOutputCannotImpersonateControl"
+                                         }
+                                     ],
+                         "failures":  [
+
+                                      ]
+                     },
+                     {
+                         "command":  [
+                                         "go",
+                                         "vet",
+                                         "./..."
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "go",
+                                         "build",
+                                         "-o",
+                                         "bin/atlas.exe",
+                                         "./cmd/atlas"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "--test",
+                                         "analyzers/typescript/*.test.mjs",
+                                         "adapters/opencrawl/*.test.mjs",
+                                         "adapters/mcp/*.test.mjs",
+                                         "pkg/protocol/*.test.mjs",
+                                         "benchmarks/*.test.mjs",
+                                         "scripts/scenario.test.mjs",
+                                         "scripts/package.test.mjs",
+                                         "scripts/licenses.test.mjs",
+                                         "scripts/publication.test.mjs",
+                                         "scripts/release.test.mjs",
+                                         "scripts/web-notices.test.mjs",
+                                         "scripts/next.test.mjs",
+                                         "scripts/ci-evidence.test.mjs",
+                                         "scripts/site-worker.test.mjs",
+                                         "scripts/published-release.test.mjs"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "5ccda25cd44e805818ba69963aa45fb5ee3f5ce0afffa6dd1ac547d07c5aeaa1",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "summary":  [
+                                         "# tests 139",
+                                         "# pass 139",
+                                         "# fail 0",
+                                         "# cancelled 0",
+                                         "# skipped 0",
+                                         "# duration_ms 50785.4414"
+                                     ]
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "node_modules/prettier/bin/prettier.cjs",
+                                         "--check",
+                                         "web/app/**/*.{ts,tsx,css}"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "scripts/next.mjs",
+                                         "build"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "129390b8c7c6e23b20b219a9f5404476f65a933f97ab23bdd24dc78f81e2bfd0",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "scripts/web-smoke.mjs"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "fe058a390fc0a2ea4cce4bc82d91cb2e7613f029df28e90eb8e16d78c5a69dac",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "scripts/a11y-smoke.mjs"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "b8ff7dda08058c56506675f9d6085efaf371ca03c4ad3285992755148c504773",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "go",
+                                         "run",
+                                         "golang.org/x/vuln/cmd/govulncheck@v1.10.0",
+                                         "-json",
+                                         "./..."
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "feb83bfb623e09509b4aa22bb30d14c612ea8c013e411853abcbec59ef4b2c58",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "scripts/build.mjs"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "6e1dc44528975c265c5b59ecae3e165e6a6ce383d0470100d013ef75f7afe976",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "scripts/package.mjs"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "b3211e9235b81234bbef345957d884dae5dbb842211af610b60d525bae01c312",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     },
+                     {
+                         "command":  [
+                                         "node",
+                                         "scripts/package-smoke.mjs"
+                                     ],
+                         "exit_code":  0,
+                         "stdout_sha256":  "3d06d5d31fc87395358ec835a06d26d78c4b923ca537c89063e9b1894d1573ee",
+                         "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                     }
+                 ],
+    "regression_history":  "runtime-initial-local.json retains original failing cases and focused after-fix log hashes; no provider calls",
+    "intermediate_validation":  {
+                                    "tools":  {
+                                                  "go":  "go1.27.5 windows/amd64",
+                                                  "node":  "v22.23.5"
+                                              },
+                                    "started_at":  "2026-12-10T19:00:12.914Z",
+                                    "completed_at":  "2026-12-10T19:09:36.418Z",
+                                    "commands_passed":  13,
+                                    "record_sha256":  "b6b568e0dce6950d8ba643226a3284cb5c8daba055e64e3f0b5cc9048591d4bd",
+                                    "scope":  "Before the Node22.24.0 pin; retained separately, not final-source proof"
+                                },
+    "web":  {
+                "checks":  12,
+                "page_errors":  [
+
+                                ],
+                "report_sha256":  "8d6aa45a88c4189d8783acb2d32a70b660c4b9ca23087754822ef261bef350d9"
+            },
+    "accessibility":  {
+                          "checks":  9,
+                          "report_sha256":  "e072db221e9b6b7eca7439cf07ffd536f57aa052e3fdc97f5d4adc6b07143dbb"
+                      },
+    "native_windows":  {
+                           "version":  "0.1.0-beta.3",
+                           "source":  "d4693be521d2e3459b596f7a1dfc26041f3f8944",
+                           "source_dirty":  true,
+                           "archive_sha256":  "0a5dca3a82ae45142d8d724cf4cff6425b2688de819acd88537284649cb4c93c",
+                           "logical_checks":  15,
+                           "commands":  14,
+                           "version_assertions":  [
+                                                      {
+                                                          "argument":  "version",
+                                                          "exit_code":  0,
+                                                          "output":  "atlas 0.1.0-beta.3"
+                                                      },
+                                                      {
+                                                          "argument":  "--version",
+                                                          "exit_code":  0,
+                                                          "output":  "atlas 0.1.0-beta.3"
+                                                      }
+                                                  ],
+                           "docker":  false
+                       },
+    "native_wsl":  {
+                       "distribution":  "Ubuntu-24.04",
+                       "arch":  "x64",
+                       "nonroot":  true,
+                       "node":  "v22.24.0",
+                       "package_sha256":  "e8bfaa3c50341a344eeb928cb3d0fd00246d35f7eca7afc8839cfb89fb773b91",
+                       "node_sha256":  "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2",
+                       "pnpm_sha256":  "7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610",
+                       "checks":  [
+                                      "checksums verified",
+                                      "nonroot native WSL execution on Linux filesystem",
+                                      "production dependency install without lifecycle scripts",
+                                      "doctor analyzer available",
+                                      "Git-clean semantic conflict detected",
+                                      "compatible control detected",
+                                      "no required execution policy produces NOT_VERIFIED"
+                                  ],
+                       "fixture_results":  [
+                                               {
+                                                   "classification":  "CONTRACT_BREAK",
+                                                   "verdict":  "NOT_VERIFIED",
+                                                   "tree":  "e65b10b032a8b1b56172bb95f0fafc449e694e44"
+                                               },
+                                               {
+                                                   "classification":  "NO_DETECTED_CONFLICT",
+                                                   "verdict":  "NOT_VERIFIED",
+                                                   "tree":  "180c53312da81d7505cd61765e659a210e805e7e"
+                                               }
+                                           ],
+                       "version_assertions":  [
+                                                  {
+                                                      "argument":  "version",
+                                                      "exit_code":  0,
+                                                      "output":  "atlas 0.1.0-beta.3"
+                                                  },
+                                                  {
+                                                      "argument":  "--version",
+                                                      "exit_code":  0,
+                                                      "output":  "atlas 0.1.0-beta.3"
+                                                  }
+                                              ],
+                       "report_sha256":  "cb3f2bdeeea17942d7a86f42fe3d23d4c21eeee47dbacd4d2ca99aeabb299955",
+                       "scope":  "Local development Linux archive on WSL2; static NOT_VERIFIED control, not published bytes or Docker"
+                   },
+    "security":  {
+                     "dependency_audit":  {
+                                              "command":  "pnpm audit --audit-level high --json",
+                                              "exit_code":  0,
+                                              "vulnerabilities":  {
+                                                                      "info":  0,
+                                                                      "low":  0,
+                                                                      "moderate":  0,
+                                                                      "high":  0,
+                                                                      "critical":  0
+                                                                  },
+                                              "stdout_sha256":  "cb2bc30201ef6f0e28a1518f3406c6d2d5c701313360eda97ae622cb93360537"
+                                          },
+                     "govulncheck":  {
+                                         "exit_code":  0,
+                                         "database_last_modified":  "2026-12-04T21:12:45Z",
+                                         "limitation":  "Database predates the December security releases; compiler/runtime pins follow their official release notices, not scanner silence"
+                                     },
+                     "go_download":  {
+                                         "download":  "https://go.dev/dl/go1.27.5.windows-amd64.zip",
+                                         "sha256":  "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+                                         "bytes":  79174232,
+                                         "observed_at":  "2026-12-10T18:56:43.3793999Z"
+                                     },
+                     "node_download":  {
+                                           "download":  "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+                                           "checksums":  "https://nodejs.org/dist/v22.24.0/SHASUMS256.txt",
+                                           "sha256":  "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+                                           "bytes":  35732120,
+                                           "observed_at":  "2026-12-10T19:01:57.6301218Z"
+                                       },
+                     "wsl_tools":  {
+                                       "observed_at":  "2026-12-10T19:09:14.5142154Z",
+                                       "node_version":  "22.24.0",
+                                       "node_download":  "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz",
+                                       "node_sha256":  "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2",
+                                       "pnpm_version":  "10.33.2",
+                                       "pnpm_metadata":  "https://registry.npmjs.org/pnpm/10.33.2",
+                                       "pnpm_sha256":  "7a7bcf13d7f6ceb3946c03978373d99be9fde1cafc3000bdfed4c4f791167610",
+                                       "pnpm_integrity":  "sha512-qQ+vb+6rca1sblf5Tg/hoS9dzCLNdU20CulZPraj4LaxLjVAIYuzeuCDQEsfLObbKkEh6XmCm0r/lLmfSdoc+A=="
+                                   },
+                     "verifier_builder":  "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
+                     "verifier_runtime":  "node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+                     "notices":  {
+                                     "local_components":  237,
+                                     "missing":  0,
+                                     "go_standard_library":  "1.27.5/BSD-3-Clause; original LICENSE and PATENTS retained; old notice files preserved"
+                                 }
+                 },
+    "additional_checks":  [
+                              {
+                                  "command":  "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+                                  "exit_code":  0
+                              },
+                              {
+                                  "command":  "gofmt -l cmd/atlas/main.go cmd/atlas/commands.go cmd/atlas/version_test.go internal/agents/exec.go internal/agents/pipe_test.go",
+                                  "exit_code":  0
+                              },
+                              {
+                                  "command":  "prettier --check owned workflow YAML and bug-report form",
+                                  "exit_code":  0
+                              },
+                              {
+                                  "command":  "bash -n scripts/wsl-smoke.sh (Ubuntu-24.04)",
+                                  "exit_code":  0
+                              }
+                          ],
+    "limitations":  [
+                        "Four explicit ATLAS_TEST_IMAGE skips remain in local race results",
+                        "New verifier image execution belongs to current-head CI; no host fallback",
+                        "Five successful cross-builds do not prove native execution of all advertised published archives",
+                        "UI uses existing approved fixture evidence",
+                        "No model quota, real OpenCrawl endpoint, session capture/upload, board posting or global agent changes",
+                        "No beta.3 tag/upload/attestation/native-five/hosted result is claimed here"
+                    ],
+    "changed_files":  [
+                          ".github/ISSUE_TEMPLATE/bug_report.yml",
+                          ".github/workflows/ci.yml",
+                          ".github/workflows/published-release.yml",
+                          ".github/workflows/release.yml",
+                          "CHANGELOG.md",
+                          "cmd/atlas/commands.go",
+                          "cmd/atlas/main.go",
+                          "cmd/atlas/version_test.go",
+                          "docs/AGENT_ADAPTERS.md",
+                          "docs/BETA_RELEASE_NOTES.md",
+                          "docs/BETA_RELEASE_RUNBOOK.md",
+                          "docs/DECISIONS.md",
+                          "docs/evidence/pr41-integration.json",
+                          "docs/evidence/runtime-hardening-local.json",
+                          "docs/evidence/runtime-initial-local.json",
+                          "docs/IMPLEMENTATION_STATUS.md",
+                          "docs/licenses/go-standard-library-1.27.5-LICENSE",
+                          "docs/licenses/go-standard-library-1.27.5-PATENTS",
+                          "docs/licenses/inventory.json",
+                          "docs/licenses/README.md",
+                          "docs/PACKAGE_README.md",
+                          "docs/PUBLISHED_RELEASE_TESTS.md",
+                          "docs/RELEASE_AUDIT.md",
+                          "docs/research/upstreams.md",
+                          "docs/ROADMAP.md",
+                          "docs/RUNTIME_UPDATE_2026-12-10.md",
+                          "docs/WEBSITE_DEPLOYMENT.md",
+                          "go.mod",
+                          "HANDOFF.md",
+                          "internal/agents/exec.go",
+                          "internal/agents/pipe_test.go",
+                          "README.md",
+                          "scripts/package-smoke.mjs",
+                          "scripts/verifier.Dockerfile",
+                          "scripts/wsl-smoke.sh",
+                          "THIRD_PARTY_NOTICES.md",
+                          "web/app/docs/getting-started/page.tsx",
+                          "web/app/docs/page.tsx",
+                          "web/app/downloads/page.tsx",
+                          "web/release.mjs"
+                      ]
+}

@@ -186,3 +186,31 @@ This requires no Node installation, third-party helper or platform-specific shel
 script. The fixture uses spaces, Unicode and a quoted marker path. A temporary
 unsafe-root mutation must fail the regression; production bytes are restored
 exactly and that mutation is never committed or released.
+
+17. Published native verification requires an explicit tag/source pair at its
+executable boundary. Missing inputs must refuse before Git/network access and
+invalidate stale success; manual dispatch has no default. PR checks use the
+reviewed beta.2 pair, while legacy pure helper defaults and beta.1's immutable
+identity remain available for historical fixtures. Dispatch protected master
+to execute the corrected harness, not an older tag's immutable implementation.
+Support templates reuse committed Claude work from 911723006f41af773ef6c61ea0dee6866d34eeba,
+with privacy/reproduction guidance adapted here. This integration changes neither
+that branch nor its unrelated task/API/UI work; no new dependency or license is added.
+
+18. Bound Codex streams with Go-owned OS copy pipes, a one-second WaitDelay and
+an independently closable reader. WaitDelay cannot protect a caller synchronously
+scanning StdoutPipe before Wait starts. Cancellation closes the reader; parser
+failures kill the controlled process and release blocked copies; inherited-pipe
+timeouts remain failed sessions, even after a completed-turn event. This does
+not promise process-tree or remote-request termination. Fake Go test executables
+hold inherited streams until after each assertion, avoiding model quota and
+platform-specific shell helpers. Read the linker's main.version value and assert
+both spellings in the actual extracted native package. These runtime changes and
+the Go1.27.5 security pin require a new beta.3; previous releases remain immutable.
+
+Keep the Node runtime on supported22.x and select the verified22.24.0 security
+release for the same candidate. Pin its official verifier image digest, align
+native/source/release workflows and installation guidance, and test separately
+from earlier22.23.5 runs. This stays on supported22.x rather than upgrading TypeScript or
+MCP SDK upgrade. Runtime archives do not redistribute Node; user execution
+policies remain explicit and old approved-image receipts are not rewritten.

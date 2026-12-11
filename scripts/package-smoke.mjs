@@ -82,6 +82,9 @@ try {
     "bin",
     process.platform === "win32" ? "atlas.exe" : "atlas",
   );
+  for (const argument of ["version", "--version"]) {
+    assert.equal(run(executable, [argument], temp).trim(), `atlas ${manifest.version}`);
+  }
   const doctor = JSON.parse(run(executable, ["doctor"], temp));
   const mcp = JSON.parse(run(process.execPath, ["scripts/mcp-smoke.mjs"], temp));
   assert.equal(mcp.checks, 7); assert.equal(mcp.completed, true);

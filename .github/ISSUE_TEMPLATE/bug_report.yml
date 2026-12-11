@@ -5,7 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report a bug. Please fill out the sections below so we can reproduce and fix it.
+        Describe a minimal reproduction using a disposable repository where possible.
+        This issue is public: omit credentials, private source, transcripts and sensitive logs.
+        Report suspected vulnerabilities through [private reporting](https://github.com/DevChiniwala/atlas/security/advisories/new).
 
   - type: textarea
     id: description
@@ -38,7 +40,7 @@ body:
     id: actual
     attributes:
       label: Actual Behavior
-      description: What actually happened. Include JSON output or error messages if applicable.
+      description: What actually happened. Include sanitized output or receipt/report identifiers where useful.
     validations:
       required: true
 
@@ -46,7 +48,7 @@ body:
     id: atlas-version
     attributes:
       label: ATLAS Version
-      description: Output of `atlas version`
+      description: Release tag, or exact commit SHA for a source build.
       placeholder: "0.1.0-beta.2"
     validations:
       required: true
@@ -59,6 +61,7 @@ body:
         - Linux
         - macOS
         - Windows
+        - Windows with WSL2
     validations:
       required: true
 
@@ -66,14 +69,15 @@ body:
     id: environment
     attributes:
       label: Environment Details
-      description: Go version, Node version, Docker version (if applicable).
+      description: Git and Node versions; Docker client/engine if verifying; Go only for source builds.
       placeholder: |
-        Go: 1.27.4
-        Node: 22.23.5
-        Docker: 27.x (optional)
+        Git:
+        Node: 22.24.0
+        Docker client/engine: not used
+        Go: not used (runtime package)
 
   - type: textarea
     id: context
     attributes:
       label: Additional Context
-      description: Any other context, logs, or screenshots.
+      description: Optional sanitized context or screenshots. Exclude tokens, provider transcripts and private code.

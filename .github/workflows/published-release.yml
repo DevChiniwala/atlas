@@ -5,12 +5,10 @@ on:
       release_tag:
         description: Published beta tag to verify
         required: true
-        default: v0.1.0-beta.1
         type: string
       source_sha:
         description: Exact immutable source commit for that tag
         required: true
-        default: dd0e5cdd89164aebbe5439adc984664d5adc9604
         type: string
   pull_request:
     paths:
@@ -49,15 +47,15 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "22.23.5"
+          node-version: "22.24.0"
       - run: npm install --global pnpm@10.33.2
       - name: Verify provenance and execute actual published native package
         env:
           GH_TOKEN: ${{ github.token }}
           NEXT_TELEMETRY_DISABLED: "1"
           ATLAS_PUBLISHED_TARGET: ${{ matrix.target }}
-          ATLAS_PUBLISHED_RELEASE_TAG: ${{ inputs.release_tag || 'v0.1.0-beta.1' }}
-          ATLAS_PUBLISHED_SOURCE_SHA: ${{ inputs.source_sha || 'dd0e5cdd89164aebbe5439adc984664d5adc9604' }}
+          ATLAS_PUBLISHED_RELEASE_TAG: ${{ github.event_name == 'pull_request' && 'v0.1.0-beta.3' || inputs.release_tag }}
+          ATLAS_PUBLISHED_SOURCE_SHA: ${{ github.event_name == 'pull_request' && '83f4d80a97777f1b4633a90dc7e86ec5e1159173' || inputs.source_sha }}
         run: node scripts/published-release-smoke.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

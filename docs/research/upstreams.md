@@ -317,3 +317,54 @@ Git execution-boundary regression (checked 2026-12-05 UTC):
   before a negative result can count as valid. ATLAS must retain the conflict
   without invoking that helper or changing the active checkout. Real user/global
   configuration is not edited. No upstream code was copied or dependency added.
+
+## GitHub launch support / workflow review — 2026-12-09
+
+Confirmed issue-form input/validation syntax and workflow_dispatch input behavior
+against [GitHub issue-form syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)
+and [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs).
+Use required explicit manual tag/SHA inputs, with a separately pinned PR pair;
+the Node entrypoint independently rejects missing selections. Templates reuse
+existing project work from Claude commit 911723006f41af773ef6c61ea0dee6866d34eeba;
+no external code or dependency was added. These checks do not claim that a
+GitHub-hosted issue form was rendered before merge or that a model was called.
+
+## Bounded subprocesses and compiler security — 2026-12-10
+
+Reviewed [Cmd.WaitDelay](https://pkg.go.dev/os/exec#Cmd.WaitDelay),
+[StdoutPipe](https://pkg.go.dev/os/exec#Cmd.StdoutPipe) and
+[context.AfterFunc](https://pkg.go.dev/context#AfterFunc), plus the installed
+Go1.27.4 implementation. A synchronous StdoutPipe scanner before Wait can hang
+on an inherited descriptor. The original fix uses Cmd-owned copy pipes with
+bounded waiting and reader closure; no upstream source is copied. Tests use
+compiled local helpers, not provider calls or production transcript fixtures.
+
+The [official release history](https://go.dev/doc/devel/release#go1.27.5) records
+Go1.27.5 on December8 with JSON/MIME/HTTP security fixes. Pin that patch for the
+new candidate and retain its unmodified BSD-3-Clause standard-library notice.
+Use official [download metadata](https://go.dev/dl/?mode=json) for archive size
+and SHA256 before running a new local compiler. Earlier full tests used1.27.4;
+they do not establish1.27.5 compatibility. The1.27.4 govulncheck scan returned0
+with DB timestamp2026-12-04T21:12:45Z, before this announcement; it is not a
+clearance for the later fixes. No JS/module dependency version is changed.
+
+Docker registry metadata identifies golang:1.27.5-bookworm with immutable OCI
+index digest d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f,
+source docker-library/golang revision6a281cfd65917e30ce60ab1398cf98e1e661c124.
+The verifier builder pins that tag/digest and copies its original Go notices.
+This is a metadata observation, not local image execution. CI must build and
+exercise the new runner; previous approved-image receipts remain unchanged.
+
+Node22.24.0 is identified as a security release by the
+[official announcement](https://nodejs.org/en/blog/release/v22.24.0) and
+[security summary](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases).
+Pin the same supported22.x version in source/security/native/release workflows,
+installation instructions and WSL helper. Verify Windows ZIP and Linux XZ bytes
+against the exact-version official SHASUMS256.txt; this is checksum verification,
+not an independently verified signature. Registry metadata identifies
+node:22.24.0-bookworm-slim with immutable index
+bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 and
+docker-node revisionb2c4882ec26580c99b471818debd76e04aac40d7. Keep earlier Node
+results dated; the new pair needs its own tests. No npm dependency/module major,
+paid provider call or user policy is changed by this pin. Node remains external
+to runtime archives; the official container base retains its bundled notices.
