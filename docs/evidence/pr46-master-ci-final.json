@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T11:31:04.745Z",
+  "source_commit": "619f3e4b1af4c2a54436762e45ef31fa49777da2",
+  "source_tree": "88962386e9868732ac6e6c2ab3f3a877be1549c6",
+  "run_id": 48769168827,
+  "url": "https://github.com/DevChiniwala/atlas/actions/runs/48769168827",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 149928549952,
+      "name": "test (macos-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 149928550380,
+      "name": "test (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 149928550469,
+      "name": "security",
+      "conclusion": "success"
+    },
+    {
+      "id": 149928550490,
+      "name": "test (ubuntu-24.04)",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Actual automatic post-PR46 master CI, all four required jobs including real Linux Docker/browser stages. Separate from beta.4 publication/native/hosted evidence."
+}

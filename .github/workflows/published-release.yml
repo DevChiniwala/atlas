@@ -55,8 +55,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NEXT_TELEMETRY_DISABLED: "1"
           ATLAS_PUBLISHED_TARGET: ${{ matrix.target }}
-          ATLAS_PUBLISHED_RELEASE_TAG: ${{ github.event_name == 'pull_request' && 'v0.1.0-beta.3' || inputs.release_tag }}
-          ATLAS_PUBLISHED_SOURCE_SHA: ${{ github.event_name == 'pull_request' && '83f4d80a97777f1b4633a90dc7e86ec5e1159173' || inputs.source_sha }}
+          ATLAS_PUBLISHED_RELEASE_TAG: ${{ github.event_name == 'pull_request' && 'v0.1.0-beta.4' || inputs.release_tag }}
+          ATLAS_PUBLISHED_SOURCE_SHA: ${{ github.event_name == 'pull_request' && '619f3e4b1af4c2a54436762e45ef31fa49777da2' || inputs.source_sha }}
         run: node scripts/published-release-smoke.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

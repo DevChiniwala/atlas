@@ -1,10 +1,43 @@
 # Implementation status
 
-Updated 2026-12-11. [Pre-beta.4 records](evidence/pre-beta4-document-archives.json)
-retain prior commands, failures, releases and dated pending states verbatim.
-Completed always means the stated scope has evidence, not arbitrary-project safety.
+Updated 2026-12-11. [Exact earlier records](evidence/pre-beta4-publication-archives.json)
+retain commands, failures and dated pending states. Completed means the stated
+scope has evidence, not arbitrary-project safety.
 
-## Completed source and prior publication
+## Completed release and website
+
+Beta.4 is published from 619f3e4b1af4c2a54436762e45ef31fa49777da2, release 478091674, at
+2026-12-11T11:43:58Z. PR #46 merged normally after all four current-head checks;
+tested and integrated tree 88962386e9868732ac6e6c2ab3f3a877be1549c6 match.
+Automatic master 48769168827 passes all four required jobs. Annotated tag
+669f7b92719cdfafb717eb670b738699aebe2b89 points to that exact source.
+[Preparation CI](evidence/pr46-ci-verified.json), [master CI](evidence/pr46-master-ci-final.json).
+
+Tag workflow 48770868495 passes all five source/platform/security/publisher jobs.
+All eight actual anonymous downloads, sizes/digests/checksums and exact repo/
+workflow/tag/source attestations pass with self-hosted runners denied. The actual
+published SBOM contains 238 components and passes structural CycloneDX 1.6 schema;
+format annotations are not asserted. The local Windows inventory's 237 components
+is a different scope. [Release](evidence/beta4-release-verification.json),
+[tag CI](evidence/beta4-release-ci-final.json).
+
+Native run 48776395204 passes all five actual published archives, 15 logical
+checks/14 commands each, including both linked version spellings. Original ZIP/
+report digests, clean source/script and job timing are verified. These are static
+and mock checks, separate from real Linux CI Docker execution and live providers.
+[Native proof](evidence/beta4-native-published-five.json).
+
+Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
+anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
+12 public routes, both themes at 320–3840px, mobile navigation, five download
+links and six fixture dashboard tabs. Normal CSP/page errors and API requests
+are zero; an unapproved inline script is blocked. Existing identity/public
+audience/design/builder are preserved. Only static output/notices are hosted.
+[Deployment](evidence/beta4-site-deployment.json),
+[browser](evidence/beta4-hosted-smoke.json), [integrity](evidence/beta4-hosted-integrity.json).
+
+## Completed source fixes
 
 PR 44 merged0df94bb normally after all 9 relevant jobs and verified five native
 artifact bindings; post-master 48722928528 all 4 PASS. Original24–27 are merged.
@@ -28,53 +61,39 @@ TypeScript 6.0.3 is retained. Exact [17 local commands](evidence/product-review-
 [diagrams](evidence/readme-diagrams-local.json) and [82 links](evidence/product-review-links.json)
 are source/time bound; they are not a beta.4 release result.
 
-Beta.3 from 83f4d80 remains published, release 477290732. All8 anonymous assets,
-checksums/attestations and actual native-five checks have
-[release](evidence/beta3-release-verification.json) and
-[native](evidence/beta3-native-published-five.json) proof. Its actual238-component
-SBOM passes structural CycloneDX 1.6; format annotations were not asserted.
-Existing Site 6 from 0afa6f7f links beta.3 and has actual97-asset/five-header/12-route/
-browser/CSP-control [proof](evidence/beta3-site-deployment.json). These dated
-results and earlier tags/assets are preserved, not relabeled for the next beta.
 
-## Partially completed — beta.4 preparation
+Fresh anonymous clone/build proof passes all 16 commands at exact 619f3e4, with
+offline conflict/control and five clean packages. [Proof](evidence/beta4-clean-source-build.json).
+Earlier 22-command Windows candidate checks remain scoped: race 16 packages/220
+pass records, four explicit no-image skips, Node 140, vet/both versions, build,
+web 12/a11y 9, actionlint and native Windows. Linux tag CI supplies real approved
+Docker evidence separately. [Candidate](evidence/beta4-candidate-local.json).
 
-The declared candidate is0.1.0-beta.4, based on merged102405f. Version/notes and
-release records are prepared in codex/beta4-release-dec11. Default publication
-remains disabled. No beta.4 tag, uploaded asset, provenance or native result is
-claimed yet. The PR native-compatibility workflow still selects verified beta.3.
+## Partially completed
 
-Automatic master 48758587724 passes all four required jobs, including actual Linux
-Docker/browser stages. [Recorded source/result](evidence/pr45-master-ci-final.json).
-All22 local beta.4 preparation commands pass at clean 059a920: focused10, Go race16
-packages/220 pass records (four explicit no-image skips), Node 140, vet/both CLI
-versions, static/formatter/web 12/a11y 9, lint, clean five versioned builds/packages,
-native Windows 15 checks and237-component structural SBOM. Format annotations are
-not asserted. [Exact local evidence](evidence/beta4-candidate-local.json).
-The new final candidate still requires its own current-head protected CI, exact new-tag checks/publication, actual eight-asset
-downloads/attestations/SBOM validation and native-five execution. Any later Site
-update needs its own source, deployment and hosted evidence. Earlier successful
-source/build/native/hosted reports cannot substitute for any missing gate.
+This post-publication ops/docs batch promotes native PR compatibility from
+beta.3 to the now verified beta.4/source 619f3e4 pair. Manual dispatch remains
+explicit. Its current-head checks and protected merge are still separate gates;
+no further runtime tag or Site deployment is needed for this batch.
 
 ## Blocked and unverified
 
-- Node 26 typings do not match supported Node 22; TS7 lacks the compatible Compiler
-  API. Those proposals are excluded with change requests, not release fixes.
-- Authenticated Claude/Codex runs await cost approval; no real OpenCrawl endpoint
-  was supplied. Local mocks/auth-status checks are not live interoperability.
-- Local container tests without an explicitly selected image skip honestly;
-  static results remain UNKNOWN/NOT_VERIFIED where required. No host fallback.
-- SQLite/claims are single-host/advisory, hooks are bypassable, receipt hashes
-  are not identity signatures, and production/customer productivity is unmeasured.
+- Held PR #28 Node 26 typings and #30 incompatible TS7 are excluded with reasons.
+- Authenticated Claude/Codex calls await cost approval; real OpenCrawl awaits an
+  endpoint. Local mocks/auth status do not establish interoperability.
+- Local container checks without an approved image skip honestly; missing
+  required execution is NOT_VERIFIED with no host fallback.
+- SQLite/claims/hooks remain advisory; arbitrary-language/config analysis,
+  cross-machine coordination and real-agent productivity are not proven.
+- No independent security/accessibility certification or absence-of-all-bugs
+  claim. Beta.1's disclosed advisory remains; prior assets/proof stay immutable.
 
-The owner already confirmed security-inbox monitoring; do not request it again or
-invent a report. No paid calls, remote-history uploads, board posts, global agent
-changes, billing changes or announcements are authorized by test execution.
-Original dirty master and unpublished Claude foundation work remain untouched.
+The owner confirmed security-inbox monitoring. No paid calls, remote history,
+board writes, billing/global-agent changes or announcements occurred.
 
 ## Next action
 
-Finish the candidate's actual gates through normal expected-head PR integration
-and the existing release workflow. Use Go 1.27.5, Node 22.24.0, pnpm 10.33.2; preserve
-historical generated files and record new evidence separately. Do not replace old
-tags/assets, repeat completed releases or label a prepared candidate published.
+Finish this promotion's final-head checks and normal expected-head merge. Then
+collect reproducible beta-user/adversarial feedback and separately approved live
+provider/OpenCrawl evidence. Use Go 1.27.5, Node 22.24.0 and pnpm 10.33.2; preserve
+original worktrees and dated reports. This is a public early beta.

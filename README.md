@@ -4,28 +4,18 @@
 
 **Parallel agents. One verified result.**
 
-Beta.4 is the declared version for the reviewed initialization, task, diagnostic
-and React runtime fixes. [GitHub Releases](https://github.com/DevChiniwala/atlas/releases)
-is authoritative for publication and exact-source provenance; local builds alone
-do not publish a release. At this source cut, beta.3/source 83f4d80 and Site 6 are
-the last recorded publication.
+**[ATLAS v0.1.0-beta.4](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4) is published.**
+It fixes policy initialization aliases, task-event lineage/rollback and API-query
+log privacy, and matches React/ReactDOM 19.3.1. All eight actual downloads/checksums/
+exact-source attestations and all five native packages have verified evidence.
+Site version 7 links these packages; its actual 97-asset/header/browser checks pass.
+See [implementation status and limits](docs/IMPLEMENTATION_STATUS.md).
 
-**ATLAS v0.1.0-beta.3 — runtime and security update.**
-The [published beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3)
-has verified downloads, checksums and exact-source provenance. All five actual
-published native packages pass their static/mock checks, including both linked
-CLI version spellings. The public website now links these packages; its actual
-97-asset integrity and browser checks pass. Exact evidence and scope are recorded
-in [implementation status](docs/IMPLEMENTATION_STATUS.md).
-Beta.3 fixes bounded Codex stream handling and linked CLI versions, pins
-Go 1.27.5 / Node 22.24.0 and retains the patched Windows spawn/matcher dependencies.
-See the [runtime update and limits](docs/RUNTIME_UPDATE_2026-12-10.md).
-[GitHub Releases](https://github.com/DevChiniwala/atlas/releases) is authoritative
-for publication, assets and provenance; a local build does not publish a release. Existing
-[beta.1 assets](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.1)
-retain their original affected Node lockfile and a public security note. Read the
-[security update](docs/SECURITY_UPDATE_2026-12-05.md) before using those packages.
-Their earlier native/provenance results do not clear the dependency advisory.
+The bounded Codex streams and Go 1.27.5 / Node 22.24.0 security pins from beta.3
+remain. [GitHub Releases](https://github.com/DevChiniwala/atlas/releases) is
+authoritative for immutable assets/provenance. Earlier beta.1 packages retain
+their [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md); historical native/
+provenance success does not clear it.
 
 The [public website and fixture dashboard](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site)
 are live. To repeat the explicitly online, anonymous hosted checks after installing

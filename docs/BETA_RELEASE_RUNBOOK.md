@@ -1,27 +1,42 @@
 # Beta release runbook
 
-## Beta.4 preparation — current
+## Beta.4 publication checkpoint (complete)
 
-The owner requested the next verified beta after PR45 integrated102405f. The
-declared candidate is0.1.0-beta.4; no new tag/assets/native result is claimed yet.
-Complete its own protected PR checks and clean source build before creating the
-new annotated tag. Never replace beta.1/beta.2/beta.3 refs or assets. The unchanged
-release workflow checks exact tag/checkout/current master, reruns all source and
-security jobs, and publishes a new prerelease. Verify all eight anonymous files
-and exact-source attestations, validate its actual SBOM, then dispatch the native
-workflow at that exact beta.4 tag/source. Only verified published data can support
-a later native PR-pin or Site promotion. Historical beta.3 gates below stay dated.
+Beta.4 is published from 619f3e4b1af4c2a54436762e45ef31fa49777da2, release 478091674, at
+2026-12-11T11:43:58Z. PR #46 merged normally after all four current-head checks;
+tested and integrated tree 88962386e9868732ac6e6c2ab3f3a877be1549c6 match.
+Automatic master 48769168827 passes all four required jobs. Annotated tag
+669f7b92719cdfafb717eb670b738699aebe2b89 points to that exact source.
+[Preparation CI](evidence/pr46-ci-verified.json), [master CI](evidence/pr46-master-ci-final.json).
 
+Tag workflow 48770868495 passes all five source/platform/security/publisher jobs.
+All eight actual anonymous downloads, sizes/digests/checksums and exact repo/
+workflow/tag/source attestations pass with self-hosted runners denied. The actual
+published SBOM contains 238 components and passes structural CycloneDX 1.6 schema;
+format annotations are not asserted. The local Windows inventory's 237 components
+is a different scope. [Release](evidence/beta4-release-verification.json),
+[tag CI](evidence/beta4-release-ci-final.json).
 
-Published runtime/security version: [v0.1.0-beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3),
-source 83f4d80a97777f1b4633a90dc7e86ec5e1159173. Tag workflow 48635198699 passes
-source/platform/security/publisher. Eight actual asset checksums/attestations
-pass; actual 238-component SBOM passes structural CycloneDX 1.6 schema validation
-(format annotations not asserted). Native 48642936020 passes all five actual
-archives, 15 logical checks/14 commands each, both CLI versions included.
-Site version 6 from 0afa6f7f passes actual 97-asset/header/12-route/browser/CSP denial QA.
-[Release](evidence/beta3-release-verification.json), [native](evidence/beta3-native-published-five.json),
-[Site](evidence/beta3-site-deployment.json).
+Native run 48776395204 passes all five actual published archives, 15 logical
+checks/14 commands each, including both linked version spellings. Original ZIP/
+report digests, clean source/script and job timing are verified. These are static
+and mock checks, separate from real Linux CI Docker execution and live providers.
+[Native proof](evidence/beta4-native-published-five.json).
+
+Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
+anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
+12 public routes, both themes at 320–3840px, mobile navigation, five download
+links and six fixture dashboard tabs. Normal CSP/page errors and API requests
+are zero; an unapproved inline script is blocked. Existing identity/public
+audience/design/builder are preserved. Only static output/notices are hosted.
+[Deployment](evidence/beta4-site-deployment.json),
+[browser](evidence/beta4-hosted-smoke.json), [integrity](evidence/beta4-hosted-integrity.json).
+
+Do not recreate beta.4, repeat its native dispatch or deploy unchanged Site bytes.
+Prior tag/assets remain immutable. This native-pin/docs promotion needs its own
+checked protected PR; it creates no runtime release. Procedures below apply to
+future versions or explicitly labeled historical actions.
 
 ## Beta.3 publication checkpoint (complete)
 

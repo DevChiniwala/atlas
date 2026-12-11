@@ -259,3 +259,16 @@ cannot replace published checksums, exact-source attestations or native executio
 Keep the beta.3 PR compatibility pin until beta.4 has actual native-five evidence.
 Public-site identity/design/audience and Site6 proof remain separate. Paid provider
 trials and remote context remain opt-in/unverified; no dependency major is added.
+
+## 2026-12-11 — promote only actual published beta.4 evidence
+
+Select beta.4/source 619f3e4 in native PR compatibility after the actual five
+published archives pass digest/source/timing-bound native checks. Preserve explicit
+manual inputs, least-privilege workflow permissions and all prior release assets.
+Publish Site version 7 from the exact released-source public export through the
+existing separate Site repository and retained builder. Verify deployed bytes,
+headers, CSP denial and browser behavior independently of local build success.
+Keep the 238-component published SBOM distinct from the 237-component Windows
+candidate inventory; structural schema success does not assert format annotations.
+This tooling/docs promotion still requires its own current-head CI and protected
+merge. It does not create another runtime tag or authorize provider/history calls.
