@@ -1,6 +1,12 @@
 # atlas
 
+<img src="web/public/icon.svg" width="64" height="64" alt="atlas merged-path mark" />
+
 **Parallel agents. One verified result.**
+
+Current source adds unreleased task lifecycle commands and contributor improvements.
+Use a source build for those additions; published beta.3 packages remain bound to
+83f4d80 and the public website remains the separately verified Site version6.
 
 **ATLAS v0.1.0-beta.3 — runtime and security update.**
 The [published beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3)
@@ -179,3 +185,125 @@ Claude hooks are opt-in (`agents install claude` previews; add `--apply` to inst
 Current limits include two local branches, one merge base, bounded local project-reference analysis (no outFile bundles or ambiguous source mapping), unavailable external packages/types, advisory single-host leases, and incomplete power-loss/platform validation. Missing evidence returns `UNKNOWN` or `NOT_VERIFIED`. Hooks and local receipt hashes cannot stop a same-user process bypassing ATLAS with Git directly.
 
 Original source is Apache-2.0. Dependencies retain their [notices](THIRD_PARTY_NOTICES.md). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Architecture you can inspect
+
+These schematic diagrams explain the implementation and its limits; they are not
+live run data. Detailed shapes and authority rules are in the [protocol](docs/PROTOCOL.md),
+[architecture](docs/ARCHITECTURE.md) and [local REST reference](docs/API_REFERENCE.md).
+
+<details>
+<summary>Integration workflow</summary>
+
+This is the controlled workflow. Ordinary Git access and bypassable hooks do not enforce it; use protected refs where required.
+
+```mermaid
+flowchart LR
+  A["Agent A commit"] --> P["Offline preflight"]
+  B["Agent B commit"] --> P
+  P --> V["Exact candidate and approved checks"]
+  V --> R["Tree, policy and image-bound receipt"]
+  R --> L["Explicit staging CAS"]
+  P --> U["Conflict or UNKNOWN: investigate"]
+  V --> F["FAIL or NOT_VERIFIED: block"]
+  classDef core fill:#F7F5EF,stroke:#60731D,color:#0B0D0C;
+classDef boundary fill:#0B0D0C,stroke:#C8FF2D,color:#F7F5EF;
+  class A,B,P,V,R,L core;
+  class U,F boundary;
+```
+
+</details>
+
+<details>
+<summary>Components and trust boundaries</summary>
+
+The public website is a static fixture. Actual project APIs, state and verification run locally. OpenCrawl is optional untrusted context, never merge authority.
+
+```mermaid
+flowchart TD
+  E["Opt-in agent metadata"] --> C["Go CLI"]
+  C --> G["Native Git objects and refs"]
+  C --> T["TypeScript Compiler API worker"]
+  C --> D["Local SQLite ledger and graph"]
+  C --> V["Approved bounded verifier"]
+  C --> H["Local token-protected API"]
+  H --> W["Local dashboard"]
+  O["Optional untrusted OpenCrawl evidence"] -.-> C
+  S["Public static website: fixture only"]
+  classDef core fill:#F7F5EF,stroke:#60731D,color:#0B0D0C;
+classDef boundary fill:#0B0D0C,stroke:#C8FF2D,color:#F7F5EF;
+  class E,C,G,T,D,V,H,W core;
+  class O,S boundary;
+```
+
+</details>
+
+<details>
+<summary>The Git-clean contract fixture</summary>
+
+This describes the deterministic test, not live agent execution. Both branches pass separately; the combination is incompatible.
+
+```mermaid
+flowchart TD
+  S["Shared AuthResponse.userId contract"] --> A["A renames field to subjectId; passes alone"]
+  S --> B["B adds userId consumer; passes alone"]
+  A --> M["Git-clean combined tree"]
+  B --> M
+  M --> T["Consumer expects removed userId"]
+  T --> C["CONTRACT_BREAK with compiler location"]
+  C --> F["Required combined typecheck fails"]
+  classDef core fill:#F7F5EF,stroke:#60731D,color:#0B0D0C;
+classDef boundary fill:#0B0D0C,stroke:#C8FF2D,color:#F7F5EF;
+  class S,A,B,M,T core;
+  class C,F boundary;
+```
+
+</details>
+
+<details>
+<summary>Versioned evidence lineage</summary>
+
+This is conceptual lineage, not a sample API response or live graph. Typed SQLite projections retain actual commit/version provenance; context and decisions can become stale.
+
+```mermaid
+flowchart LR
+  A["Agent and session"] --> T["Task and intent"]
+  T --> C["Immutable change set"]
+  C --> S["Versioned symbol or contract"]
+  S --> D["Consumer dependency"]
+  D --> V["Integration verification"]
+  V --> R["Receipt covering exact inputs"]
+  H["Historical decision"] -.-> S
+  S --> X["Signature changed: potentially stale"]
+  classDef core fill:#F7F5EF,stroke:#60731D,color:#0B0D0C;
+classDef boundary fill:#0B0D0C,stroke:#C8FF2D,color:#F7F5EF;
+  class A,T,C,S,D,V,R core;
+  class H,X boundary;
+```
+
+</details>
+
+<details>
+<summary>Verification isolation</summary>
+
+A container is defense in depth, not hostile multi-tenant isolation. A receipt hash is not an identity signature. Missing, cancelled or unsuccessful required checks cannot become PASS.
+
+```mermaid
+flowchart TD
+  P["Explicit reviewed policy and local image ID"] --> I["Exact Git blobs in container tmpfs"]
+  I --> C["Nonroot checks with network off"]
+  C --> B["CPU, memory, process, time and output budgets"]
+  B --> R["Bound receipt: PASS, FAIL or NOT_VERIFIED"]
+  X["No host fallback, Docker socket or secret mounts"] -.-> C
+  classDef core fill:#F7F5EF,stroke:#60731D,color:#0B0D0C;
+classDef boundary fill:#0B0D0C,stroke:#C8FF2D,color:#F7F5EF;
+  class P,I,C,B,R core;
+  class X boundary;
+```
+
+</details>
+
+For the complete source workflow, see [quickstart](docs/QUICKSTART.md). Task
+completion, agent messages and board acknowledgments cannot replace verification.
+Pairwise two-branch checks do not prove compatibility of an arbitrary N-way merge.
+Authenticated provider and real OpenCrawl behavior remain separately unverified.
