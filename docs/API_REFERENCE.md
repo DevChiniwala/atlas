@@ -1,302 +1,106 @@
-# ATLAS REST API Reference
-
-The ATLAS API server runs on `127.0.0.1:7431` (started by `atlas open`). All endpoints require a bearer token from the startup output. Responses are JSON.
-
-## Authentication
-
-Include the token in every request:
-
-```
-Authorization: Bearer <token>
-```
-
-The token is printed to stderr when the server starts. It is randomly generated per session.
-
-## Health
-
-### GET /api/v1/health
-
-Returns `200` with no body. Use for liveness checks.
-
-## Branches
-
-### GET /api/v1/branches
-
-List repository branches (up to 500).
-
-**Response:**
-
-```json
-{
-  "branches": [
-    { "ref": "refs/heads/main", "sha": "abc123..." },
-    { "ref": "refs/heads/feature/x", "sha": "def456..." }
-  ],
-  "truncated": false
-}
-```
-
-## Policy
-
-### GET /api/v1/policy
-
-Returns the current verification policy status.
-
-**Response (configured):**
-
-```json
-{
-  "status": "valid",
-  "approved": true,
-  "policy_hash": "sha256:...",
-  "version": 1,
-  "image": "sha256:...",
-  "checks": [
-    { "index": 0, "timeout_seconds": 60, "argument_count": 5 }
-  ],
-  "commands_redacted": true
-}
-```
-
-**Response (not configured):**
-
-```json
-{
-  "status": "missing",
-  "approved": false
-}
-```
-
-## Analysis
-
-### POST /api/v1/preflight
-
-Run static conflict analysis between two branches.
-
-**Request:**
-
-```json
-{
-  "left": "branch-a",
-  "right": "branch-b"
-}
-```
-
-**Response:** Preflight report (same schema as `atlas preflight` CLI output).
-
-| Status | Meaning |
-|--------|---------|
-| 200 | Analysis complete |
-| 400 | Invalid JSON or branch names |
-| 422 | Candidate unavailable (branches don't exist or can't merge) |
-| 500 | Analysis failed |
-
-### POST /api/v1/verify
-
-Run full container verification. Requires an approved policy and explicit consent.
-
-**Request:**
-
-```json
-{
-  "left": "branch-a",
-  "right": "branch-b",
-  "approved": true
-}
-```
-
-**Response:** Job ID for async polling.
-
-| Status | Meaning |
-|--------|---------|
-| 200 | Verification started |
-| 403 | `approved: true` not set |
-| 422 | No valid approved policy |
-| 429 | Verification already running |
-
-### GET /api/v1/jobs/:id
-
-Poll a running verification job.
-
-**Response:**
-
-```json
-{
-  "id": "...",
-  "state": "running",
-  "left": "branch-a",
-  "right": "branch-b",
-  "started": "2026-12-05T10:00:00Z"
-}
-```
-
-States: `running`, `completed`, `failed`.
-
-### POST /api/v1/jobs/:id
-
-Cancel a running job. Returns `202` on success.
-
-## Temporal Change Graph
-
-### GET /api/v1/graph
-
-Returns the full temporal change impact graph.
-
-**Response:**
-
-```json
-{
-  "sessions": [...],
-  "changesets": [...],
-  "symbols": [...],
-  "edges": [...],
-  "decisions": [...]
-}
-```
-
-### GET /api/v1/graph/affected?path=FILE&name=SYMBOL
-
-Find agents affected by changes to a specific symbol.
-
-**Response:**
-
-```json
-{
-  "affected": ["claude", "codex"]
-}
-```
-
-### GET /api/v1/graph/stale
-
-List decisions that may be outdated due to newer changes.
-
-**Response:**
-
-```json
-{
-  "stale_decisions": [...]
-}
-```
-
-### GET /api/v1/graph/coverage?path=FILE&name=SYMBOL
-
-Check receipt coverage for a symbol.
-
-**Response:**
-
-```json
-{
-  "coverage": { ... }
-}
-```
-
-## Coordination
-
-### GET /api/v1/tasks
-
-List tasks (up to 200, newest first).
-
-**Response:**
-
-```json
-{
-  "tasks": [
-    { "id": "...", "title": "...", "status": "open", "created_at": "..." }
-  ]
-}
-```
-
-### GET /api/v1/agents
-
-List agent claims and sessions.
-
-**Response:**
-
-```json
-{
-  "claims": [
-    { "scope": "symbol:Auth", "agent": "claude", "epoch": 1, "expires_ms": 300000, "state": "held" }
-  ],
-  "sessions": [
-    { "id": "...", "agent": "claude", "branch_ref": "refs/heads/claude/fix", "status": "active" }
-  ]
-}
-```
-
-### GET /api/v1/changesets
-
-List changesets (up to 200, newest first).
-
-**Response:**
-
-```json
-{
-  "changesets": [
-    { "id": "...", "session_id": "...", "receipt_id": "...", "base_sha": "...", "head_sha": "...", "created_at": "..." }
-  ]
-}
-```
-
-### GET /api/v1/decisions
-
-List verification decisions (up to 200, newest first).
-
-**Response:**
-
-```json
-{
-  "decisions": [
-    { "id": "...", "receipt_id": "...", "contract_path": "src/auth.ts", "contract_name": "validateToken", "assessment": "PASS", "reason": "..." }
-  ]
-}
-```
-
-## Receipts
-
-### GET /api/v1/receipts/:id
-
-Retrieve a specific verification receipt by ID.
-
-**Response:** Full receipt JSON (same schema as `atlas receipt show`).
-
-| Status | Meaning |
-|--------|---------|
-| 200 | Receipt found |
-| 400 | Invalid receipt ID format |
-| 404 | Receipt not found |
-| 500 | Receipt integrity check failed |
-
-## Aggregate State
-
-### GET /api/v1/state
-
-Returns combined state snapshot for the dashboard.
-
-**Response:**
-
-```json
-{
-  "repository": { "root": "...", "common": "..." },
-  "mode": "live",
-  "tasks": [...],
-  "claims": [...],
-  "events": [...],
-  "receipts": [...],
-  "graph": [...]
-}
-```
-
-## Error Format
-
-Non-200 responses return a plain text error message. When the server is started with `--verbose`, detailed error information is logged to stderr.
-
-## Rate Limiting
-
-The API enforces a local rate limit. Exceeding it returns `429 Too Many Requests`.
-
-## Security Notes
-
-- The server binds to `127.0.0.1` only — not reachable from the network
-- Origin and Host headers are validated; cross-origin requests are denied
-- Bearer token is required for all endpoints except `/api/v1/health`
-- No credentials, tokens, or executable paths are included in responses (`commands_redacted: true` in policy)
+# Local REST API reference
+
+The Go server is authoritative. These existing17 routes are served by atlas open
+for its selected repository; no Next.js API routes or hosted project API exist.
+Source: internal/api/server.go, jobs.go and inspection.go. See [protocol](PROTOCOL.md)
+and [JSON contracts](../pkg/protocol/contracts.schema.json).
+
+## Connection and authentication
+
+Default address: http://127.0.0.1:7431. ATLAS_DASHBOARD_PORT selects another numeric
+loopback port;0 asks the OS for an unused port. Read the actual startup URL.
+The random per-server token is printed to **stdout in the dashboard URL fragment**,
+not as a query parameter or raw stderr credential. Treat that URL as private.
+The dashboard removes the fragment and uses session storage. Public-hosted pages
+discard local tokens and stay in labeled fixture mode.
+
+Except GET /api/v1/health, API requests require Authorization: Bearer TOKEN.
+Every route, including health, validates Host and any supplied Origin against
+the actual listener address. No cross-origin access is enabled. Authenticated
+API requests are limited to120 per minute per server; excess requests return429
+and Retry-After:60. Static pages and the anonymous health route are separate.
+
+## Read routes
+
+All are GET requests. Success returns200 JSON; these are field descriptions,
+not invented production sample values.
+
+| Route | Successful response / limits |
+|---|---|
+| /api/v1/health | Object with status:ok and version:1; does not imply verification |
+| /api/v1/state | Repository/mode and bounded tasks, claims, events, receipts and fact graph projection |
+| /api/v1/tasks | tasks array with id/title/status/created_at; newest200 |
+| /api/v1/agents | claims and sessions arrays; up to200 per query |
+| /api/v1/changesets | changesets array with session/receipt/commit references; newest200 |
+| /api/v1/decisions | decisions array with contract, assessment and supersession state; newest200 |
+| /api/v1/graph | Full graph object: sessions, changesets, symbols, edges, decisions |
+| /api/v1/graph/affected?path=FILE&name=SYMBOL | affected array of active-session dependency evidence; both query fields required |
+| /api/v1/graph/stale | stale_decisions array; past evidence is retained |
+| /api/v1/graph/coverage?path=FILE&name=SYMBOL | coverage evidence; both query fields required |
+| /api/v1/branches | Sorted local branches with ref/sha and truncated flag; maximum500, no checkout |
+| /api/v1/policy | status:missing/invalid/valid and approved; valid adds policy_hash/version/image/check budgets, commands_redacted:true |
+| /api/v1/receipts/ID | Full durable receipt after ID/digest integrity checks; not automatic current landing authorization |
+
+The policy projection deliberately omits check names and argv. It cannot reconstruct
+or approve policy. Full local receipts contain the declared check/evidence fields
+in the protocol schema; avoid publishing private project data from them.
+Receipt IDs accept1–128 ASCII letters/digits/underscore/hyphen. Invalid IDs return400,
+missing receipts404 and failed integrity500. Missing graph query fields return400;
+unavailable database/Git queries return500. Health returns JSON, not an empty body.
+
+## Static preflight
+
+POST /api/v1/preflight requires Content-Type: application/json and this object:
+
+~~~json
+{"left":"agent/a","right":"agent/b"}
+~~~
+
+The body is limited to4096 bytes; unknown fields, extra JSON or invalid branch
+names return400. Supported branch input is1–256 ASCII letters/digits/underscore/
+dot/slash/hyphen, beginning with a letter or digit; Git performs further checks.
+Wrong content type returns415; wrong method405. Candidate preparation failures
+return422 and analyzer execution failures500. Completed analysis returns200 with
+the CLI report shape. A conflict or UNKNOWN verdict is data within that report;
+HTTP200 is not a semantic or verification PASS. This operation runs no project tests.
+
+## Approved asynchronous verification
+
+POST /api/v1/verify uses the same validation plus explicit execution consent:
+
+~~~json
+{"left":"agent/a","right":"agent/b","approved":true}
+~~~
+
+Missing approval returns403. A missing, invalid or separately unapproved policy
+returns422. The user must first review and approve the exact local policy with
+the CLI; this body does not approve arbitrary commands/images. One running job
+is allowed per server; concurrent verification returns429.
+
+Accepted jobs return **202**, with id and state:running. They continue under the
+server context after the POST ends and have a three-hour deadline. Poll:
+
+| Operation | Behavior |
+|---|---|
+| GET /api/v1/jobs/ID |200 JSON with id/state and optional receipt/error |
+| POST /api/v1/jobs/ID/cancel |202; requests cancellation, then poll for terminal state |
+
+States are running, completed, failed or cancelled. A completed job may contain a
+FAIL or NOT_VERIFIED receipt; inspect its verdict and required checks. Cancellation
+is a request, not a claim that every detached descendant or remote request ended.
+Unknown jobs return404, unsupported methods405. There is no POST-to-job-ID cancel
+route, and no documented left/right/started response fields. Jobs are bounded
+process memory and do not survive restart; events/receipts are durable.
+
+## Errors and authority
+
+Most handler errors are short plain-text bodies from http.Error, even though
+successful responses are JSON. Callers must inspect status and handle malformed
+or unavailable responses. Verbose logging identifies operations without recording
+raw request fields or backend errors. This is not a transcript capture facility.
+
+Task lifecycle updates are CLI-only; the HTTP task route remains read-only.
+There is no HTTP landing/override endpoint. A local token, task completion,
+historical context or board acknowledgment cannot replace a current accepted
+receipt and explicit staging landing. The server stays local; container isolation
+is defense in depth, and no unverified execution falls back to the host.

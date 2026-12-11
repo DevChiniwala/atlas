@@ -20,7 +20,7 @@ through the normal deletion command. Local deletion of other states needs --appl
 and retains metadata audit history. There is no board-state transition to PASS
 or integration authorization; acknowledgments are untrusted provider observations.
 
-Task context has a separate lifecycle: offline preview -> explicit hash-bound
+Task transitions: open -> in_progress/completed/failed; in_progress -> open/completed/failed; failed -> open. Completed is terminal. Task state is advisory and grants no verification or landing authority. Each accepted transition and its event commit atomically; repeated clock values do not collide.
 sharing consent -> bounded retrieval -> AVAILABLE/PARTIAL/UNAVAILABLE capture.
 Changed inputs during retrieval discard the response. Capture rows, typed evidence
 and metadata events commit together; repeated identical capture IDs are idempotent.

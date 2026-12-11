@@ -1,117 +1,104 @@
-# ATLAS Quickstart
+# Build and run the offline fixture
 
-Get ATLAS running locally in under 5 minutes. This guide walks you through building, running the demo, and trying it on your own repository.
+Use Git with merge-tree --write-tree, Go1.27.5, Node22.24.0 and pnpm10.33.2.
+Install the pinned dependencies once; core preflight then needs no network,
+provider account, API key or installed coding agent. This is an early beta.
 
-## Prerequisites
+## Build in the source checkout
 
-- **Go 1.27+** — [install](https://go.dev/dl/)
-- **Node.js 22+** with **pnpm 10+** — [install Node](https://nodejs.org/), then `corepack enable`
-- **Git 2.40+**
-- **Docker 27+** — only needed for container verification (optional for preflight)
-
-## 1. Clone and Build
-
-```bash
+~~~sh
 git clone https://github.com/DevChiniwala/atlas.git
 cd atlas
-pnpm install
+pnpm install --frozen-lockfile --ignore-scripts
 go build -o bin/atlas ./cmd/atlas
-```
-
-Verify the build:
-
-```bash
 ./bin/atlas version
-# atlas 0.1.0-dev
-
 ./bin/atlas doctor
-# JSON output showing available tools
-```
+pnpm demo
+~~~
 
-## 2. Run the Demo
+On Windows build bin/atlas.exe and use .\bin\atlas.exe; pnpm demo chooses the
+platform binary automatically. Source builds use the development version unless
+linked by the package builder; released archives report their actual linked version.
+Keep the executable in bin/ relative to analyzer/adapters/web assets. Do not copy
+only the Go binary into a global directory. [Complete packages](PACKAGE_README.md)
+retain the required runtime layout and notices.
 
-The built-in demo creates a temporary Git repository with two branches that have conflicting TypeScript changes, then runs ATLAS preflight analysis on them:
+The demo creates disposable Git repositories. Both branches typecheck separately;
+one changes AuthResponse.userId to subjectId, while another adds a caller of the
+old field. Git merges cleanly; ATLAS reports CONTRACT_BREAK with compiler locations.
+A compatible control has no detected static conflict. Without an approved image,
+verification remains NOT_VERIFIED; a clean merge or static report is not a receipt.
 
-```bash
-./bin/atlas demo
-# or
-make demo
-```
+## Analyze your repository
 
-You'll see ATLAS detect semantic conflicts between the branches — the kind that Git's textual merge misses.
+From the ATLAS checkout, replace /absolute/project with your actual repository:
 
-## 3. Try It on Your Repository
+~~~sh
+./bin/atlas --repo /absolute/project init
+./bin/atlas --repo /absolute/project preflight agent/a agent/b
+~~~
 
-Navigate to any Git repository with two branches containing TypeScript files:
+init creates an incomplete, unapproved .atlas/config.json and private state under
+the Git common directory. It does not approve execution or change active branches.
+Use exact committed branches; dirty/untracked source is not silently included.
+Exit0 means no detected static conflict,1 a conflict,2 invalid usage/config,
+3 missing/unknown verification and4 an execution/environment error.
 
-```bash
-./bin/atlas --repo /path/to/your/repo preflight branch-a branch-b
-```
+Task coordination is advisory and cannot approve landing:
 
-ATLAS outputs a JSON report with:
-- `classification` — `NO_DETECTED_CONFLICT`, `CONTRACT_BREAK`, `TEXTUAL_CONFLICT`, or `UNKNOWN`
-- `gate` — whether the branches can safely merge
-- `evidence` — detailed analysis of which symbols conflict and why
+~~~sh
+./bin/atlas --repo /absolute/project task create "Update auth"
+./bin/atlas --repo /absolute/project task update TASK_ID in_progress
+./bin/atlas --repo /absolute/project task update TASK_ID completed
+~~~
 
-Exit codes: `0` = clean, `1` = conflict detected, `3` = unknown/incomplete analysis.
+Replace TASK_ID with the actual returned ID. Failed tasks can retry through open;
+completed tasks are terminal. Task state never implies verification PASS.
 
-## 4. Initialize ATLAS in a Repository
+## Explicit container verification
 
-```bash
-cd your-repo
-atlas init
-```
+Docker with a local Linux engine is optional for analysis and required for actual
+execution. From the ATLAS source checkout, deliberately build the pinned image:
 
-This creates `.atlas/config.json` and the SQLite ledger. The ledger stores verification receipts, the temporal change graph, and coordination state.
+~~~sh
+docker build -f scripts/verifier.Dockerfile -t atlas-verifier:dev .
+ATLAS_TEST_IMAGE=$(docker image inspect atlas-verifier:dev --format '{{.Id}}') pnpm demo
+~~~
 
-## 5. Set Up Container Verification (Optional)
+Building downloads pinned public bases. Subsequent verification uses the local
+immutable image ID, no network, no host bind mounts and no host fallback. The
+fixture tests both branches and their combination, rejects failing/stale receipts,
+then explicitly lands its compatible control to its own staging ref using CAS.
+It never lands into a user's active checkout. For PowerShell, use the
+[tested equivalent](../README.md#verify-the-exact-candidate).
 
-Container verification runs your project's checks inside an isolated Docker container with read-only rootfs and no network access.
+For a real project, review [the policy format](PROTOCOL.md#policy), select actual
+required checks with absolute executable paths inside the approved image, validate
+and approve their exact policy hash before executing:
 
-1. Build or pull a verifier image with your project's toolchain
-2. Configure `.atlas/config.json`:
+~~~sh
+./bin/atlas --repo /absolute/project config validate
+./bin/atlas --repo /absolute/project config approve --accept-execution
+./bin/atlas --repo /absolute/project verify agent/a agent/b
+~~~
 
-```json
-{
-  "version": 1,
-  "image": "sha256:<your-image-id>",
-  "checks": [
-    {
-      "name": "typecheck",
-      "argv": ["npx", "tsc", "--noEmit"],
-      "timeout_seconds": 120
-    }
-  ]
-}
-```
+There is no implicit npx/install/host-shell runner. A placeholder image, relative
+executable, missing tool, timeout or failed check cannot produce PASS. Read the
+actual receipt before the separate explicit land command; source/target/policy
+changes invalidate prior authorization.
 
-3. Review the policy and approve:
+## Local dashboard and next references
 
-```bash
-atlas config validate
-atlas config approve --accept-execution
-```
-
-4. Run full verification:
-
-```bash
-atlas verify branch-a branch-b
-```
-
-## 6. View the Dashboard
-
-Build and serve the web dashboard:
-
-```bash
+~~~sh
 pnpm --filter @atlas/web build
-atlas open
-```
+./bin/atlas --repo /absolute/project open
+~~~
 
-This starts a local API server at `127.0.0.1:7431` and opens the dashboard showing your repository's temporal change graph, verification receipts, and coordination state.
+Open the private loopback URL printed to stdout. The command serves the dashboard;
+it does not automatically control a browser. Keep its token fragment private.
+The public website is a labeled fixture and never connects to local project APIs.
 
-## What's Next
-
-- Read the [Architecture docs](ARCHITECTURE.md) for how ATLAS works under the hood
-- See the [Protocol spec](PROTOCOL.md) for the full JSON schema
-- Check [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for current limitations
-- Try the [MCP server](../adapters/mcp/) for integration with AI coding agents
+See [architecture](ARCHITECTURE.md), [REST reference](API_REFERENCE.md),
+[protocol](PROTOCOL.md), [implementation status](IMPLEMENTATION_STATUS.md) and
+[agent adapters](AGENT_ADAPTERS.md). Authenticated provider/OpenCrawl trials remain
+separate opt-ins; no paid model call is required to contribute to the offline core.

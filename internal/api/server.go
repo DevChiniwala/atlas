@@ -88,7 +88,7 @@ func (s *Server) Handler() http.Handler {
 				svc := graph.Service{Store: s.Store}
 				view, e := svc.FullGraph()
 				if e != nil {
-					slog.Error("graph query failed", "error", e)
+					slog.Error("graph query failed")
 					http.Error(w, "graph unavailable", 500)
 					return
 				}
@@ -105,7 +105,7 @@ func (s *Server) Handler() http.Handler {
 				svc := graph.Service{Store: s.Store}
 				affected, e := svc.AffectedAgents(path, name)
 				if e != nil {
-					slog.Error("affected agents query failed", "path", path, "name", name, "error", e)
+					slog.Error("affected agents query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}
@@ -116,7 +116,7 @@ func (s *Server) Handler() http.Handler {
 				svc := graph.Service{Store: s.Store}
 				stale, e := svc.StaleDecisions()
 				if e != nil {
-					slog.Error("stale decisions query failed", "error", e)
+					slog.Error("stale decisions query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}
@@ -133,7 +133,7 @@ func (s *Server) Handler() http.Handler {
 				svc := graph.Service{Store: s.Store}
 				coverage, e := svc.ReceiptCoverage(path, name)
 				if e != nil {
-					slog.Error("coverage query failed", "path", path, "name", name, "error", e)
+					slog.Error("coverage query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}
@@ -143,7 +143,7 @@ func (s *Server) Handler() http.Handler {
 			if r.URL.Path == "/api/v1/tasks" {
 				items, e := readJSONRows(r.Context(), s.Store.DB, "SELECT json_object('id',id,'title',title,'status',status,'created_at',created_at) FROM tasks ORDER BY created_at DESC LIMIT 200")
 				if e != nil {
-					slog.Error("tasks query failed", "error", e)
+					slog.Error("tasks query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}
@@ -153,13 +153,13 @@ func (s *Server) Handler() http.Handler {
 			if r.URL.Path == "/api/v1/agents" {
 				claims, e := readJSONRows(r.Context(), s.Store.DB, "SELECT json_object('scope',scope,'agent',agent,'epoch',epoch,'expires_ms',expires_ms,'state',state) FROM claims ORDER BY scope LIMIT 200")
 				if e != nil {
-					slog.Error("claims query failed", "error", e)
+					slog.Error("claims query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}
 				sess, e := readJSONRows(r.Context(), s.Store.DB, "SELECT json_object('id',id,'agent',agent,'repo',repo,'worktree',worktree,'branch_ref',branch_ref,'base_sha',base_sha,'started_at',started_at,'ended_at',ended_at,'status',status) FROM sessions ORDER BY started_at DESC LIMIT 200")
 				if e != nil {
-					slog.Error("sessions query failed", "error", e)
+					slog.Error("sessions query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}
@@ -169,7 +169,7 @@ func (s *Server) Handler() http.Handler {
 			if r.URL.Path == "/api/v1/changesets" {
 				items, e := readJSONRows(r.Context(), s.Store.DB, "SELECT json_object('id',id,'session_id',session_id,'receipt_id',receipt_id,'base_sha',base_sha,'head_sha',head_sha,'candidate_sha',candidate_sha,'analyzer_version',analyzer_version,'content_fingerprint',content_fingerprint,'created_at',created_at) FROM changesets ORDER BY created_at DESC LIMIT 200")
 				if e != nil {
-					slog.Error("changesets query failed", "error", e)
+					slog.Error("changesets query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}
@@ -179,7 +179,7 @@ func (s *Server) Handler() http.Handler {
 			if r.URL.Path == "/api/v1/decisions" {
 				items, e := readJSONRows(r.Context(), s.Store.DB, "SELECT json_object('id',id,'receipt_id',receipt_id,'changeset_id',changeset_id,'contract_path',contract_path,'contract_name',contract_name,'contract_signature_hash',contract_signature_hash,'assessment',assessment,'reason',reason,'created_at',created_at,'superseded_by',superseded_by) FROM decisions ORDER BY created_at DESC LIMIT 200")
 				if e != nil {
-					slog.Error("decisions query failed", "error", e)
+					slog.Error("decisions query failed")
 					http.Error(w, "query failed", 500)
 					return
 				}

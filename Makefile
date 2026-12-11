@@ -1,4 +1,4 @@
-.PHONY: build test integration demo doctor web-dev bench clean install lint fmt
+.PHONY: build test integration demo doctor web-dev bench lint fmt
 
 EXE :=
 ifeq ($(OS),Windows_NT)
@@ -10,25 +10,17 @@ GO ?= go
 build:
 	$(GO) build -o bin/atlas$(EXE) ./cmd/atlas
 
-install: build
-	cp bin/atlas$(EXE) $(GOPATH)/bin/atlas$(EXE)
-
 test:
 	$(GO) test ./...
 	pnpm test
 
 lint:
 	$(GO) vet ./...
-	golangci-lint run ./...
 	pnpm format:web:check
 
 fmt:
 	$(GO) fmt ./...
 	pnpm format:web
-
-clean:
-	rm -rf bin/
-	rm -rf web/.next/ web/out/
 
 integration: build
 	pnpm demo

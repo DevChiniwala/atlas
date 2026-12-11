@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+Add source-only task lifecycle updates and focused CLI command files. Review fixes
+clock-independent transition lineage, atomic event rollback, private API query
+diagnostics and task error exits. Correct contributor/API/setup examples. These
+changes require a new separately verified release before appearing in downloads.
+
 Promote native PR compatibility to the verified beta.3/source 83f4d80 pair, preserve
 explicit manual inputs and record actual release/native/Site version 6 proof. This ops/docs
 change does not create another runtime tag or modify existing release assets.

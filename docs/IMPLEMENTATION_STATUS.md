@@ -116,3 +116,15 @@ needed. Then collect reproducible user/adversarial feedback and separately
 authorized authenticated provider/OpenCrawl evidence. Security inbox monitoring
 is confirmed; do not request it again or create a dummy report. No public
 announcement or paid provider call is implied. Avoid evidence-only PR loops.
+
+## Reviewed infrastructure candidate — unreleased
+
+The new task update command, CLI extraction and verbose operation diagnostics are
+source improvements, not part of the immutable beta.3 downloads or Site6. The
+review fixes repeated-clock event collisions, excludes raw query values from
+logs and distinguishes rejected task updates (exit2) from storage failures (exit4).
+Task completion never creates verification receipts. Actual before2FAIL/1PASS and
+after3PASS evidence is in infrastructure-regressions.json; new CLI denial/authority
+fixtures pass separately. Full-suite/current-head CI remains a separate gate.
+Unexecuted linter configs and the binary-only installer are excluded. Core schema,
+API routes, receipt authorization and published artifacts are unchanged.

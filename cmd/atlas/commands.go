@@ -405,7 +405,10 @@ func coordinate(ctx context.Context, r gitops.Repository, s *ledger.Store, pos [
 	}
 	if pos[0] == "task" && len(pos) == 4 && pos[1] == "update" {
 		if e := service.TaskUpdate(pos[2], pos[3]); e != nil {
-			return failure(e, 2)
+			if errors.Is(e, coordination.ErrTaskUpdateRejected) {
+				return failure(e, 2)
+			}
+			return failure(e, 4)
 		}
 		output(map[string]string{"id": pos[2], "status": pos[3]})
 		return 0

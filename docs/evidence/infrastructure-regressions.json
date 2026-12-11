@@ -1,0 +1,94 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T05:26:33.567Z",
+  "before": {
+    "schema_version": "1",
+    "label": "before",
+    "started_at": "2026-12-11T05:02:49.627Z",
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=1",
+      "-run",
+      "TestTaskRetryAtFixedClockRetainsEachTransition|TestTaskUpdateRollsBackWhenEventCannotPersist|TestFailedQueryLogsExcludeRequestValues",
+      "./internal/coordination",
+      "./internal/api"
+    ],
+    "sources": [
+      {
+        "path": "internal/coordination/coordination.go",
+        "sha256": "e930923bd067b1baee16be5b4c36557605ea9c4d6f3d95021c5a6d837587075c"
+      },
+      {
+        "path": "internal/coordination/task_recovery_test.go",
+        "sha256": "cbb7ed373db399dbd084a3131261e2aa2a3644da8c3edba2a48a5eef562434dd"
+      },
+      {
+        "path": "internal/api/server.go",
+        "sha256": "4b213f87b23e9deaa77849503e33a986da04a031b420233b1183c908310790aa"
+      },
+      {
+        "path": "internal/api/log_privacy_test.go",
+        "sha256": "441246a20155fe20a7edf631cfaf2c09e4533ed4f5a1035ea2897ca03566f0e5"
+      }
+    ],
+    "completed_at": "2026-12-11T05:02:59.698Z",
+    "exit_code": 1,
+    "stdout_sha256": "4f7ffd3f0e78486149ed29da98f8e080e25a008029b5204dba18309355d4bc3f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "passed": [
+      "TestTaskUpdateRollsBackWhenEventCannotPersist"
+    ],
+    "failed": [
+      "TestTaskRetryAtFixedClockRetainsEachTransition",
+      "TestFailedQueryLogsExcludeRequestValues"
+    ]
+  },
+  "after": {
+    "schema_version": "1",
+    "label": "after",
+    "started_at": "2026-12-11T05:04:20.336Z",
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=1",
+      "-run",
+      "TestTaskRetryAtFixedClockRetainsEachTransition|TestTaskUpdateRollsBackWhenEventCannotPersist|TestFailedQueryLogsExcludeRequestValues",
+      "./internal/coordination",
+      "./internal/api"
+    ],
+    "sources": [
+      {
+        "path": "internal/coordination/coordination.go",
+        "sha256": "ea51988516ea3f4f0d1e32b0eb585c6e2033fd4d88477fe52980a1be23b77333"
+      },
+      {
+        "path": "internal/coordination/task_recovery_test.go",
+        "sha256": "04e19c6a190a57fb6ef7ce10fcb3d22a42bbad5d65dd2dfeb3daa81ed97cfe5d"
+      },
+      {
+        "path": "internal/api/server.go",
+        "sha256": "eee413334a1556a41ef974cc1438f9ab427f3baa186c8fc13d0160bbb08fc251"
+      },
+      {
+        "path": "internal/api/log_privacy_test.go",
+        "sha256": "0c9af4b7d7d5a28ccc216e79dc169cc8d1c6d3618dd8cb36dd492a50464c1979"
+      }
+    ],
+    "completed_at": "2026-12-11T05:04:32.031Z",
+    "exit_code": 0,
+    "stdout_sha256": "b25ed4fe4c423b22848ae8a8994caedbf27e7233220967b17565a8ae2562826c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "passed": [
+      "TestTaskRetryAtFixedClockRetainsEachTransition",
+      "TestTaskUpdateRollsBackWhenEventCannotPersist",
+      "TestFailedQueryLogsExcludeRequestValues"
+    ],
+    "failed": []
+  },
+  "scope": "Actual before/after fixed-clock and API-log privacy failures plus atomic-event rollback control. CLI error-classification and advisory-only completion tests are separate new fixtures; final full-suite results must be recorded separately. Initial log fixture authoring used the void Close method incorrectly; corrected before this behavioral comparison. No provider or container execution is inferred."
+}

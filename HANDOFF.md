@@ -138,3 +138,21 @@ this ops/docs batch. Then prioritize reproducible user/adversarial feedback and
 separately authorized provider/OpenCrawl trials. Do not create evidence-only PR
 loops or relabel old proof. This is a public early beta, not production certification
 or measured real-agent productivity.
+
+## Reviewed source improvements — unreleased
+
+PR #43 is already normally merged at f8464a7; its post-merge48714899555 now passes
+all four jobs, including real Linux Docker/browser suites. Do not repeat it.
+See docs/evidence/pr43-master-ci-final.json. Beta.3/source83f and Site6 remain
+the published versions; the following new task command requires a source build.
+
+codex/review-infrastructure-dec11 reviews remote PR40 head784ac466 in its own
+worktree. Current master's version/stream/security fixes and privacy templates
+are retained. Two real PR40 regressions are reproduced and fixed: repeated-clock
+retry events collided, and API query failures logged raw request values. State
+and event remain one transaction; completion stays advisory. Focused3 cases and
+two CLI classification/authority tests pass; full current-head checks are pending.
+Unsupported config-only linters and the broken binary-only installer are removed
+from this candidate rather than called verified tooling. Guides follow actual
+17-route Go API and absolute in-image policy commands. See infrastructure-regressions.
+Original master/Claude foundation-wave-a worktree and unpushed commits are untouched.

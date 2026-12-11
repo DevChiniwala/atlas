@@ -214,3 +214,19 @@ native/source/release workflows and installation guidance, and test separately
 from earlier22.23.5 runs. This stays on supported22.x rather than upgrading TypeScript or
 MCP SDK upgrade. Runtime archives do not redistribute Node; user execution
 policies remain explicit and old approved-image receipts are not rewritten.
+
+## 2026-12-11 — harden reviewed task transitions and contributor tooling
+
+The PR40 refactor retains the current linked-version and bounded-stream fixes.
+Task transitions use fresh opaque event keys rather than wall-clock identity,
+so retry cycles at repeated timestamps preserve lineage. Status and event remain
+one SQLite transaction; missing rows/invalid transitions are usage errors while
+storage failures are execution errors. Task completion is advisory, never a receipt.
+API query diagnostics record fixed operation names, excluding raw request/backend
+values. Regressions reproduce the original fixed-clock and privacy failures.
+
+Keep Makefile lint on existing Go vet/web formatting. Remove the binary-only
+installer, unbounded clean target and unexecuted ESLint/golangci configurations;
+they must not be represented as validated tooling. Complete runtime packages are
+the supported installation layout. Broader lint adoption needs its own pinned
+tool/version audit and actual execution, not configuration-only scaffolding.
