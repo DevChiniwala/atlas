@@ -156,3 +156,13 @@ Unsupported config-only linters and the broken binary-only installer are removed
 from this candidate rather than called verified tooling. Guides follow actual
 17-route Go API and absolute in-image policy commands. See infrastructure-regressions.
 Original master/Claude foundation-wave-a worktree and unpushed commits are untouched.
+
+### Init path confinement — unreleased source
+
+The reviewed init path now uses root-relative handles and rejects observed policy
+directory/file aliases, including Windows junctions, before initializing the ledger.
+Two real Windows cases fail before and pass after (zero skips); existing regular
+policy content is preserved and newly created policy remains unapproved. This is
+not a same-privilege filesystem transaction. Full combined-source checks remain
+pending. See [exact regression](docs/evidence/init-alias-regression.json) from the
+root, or `docs/evidence/init-alias-regression.json`. Published beta.3/Site6 unchanged.

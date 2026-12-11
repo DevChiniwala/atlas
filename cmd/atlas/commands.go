@@ -314,18 +314,7 @@ func agentEventCommand(ctx context.Context, r gitops.Repository, pos []string) i
 }
 
 func initCommand(r gitops.Repository) int {
-	dir := filepath.Join(r.Root, ".atlas")
-	if e := os.MkdirAll(dir, 0700); e != nil {
-		return failure(e, 4)
-	}
-	f, e := os.OpenFile(filepath.Join(dir, "config.json"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
-	if e == nil {
-		e = json.NewEncoder(f).Encode(verification.Policy{Version: 1, Checks: []verification.Check{}})
-		f.Close()
-	} else if os.IsExist(e) {
-		e = nil
-	}
-	if e != nil {
+	if e := verification.InitializePolicy(r.Root); e != nil {
 		return failure(e, 4)
 	}
 	s, e := ledger.Open(r.Common)

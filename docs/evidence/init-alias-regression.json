@@ -1,0 +1,79 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T05:41:28.843Z",
+  "completed": true,
+  "before": {
+    "schema_version": "1",
+    "phase": "before",
+    "started_at": "2026-12-11T05:35:35.675Z",
+    "completed_at": "2026-12-11T05:35:40.467Z",
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=1",
+      "-run",
+      "TestInitRejectsExternalPolicyDirectory",
+      "./cmd/atlas"
+    ],
+    "exit_code": 1,
+    "stdout_sha256": "bae6fd0a138ed44c062a8cc48aa06b3b117c37bfc6abfc44f66d8913c9cf9256",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "passed": [],
+    "failed": [
+      "TestInitRejectsExternalPolicyDirectoryLink",
+      "TestInitRejectsExternalPolicyDirectoryJunction"
+    ],
+    "skipped": []
+  },
+  "after": {
+    "schema_version": "1",
+    "phase": "after",
+    "started_at": "2026-12-11T05:39:45.053Z",
+    "completed_at": "2026-12-11T05:39:51.501Z",
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=1",
+      "-run",
+      "TestInitRejectsExternalPolicyDirectory",
+      "./cmd/atlas"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "c6b3ee3d587c19242bb02067c4e56043f165075950ef463285eff32f7904d14e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "passed": [
+      "TestInitRejectsExternalPolicyDirectoryLink",
+      "TestInitRejectsExternalPolicyDirectoryJunction"
+    ],
+    "failed": [],
+    "skipped": []
+  },
+  "source_content": [
+    {
+      "path": "cmd/atlas/commands.go",
+      "sha256": "24b0db6db54632dc3f7e9a6e4ab51baf67ca688d17c6a6598a067c4e3e83e95c"
+    },
+    {
+      "path": "cmd/atlas/init_alias_test.go",
+      "sha256": "b30a2fa347db671a679f21871bc668c3fbb09d9af0d26ce2b152736d8c5e3a2a"
+    },
+    {
+      "path": "cmd/atlas/init_alias_windows_test.go",
+      "sha256": "5d6460585487e86166b8aa4be532064a6a3b0aaaedc24e96e4eb5049dbd594f0"
+    },
+    {
+      "path": "internal/verification/policy_init.go",
+      "sha256": "a8705dd1c3e7dd28ebf2840cb6ba005af8abc66a9af3b9c23b3efeeb7de77729"
+    },
+    {
+      "path": "internal/verification/policy_init_test.go",
+      "sha256": "790a271e46abf6e842748526ebde3d62106e0756358e75a21aff498420a42e8f"
+    }
+  ],
+  "scope": "Actual temporary-repository Windows symlink and junction before/after regression, no skips. Refused policy aliases create neither external config nor durable ledger. New policy remains incomplete and unapproved; existing regular files are preserved. Root handles/observed identity checks do not establish a filesystem transaction against same-privilege concurrent writes. Unreleased source fix; published beta.3 assets remain unchanged.",
+  "test_correction": "An initial preservation test mistakenly expected Load to validate execution policy. Corrected to call Policy.Validate explicitly; no product permission check was changed. The corrected focused preservation/nonregular tests pass under race detection."
+}

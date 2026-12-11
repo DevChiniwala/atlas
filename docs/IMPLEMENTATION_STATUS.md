@@ -128,3 +128,13 @@ after3PASS evidence is in infrastructure-regressions.json; new CLI denial/author
 fixtures pass separately. Full-suite/current-head CI remains a separate gate.
 Unexecuted linter configs and the binary-only installer are excluded. Core schema,
 API routes, receipt authorization and published artifacts are unchanged.
+
+### Init path confinement — unreleased source
+
+The reviewed init path now uses root-relative handles and rejects observed policy
+directory/file aliases, including Windows junctions, before initializing the ledger.
+Two real Windows cases fail before and pass after (zero skips); existing regular
+policy content is preserved and newly created policy remains unapproved. This is
+not a same-privilege filesystem transaction. Full combined-source checks remain
+pending. See [exact regression](docs/evidence/init-alias-regression.json) from the
+root, or `docs/evidence/init-alias-regression.json`. Published beta.3/Site6 unchanged.
