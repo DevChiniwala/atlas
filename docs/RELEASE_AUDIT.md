@@ -1,93 +1,74 @@
 # Release acceptance audit
 
-## Beta.4 candidate — gates not yet completed
+Updated 2026-12-11. Public early beta; PASS means observed scope, not production
+certification. [Pre-publication audit](evidence/pre-beta4-publication-archives.json)
+retains dated states.
 
-Merged source 102405f contains the reviewed init/task/API-log/React fixes. Its PR
-checks and source-bound artifacts pass; automatic master 48758587724 now passes all
-four jobs. Local22 candidate commands and structural SBOM checks pass with scoped
-limits in [new evidence](evidence/beta4-candidate-local.json). Beta.4 version and notes are now prepared, not released.
-New candidate checks, clean build, protected integration, exact new-tag workflow,
-eight actual downloads/provenance/SBOM and all five native archives are mandatory
-gates. Existing Site 6 still links beta.3. The beta.3 table below describes that
-released version; none of its results are promoted to beta.4. See
-[current status](IMPLEMENTATION_STATUS.md) and [release runbook](BETA_RELEASE_RUNBOOK.md).
+## Current beta.4 evidence
 
+Beta.4 is published from 619f3e4b1af4c2a54436762e45ef31fa49777da2, release 478091674, at
+2026-12-11T11:43:58Z. PR #46 merged normally after all four current-head checks;
+tested and integrated tree 88962386e9868732ac6e6c2ab3f3a877be1549c6 match.
+Automatic master 48769168827 passes all four required jobs. Annotated tag
+669f7b92719cdfafb717eb670b738699aebe2b89 points to that exact source.
+[Preparation CI](evidence/pr46-ci-verified.json), [master CI](evidence/pr46-master-ci-final.json).
 
-Updated 2026-12-11. The [previous audit](handoffs/2026-12-05-pre-beta2-RELEASE_AUDIT.md)
-retains historical checkpoints. PASS means the stated scope was actually checked;
-it does not mean arbitrary projects, languages or providers are supported.
+Tag workflow 48770868495 passes all five source/platform/security/publisher jobs.
+All eight actual anonymous downloads, sizes/digests/checksums and exact repo/
+workflow/tag/source attestations pass with self-hosted runners denied. The actual
+published SBOM contains 238 components and passes structural CycloneDX 1.6 schema;
+format annotations are not asserted. The local Windows inventory's 237 components
+is a different scope. [Release](evidence/beta4-release-verification.json),
+[tag CI](evidence/beta4-release-ci-final.json).
 
-## Current published beta.3 gate
+Native run 48776395204 passes all five actual published archives, 15 logical
+checks/14 commands each, including both linked version spellings. Original ZIP/
+report digests, clean source/script and job timing are verified. These are static
+and mock checks, separate from real Linux CI Docker execution and live providers.
+[Native proof](evidence/beta4-native-published-five.json).
 
-PR #42 integrated 83f4d80 normally after all nine relevant jobs passed, with
-tested/merged tree equality; post-merge 48633195486 passes all four required jobs.
-Tag 426bb1e7 points to that exact source; release workflow 48635198699 passes all
-four source/security checks and publisher. Release 477290732 published 2026-12-10.
-All eight actual anonymous assets/checksums/exact-source attestations pass with
-self-hosted runners denied. The actual 238-component SBOM passes CycloneDX 1.6
-structural schema validation; format annotations are not asserted.
-[Release proof](evidence/beta3-release-verification.json), [CI](evidence/beta3-release-ci-final.json).
+Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
+anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
+12 public routes, both themes at 320–3840px, mobile navigation, five download
+links and six fixture dashboard tabs. Normal CSP/page errors and API requests
+are zero; an unapproved inline script is blocked. Existing identity/public
+audience/design/builder are preserved. Only static output/notices are hosted.
+[Deployment](evidence/beta4-site-deployment.json),
+[browser](evidence/beta4-hosted-smoke.json), [integrity](evidence/beta4-hosted-integrity.json).
 
-Native run 48642936020 passes all five actual beta.3 archives, 15 logical checks/
-14 commands each and both linked version assertions. Original report digests,
-clean source/script and job timing match. Site version 6 from 0afa6f7f is terminal succeeded;
-actual anonymous97-asset/header/12-route/browser/CSP-control QA passes.
-[Native](evidence/beta3-native-published-five.json), [deployment](evidence/beta3-site-deployment.json),
-[hosted](evidence/beta3-hosted-smoke.json), [integrity](evidence/beta3-hosted-integrity.json).
-Prior tags/assets/proofs remain unchanged. Beta.1 remains affected by its
-[disclosed dependency advisory](SECURITY_UPDATE_2026-12-05.md).
+## Section 20 map
 
-## Section 20 evidence
-
-| Criterion | Observed evidence / practical limit | State |
+| Criterion | Evidence and limits | State |
 |---|---|---|
-| Clone and build | Actual clean 83f4d80 clone/build/doctor/offline demo, five local clean-provenance builds and exact-source published artifacts | PASS |
-| Doctor | Actual executable/adapter/container checks; configured client auth is not authenticated interoperability | PASS documented scope |
-| Offline preflight | No network/model key required; deterministic static fixtures | PASS |
-| Git-clean semantic conflict | AuthResponse userId/subjectId cross-file contract evidence and compiler locations | PASS |
-| Compatible combined checks | Approved-image individual PASS and combined compatible PASS | PASS |
-| Textual-conflict denial | Required negative fixture and staging guards | PASS |
-| Exact combined-tree required checks | Tree/manifest/policy/image-bound receipts; missing checks NOT_VERIFIED, no host fallback | PASS |
-| Stale receipt denial | Branch, target, policy and entitlement changes require new verification | PASS |
-| Expected-old staging CAS | Actual compatible fixture landing plus stale/concurrent/failed/repeated denials | PASS |
-| Protected main | Explicit normal owner-authorized PR merges; strict required checks/admin enforcement; no product main mutation | PASS |
-| Adapter config preservation | Explicit local install/uninstall, unrelated-settings preservation and fake streams; live models unverified | PASS local/mock; live UNVERIFIED |
-| Optional OpenCrawl | Runtime discovery, failures/schema variation/injection/consent/ambiguous-delivery mocks; no real endpoint | PASS mock; real UNVERIFIED |
-| Sensitive history defaults | Metadata-only events, capture/upload off, bounded opt-in consent/redaction | PASS documented scope |
-| Responsive website/dashboard | Locked V2, themes, local/fixture states, graph and jobs; Site version 6 actual 97 hashes/five headers/12 routes and blocked-inline control; public tokens cleared/zero API calls | PASS beta.3 hosted |
-| Current-source CI | PR #42 all nine PASS; post-merge 48633195486 all four PASS; tag 48635198699 source/security/publisher PASS | PASS released source; promotion PR requires its own checks |
-| Reproducible benchmarks | 24 labeled synthetic fixtures, real Git/path/compiler/approved-container outputs; no agent productivity claim | PASS synthetic |
-| Third-party notices | Source audits, original license texts, Next bundled notices and browser notice artifact | PASS audit; not legal certification |
-| Accurate docs/status | Current records reflect beta.3 / Site version 6 with exact actual release/native/hosted proofs; prior dated archives retained | PASS stated scope; no live-provider claim |
+| Clone/build | Fresh exact 619f3e4 anonymous clone and 16 build/preparation commands; five clean packages | PASS |
+| Doctor | Actual tool/client capability checks; auth status is not live-provider proof | PASS scoped |
+| Offline preflight | No model/network key; Git-clean AuthResponse cross-file break and compatible control | PASS |
+| Combined checks and textual denials | Tag Linux CI real individual PASS/combined FAIL and compatible PASS; textual blockers deny landing | PASS fixtures |
+| Exact tree and missing checks | Tree/input/policy/image-bound receipts; missing checks NOT_VERIFIED; no host fallback | PASS |
+| Stale receipts and staging CAS | Branch/target/policy/entitlement denials; expected-old-OID update | PASS tests |
+| Protected main | Normal authorized PR merges; strict required checks/admin enforcement | PASS stated scope |
+| Adapters/config preservation | Opt-in installs/uninstalls, fake streams and metadata; no paid calls | PASS mock; live UNVERIFIED |
+| Optional OpenCrawl | Discovery/schema/failure/injection/consent/ambiguous-delivery mocks; no endpoint | PASS mock; real UNVERIFIED |
+| Sensitive history defaults | Capture/upload off, bounded metadata/redaction and explicit consent | PASS scoped |
+| Website/dashboard | Site 7 actual 97 hashes/five headers/12 routes/themes/mobile/fixture isolation/CSP denial | PASS hosted |
+| Current source CI | PR46/master/tag source jobs pass; this new promotion still needs its own checks | PASS released source |
+| Benchmarks | 24 labeled synthetic cases, actual Git/path/compiler/container outputs; no real-agent productivity claim | PASS synthetic |
+| Licenses/notices | Dependency inventory, original texts, bundled/browser notices retained | PASS audit scope |
+| Accurate docs/status | Exact beta.4/native/Site7 proof and pre-publication archives; limits explicit | PASS stated scope |
 
-## Remaining external and production limits
+## Remaining work
 
-Runtime regressions reproduce/fix inherited Codex pipe hangs and ignored linked
-versions. Final Go 1.27.5/Node 22.24.0 local checks pass race 16 packages/205 test-subtest
-records (four explicit no-image skips), vet, Node 139, web 12/a11y 9, five cross-builds,
-native Windows 15 checks and nonroot WSL7 static checks. Released-source Linux CI
-separately executes the new verifier and full Docker/browser suites.
-[Local scope](evidence/runtime-hardening-local.json), [runtime update](RUNTIME_UPDATE_2026-12-10.md).
-Native PR compatibility now selects beta.3/source 83f4d80; this tooling/docs batch
-needs its own final-head CI and protected integration. It does not need another
-runtime tag or Site deployment.
+Complete this native-pin/docs promotion's own current-head CI and normal protected
+integration. Prior release success cannot replace those checks. No further tag
+or Site redeployment is needed. Held Node26/TS7 proposals are not suitable fixes.
+Authenticated providers await separate cost approval; OpenCrawl awaits a real
+endpoint. No paid call/history upload/board write/announcement occurred. Owner
+notification monitoring is already confirmed.
 
-Authenticated Claude/Codex calls await the separate quota approval. No real
-OpenCrawl endpoint was supplied. Neither is required for offline core use;
-mock success is not live proof. No transcripts/history upload, board write or
-paid provider call is enabled by the release workflow.
-
-SQLite coordination is single-host advisory. Hooks are bypassable; landing
-receipts/protected refs enforce integration. Containers are defense in depth.
-Unsupported TypeScript configurations report UNKNOWN. A hash is not an identity
-signature. Agent effectiveness/uptime and independent security/accessibility
-certification remain unmeasured. Cross-machine/language extensions are roadmap
-work, not blockers concealed as shipped behavior. This is an early beta.
-
-## Next required evidence
-
-Complete native-pin/publication-document promotion with all nine relevant
-current-head jobs and normal protected integration. Then prioritize reproducible
-user/adversarial feedback and separately authorized live provider/OpenCrawl
-trials. Do not replace old tags/assets, repeat completed gates or substitute
-local/cross-built/older evidence for actual published native execution.
+SQLite coordination is single-host; hooks/claims/tasks are advisory. Containers
+provide defense in depth; root handles are not same-privilege filesystem
+transactions. Unsupported analysis stays UNKNOWN and missing execution
+NOT_VERIFIED. Hashes are not signatures. Cross-machine/language extensions,
+real-agent effectiveness and independent security/accessibility certification
+remain unverified. Prior tags/assets remain unchanged, including beta.1's advisory.

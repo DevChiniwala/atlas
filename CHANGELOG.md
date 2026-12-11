@@ -1,9 +1,13 @@
 # Changelog
 
-## 0.1.0-beta.4 — candidate, 2026-12-11
+## 0.1.0-beta.4 — 2026-12-11
 
-Prepared after the normal PR44/45 integrations. Publication/native evidence is
-pending; this heading is not a release claim. Existing beta.3 assets remain intact.
+Published from 619f3e4 after normal PR44/45/46 integration. Tag 48770868495
+passes all five jobs; all eight actual assets/checksums/attestations pass, with
+structural 238-component SBOM validation (format assertions off). Native
+48776395204 passes all five published archives and both CLI version spellings.
+Site version 7 passes actual anonymous byte/header/browser checks. Proof is under
+docs/evidence/beta4-*. Existing tags/assets remain intact.
 
 Confine policy initialization using root-relative handles and reject observed
 symlink/junction aliases before ledger initialization. Preserve existing regular
@@ -12,13 +16,13 @@ ReactDOM19.3.1, retain supported Node22 typings and TypeScript6.0.3, update
 Playwright1.65.2, group future React proposals and retain dependency notices.
 Add locally verified README diagrams using the approved existing brand asset.
 
-Add source-only task lifecycle updates and focused CLI command files. Review fixes
+Add task lifecycle updates and focused CLI command files. Review fixes
 clock-independent transition lineage, atomic event rollback, private API query
 diagnostics and task error exits. Correct contributor/API/setup examples. These
-changes require a new separately verified release before appearing in downloads.
+changes are included in the verified beta.4 packages.
 
-Promote native PR compatibility to the verified beta.3/source 83f4d80 pair, preserve
-explicit manual inputs and record actual release/native/Site version 6 proof. This ops/docs
+Promote native PR compatibility to the verified beta.4/source 619f3e4 pair, preserve
+explicit manual inputs and record actual release/native/Site version 7 proof. This ops/docs
 change does not create another runtime tag or modify existing release assets.
 
 ## 0.1.0-beta.3 — 2026-12-10

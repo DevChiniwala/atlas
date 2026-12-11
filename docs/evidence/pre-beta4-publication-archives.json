@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T16:08:49.191Z",
+  "records": [
+    {
+      "original": "HANDOFF.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta4-publication-HANDOFF.md",
+      "source_commit": "619f3e4b1af4c2a54436762e45ef31fa49777da2",
+      "sha256": "f4f80527cc5f6d9708e6e6d4765ba0163c80a2d3178b9cbbf0024899eb808072"
+    },
+    {
+      "original": "docs/IMPLEMENTATION_STATUS.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta4-publication-IMPLEMENTATION_STATUS.md",
+      "source_commit": "619f3e4b1af4c2a54436762e45ef31fa49777da2",
+      "sha256": "3a0d1fbe7f9674962bd7198f166d57ef3cdacffa8da3e6d62bb810de9dcfeabd"
+    },
+    {
+      "original": "docs/RELEASE_AUDIT.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta4-publication-RELEASE_AUDIT.md",
+      "source_commit": "619f3e4b1af4c2a54436762e45ef31fa49777da2",
+      "sha256": "45994bed799a3a4cfb610c952c3cb65ff1250851d1c79c60a24a42f451ebee49"
+    }
+  ]
+}

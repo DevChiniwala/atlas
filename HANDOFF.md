@@ -1,109 +1,122 @@
 # ATLAS coordination handoff
 
 Updated 2026-12-11. Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md first.
-The [pre-beta.4 records](docs/evidence/pre-beta4-document-archives.json) retain
-the previous handoff/status/audit verbatim, including their dated pending states.
+[Exact pre-publication records](docs/evidence/pre-beta4-publication-archives.json)
+retain earlier pending states; do not repeat completed merges/tags/dispatches/deployments.
 
-## Current publication and beta.4 preparation
+## Current release and website
 
-Beta.3 remains published from 83f4d80a97777f1b4633a90dc7e86ec5e1159173, release 477290732.
-All eight actual downloads/checksums/exact-source attestations and five actual
-native archives have scoped evidence. [Release](docs/evidence/beta3-release-verification.json),
-[native](docs/evidence/beta3-native-published-five.json). Do not replace those
-tags, assets or reports. Its238-component SBOM passes structural CycloneDX 1.6;
-format annotations were not asserted.
+Beta.4 is published from 619f3e4b1af4c2a54436762e45ef31fa49777da2, release 478091674, at
+2026-12-11T11:43:58Z. PR #46 merged normally after all four current-head checks;
+tested and integrated tree 88962386e9868732ac6e6c2ab3f3a877be1549c6 match.
+Automatic master 48769168827 passes all four required jobs. Annotated tag
+669f7b92719cdfafb717eb670b738699aebe2b89 points to that exact source.
+[Preparation CI](docs/evidence/pr46-ci-verified.json), [master CI](docs/evidence/pr46-master-ci-final.json).
 
-Existing public Site 6 remains at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site
-from separate source 0afa6f7f, deployment appgdep_6b1b739dfc808191923685bdbfaf0dc5.
-Its97-asset/header/12-route/browser/CSP-control checks pass for that exact version;
-it links beta.3 and uses fixture data. No beta.4 hosted result is claimed.
-[Site evidence](docs/evidence/beta3-site-deployment.json).
+Tag workflow 48770868495 passes all five source/platform/security/publisher jobs.
+All eight actual anonymous downloads, sizes/digests/checksums and exact repo/
+workflow/tag/source attestations pass with self-hosted runners denied. The actual
+published SBOM contains 238 components and passes structural CycloneDX 1.6 schema;
+format annotations are not asserted. The local Windows inventory's 237 components
+is a different scope. [Release](docs/evidence/beta4-release-verification.json),
+[tag CI](docs/evidence/beta4-release-ci-final.json).
 
-Beta.4 is the new declared candidate, not a published release. Its source starts
-at merged master 102405f, includes the reviewed fixes, and needs its own protected
-PR checks, clean-source build, exact new tag workflow, eight-file verification
-and native-five execution. Source/download version changes alone prove none of
-these gates. The web publication flag remains off by default; existing native
-PR compatibility continues to select verified beta.3 until a later promotion.
+Native run 48776395204 passes all five actual published archives, 15 logical
+checks/14 commands each, including both linked version spellings. Original ZIP/
+report digests, clean source/script and job timing are verified. These are static
+and mock checks, separate from real Linux CI Docker execution and live providers.
+[Native proof](docs/evidence/beta4-native-published-five.json).
+
+Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
+anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
+12 public routes, both themes at 320–3840px, mobile navigation, five download
+links and six fixture dashboard tabs. Normal CSP/page errors and API requests
+are zero; an unapproved inline script is blocked. Existing identity/public
+audience/design/builder are preserved. Only static output/notices are hosted.
+[Deployment](docs/evidence/beta4-site-deployment.json),
+[browser](docs/evidence/beta4-hosted-smoke.json), [integrity](docs/evidence/beta4-hosted-integrity.json).
+
+Prior beta.1/beta.2/beta.3 assets and Site proofs remain immutable. Beta.1 retains
+its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
 
-- PR 44 normally merged0df94bb after all 9 relevant jobs and five native artifact
-  bindings passed. Post-master 48722928528 passes all 4. Originals24–27 are merged.
-- PR 45 normally merged102405f after all 4 final-head jobs passed. Actual tree 1b3ed232
-  matches tested0e0128f. Four artifact ZIP digests/10 phase reports verify exact
-  source/hash/freshness. All24 synthetic Docker expectations, five demo modes
-  with individual PASS/combined FAIL and PASS, and four required Docker regressions
-  pass. Three mocked-API browsers pass19 checks each; web 12/a11y 9/site 30/axe 32 have
-  zero selected-case violations, with incomplete axe findings retained.
-  [Public integration record](https://github.com/DevChiniwala/atlas/pull/45#issuecomment-7616696854).
-- Original29/31/39/40 are indirectly merged; only28/30 remain held. Do not merge
-  Node 26 typings into the supported22 runtime or replace TypeScript 6.0.3 with
-  TS7's incompatible Compiler API. Existing change-request reviews are recorded.
-- Source fixes reject observed init symlink/junction aliases before ledger creation,
-  preserve existing policy bytes, retain retry events at repeated clocks, roll
-  back task status on event failure, distinguish exits2/4 and omit raw API query
-  values from diagnostics. Task completion remains advisory. Real before/after
-  [task/privacy](docs/evidence/infrastructure-regressions.json) and
-  [init](docs/evidence/init-alias-regression.json) regressions are retained.
-- React/DOM19.3.1 actually render together; Playwright 1.65.2 and Node 22 typings
-  have scoped tests/notices. Guides follow the authoritative17-route Go API.
-  The approved logo and five locally rendered README diagrams are retained.
-  [Local 17-command proof](docs/evidence/product-review-local.json).
+- Reviewed and normally merged PR #44 at 0df94bb (originals 24–27) and PR #45 at
+  102405f (originals 29/31/39/40). Only #28/#30 remain held: Node 26 typings
+  mismatch supported Node 22, and TS7 lacks the compatible Compiler API.
+- Beta.4 packages init alias/junction denials, existing-policy preservation,
+  clock-independent atomic task lineage/rollback, correct exits and private API
+  query diagnostics. Root handles are not same-privilege filesystem transactions;
+  task completion remains advisory. React/DOM 19.3.1 render together; TypeScript
+  6.0.3 remains supported. Before/after regressions and exact 22-command candidate
+  proof remain under docs/evidence; local no-image skips are explicit.
+- Fresh anonymous exact-source clone passes all 16 preparation/build commands,
+  offline conflict/control and five clean-provenance packages.
+  [Clean-source proof](docs/evidence/beta4-clean-source-build.json).
+- Published new immutable beta.4 through existing tag CI. Linux CI separately
+  executes 24 synthetic fixture expectations, five real-container demo modes and
+  four required Docker regressions. Three mocked-API browsers pass 19 checks
+  each; web 12/a11y 9/site 30/axe 32 selected states pass. Axe incompletes remain;
+  this is not accessibility certification or authenticated provider evidence.
+- Deployed/checked Site 7 with approved locked V2 design; exact static bytes and
+  original notices remain. No Go/MCP API, project code or sessions are uploaded.
+- This post-publication batch promotes PR native compatibility to verified
+  beta.4/source 619f3e4. Manual selection still requires both explicit inputs.
+  It requires its own final-head CI and normal protected integration; earlier
+  release CI does not stand in for that check. No new runtime tag is needed.
 
-Automatic master run 48758587724 is complete: all four required jobs PASS, including
-actual Linux Docker/browser stages. [Exact master result](docs/evidence/pr45-master-ci-final.json).
-Never repeat the finished PR 45 merge or its CI confirmation.
+## Ownership and authorization
 
-### Beta.4 local preparation completed
+All work/tools/caches/evidence stay on D:/OpenSource; use DevChiniwala only without
+switching global auth. atlas-beta4-release-record / codex/beta4-release-record owns
+this batch. atlas-beta4-release-dec11 is frozen at 27fb5bd; the independent release
+checkout atlas-beta4-build-dec11 is frozen at 619f3e4. The separate Site repo owns
+216d4a33b80430aa76890f721021e4f6f686c316; preserve its project ID and audience.
 
-All22 local commands PASS at clean 059a920: focused10, Go race16 packages/220 pass
-records with four explicit no-image skips, vet, both actual CLI version spellings,
-Node 140, formatter/static build, web 12/a11y 9, workflow lint, clean five versioned
-builds/packages, native Windows 15 checks and237-component structural SBOM. Format
-annotations are not asserted. [Exact commands/source/hash scope](docs/evidence/beta4-candidate-local.json).
-Historical generated files and archived documents are verified byte-for-byte.
-New final-head protected CI/tag/downloads/attestations/native-five remain separate
-gates; check the beta.4 preparation PR state before acting. No release is inferred.
-
-## Ownership, authorization and limits
-
-All new work/tools/caches/evidence stay on D:/OpenSource; use DevChiniwala only,
-without switching global auth. The owned candidate is atlas-beta4-release-dec11 /
-codex/beta4-release-dec11. Freeze prior review/release branches and Site source.
 Original master 8a549ba has three tracked edits and untracked scripts/ci-step.mjs;
-Claude foundation-wave-a1bcdf8a is separate unpublished work. Never reset, clean,
-rebase or concurrently edit either worktree.
+Claude foundation-wave-a at 1bcdf8a is unpublished. Never reset, clean, rebase or
+concurrently edit these worktrees. Use normal expected-head PR merges; no direct
+master push, force update, tag/asset replacement or protection bypass. Four strict
+Actions-app-bound checks include admins and resolved conversations. Review count
+zero is not independent human approval.
 
-The owner requested the next verified beta after the review merges. Use normal
-expected-head protected integration and the existing new-tag workflow; no direct
-master pushes, force updates, asset replacement or billing changes. Required
-checks are Linux/macOS/Windows/security, strict and Actions-app-bound, admins
-included, conversations resolved. Review count0 is not independent human approval.
+The owner authorized the next beta, existing Site and normal protected integration.
+Security-inbox monitoring is already confirmed. Paid provider-call approval is
+unanswered; no real OpenCrawl endpoint was supplied. Do not invoke models, upload
+transcripts/history, post board messages, change global agents/billing or announce
+externally. Mocks/client auth status are not live interoperability.
 
-Paid provider approval is unanswered and no real OpenCrawl endpoint is supplied.
-Mocks/auth-status checks are not live interoperability. No model calls, transcripts,
-remote history uploads, board posts, global agent changes or announcements.
-The owner already confirmed security-inbox monitoring; do not ask again or create
-a dummy report. Containers are defense in depth; hooks/claims/tasks are advisory.
-Unsupported analysis is UNKNOWN; missing checks NOT_VERIFIED; hashes are not
-identity signatures. This is an early beta, not production certification.
+## Limits, commands and next slice
 
-## Validation and next action
+Unsupported analysis is UNKNOWN; missing required checks are NOT_VERIFIED. SQLite
+coordination, hooks and claims are single-host advisory. Receipts/hashes are not
+identity signatures. Containers provide defense in depth. No production/customer
+productivity or independent security certification is claimed.
 
-Use Go 1.27.5, Node 22.24.0, pnpm 10.33.2. On Windows dot-source
-D:/OpenSource/Enter-OpenSource.ps1, then select the owned worktree explicitly.
+Use Go 1.27.5, Node 22.24.0, pnpm 10.33.2. On Windows initialize D:/OpenSource/
+Enter-OpenSource.ps1 then explicitly select the owned checkout.
 
 - go test -race ./...; go vet ./...; go build -o bin/atlas.exe ./cmd/atlas
 - pnpm test; pnpm format:web:check; pnpm --filter @atlas/web build
 - node scripts/web-smoke.mjs; node scripts/a11y-smoke.mjs
-- node scripts/build.mjs; node scripts/check-build-provenance.mjs
-- node scripts/licenses.mjs; node scripts/package.mjs; node scripts/package-smoke.mjs
-- node scripts/release-sbom.mjs with matching ATLAS_VERSION=0.1.0-beta.4 builds
+- node scripts/publication-smoke.mjs; node scripts/website-v2-smoke.mjs
+- node scripts/hosted-smoke.mjs --require-headers
+- node scripts/hosted-integrity-smoke.mjs
 
-Fixture browser checks require approved ATLAS_DEMO_EVIDENCE. Preserve generated
-historical reports byte-for-byte; record new source/time/commands/hashes separately.
-Local no-image skips are not Docker passes. Existing source evidence cannot replace
-new candidate/tag/native evidence. Finish beta.4 through its own gates, preserve
-old releases and record the exact source/tag/run/assets/native scope. Any later
-Site update needs its own static bytes, deployment result and hosted QA.
+Fixture browser checks require approved ATLAS_DEMO_EVIDENCE. Preserve historical
+generated files and record exact new commands/source/time/hashes. Complete this
+promotion's own checks and normal integration, then prioritize reproducible
+user/adversarial reports and separately authorized real-provider/OpenCrawl trials.
+No repeat release/deployment or evidence-only PR loop is needed.
+
+## Promotion local checks — 2026-12-11
+
+All 16 commands passed at clean 495f72564259821c40978d5ca733e678208de733: Go race (16 packages),
+vet/build, Node 140, formatting/static export, offline conflict/control demo,
+web 12/a11y 9, publication metadata, all three workflow files and clean/diff checks.
+The static demo used no image and remained NOT_VERIFIED. Browser job checks used
+the existing recorded approved fixture, not current-image execution evidence.
+[Exact commands and output hashes](docs/evidence/beta4-promotion-local.json).
+The later documentation commit needs its own final-head protected CI; check the
+promotion PR's state before repeating integration. Tags and Site 7 stay immutable.

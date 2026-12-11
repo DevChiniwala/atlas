@@ -2,29 +2,26 @@
 
 ## Current public deployment
 
-Site version 6 is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site.
-It returned terminal succeeded2026-12-11T03:53:13Z from Site source
-0afa6f7fe0f29056517a78e5b877f95c0ff0be74 and links actual published beta.3 packages
-from 83f4d80. Actual anonymous QA passes 97 original byte hashes/five headers,
-HTTP304/HEAD/405/308, 12 routes/themes/mobile/five download links, six fixture tabs,
-token clearing and an enforced CSP denial control. Normal page errors/API calls
-are zero. [Deployment](evidence/beta3-site-deployment.json),
-[browser](evidence/beta3-hosted-smoke.json), [integrity](evidence/beta3-hosted-integrity.json).
-Current manifest describes6; earlier beta-specific manifests remain intact.
-
-Reuse the existing Site identity and preserve its public audience. The version-1
-owner-private and version-2 missing-header observations below are historical.
+Site version 7 is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site.
+It returned terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from separate Site
+source 216d4a33b80430aa76890f721021e4f6f686c316, and links actual beta.4 packages/source 619f3e4.
+All 97 original hashes/five headers, HTTP304/HEAD/405/308, 12 routes/themes/mobile,
+five downloads, six fixture tabs/token isolation and blocked-inline CSP control
+pass. Normal page errors/API requests are zero.
+[Deployment](evidence/beta4-site-deployment.json), [browser](evidence/beta4-hosted-smoke.json),
+[integrity](evidence/beta4-hosted-integrity.json). Current manifest describes version 7;
+earlier manifests remain intact. Preserve Site identity/public audience/design.
 The Go engine and real project data stay on the user's machine.
 
 ## Static Worker hardening
 
-Public Site version 6 uses the documented Sites Worker ESM format. Next.js
+Public Site version 7 uses the documented Sites Worker ESM format. Next.js
 still uses `output: 'export'`: the wrapper embeds the existing static bytes,
 adding no SSR, Next API routes or Go API. Preserve the Site ID/URL/audience and
 97 original assets. Only the separate Site manifest omits `static`. No runtime
 dependencies, upstream requests, credentials, storage or environment bindings.
 
-Site version 6 was built from released source with Node 22.24.0. The retained Site builder
+Site version 7 was built from released source with Node 22.24.0. The retained Site builder
 is unchanged; its emitted Worker/assets match the core builder exactly despite
 the core's later local-proof-reader helper. Existing hosting manifest/design and
 public audience are unchanged. Every new export needs its own manifest/hosted

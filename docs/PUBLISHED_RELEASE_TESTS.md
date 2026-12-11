@@ -2,8 +2,8 @@
 
 `published-beta-native` executes explicitly selected published assets on standard public
 GitHub runners: Ubuntu 24.04 AMD64/ARM64, macOS 15 Intel/ARM64, Windows 2025 AMD64.
-PR compatibility checks pin v0.1.0-beta.3 to source
-83f4d80a97777f1b4633a90dc7e86ec5e1159173. Manual dispatch requires both inputs
+PR compatibility checks pin v0.1.0-beta.4 to source
+619f3e4b1af4c2a54436762e45ef31fa49777da2. Manual dispatch requires both inputs
 and has no default release. Node's architecture must match its matrix target. The documented Intel label
 needs an allowlist for the older actionlint catalog; this is not a paid runner.
 The job has contents/attestations read permissions. It never releases, replaces
@@ -14,16 +14,16 @@ Reproduce on a supported native platform using Node 22.24.0, pnpm 10.33.2, Git,
 GitHub CLI and configured read authentication for the provenance API:
 
 ```sh
-git fetch origin tag v0.1.0-beta.3
-ATLAS_PUBLISHED_RELEASE_TAG=v0.1.0-beta.3 ATLAS_PUBLISHED_SOURCE_SHA=83f4d80a97777f1b4633a90dc7e86ec5e1159173 \
+git fetch origin tag v0.1.0-beta.4
+ATLAS_PUBLISHED_RELEASE_TAG=v0.1.0-beta.4 ATLAS_PUBLISHED_SOURCE_SHA=619f3e4b1af4c2a54436762e45ef31fa49777da2 \
 node scripts/published-release-smoke.mjs
 ```
 
 PowerShell uses the same explicit pair:
 
 ```powershell
-$env:ATLAS_PUBLISHED_RELEASE_TAG = 'v0.1.0-beta.3'
-$env:ATLAS_PUBLISHED_SOURCE_SHA = '83f4d80a97777f1b4633a90dc7e86ec5e1159173'
+$env:ATLAS_PUBLISHED_RELEASE_TAG = 'v0.1.0-beta.4'
+$env:ATLAS_PUBLISHED_SOURCE_SHA = '619f3e4b1af4c2a54436762e45ef31fa49777da2'
 node scripts/published-release-smoke.mjs
 ```
 
@@ -43,12 +43,12 @@ After protected integration and actual publication, dispatch the native workflow
 with the real immutable source SHA, for example:
 
 ```sh
-gh workflow run published-release.yml --ref v0.1.0-beta.3 -f release_tag=v0.1.0-beta.3 -f source_sha=83f4d80a97777f1b4633a90dc7e86ec5e1159173
+gh workflow run published-release.yml --ref v0.1.0-beta.4 -f release_tag=v0.1.0-beta.4 -f source_sha=619f3e4b1af4c2a54436762e45ef31fa49777da2
 ```
 
-This exact tag/source pair was executed in run 48642936020 at the immutable
-beta.3 ref. All five actual published archives pass 15 logical checks/14 commands,
-including both linked version assertions. [Source/digest/timing-bound reports](evidence/beta3-native-published-five.json)
+This exact tag/source pair was executed in run 48776395204 at the immutable
+beta.4 ref. All five actual published archives pass 15 logical checks/14 commands,
+including both linked version assertions. [Source/digest/timing-bound reports](evidence/beta4-native-published-five.json)
 retain the original results. The command executes the read-only native workflow;
 it does not publish a release. A dispatch at a tag uses that tag's workflow/harness;
 use a separately reviewed protected commit when testing later harness changes.
