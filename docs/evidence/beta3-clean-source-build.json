@@ -1,0 +1,204 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-10T20:32:04.643Z",
+  "source_commit": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+  "source_tree": "94d20d046b02dcd91762b7067ac23408fba161aa",
+  "source_clean_at_build": true,
+  "started_at": "2026-12-10T19:53:34.285Z",
+  "completed_at": "2026-12-10T20:00:28.468Z",
+  "tools": {
+    "go": "1.27.5",
+    "node": "22.24.0",
+    "pnpm": "10.33.2"
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "core.askpass=",
+        "clone",
+        "--no-tags",
+        "--single-branch",
+        "--branch",
+        "master",
+        "https://github.com/DevChiniwala/atlas.git",
+        "<fresh-checkout>"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a70755498c4c51478eec56e147d28f9b4d879b2e1b2b7c958151e67c0d8eb47f"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "06dd8d85f10c9b9f248457fc6a9b2c4c823fe7f34b02d6acb644ef6474c0e524",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bd2b0e980b0ccd61e529f6759eae9babfdae1ea1a4b002a284333baf85f4512d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "switch",
+        "-c",
+        "codex/beta3-release-dec11"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fa3d0d7c9f0ae1c644d6ee0a6f2f8ec263e8fd67852b7b9a2c20e6692a459e36"
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "76ddbe8b6adb6f7110509cb94eb7a9bc717fe075078d9d7cb076553b464dd820",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "bin/atlas.exe",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "eb29b1db9e9d5dc50c92b644194f105978ad87b4aa2902c99a5ba060011a23a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/demo.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "df61daed97d85ded6670f4905d127d862f45c3fc17572af6b4d96f206a5225f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/next.mjs",
+        "build"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e6d512f8435963cf75d3b4f8dd38e9a197aa656730b91207ddc1edc76f403e5b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/build.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6e1dc44528975c265c5b59ecae3e165e6a6ce383d0470100d013ef75f7afe976",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-build-provenance.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "108d4c7c75eb8771732770e18fc1e7f18a9630fd899d16b73fdf917bb293fe3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/licenses.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "29983749de1cea8a882bf77389b9190965b2f8b7321c852779a26a21bf5a238d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/package.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b3211e9235b81234bbef345957d884dae5dbb842211af610b60d525bae01c312",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/package-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "faaa90dfa8fa60213e8ca8c57e92f0204c90121b3039f1b59bd741fbd5808a1a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "restore",
+        "--",
+        "docs/evidence/package-smoke-windows-amd64.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_windows": {
+    "source_commit": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+    "source_dirty": false,
+    "archive": "atlas-0.1.0-beta.3-windows-amd64.zip",
+    "archive_sha256": "93520a99362de4de6aa45482fe088b37c3d4a1114db82337d6071cd61faedd97",
+    "logical_checks": 15,
+    "commands": 14,
+    "version_assertions": [
+      {
+        "argument": "version",
+        "exit_code": 0,
+        "output": "atlas 0.1.0-beta.3"
+      },
+      {
+        "argument": "--version",
+        "exit_code": 0,
+        "output": "atlas 0.1.0-beta.3"
+      }
+    ]
+  },
+  "scope": "Actual anonymous clone of protected master; five clean-provenance cross-builds and one actual local Windows archive. Not published-asset, other-native-target, Docker or live-provider proof. One generated native report was preserved privately and restored to keep the tagged checkout clean."
+}

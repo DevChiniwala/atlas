@@ -1,0 +1,22 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-10T20:37:50.534Z",
+  "records": [
+    {
+      "source_commit": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+      "original": "HANDOFF.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta3-HANDOFF.md",
+      "git_blob": "c236492bbfee5b1ed7ef9a8c70a32968ae28771a",
+      "sha256": "57e6934300c292f6fe2b9bc7dacdd9e5af74d269ce33ea95df3bc35e56c4837c",
+      "byte_identical": true
+    },
+    {
+      "source_commit": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+      "original": "docs/IMPLEMENTATION_STATUS.md",
+      "archive": "docs/handoffs/2026-12-11-pre-beta3-IMPLEMENTATION_STATUS.md",
+      "git_blob": "d814fe3616043860f37cc5c917ae47c162a8aa72",
+      "sha256": "b8250b1fd0a5f8d2c71b61df3da90cb3f193148fd2308e391f4724c9e92ab44e",
+      "byte_identical": true
+    }
+  ]
+}

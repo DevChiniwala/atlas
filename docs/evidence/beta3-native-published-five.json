@@ -1,0 +1,829 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T03:46:53.850Z",
+  "completed": true,
+  "run_id": 48642936020,
+  "url": "https://github.com/DevChiniwala/atlas/actions/runs/48642936020",
+  "source_commit": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+  "harness_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+  "release_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+  "tag": "v0.1.0-beta.3",
+  "native_targets": 5,
+  "checks_per_target": 15,
+  "version_assertions_each": 2,
+  "archive_digests_verified": true,
+  "source_and_freshness_verified": true,
+  "proofs": [
+    {
+      "artifact_id": 16454296381,
+      "artifact_name": "published-beta-linux-amd64",
+      "archive_sha256": "sha256:b5546fbc72b4adc604bb8f72c46000359c71843247b06f4b8eb7e2dedffc0ba3",
+      "original_report_sha256": "da59884eaf02c1212b8a70d107b34d6be9c4bb685024d70dafc9cf4509cf49ee",
+      "job_id": 149497161147,
+      "report": {
+        "schema_version": "1",
+        "started_at": "2026-12-10T20:42:22.114Z",
+        "completed_at": "2026-12-10T20:45:29.718Z",
+        "completed": true,
+        "target": "linux/amd64",
+        "tag": "v0.1.0-beta.3",
+        "release_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source_dirty": false,
+        "harness_script_sha256": "75d292a4749a543570967bff53c6ad13d2ad1e20b2ba681139b06cd6f88e829b",
+        "node": "v22.24.0",
+        "downloads": [
+          {
+            "name": "manifest.json",
+            "bytes": 104806,
+            "sha256": "7cb4a2927a062d7c4132462ea7f7157e9fa46a35688e73ffedee00ec3dd2b4b1",
+            "anonymous": true
+          },
+          {
+            "name": "SHA256SUMS",
+            "bytes": 521,
+            "sha256": "260a2645d0f45dbccbe40c5dd9c8ff5eca43cd6a3f6a96da5e81d622ddc58052",
+            "anonymous": true
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-linux-amd64.tar.gz",
+            "bytes": 6055717,
+            "sha256": "5fe2f18afb9a8a2d747c87dfbc73bbf2ea359b67a9659e65606832e5344b2833",
+            "anonymous": true
+          }
+        ],
+        "attestations": [
+          {
+            "name": "manifest.json",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "SHA256SUMS",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-linux-amd64.tar.gz",
+            "verified": true,
+            "records": 1
+          }
+        ],
+        "tagged_script_sha256": "76ed26b0505c19b2c6021dc6e83dd5c998aa283e9d1c4ec227a715c97b5493d2",
+        "native_checks": [
+          "archive checksum",
+          "native extraction",
+          "dashboard and notices retained",
+          "production dependency installation",
+          "native doctor",
+          "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+          "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+          "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+          "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+          "packaged local-config inheritance, alias and file-selection fixture",
+          "packaged project-reference build and original-source consumer evidence",
+          "packaged Git-snapshot config/type packages with versioned fingerprints",
+          "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+          "narrowed configuration cannot authorize unverified integration",
+          "offline static demo conflict/control with NOT_VERIFIED"
+        ],
+        "commands": [
+          {
+            "executable": "tar",
+            "first_argument": "-xf",
+            "exit_code": 0,
+            "duration_ms": 95
+          },
+          {
+            "executable": "pnpm",
+            "first_argument": "install",
+            "exit_code": 0,
+            "duration_ms": 967
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "version",
+            "exit_code": 0,
+            "duration_ms": 5
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "--version",
+            "exit_code": 0,
+            "duration_ms": 4
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "doctor",
+            "exit_code": 0,
+            "duration_ms": 2071
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/mcp-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 7801
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/context-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 11565
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/board-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 6820
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 14372
+          },
+          {
+            "executable": "node",
+            "first_argument": "benchmarks/run.mjs",
+            "exit_code": 0,
+            "duration_ms": 36649
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 21608
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 29429
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 21825
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 22065
+          }
+        ],
+        "scope": "Actual published native package; static CLI and mock MCP checks, not a dependency security clearance, authenticated provider or Docker result"
+      }
+    },
+    {
+      "artifact_id": 16454129105,
+      "artifact_name": "published-beta-linux-arm64",
+      "archive_sha256": "sha256:0be887160832e937a1c581c7f50b5bce1e09ad26206f0a7d2646b4d9d02c88c3",
+      "original_report_sha256": "7c43b581858039470c23cc379479a1ed3beeed57b9e255af0d50f1341122278e",
+      "job_id": 149497161243,
+      "report": {
+        "schema_version": "1",
+        "started_at": "2026-12-10T20:42:13.517Z",
+        "completed_at": "2026-12-10T20:45:54.038Z",
+        "completed": true,
+        "target": "linux/arm64",
+        "tag": "v0.1.0-beta.3",
+        "release_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source_dirty": false,
+        "harness_script_sha256": "75d292a4749a543570967bff53c6ad13d2ad1e20b2ba681139b06cd6f88e829b",
+        "node": "v22.24.0",
+        "downloads": [
+          {
+            "name": "manifest.json",
+            "bytes": 104806,
+            "sha256": "7cb4a2927a062d7c4132462ea7f7157e9fa46a35688e73ffedee00ec3dd2b4b1",
+            "anonymous": true
+          },
+          {
+            "name": "SHA256SUMS",
+            "bytes": 521,
+            "sha256": "260a2645d0f45dbccbe40c5dd9c8ff5eca43cd6a3f6a96da5e81d622ddc58052",
+            "anonymous": true
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-linux-arm64.tar.gz",
+            "bytes": 5597822,
+            "sha256": "16a8009ecdbfe1d4eaeae11b35daf5ec2c6d946ac051132a4d0e53b29b198302",
+            "anonymous": true
+          }
+        ],
+        "attestations": [
+          {
+            "name": "manifest.json",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "SHA256SUMS",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-linux-arm64.tar.gz",
+            "verified": true,
+            "records": 1
+          }
+        ],
+        "tagged_script_sha256": "76ed26b0505c19b2c6021dc6e83dd5c998aa283e9d1c4ec227a715c97b5493d2",
+        "native_checks": [
+          "archive checksum",
+          "native extraction",
+          "dashboard and notices retained",
+          "production dependency installation",
+          "native doctor",
+          "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+          "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+          "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+          "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+          "packaged local-config inheritance, alias and file-selection fixture",
+          "packaged project-reference build and original-source consumer evidence",
+          "packaged Git-snapshot config/type packages with versioned fingerprints",
+          "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+          "narrowed configuration cannot authorize unverified integration",
+          "offline static demo conflict/control with NOT_VERIFIED"
+        ],
+        "commands": [
+          {
+            "executable": "tar",
+            "first_argument": "-xf",
+            "exit_code": 0,
+            "duration_ms": 81
+          },
+          {
+            "executable": "pnpm",
+            "first_argument": "install",
+            "exit_code": 0,
+            "duration_ms": 983
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "version",
+            "exit_code": 0,
+            "duration_ms": 6
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "--version",
+            "exit_code": 0,
+            "duration_ms": 5
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "doctor",
+            "exit_code": 0,
+            "duration_ms": 382
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/mcp-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 8998
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/context-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 13842
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/board-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 8530
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 17327
+          },
+          {
+            "executable": "node",
+            "first_argument": "benchmarks/run.mjs",
+            "exit_code": 0,
+            "duration_ms": 45576
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 25994
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 37226
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 26263
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 26774
+          }
+        ],
+        "scope": "Actual published native package; static CLI and mock MCP checks, not a dependency security clearance, authenticated provider or Docker result"
+      }
+    },
+    {
+      "artifact_id": 16456080593,
+      "artifact_name": "published-beta-darwin-amd64",
+      "archive_sha256": "sha256:83e6990508e3f3f7656bdcebdec593c21ed7603d6f7d93b69b92ba00cd73d6d3",
+      "original_report_sha256": "8fb366a91916a7a1a634c09b3d624fc8d7306b612dc5d1584f16fda9b95937d1",
+      "job_id": 149497161137,
+      "report": {
+        "schema_version": "1",
+        "started_at": "2026-12-10T20:42:38.478Z",
+        "completed_at": "2026-12-10T20:52:05.379Z",
+        "completed": true,
+        "target": "darwin/amd64",
+        "tag": "v0.1.0-beta.3",
+        "release_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source_dirty": false,
+        "harness_script_sha256": "75d292a4749a543570967bff53c6ad13d2ad1e20b2ba681139b06cd6f88e829b",
+        "node": "v22.24.0",
+        "downloads": [
+          {
+            "name": "manifest.json",
+            "bytes": 104806,
+            "sha256": "7cb4a2927a062d7c4132462ea7f7157e9fa46a35688e73ffedee00ec3dd2b4b1",
+            "anonymous": true
+          },
+          {
+            "name": "SHA256SUMS",
+            "bytes": 521,
+            "sha256": "260a2645d0f45dbccbe40c5dd9c8ff5eca43cd6a3f6a96da5e81d622ddc58052",
+            "anonymous": true
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-darwin-amd64.tar.gz",
+            "bytes": 6037067,
+            "sha256": "90869a5b803f136f6693b19700409fb83df9d0d147448d10269567db4c38c9b0",
+            "anonymous": true
+          }
+        ],
+        "attestations": [
+          {
+            "name": "manifest.json",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "SHA256SUMS",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-darwin-amd64.tar.gz",
+            "verified": true,
+            "records": 1
+          }
+        ],
+        "tagged_script_sha256": "76ed26b0505c19b2c6021dc6e83dd5c998aa283e9d1c4ec227a715c97b5493d2",
+        "native_checks": [
+          "archive checksum",
+          "native extraction",
+          "dashboard and notices retained",
+          "production dependency installation",
+          "native doctor",
+          "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+          "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+          "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+          "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+          "packaged local-config inheritance, alias and file-selection fixture",
+          "packaged project-reference build and original-source consumer evidence",
+          "packaged Git-snapshot config/type packages with versioned fingerprints",
+          "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+          "narrowed configuration cannot authorize unverified integration",
+          "offline static demo conflict/control with NOT_VERIFIED"
+        ],
+        "commands": [
+          {
+            "executable": "tar",
+            "first_argument": "-xf",
+            "exit_code": 0,
+            "duration_ms": 304
+          },
+          {
+            "executable": "pnpm",
+            "first_argument": "install",
+            "exit_code": 0,
+            "duration_ms": 8856
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "version",
+            "exit_code": 0,
+            "duration_ms": 25
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "--version",
+            "exit_code": 0,
+            "duration_ms": 22
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "doctor",
+            "exit_code": 0,
+            "duration_ms": 865
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/mcp-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 40246
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/context-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 43197
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/board-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 27000
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 53223
+          },
+          {
+            "executable": "node",
+            "first_argument": "benchmarks/run.mjs",
+            "exit_code": 0,
+            "duration_ms": 107406
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 75047
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 80204
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 58443
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 51908
+          }
+        ],
+        "scope": "Actual published native package; static CLI and mock MCP checks, not a dependency security clearance, authenticated provider or Docker result"
+      }
+    },
+    {
+      "artifact_id": 16454178941,
+      "artifact_name": "published-beta-darwin-arm64",
+      "archive_sha256": "sha256:7c2748d0fba6827c961df9e508ef6a58a9a1ca0657d6eae2c4304b7963c56bc6",
+      "original_report_sha256": "985734fbe520a63f6b80d22c9c6fc3006d20af24278a4011d749990a8327a775",
+      "job_id": 149497160650,
+      "report": {
+        "schema_version": "1",
+        "started_at": "2026-12-10T20:42:19.057Z",
+        "completed_at": "2026-12-10T20:45:28.374Z",
+        "completed": true,
+        "target": "darwin/arm64",
+        "tag": "v0.1.0-beta.3",
+        "release_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source_dirty": false,
+        "harness_script_sha256": "75d292a4749a543570967bff53c6ad13d2ad1e20b2ba681139b06cd6f88e829b",
+        "node": "v22.24.0",
+        "downloads": [
+          {
+            "name": "manifest.json",
+            "bytes": 104806,
+            "sha256": "7cb4a2927a062d7c4132462ea7f7157e9fa46a35688e73ffedee00ec3dd2b4b1",
+            "anonymous": true
+          },
+          {
+            "name": "SHA256SUMS",
+            "bytes": 521,
+            "sha256": "260a2645d0f45dbccbe40c5dd9c8ff5eca43cd6a3f6a96da5e81d622ddc58052",
+            "anonymous": true
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-darwin-arm64.tar.gz",
+            "bytes": 5693420,
+            "sha256": "c755996332d668fa4768a3ebc580f55215e6ed1d8697261a3be76168b09c5c5a",
+            "anonymous": true
+          }
+        ],
+        "attestations": [
+          {
+            "name": "manifest.json",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "SHA256SUMS",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-darwin-arm64.tar.gz",
+            "verified": true,
+            "records": 1
+          }
+        ],
+        "tagged_script_sha256": "76ed26b0505c19b2c6021dc6e83dd5c998aa283e9d1c4ec227a715c97b5493d2",
+        "native_checks": [
+          "archive checksum",
+          "native extraction",
+          "dashboard and notices retained",
+          "production dependency installation",
+          "native doctor",
+          "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+          "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+          "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+          "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+          "packaged local-config inheritance, alias and file-selection fixture",
+          "packaged project-reference build and original-source consumer evidence",
+          "packaged Git-snapshot config/type packages with versioned fingerprints",
+          "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+          "narrowed configuration cannot authorize unverified integration",
+          "offline static demo conflict/control with NOT_VERIFIED"
+        ],
+        "commands": [
+          {
+            "executable": "tar",
+            "first_argument": "-xf",
+            "exit_code": 0,
+            "duration_ms": 77
+          },
+          {
+            "executable": "pnpm",
+            "first_argument": "install",
+            "exit_code": 0,
+            "duration_ms": 1736
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "version",
+            "exit_code": 0,
+            "duration_ms": 20
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "--version",
+            "exit_code": 0,
+            "duration_ms": 10
+          },
+          {
+            "executable": "atlas",
+            "first_argument": "doctor",
+            "exit_code": 0,
+            "duration_ms": 302
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/mcp-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 7984
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/context-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 11944
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/board-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 7220
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 14154
+          },
+          {
+            "executable": "node",
+            "first_argument": "benchmarks/run.mjs",
+            "exit_code": 0,
+            "duration_ms": 38393
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 21711
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 29525
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 21882
+          },
+          {
+            "executable": "node",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 21916
+          }
+        ],
+        "scope": "Actual published native package; static CLI and mock MCP checks, not a dependency security clearance, authenticated provider or Docker result"
+      }
+    },
+    {
+      "artifact_id": 16453494948,
+      "artifact_name": "published-beta-windows-amd64",
+      "archive_sha256": "sha256:f4dec3ad5aab5f15f02a40b99457fad8e85aa948b03145639828e72f769aec22",
+      "original_report_sha256": "3df8a9ef09672430622669d34c2d195024f6c90f0124c04a970ccb6d12b1c0fe",
+      "job_id": 149497161302,
+      "report": {
+        "schema_version": "1",
+        "started_at": "2026-12-10T20:42:38.677Z",
+        "completed_at": "2026-12-10T20:49:16.806Z",
+        "completed": true,
+        "target": "windows/amd64",
+        "tag": "v0.1.0-beta.3",
+        "release_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source": "83f4d80a97777f1b4633a90dc7e86ec5e1159173",
+        "harness_source_dirty": false,
+        "harness_script_sha256": "75d292a4749a543570967bff53c6ad13d2ad1e20b2ba681139b06cd6f88e829b",
+        "node": "v22.24.0",
+        "downloads": [
+          {
+            "name": "manifest.json",
+            "bytes": 104806,
+            "sha256": "7cb4a2927a062d7c4132462ea7f7157e9fa46a35688e73ffedee00ec3dd2b4b1",
+            "anonymous": true
+          },
+          {
+            "name": "SHA256SUMS",
+            "bytes": 521,
+            "sha256": "260a2645d0f45dbccbe40c5dd9c8ff5eca43cd6a3f6a96da5e81d622ddc58052",
+            "anonymous": true
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-windows-amd64.zip",
+            "bytes": 6529611,
+            "sha256": "8c7dd090df1210a71aa1ce282bef80a21f69e27a310ad9fcf25bc21b37350e07",
+            "anonymous": true
+          }
+        ],
+        "attestations": [
+          {
+            "name": "manifest.json",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "SHA256SUMS",
+            "verified": true,
+            "records": 1
+          },
+          {
+            "name": "atlas-0.1.0-beta.3-windows-amd64.zip",
+            "verified": true,
+            "records": 1
+          }
+        ],
+        "tagged_script_sha256": "76ed26b0505c19b2c6021dc6e83dd5c998aa283e9d1c4ec227a715c97b5493d2",
+        "native_checks": [
+          "archive checksum",
+          "native extraction",
+          "dashboard and notices retained",
+          "production dependency installation",
+          "native doctor",
+          "packaged stdio MCP status/preflight, missing-policy refusal and process-error recovery",
+          "explicit task-context workflow against offline MCP mock; history cannot approve landing",
+          "explicit board consent against offline MCP mock; one dispatch and no ambiguous retry",
+          "read-only board reconciliation against offline MCP mock; evidence never releases delivery fence",
+          "packaged local-config inheritance, alias and file-selection fixture",
+          "packaged project-reference build and original-source consumer evidence",
+          "packaged Git-snapshot config/type packages with versioned fingerprints",
+          "preview-pinned dependency import, retained licenses and Git-only execution after source removal",
+          "narrowed configuration cannot authorize unverified integration",
+          "offline static demo conflict/control with NOT_VERIFIED"
+        ],
+        "commands": [
+          {
+            "executable": "tar",
+            "first_argument": "-xf",
+            "exit_code": 0,
+            "duration_ms": 697
+          },
+          {
+            "executable": "cmd.exe",
+            "first_argument": "/d",
+            "exit_code": 0,
+            "duration_ms": 7909
+          },
+          {
+            "executable": "atlas.exe",
+            "first_argument": "version",
+            "exit_code": 0,
+            "duration_ms": 33
+          },
+          {
+            "executable": "atlas.exe",
+            "first_argument": "--version",
+            "exit_code": 0,
+            "duration_ms": 27
+          },
+          {
+            "executable": "atlas.exe",
+            "first_argument": "doctor",
+            "exit_code": 0,
+            "duration_ms": 3171
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/mcp-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 14996
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/context-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 23505
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/board-smoke.mjs",
+            "exit_code": 0,
+            "duration_ms": 18520
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 27595
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "benchmarks/run.mjs",
+            "exit_code": 0,
+            "duration_ms": 73148
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 44124
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 58571
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 52301
+          },
+          {
+            "executable": "node.exe",
+            "first_argument": "scripts/demo.mjs",
+            "exit_code": 0,
+            "duration_ms": 62408
+          }
+        ],
+        "scope": "Actual published native package; static CLI and mock MCP checks, not a dependency security clearance, authenticated provider or Docker result"
+      }
+    }
+  ],
+  "scope": "Actual five published beta.3 archives on matching native runners; static CLI and mock MCP plus linked-version assertions; not actual providers, Docker execution or security certification"
+}

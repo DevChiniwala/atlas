@@ -1,26 +1,26 @@
 # Beta release runbook
 
-Published security version: [`v0.1.0-beta.2`](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.2),
-source 89dda6996e6107e34f4e992b48f5677302b00d30. Workflow 47467657185 passed all
-checks and publisher. All eight actual asset attestations/checksums and the actual
-238-component SBOM schema pass; see beta2-release-* evidence. Native run 47471038060
-passes all five targets, 15 checks each. Site version 5 is public from d7b0080d with actual
-97-asset/header,12-route/browser and CSP denial-control proof. Historical beta.1
-records are not substitutes for these results.
+Published runtime/security version: [v0.1.0-beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3),
+source 83f4d80a97777f1b4633a90dc7e86ec5e1159173. Tag workflow 48635198699 passes
+source/platform/security/publisher. Eight actual asset checksums/attestations
+pass; actual 238-component SBOM passes structural CycloneDX 1.6 schema validation
+(format annotations not asserted). Native 48642936020 passes all five actual
+archives, 15 logical checks/14 commands each, both CLI versions included.
+Site version 6 from 0afa6f7f passes actual 97-asset/header/12-route/browser/CSP denial QA.
+[Release](evidence/beta3-release-verification.json), [native](evidence/beta3-native-published-five.json),
+[Site](evidence/beta3-site-deployment.json).
 
-## Beta.2 publication checkpoint (complete)
+## Beta.3 publication checkpoint (complete)
 
-Beta.2 was published after the dependency patch and version/notes changes passed
-their protected integration checks. Keep beta.1 immutable and retain its public
-security note. The owner notification gate below is already cleared; do not ask
-for another inbox test or invent a vulnerability report.
-
-This preparation/publication is complete. The new annotated tag object
-1f89671204991df1dc96776bc5522daefbe34227 points to exact master89dda699.
-Do not recreate it or replace its assets. The recorded native/hosted checks use
-actual beta.2 bytes. Future releases require a new declared version and their own
-source/package/hosted evidence; historical commands below are not instructions
-to republish either existing tag.
+PR #42 integrated normally at 83f4d80 after all nine relevant jobs passed. New
+annotated tag 426bb1e7dbf4ecb7363843e1951ed6e4f6e92e16 resolves to that exact
+source. Release 477290732 published 2026-12-10T20:37:56Z. Do not recreate the tag,
+replace assets, repeat native dispatch or redeploy unchanged Site bytes.
+Beta.1/beta.2 and prior Site proofs remain intact; beta.1 retains its advisory.
+The owner notification gate is already cleared; do not repeat it or invent a
+report. Promotion of current docs/native PR pin needs its own checked normal PR
+integration, not another runtime release. Commands below describe future release
+procedures or explicitly labeled historical actions, not republishing instructions.
 
 For a future release, use a fresh checkout of the tested exact master commit.
 Review the new declared version and notes through a PR, audit frozen dependencies,
@@ -117,7 +117,7 @@ gh attestation verify <archive> --repo DevChiniwala/atlas
 
 Also check anonymous access, the prerelease flag and exact versioned asset URLs.
 Keep platform scope honest: only the CI runner's actual architecture is native
-runtime evidence. Beta.2 has recorded native results for all five advertised
+runtime evidence. Beta.3 has recorded native results for all five advertised
 targets; additional targets require their own execution evidence. Authenticated
 agent/OpenCrawl behavior remains unverified; no paid calls are needed for release.
 
@@ -163,7 +163,7 @@ Do not announce launch readiness while an owner check or required gate is absent
 For this beta, repeat actual anonymous website checks with:
 
 ```sh
-node scripts/hosted-smoke.mjs
+node scripts/hosted-smoke.mjs --require-headers
 node scripts/hosted-integrity-smoke.mjs
 ```
 
