@@ -4,9 +4,11 @@
 
 **Parallel agents. One verified result.**
 
-Beta.4 is being prepared with the reviewed initialization, task, diagnostic and
-React runtime fixes. It is not published yet; use a source build for these additions.
-Published beta.3 remains bound to83f4d80, and the public website remains Site6.
+Beta.4 is the declared version for the reviewed initialization, task, diagnostic
+and React runtime fixes. [GitHub Releases](https://github.com/DevChiniwala/atlas/releases)
+is authoritative for publication and exact-source provenance; local builds alone
+do not publish a release. At this source cut, beta.3/source 83f4d80 and Site 6 are
+the last recorded publication.
 
 **ATLAS v0.1.0-beta.3 — runtime and security update.**
 The [published beta.3](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.3)

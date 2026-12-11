@@ -14,8 +14,8 @@ The public demo uses labeled fixtures; actual project data and execution stay lo
   new policy remains incomplete and unapproved. Root handles do not establish a
   filesystem transaction against concurrent same-privilege mutation.
 - Task lifecycle updates retain every retry transition when timestamps repeat.
-  Status and event writes are atomic; rejected updates return exit2 and storage
-  failures exit4. Completion is advisory and cannot authorize integration.
+  Status and event writes are atomic; rejected updates return exit 2 and storage
+  failures exit 4. Completion is advisory and cannot authorize integration.
 - API query diagnostics identify operations without raw request/backend values.
 - React and ReactDOM both use19.3.1, with a real rendering regression. Playwright
   uses1.65.2 and Node typings stay on supported22.x. TypeScript remains6.0.3;
@@ -28,15 +28,15 @@ docs/evidence/infrastructure-regressions.json, init-alias-regression.json and
 product-review-local.json. Those records have their own source and test scope;
 they do not replace this tag's workflow or published-archive native checks.
 
-The bounded Codex stream handling, both linked CLI version spellings, Go1.27.5 /
-Node22.24.0 security pins and patched dependencies from beta.3 remain. This update
+The bounded Codex stream handling, both linked CLI version spellings, Go 1.27.5 /
+Node 22.24.0 security pins and patched dependencies from beta.3 remain. This update
 does not upgrade the compiler API, invoke models or approve user-project commands.
 
 ## Install and verify
 
 Use the archive for your platform from this release after it is published. Verify
 SHA256SUMS and build provenance, then extract into a directory you own. Use Git
-with merge-tree --write-tree, Node22.24.0 and pnpm10.33.2:
+with merge-tree --write-tree, Node 22.24.0 and pnpm 10.33.2:
 
 ~~~sh
 pnpm install --prod --frozen-lockfile --ignore-scripts
