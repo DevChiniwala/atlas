@@ -1,0 +1,215 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-11T16:11:08.060Z",
+  "completed": true,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "98ed08c70d634f1b7b9aa21fd5b0b9b291860140de414ea0c148013cf99a7c7e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1f14c54d74a84e51437e6a0f7a6fabf45132c1110de6568759666dfd419a247e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/atlas.exe",
+        "./cmd/atlas"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "<local>/pnpm.cjs",
+        "test"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b0fbf313487c588d6904c5797fd54719b2131657eda9148bc5ccc85bb780db1f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "<local>/pnpm.cjs",
+        "format:web:check"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "82456981ed552876673ceb16b498b973ff108e62b57d761da34a5a2353f9f11c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "<local>/next.mjs",
+        "build"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6ad666386a5c8dadb118b6ce44cabb69d1ebfadefa776b16e5b9b1266aa835f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/demo.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0d3265af31625f2c1ef5fcf0c4c7777f995d03cbfb45f96133e8d761cdb8c638",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/web-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dbb0907a9973d46eb5c2d6931035aa06342479bd6d2b259ba00d538398b2cebd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d101ca6937de24978d426133b5031ea952d8bb88e1b73fd2f41d7bad7ba02744",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/publication-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "49c48d38135a8a9eb7cc7c7f4de0ffc85980bd19bfa0ce48abf3c00d20297e8e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/actionlint.exe",
+        "-color",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/published-release.yml"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3dc58d6535fd706996f5767180f5317c93b816ee452b3fa594255034c790cc32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_commit": "495f72564259821c40978d5ca733e678208de733",
+  "completed_at": "2026-12-11T16:20:09.670Z",
+  "resumed_at": "2026-12-11T16:16:23.923Z",
+  "earlier_attempts": [
+    {
+      "failed_command": {
+        "command": [
+          "D:\\OpenSource\\toolchains\\windows\\node22-security-dec10\\node-v22.24.0-win-x64\\node.exe",
+          "scripts/demo.mjs"
+        ],
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9a6fa3b8b173747019d79a94350eae6ddd34f54eee1d6bbcf251ff6110f2b9e9"
+      },
+      "reason": "Private check runner did not create ignored dist/ before selecting dist/promotion-demo.json; corrected runner output directory, no product source changes.",
+      "raw_report": "checks-attempt1.json"
+    },
+    {
+      "failed_command": {
+        "command": [
+          "D:\\OpenSource\\toolchains\\windows\\node22-security-dec10\\node-v22.24.0-win-x64\\node.exe",
+          "scripts/web-smoke.mjs"
+        ],
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2eac68744f6b787b1972cd76b8727c2fe7230fe4c8a46ed525b8c7a475540318"
+      },
+      "reason": "Private runner selected a fresh static-only fixture with no valid approved verifier policy for a browser job-submission test. API correctly refused it. Use the existing recorded approved browser fixture; static no-image demo stays separate.",
+      "raw_report": "checks-attempt2.json"
+    }
+  ],
+  "resumed_with_approved_browser_fixture_at": "2026-12-11T16:19:47.383Z",
+  "browser_job_fixture": {
+    "evidence": "docs/evidence/offline-demo.json",
+    "historical_policy_image": "sha256:5fcf0becc0d9a024a28be07cef82d60b376ff39d2fc285b7c4595371c5e4e548",
+    "scope": "Local job lifecycle only; not current verifier-image or new Docker execution evidence."
+  },
+  "scope": "Clean 495f725 ops/docs/native-pin local checks. Static no-image demo yields NOT_VERIFIED; browser job checks use existing recorded approved fixture. Current Docker/tag/published/native/hosted evidence is separate. Both private-runner setup failures retained with output hashes.",
+  "checks": {
+    "go_race_packages": 16,
+    "node_tests": 140,
+    "web_smoke": 12,
+    "a11y_smoke": 9,
+    "workflows_linted": 3,
+    "current_verifier_image_selected": false
+  },
+  "limits": "Static no-image demo is separate from local job lifecycle tests using an existing recorded approved browser fixture. These do not establish current verifier-image execution. Actual Docker evidence is separately bound to released source CI. Final promotion head still requires its own protected CI."
+}

@@ -109,3 +109,14 @@ generated files and record exact new commands/source/time/hashes. Complete this
 promotion's own checks and normal integration, then prioritize reproducible
 user/adversarial reports and separately authorized real-provider/OpenCrawl trials.
 No repeat release/deployment or evidence-only PR loop is needed.
+
+## Promotion local checks — 2026-12-11
+
+All 16 commands passed at clean 495f72564259821c40978d5ca733e678208de733: Go race (16 packages),
+vet/build, Node 140, formatting/static export, offline conflict/control demo,
+web 12/a11y 9, publication metadata, all three workflow files and clean/diff checks.
+The static demo used no image and remained NOT_VERIFIED. Browser job checks used
+the existing recorded approved fixture, not current-image execution evidence.
+[Exact commands and output hashes](docs/evidence/beta4-promotion-local.json).
+The later documentation commit needs its own final-head protected CI; check the
+promotion PR's state before repeating integration. Tags and Site 7 stay immutable.

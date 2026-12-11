@@ -97,3 +97,14 @@ Finish this promotion's final-head checks and normal expected-head merge. Then
 collect reproducible beta-user/adversarial feedback and separately approved live
 provider/OpenCrawl evidence. Use Go 1.27.5, Node 22.24.0 and pnpm 10.33.2; preserve
 original worktrees and dated reports. This is a public early beta.
+
+## Promotion local checks — 2026-12-11
+
+All 16 commands passed at clean 495f72564259821c40978d5ca733e678208de733: Go race (16 packages),
+vet/build, Node 140, formatting/static export, offline conflict/control demo,
+web 12/a11y 9, publication metadata, all three workflow files and clean/diff checks.
+The static demo used no image and remained NOT_VERIFIED. Browser job checks used
+the existing recorded approved fixture, not current-image execution evidence.
+[Exact commands and output hashes](evidence/beta4-promotion-local.json).
+The later documentation commit needs its own final-head protected CI; check the
+promotion PR's state before repeating integration. Tags and Site 7 stay immutable.
