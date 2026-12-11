@@ -9,7 +9,7 @@
     }
   },
   "scripts": {
-    "test": "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs benchmarks/*.test.mjs scripts/scenario.test.mjs scripts/package.test.mjs scripts/licenses.test.mjs scripts/publication.test.mjs scripts/release.test.mjs scripts/web-notices.test.mjs scripts/next.test.mjs scripts/ci-evidence.test.mjs scripts/site-worker.test.mjs scripts/published-release.test.mjs",
+    "test": "node --test analyzers/typescript/*.test.mjs adapters/opencrawl/*.test.mjs adapters/mcp/*.test.mjs pkg/protocol/*.test.mjs benchmarks/*.test.mjs scripts/scenario.test.mjs scripts/package.test.mjs scripts/licenses.test.mjs scripts/publication.test.mjs scripts/release.test.mjs scripts/web-notices.test.mjs scripts/next.test.mjs scripts/ci-evidence.test.mjs scripts/site-worker.test.mjs scripts/published-release.test.mjs scripts/react-runtime.test.mjs",
     "demo": "node scripts/demo.mjs",
     "bench": "node benchmarks/run.mjs",
     "test:web": "node scripts/website-v2-smoke.mjs",
