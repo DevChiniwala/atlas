@@ -1,5 +1,6 @@
 'use client';
 import GraphEvidence from './GraphEvidence';
+import ConfidenceKey from './ConfidenceKey';
 import { useState } from 'react';
 import type { GraphView } from '../types';
 import './graph.css';
@@ -17,9 +18,13 @@ export default function GraphTab({
   const [selected, setSelected] = useState('');
   const [query, setQuery] = useState('');
   const [zoom, setZoom] = useState(1);
+  const [confidence, setConfidence] = useState('');
   const symbols = graph.symbols || [],
     sessions = graph.sessions || [],
-    edges = graph.edges || [];
+    allEdges = graph.edges || [];
+  const edges = confidence
+    ? allEdges.filter((edge) => (edge.confidence || 'unspecified') === confidence)
+    : allEdges;
   const stale = graph.stale_decisions || [];
   const visible = symbols.filter((s) =>
     `${s.path} ${s.qualified_name}`.toLowerCase().includes(query.toLowerCase()),
@@ -48,7 +53,7 @@ export default function GraphTab({
         {[
           ['Agent sessions', sessions.length],
           ['Contract symbols', symbols.length],
-          ['Dependencies', edges.length],
+          ['Dependencies', allEdges.length],
           ['Stale decisions', stale.length],
         ].map(([name, count]) => (
           <div key={name}>
@@ -68,6 +73,7 @@ export default function GraphTab({
           Select a contract to inspect its recorded provenance. Arrows follow the ledger's
           source-to-target direction. Dashed lines link sessions through recorded changesets.
         </p>
+        <ConfidenceKey edges={allEdges} selected={confidence} select={setConfidence} />
         <div className="graph-toolbar">
           <label>
             Filter contracts
@@ -97,6 +103,7 @@ export default function GraphTab({
             onClick={() => {
               setZoom(1);
               setQuery('');
+              setConfidence('');
             }}
           >
             Reset view

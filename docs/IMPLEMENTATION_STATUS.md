@@ -158,3 +158,17 @@ assertions, same-line SHA exception and redaction check stay intact; rules are
 unchanged. Focused beforeFAIL/afterPASS and normal scanner controls pass with
 gitleaks8.30.1. [Evidence](evidence/security-control-entropy.json).
 The updated PR50 head needs fresh protected CI; old failed security is retained.
+
+### Product Lab preview and optional waitlist
+
+The landing page and guided demo share a labeled simulated walkthrough,
+with interactive branch evidence and links to matching sample receipts.
+The sample dashboard adds workspace shortcuts, evidence filters, and
+a policy sandbox that cannot change real policies or verification results.
+The [optional website waitlist](WEBSITE_WAITLIST.md) requires an explicit
+build flag, target origin, and D1 binding. It is off by default.
+
+Local review: both Next.js static builds succeeded; the Product Lab browser
+smoke passed 37 checks and the waitlist browser smoke passed five with
+temporary SQLite. The source change does not deploy a Site, enable public
+signups, or send email.

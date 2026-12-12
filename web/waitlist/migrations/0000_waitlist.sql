@@ -1,0 +1,4 @@
+CREATE TABLE waitlist_signups (
+  email TEXT PRIMARY KEY NOT NULL CHECK (length(email) BETWEEN 3 AND 254),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
