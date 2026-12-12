@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">ATLAS — Temporal Change Impact Graph &amp; Lineage</title>
+  <desc id="desc">SQLite WAL schema v4 projection linking sessions, changesets, graph symbols, cross-file edges, and superseded decisions.</desc>
+  <defs>
+    <pattern id="grid-graph-light" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E6E3D8" stroke-width="0.9"/>
+  </pattern>
+  </defs>
+  <style>
+    text { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow-rail { stroke-dasharray: 6 9; animation: atlasFlow 1.8s linear infinite; }
+      .flow-rail-slow { stroke-dasharray: 5 9; animation: atlasFlow 2.6s linear infinite; }
+      .pulse-dot { animation: atlasPulse 2.4s ease-in-out infinite; }
+      .cursor-blink { animation: atlasBlink 1.1s step-end infinite; }
+    }
+    @keyframes atlasFlow { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+    @keyframes atlasPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
+    @keyframes atlasBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    
+  </style>
+  
+  <rect x="0.75" y="0.75" width="1198.5" height="388.5" rx="18" fill="#F7F5EF" stroke="#D5D5CB" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="388" rx="18" fill="url(#grid-graph-light)" opacity="0.45"/>
+  
+  <g transform="translate(40, 32)">
+    <circle cx="5" cy="5" r="4" fill="#3B6200"/>
+    <text x="18" y="9" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#545D56" letter-spacing="1.6">TEMPORAL GRAPH &amp; VERSIONED LINEAGE</text>
+    <text x="0" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#10140E" letter-spacing="-0.6">Committed contract dependencies and automatic staleness</text>
+    <text x="0" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#545D56">Verification writes receipt, event, and graph projection in one atomic SQLite transaction.</text>
+  </g>
+  <g transform="translate(40, 118)">
+      <rect width="204" height="114" rx="12" fill="#FFFFFF" stroke="#D5D5CB" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#10140E">sessions</text>
+      <text x="14" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Agent &amp; branch head</text>
+      <line x1="12" y1="56" x2="192" y2="56" stroke="#D5D5CB" stroke-width="1"/>
+      <text x="14" y="77" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#10140E">agent · branch_ref</text>
+      <text x="14" y="96" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">observed_sha · status</text>
+    </g><line x1="244" y1="175" x2="269" y2="175" stroke="#C7C9BC" stroke-width="2"/>
+        <line x1="244" y1="175" x2="269" y2="175" stroke="#3B6200" stroke-width="2" class="flow-rail"/><g transform="translate(269, 118)">
+      <rect width="204" height="114" rx="12" fill="#FFFFFF" stroke="#D5D5CB" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#10140E">changesets</text>
+      <text x="14" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Immutable snapshot</text>
+      <line x1="12" y1="56" x2="192" y2="56" stroke="#D5D5CB" stroke-width="1"/>
+      <text x="14" y="77" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#10140E">base · head · candidate</text>
+      <text x="14" y="96" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">content_fingerprint</text>
+    </g><line x1="473" y1="175" x2="498" y2="175" stroke="#C7C9BC" stroke-width="2"/>
+        <line x1="473" y1="175" x2="498" y2="175" stroke="#3B6200" stroke-width="2" class="flow-rail"/><g transform="translate(498, 118)">
+      <rect width="204" height="114" rx="12" fill="#EDF6D3" stroke="#84A92C" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#3B6200">graph_symbols</text>
+      <text x="14" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Versioned contract</text>
+      <line x1="12" y1="56" x2="192" y2="56" stroke="#D5D5CB" stroke-width="1"/>
+      <text x="14" y="77" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#10140E">path · qualified_name</text>
+      <text x="14" y="96" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">signature_hash · line</text>
+    </g><line x1="702" y1="175" x2="727" y2="175" stroke="#C7C9BC" stroke-width="2"/>
+        <line x1="702" y1="175" x2="727" y2="175" stroke="#3B6200" stroke-width="2" class="flow-rail"/><g transform="translate(727, 118)">
+      <rect width="204" height="114" rx="12" fill="#FFFFFF" stroke="#D5D5CB" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#10140E">graph_edges</text>
+      <text x="14" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Cross-file binding</text>
+      <line x1="12" y1="56" x2="192" y2="56" stroke="#D5D5CB" stroke-width="1"/>
+      <text x="14" y="77" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#10140E">from_sym → to_sym</text>
+      <text x="14" y="96" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">via declaration lineage</text>
+    </g><line x1="931" y1="175" x2="956" y2="175" stroke="#C7C9BC" stroke-width="2"/>
+        <line x1="931" y1="175" x2="956" y2="175" stroke="#3B6200" stroke-width="2" class="flow-rail"/><g transform="translate(956, 118)">
+      <rect width="204" height="114" rx="12" fill="#EDF6D3" stroke="#84A92C" stroke-width="1.3"/>
+      <text x="14" y="26" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#3B6200">decisions</text>
+      <text x="14" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Receipt-bound verdict</text>
+      <line x1="12" y1="56" x2="192" y2="56" stroke="#D5D5CB" stroke-width="1"/>
+      <text x="14" y="77" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#10140E">COMPATIBLE | INCOMPAT.</text>
+      <text x="14" y="96" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">superseded_by reason</text>
+    </g>
+
+  <!-- Bottom 2 panels -->
+  <g transform="translate(40, 254)">
+    <rect width="712" height="108" rx="13" fill="#FFFFFF" stroke="#D5D5CB"/>
+    <text x="18" y="26" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#3B6200">LIVE CLI &amp; API GRAPH QUERIES</text>
+    <text x="18" y="51" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#10140E">atlas graph affected &lt;path&gt; &lt;symbol&gt;</text>
+    <text x="330" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">Active sessions depending on contract (exit 1 if any)</text>
+    <text x="18" y="72" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#10140E">atlas graph stale</text>
+    <text x="330" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">Decisions flagged SIGNATURE_CHANGED or REMOVED</text>
+    <text x="18" y="93" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#10140E">atlas graph coverage &lt;path&gt; &lt;symbol&gt;</text>
+    <text x="330" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">Passing PASS receipts covering exact symbol edges</text>
+  </g>
+
+  <g transform="translate(772, 254)">
+    <rect width="388" height="108" rx="13" fill="#F1EEE5" stroke="#D5D5CB"/>
+    <g transform="translate(16, 14) scale(0.75)"><ellipse cx="12" cy="6.5" rx="7" ry="2.6" fill="none" stroke="#3B6200" stroke-width="1.8"/><path d="M5 6.5v11c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-11M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" fill="none" stroke="#3B6200" stroke-width="1.8"/></g>
+    <text x="42" y="27" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#10140E">TRANSACTIONAL INVARIANTS</text>
+    <text x="18" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Projection failure rolls back entire receipt tx</text>
+    <text x="18" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Changed head SHA excludes stale branch graph</text>
+    <text x="18" y="91" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#545D56">· Failed/incomplete receipts never count as coverage</text>
+  </g>
+</svg>

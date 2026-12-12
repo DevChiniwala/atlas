@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-11T19:22:18.941Z",
+  "ci_run": 48856274645,
+  "failed_job": 150234771819,
+  "original_source": "dd7929b7dd6f9b0e46bb7f506aa853c020d11daf",
+  "scanner": "gitleaks8.30.1",
+  "upstream_rule": "https://github.com/gitleaks/gitleaks/blob/v8.30.1/config/gitleaks.toml",
+  "generic_rule_entropy": 3.5,
+  "fault_injection": "Fourth crypto.randomBytes call returns repeated0xab; original generic control drops below rule entropy. Only the expected missing generic-api-key assertion counts as reproduction.",
+  "before": {
+    "exit_code": 1,
+    "stderr_sha256": "07fbd369cfcd73612cd53e0f5838bdb59b37c136ee19e06f7f0173610c74c26d"
+  },
+  "after": {
+    "exit_code": 0,
+    "stdout_sha256": "3dfd1b4327e7e246aff45884b134d60eef16c339b24e6f99db7c80d14dfac1fc",
+    "controls": [
+      "symbol SHA256 exception",
+      "nearby synthetic GitHub credential detected",
+      "nearby generic credential detected",
+      "scanner report redacted"
+    ]
+  },
+  "fixed_source_sha256": "3e7bc4d62d031ca0f0bbfb8bbc28a68cb3a534723732515744c0534e129d753d",
+  "method": "Distinct-character base62 permutations make both synthetic controls high-entropy; same-line SHA exception, GitHub/generic detection and redaction assertions retained; scanner configuration unchanged.",
+  "scope": "Actual before/after focused regression with pinned Windows scanner; fresh Linux security CI still required. No real token generated, transmitted or printed."
+}

@@ -324,7 +324,7 @@ try {
   await page.goto(preview.url + "/");
   await page
     .getByRole("heading", {
-      name: "Run parallel coding agents without breaking main.",
+      name: /Parallel agents\.\s*One verified result\./,
     })
     .waitFor();
   await page

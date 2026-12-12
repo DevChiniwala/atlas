@@ -2,6 +2,12 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    # Runtime typings and Compiler API majors need an explicit migration.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       react-runtime:
         patterns:

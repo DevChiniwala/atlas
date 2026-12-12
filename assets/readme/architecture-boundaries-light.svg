@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">ATLAS — System Architecture and Trust Boundaries</title>
+  <desc id="desc">Architectural schematic showing untrusted agent adapters and OpenCrawl on the left, the local Go CLI, API, TS 6.0.3 worker, and SQLite WAL ledger in the center, and the isolated tmpfs Docker runner and staging CAS on the right.</desc>
+  <defs>
+    <pattern id="grid-arch-light" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E6E3D8" stroke-width="0.9"/>
+  </pattern>
+  </defs>
+  <style>
+    text { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow-rail { stroke-dasharray: 6 9; animation: atlasFlow 1.8s linear infinite; }
+      .flow-rail-slow { stroke-dasharray: 5 9; animation: atlasFlow 2.6s linear infinite; }
+      .pulse-dot { animation: atlasPulse 2.4s ease-in-out infinite; }
+      .cursor-blink { animation: atlasBlink 1.1s step-end infinite; }
+    }
+    @keyframes atlasFlow { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+    @keyframes atlasPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
+    @keyframes atlasBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    
+  </style>
+  
+  <rect x="0.75" y="0.75" width="1198.5" height="558.5" rx="18" fill="#F7F5EF" stroke="#D5D5CB" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="558" rx="18" fill="url(#grid-arch-light)" opacity="0.45"/>
+  
+  <g transform="translate(40, 32)">
+    <circle cx="5" cy="5" r="4" fill="#3B6200"/>
+    <text x="18" y="9" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#545D56" letter-spacing="1.6">ARCHITECTURE &amp; TRUST BOUNDARIES</text>
+    <text x="0" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#10140E" letter-spacing="-0.6">Authoritative local control plane, closed AST worker &amp; ephemeral sandbox</text>
+    <text x="0" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#545D56">Agent hooks and remote OpenCrawl responses remain untrusted evidence; only exact tree receipts authorize staging CAS.</text>
+  </g>
+
+  <!-- ZONE 1: UNTRUSTED ADAPTERS -->
+  <g transform="translate(40, 122)">
+    <rect width="318" height="404" rx="16" fill="#F1EEE5" stroke="#DEC08A" stroke-dasharray="5 4" stroke-width="1.3"/>
+    <g transform="translate(16, 14)">
+      <rect width="201" height="24" rx="12" fill="#FCF4E6" stroke="#DEC08A" stroke-width="1"/>
+      <text x="100.5" y="16.080000000000002" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#9A5B00" text-anchor="middle" letter-spacing="0.4">UNTRUSTED INPUTS &amp; ADAPTERS</text>
+    </g>
+
+    <g transform="translate(16, 52)">
+      <rect width="286" height="72" rx="11" fill="#FFFFFF" stroke="#D5D5CB"/>
+      <g transform="translate(14, 14) scale(0.75)"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="#10140E" stroke-width="1.8"/><path d="M7.5 10l2.8 2.3-2.8 2.3M12 14.8h4.5" fill="none" stroke="#10140E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="40" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#10140E">Claude Code Hooks</text>
+      <text x="14" y="47" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">.claude/settings.local.json</text>
+      <text x="14" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#545D56">Opt-in · SessionStart/Tool/Stop → agent-event</text>
+    </g>
+
+    <g transform="translate(16, 134)">
+      <rect width="286" height="72" rx="11" fill="#FFFFFF" stroke="#D5D5CB"/>
+      <g transform="translate(14, 14) scale(0.75)"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="#10140E" stroke-width="1.8"/><path d="M7.5 10l2.8 2.3-2.8 2.3M12 14.8h4.5" fill="none" stroke="#10140E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="40" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#10140E">Codex Wrapper</text>
+      <text x="14" y="47" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">atlas agents run codex &quot;prompt&quot;</text>
+      <text x="14" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#545D56">Bounded 1 MiB NDJSON stream · no pre-write lock</text>
+    </g>
+
+    <g transform="translate(16, 216)">
+      <rect width="286" height="76" rx="11" fill="#FFFFFF" stroke="#D5D5CB"/>
+      <g transform="translate(14, 14) scale(0.75)"><path d="M12 3.2l7.8 4.4v8.8L12 20.8l-7.8-4.4V7.6L12 3.2z" fill="none" stroke="#3B6200" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 7.8L12 12l7.5-4.2M12 12v8.6" fill="none" stroke="#3B6200" stroke-width="1.8"/></g>
+      <text x="40" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#10140E">Stdio MCP Server</text>
+      <text x="14" y="47" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#3B6200">atlas_status · atlas_preflight · atlas_verify</text>
+      <text x="14" y="63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#545D56">adapters/mcp/server.mjs · 60s / 10m timeouts</text>
+    </g>
+
+    <g transform="translate(16, 302)">
+      <rect width="286" height="86" rx="11" fill="#FFFFFF" stroke="#DEC08A"/>
+      <g transform="translate(14, 14) scale(0.75)"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2" fill="none" stroke="#9A5B00" stroke-width="1.8"/><path d="M8.5 10.5V7.8a3.5 3.5 0 017 0v2.7" fill="none" stroke="#9A5B00" stroke-width="1.8" stroke-linecap="round"/></g>
+      <text x="40" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#10140E">Optional OpenCrawl MCP</text>
+      <text x="14" y="47" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#9A5B00">context fetch · board publish / reconcile</text>
+      <text x="14" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#545D56">Exact consent hashes · secret redaction · 1 MiB cap</text>
+      <text x="14" y="78" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#9A5B00">trust_level: untrusted (never grants approval)</text>
+    </g>
+  </g>
+
+  <!-- Connectors Zone 1 -> Zone 2 -->
+  <path d="M358 208 L394 208 M358 290 L394 290 M358 374 L394 374 M358 464 L394 464" stroke="#C7C9BC" stroke-width="2"/>
+  <path d="M358 208 L394 208 M358 290 L394 290 M358 374 L394 374 M358 464 L394 464" stroke="#3B6200" stroke-width="2" class="flow-rail-slow"/>
+
+  <!-- ZONE 2: AUTHORITATIVE LOCAL ENGINE -->
+  <g transform="translate(394, 122)">
+    <rect width="416" height="404" rx="16" fill="#FFFFFF" stroke="#84A92C" stroke-width="1.5"/>
+    <g transform="translate(16, 14)">
+      <rect width="241" height="24" rx="12" fill="#EDF6D3" stroke="#84A92C" stroke-width="1"/>
+      <text x="120.5" y="16.080000000000002" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#3B6200" text-anchor="middle" letter-spacing="0.4">AUTHORITATIVE LOCAL CONTROL PLANE</text>
+    </g>
+
+    <!-- Go CLI + API + Dashboard -->
+    <g transform="translate(16, 52)">
+      <rect width="384" height="92" rx="12" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <g transform="translate(14, 14) scale(0.8333333333333334)"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.5-7.5 9.8-4.4-1.3-7.5-5.2-7.5-9.8V6L12 3z" fill="none" stroke="#3B6200" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2.1 2.1L15.3 10" fill="none" stroke="#3B6200" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="42" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#10140E">Go CLI (cmd/atlas) &amp; Loopback API</text>
+      <text x="14" y="51" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#3B6200">127.0.0.1:7431 · 17 REST routes · Bearer token · 120 req/m</text>
+      <text x="14" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Serves static Next.js dashboard (web/out) · Host/Origin checked</text>
+      <text x="14" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#778075">Root-relative policy reads (64 KiB, no symlinks) · 1 concurrent verify job</text>
+    </g>
+
+    <!-- GitOps Bare ODB -->
+    <g transform="translate(16, 156)">
+      <rect width="186" height="120" rx="12" fill="#F1EEE5" stroke="#D5D5CB"/>
+      <g transform="translate(12, 12) scale(0.75)"><circle cx="7" cy="6" r="2.3" fill="none" stroke="#10140E" stroke-width="1.8"/><circle cx="17" cy="8" r="2.3" fill="none" stroke="#10140E" stroke-width="1.8"/><circle cx="7" cy="18" r="2.3" fill="none" stroke="#10140E" stroke-width="1.8"/><path d="M7 8.5v7M17 10.5c0 4-3.5 4.5-10 4.5" fill="none" stroke="#10140E" stroke-width="1.8" stroke-linecap="round"/></g>
+      <text x="36" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#10140E">GitOps Bare ODB</text>
+      <text x="12" y="47" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">internal/gitops</text>
+      <text x="12" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">· Private alternates repo</text>
+      <text x="12" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">· Hooks/drivers disabled</text>
+      <text x="12" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">· 32 MiB / 10,000 files</text>
+    </g>
+
+    <!-- TS Worker -->
+    <g transform="translate(214, 156)">
+      <rect width="186" height="120" rx="12" fill="#F1EEE5" stroke="#D5D5CB"/>
+      <g transform="translate(12, 12) scale(0.75)"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#3B6200" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="#3B6200" stroke-width="2" stroke-linecap="round"/></g>
+      <text x="36" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#10140E">TS 6.0.3 Worker</text>
+      <text x="12" y="47" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">analyzers/typescript</text>
+      <text x="12" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">· Closed /atlas VFS</text>
+      <text x="12" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">· Project refs in-memory</text>
+      <text x="12" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">· Snapshot dep context</text>
+    </g>
+
+    <!-- SQLite WAL Ledger -->
+    <g transform="translate(16, 288)">
+      <rect width="384" height="100" rx="12" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <g transform="translate(14, 14) scale(0.7916666666666666)"><ellipse cx="12" cy="6.5" rx="7" ry="2.6" fill="none" stroke="#3B6200" stroke-width="1.8"/><path d="M5 6.5v11c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-11M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" fill="none" stroke="#3B6200" stroke-width="1.8"/></g>
+      <text x="42" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#10140E">SQLite WAL Ledger &amp; Temporal Graph</text>
+      <text x="14" y="50" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#3B6200">&lt;git-common-dir&gt;/atlas/ledger.sqlite (schema v4 + additive v1)</text>
+      <text x="14" y="69" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Single-tx ReceiptWith: events, receipts, approvals, sessions,</text>
+      <text x="14" y="85" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">changesets, symbols, edges, decisions, tasks, epoch claims</text>
+    </g>
+  </g>
+
+  <!-- Connectors Zone 2 -> Zone 3 -->
+  <path d="M810 250 L848 250" stroke="#C7C9BC" stroke-width="2.5"/>
+  <path d="M810 250 L848 250" stroke="#3B6200" stroke-width="2.5" class="flow-rail"/>
+  <path d="M810 448 L848 448" stroke="#C7C9BC" stroke-width="2.5"/>
+  <path d="M810 448 L848 448" stroke="#3B6200" stroke-width="2.5" class="flow-rail"/>
+
+  <!-- ZONE 3: ISOLATED VERIFIER AND CAS LANDING -->
+  <g transform="translate(848, 122)">
+    <rect width="312" height="404" rx="16" fill="#F1EEE5" stroke="#B7BCAC" stroke-width="1.3"/>
+    <g transform="translate(16, 14)">
+      <rect width="194" height="24" rx="12" fill="#FFFFFF" stroke="#B7BCAC" stroke-width="1"/>
+      <text x="97" y="16.080000000000002" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#10140E" text-anchor="middle" letter-spacing="0.4">ISOLATED SANDBOX &amp; STAGING</text>
+    </g>
+
+    <!-- Docker Sandbox -->
+    <g transform="translate(16, 52)">
+      <rect width="280" height="222" rx="12" fill="#FFFFFF" stroke="#D5D5CB"/>
+      <g transform="translate(14, 14) scale(0.8333333333333334)"><path d="M12 3.2l7.8 4.4v8.8L12 20.8l-7.8-4.4V7.6L12 3.2z" fill="none" stroke="#3B6200" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 7.8L12 12l7.5-4.2M12 12v8.6" fill="none" stroke="#3B6200" stroke-width="1.8"/></g>
+      <text x="42" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#10140E">Linux Container Sandbox</text>
+      <text x="14" y="48" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#545D56">profile: atlas-linux-tmpfs-v1</text>
+
+      <!-- Flag pills -->
+      <rect x="14" y="60" width="122" height="22" rx="6" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="75" y="75" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#10140E" text-anchor="middle">--network=none</text>
+      <rect x="144" y="60" width="122" height="22" rx="6" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="205" y="75" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#10140E" text-anchor="middle">--read-only root</text>
+
+      <rect x="14" y="88" width="122" height="22" rx="6" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="75" y="103" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#10140E" text-anchor="middle">--user=65534</text>
+      <rect x="144" y="88" width="122" height="22" rx="6" fill="#FAF8F3" stroke="#D5D5CB"/>
+      <text x="205" y="103" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#10140E" text-anchor="middle">512m / 1cpu / 64p</text>
+
+      <rect x="14" y="120" width="252" height="88" rx="8" fill="#FAF8F3" stroke="#84A92C"/>
+      <text x="24" y="139" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#3B6200">/opt/atlas/runner (Linux Go)</text>
+      <text x="24" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#545D56">· PR_SET_DUMPABLE=0, no host mounts</text>
+      <text x="24" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#545D56">· Streams blobs to 256M /work tmpfs</text>
+      <text x="24" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#545D56">· Pre/post VerifyTree &amp; /proc quiet</text>
+    </g>
+
+    <!-- Staging Ref CAS -->
+    <g transform="translate(16, 286)">
+      <rect width="280" height="102" rx="12" fill="#EDF6D3" stroke="#84A92C" stroke-width="1.3"/>
+      <g transform="translate(14, 14) scale(0.7916666666666666)"><circle cx="7" cy="6" r="2.3" fill="none" stroke="#3B6200" stroke-width="1.8"/><circle cx="17" cy="8" r="2.3" fill="none" stroke="#3B6200" stroke-width="1.8"/><circle cx="7" cy="18" r="2.3" fill="none" stroke="#3B6200" stroke-width="1.8"/><path d="M7 8.5v7M17 10.5c0 4-3.5 4.5-10 4.5" fill="none" stroke="#3B6200" stroke-width="1.8" stroke-linecap="round"/></g>
+      <text x="40" y="28" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="800" fill="#10140E">refs/heads/atlas/staging</text>
+      <text x="14" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Atomic git update-ref --stdin CAS</text>
+      <text x="14" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#545D56">Verifies PASS, input OIDs, policy &amp; target</text>
+      <text x="14" y="88" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#3B6200">atlas recover inspects pre-CAS journal</text>
+    </g>
+  </g>
+</svg>

@@ -389,6 +389,16 @@ export function benchmark(args = process.argv.slice(2)) {
         expectations_met: summary.verdict === expected,
       };
       rows.push(row);
+      if (!row.expectations_met) {
+        // Full synthetic receipts remain in the artifact, including abstentions.
+        console.error(JSON.stringify({
+          fixture: fixture.id,
+          expected_gate: expected,
+          actual_gate: summary.verdict,
+          reason: summary.reason,
+          checks: summary.checks,
+        }));
+      }
 
       assert.equal(git('rev-parse', 'HEAD'), right, 'active fixture HEAD changed');
       assert.equal(

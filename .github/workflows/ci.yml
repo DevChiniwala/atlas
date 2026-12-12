@@ -68,6 +68,15 @@ jobs:
           ATLAS_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
           ATLAS_BENCH_TEST_IMAGE: ${{ env.ATLAS_CI_VERIFIER_IMAGE }}
         run: node benchmarks/run.mjs --output docs/evidence/ci-benchmark-v2.json
+      - name: Retain current benchmark attempt, including failures
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && runner.os == 'Linux'
+        with:
+          archive: true
+          name: benchmark-attempt-Linux
+          retention-days: 14
+          # This untracked path is written by this attempt, never historical data.
+          path: docs/evidence/ci-benchmark-v2.json
       - name: Test bounded verification and landing with Docker
         if: runner.os == 'Linux'
         env:

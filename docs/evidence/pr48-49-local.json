@@ -1,0 +1,368 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-11T19:04:21.902Z",
+  "completed": true,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0cc1bab85908395d5b78711348b6cadfbb46a4d7f14d5bee205f99032599f1bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4a63432b662810ea0a58f45bcc62bc4ccef2d3930293cbaa60339964934ad361",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "<local>/pnpm.cjs",
+        "test"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "95d90b114ef86533921d3dee40d71da00d23c01f64cf0dbc989db88dbf9a02da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "<local>/pnpm.cjs",
+        "format:web:check"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "48da1b870bd703ea7a51c4c1bb2eb6b4ed0323fa17cdc99f81fde481fa400bc4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "<local>/next.mjs",
+        "build"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f1f909c1289861e7cae0dd6d9d96544c9b4990579e5836e792689b2a0897a9ec",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/demo.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0d3265af31625f2c1ef5fcf0c4c7777f995d03cbfb45f96133e8d761cdb8c638",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/dashboard-inspection-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0b8c83e329d07ad4d343a1f8480881c2b5818e9a37874892a92fc578b244741c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/website-v2-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dbe7e959aa8da0978102ba1317fdbe27938a88521b0ef8aa342a7b3f84a13b27",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/web-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dabb6dd8a5eed734e46e48d6cd0f17ac21314b6dc743fbb5fd8289c26f7813ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/a11y-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "90df825433eb0b146514ad7c2efb323b3cd13932031ccec02e1e19e3e0772943",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/website-audit.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "26da7ca2ecc23a99f024ca7f1f7d2dffe47e0e3db588995164012b633dc9a8dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/publication-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4573533127da80e83c5801519448acdb957541bdba64737442fb7074ea512d82",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/site-worker.mjs",
+        "web/out",
+        "dist/site-worker",
+        "appgprj_6b0829817a648191b0ca4966bd0e4e1d"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1532a6306e6dfa49a4f43b2c5baef353166052ce64a37fcbbf605a854e9cd6ee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/node.exe",
+        "scripts/site-worker-smoke.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1c185f424a41d3b52f21b1cdf6379ac129bbaa71ce8e8f3916b395bbcd8880da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "<local>/actionlint.exe",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/published-release.yml"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ffa9153118c33f4596a87922b30e11af18d01142599c397febe86626c517c9cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_commit": "afb7234f0dfa0c200ab25812e54934e9dd53e92c",
+  "completed_at": "2026-12-11T19:12:07.618Z",
+  "checks": {
+    "go_race_packages": 16,
+    "node_tests": 140,
+    "homepage": 32,
+    "dashboard": 19,
+    "web": 12,
+    "a11y": 9,
+    "axe_states": 32,
+    "selected_axe_violations": 0
+  },
+  "cleanup_note": "Initial private harness omitted its documented dashboard mobile screenshot from the cleanup allowlist. All test commands passed; exact generated reports/screenshots were copied before correcting cleanup only. Prior report retained.",
+  "readme": {
+    "recorded_at": "2026-12-11T19:07:30.874Z",
+    "completed": true,
+    "svg_files": [
+      {
+        "file": "architecture-boundaries-dark.svg",
+        "sha256": "103a909ed3946709c7d131098f0c361460614cc50c47b99545f4b3e274043907",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — System Architecture and Trust Boundaries",
+        "desc": "Architectural schematic showing untrusted agent adapters and OpenCrawl on the left, the local Go CLI, API, TS 6.0.3 worker, and SQLite WAL ledger in the center, and the isolated tmpfs Docker runner and staging CAS on the right.",
+        "overflow": []
+      },
+      {
+        "file": "architecture-boundaries-light.svg",
+        "sha256": "fda3b709d9b9824bac63d0c34702d8316cdfb06df3d71d73002f5aa4177e7ae2",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — System Architecture and Trust Boundaries",
+        "desc": "Architectural schematic showing untrusted agent adapters and OpenCrawl on the left, the local Go CLI, API, TS 6.0.3 worker, and SQLite WAL ledger in the center, and the isolated tmpfs Docker runner and staging CAS on the right.",
+        "overflow": []
+      },
+      {
+        "file": "benchmarks-v2-dark.svg",
+        "sha256": "d06f2bdb7e6f0e07777dafb19a47180ab956e49d4ba6f0e937adcfb29a1691a1",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — Benchmark v2 Verification Evidence",
+        "desc": "Recorded Benchmark v2 comparison across 24 deterministic synthetic Git fixtures showing git_only and file_overlap at 9.1 percent recall versus 100 percent recall and precision for atlas_static and atlas_verified.",
+        "overflow": []
+      },
+      {
+        "file": "benchmarks-v2-light.svg",
+        "sha256": "dcfdea17edcc3d87282cf7fcf3f77f1efa93e669f4b39e17177adb258219b5a3",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — Benchmark v2 Verification Evidence",
+        "desc": "Recorded Benchmark v2 comparison across 24 deterministic synthetic Git fixtures showing git_only and file_overlap at 9.1 percent recall versus 100 percent recall and precision for atlas_static and atlas_verified.",
+        "overflow": []
+      },
+      {
+        "file": "divider-dark.svg",
+        "sha256": "dc5a349710e6446f0e90587a2e47c3948560f9477b97ad55d64337014ad9682e",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS section divider",
+        "desc": "Horizontal rule with centered ATLAS diamond marker.",
+        "overflow": []
+      },
+      {
+        "file": "divider-light.svg",
+        "sha256": "47a7e7a632353b8f15c93b8e053d92ae65d1ce6e62b0181f4f24e3615645b6e1",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS section divider",
+        "desc": "Horizontal rule with centered ATLAS diamond marker.",
+        "overflow": []
+      },
+      {
+        "file": "footer-banner-dark.svg",
+        "sha256": "ce9be10e84fbdc3e48afa8249a9cc25e498ae8beca44e0cdad6f5656f0eccdf4",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS Footer",
+        "desc": "Closing ATLAS mark, tagline, and license notice.",
+        "overflow": []
+      },
+      {
+        "file": "footer-banner-light.svg",
+        "sha256": "e27a99a97c0cdca5ae28d8cf710ee0172db44c7d88fbd5d7e7abdae7f985d306",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS Footer",
+        "desc": "Closing ATLAS mark, tagline, and license notice.",
+        "overflow": []
+      },
+      {
+        "file": "hero-banner.svg",
+        "sha256": "deabda53970b1b49cc3030e8d9712c405b34642bc7669893b901c476df56048d",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — Parallel agents. One verified result.",
+        "desc": "ATLAS hero banner showing parallel agent branches converging through TypeScript contract analysis and container verification into a staging CAS gate.",
+        "overflow": []
+      },
+      {
+        "file": "pipeline-4stage-dark.svg",
+        "sha256": "8667561a561e8739f706da312b8e4031c48ffc5312be51dcf946292bc26bbb94",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — 4-Stage Integration Pipeline",
+        "desc": "Four stages of ATLAS integration: Detect with preflight, Coordinate via graph and leases, Verify inside a tmpfs container, and Land via staging CAS.",
+        "overflow": []
+      },
+      {
+        "file": "pipeline-4stage-light.svg",
+        "sha256": "d7c4e51d9fbbfc9d2efbbdd9338dd5b78a5b8f19e83b7edd1f84287b4b770b85",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — 4-Stage Integration Pipeline",
+        "desc": "Four stages of ATLAS integration: Detect with preflight, Coordinate via graph and leases, Verify inside a tmpfs container, and Land via staging CAS.",
+        "overflow": []
+      },
+      {
+        "file": "problem-contract-break-dark.svg",
+        "sha256": "1a49e729f64f212f2443f3b2ddd29dfa40951d8d12e702d7b208d44f4d8f4dd7",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — The Git-Clean Contract Break Problem",
+        "desc": "Illustration of the deterministic auth-contract fixture where two branches pass typechecking separately and merge cleanly in Git, while ATLAS catches the broken AuthResponse.userId consumer.",
+        "overflow": []
+      },
+      {
+        "file": "problem-contract-break-light.svg",
+        "sha256": "4cd85299d46125dc3afec0d41984ca037fbc031343c9300a49f3df541d0c1f8d",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — The Git-Clean Contract Break Problem",
+        "desc": "Illustration of the deterministic auth-contract fixture where two branches pass typechecking separately and merge cleanly in Git, while ATLAS catches the broken AuthResponse.userId consumer.",
+        "overflow": []
+      },
+      {
+        "file": "temporal-graph-lineage-dark.svg",
+        "sha256": "b7f0f61fbb638b5e58d6744e8228b54a46dd49c94d719a9785707cff0a687881",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — Temporal Change Impact Graph & Lineage",
+        "desc": "SQLite WAL schema v4 projection linking sessions, changesets, graph symbols, cross-file edges, and superseded decisions.",
+        "overflow": []
+      },
+      {
+        "file": "temporal-graph-lineage-light.svg",
+        "sha256": "485317eee33958acde200ff88a7486454e0fb4d9ac6e199f9c5f2f9b79c7d49d",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — Temporal Change Impact Graph & Lineage",
+        "desc": "SQLite WAL schema v4 projection linking sessions, changesets, graph symbols, cross-file edges, and superseded decisions.",
+        "overflow": []
+      },
+      {
+        "file": "terminal-quickstart.svg",
+        "sha256": "9eea67171406a64a059f3da87a0985015f5a32675ef6d07abdc00132c069f6a5",
+        "root": "svg",
+        "errors": 0,
+        "title": "ATLAS — CLI Quickstart Terminal Showcase",
+        "desc": "Terminal workflow showing atlas doctor, policy approval, offline preflight catching CONTRACT_BREAK, verified tmpfs Docker run, and staging CAS landing.",
+        "overflow": []
+      }
+    ],
+    "local_links": 63,
+    "benchmark_source": "docs/evidence/benchmark-verified-v2.json",
+    "benchmark_sha256": "a3b5f6c05b9c80a5c84e4dbb4b5e87a03119a08288e00362edfe17582efc9e88",
+    "benchmark_date": "2026-11-27T19:08:26.361Z",
+    "scope": "Actual browser XML/accessible-title/viewport text-bound checks and raster renders of all16 original SVG plates plus exact raw synthetic fixture counts. Local renders, not GitHub UI screenshots; historical timing values are not current performance claims."
+  }
+}
