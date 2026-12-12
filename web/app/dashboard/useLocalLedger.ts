@@ -126,14 +126,21 @@ const graphValid = (value: unknown): boolean => {
     );
   });
 };
+export function sampleReceipt(id: string | null) {
+  return id === 'fixture-incompatible' || id === 'fixture-compatible';
+}
+
 export function useLocalLedger() {
   const [token, setToken] = useState(''),
     [initialized, setInitialized] = useState(false),
+    [canResume, setCanResume] = useState(false),
     [localConnectionAllowed, setLocalConnectionAllowed] = useState(false);
   useEffect(() => {
     const allowed =
       ['http:', 'https:'].includes(location.protocol) &&
       ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
+    const search = new URLSearchParams(location.search);
+    const sample = search.get('sample') === '1' || sampleReceipt(search.get('receipt'));
     const params = new URLSearchParams(location.hash.slice(1));
     const fragment = params.get('token');
     // Remove even an empty token before rendering either mode. Hosted exports
@@ -143,19 +150,33 @@ export function useLocalLedger() {
     try {
       if (allowed) {
         saved = sessionStorage.getItem('atlas-token') || '';
-        if (fragment) sessionStorage.setItem('atlas-token', fragment);
+        if (fragment && !sample) sessionStorage.setItem('atlas-token', fragment);
       } else sessionStorage.removeItem('atlas-token');
     } catch {}
-    setToken(allowed ? fragment || saved : '');
+    // A Product Lab link is always a simulation, even inside a connected local tab.
+    setToken(allowed && !sample ? fragment || saved : '');
+    setCanResume(allowed && sample && !!saved);
     setLocalConnectionAllowed(allowed);
     setInitialized(true);
+
+    // Pasting the private URL over an open dashboard can be a fragment-only
+    // navigation. Start with fresh projections before accepting a new token.
+    const onFragment = () => {
+      if (new URLSearchParams(location.hash.slice(1)).has('token')) location.reload();
+    };
+    window.addEventListener('hashchange', onFragment);
+    return () => window.removeEventListener('hashchange', onFragment);
   }, []);
   return {
     token,
+    canResume,
     disconnect: () => {
       try {
         sessionStorage.removeItem('atlas-token');
       } catch {}
+      const url = new URL(location.href);
+      url.searchParams.delete('receipt');
+      history.replaceState(null, '', url.pathname + url.search);
       setToken('');
     },
     initialized,

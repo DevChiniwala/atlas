@@ -1,25 +1,20 @@
 # Implementation status
 
-PR50 run48857640974: security/Windows/macOS PASS; Linux benchmark rename-field
-returned NOT_VERIFIED instead of expected FAIL, with other23 expectations met.
-Full failing report was lost to the former success-only artifact condition.
-Cause is unverified. CI now preserves its current benchmark attempt on failure and the
-benchmark logs failed verdict/reason/check metadata. This is observability,
-not a verified runtime fix. Require the updated head's complete checks to pass.
+## Source review on 2026-12-12
 
-## Review checkpoint — 2026-12-12
-
-Completed: PR47 integrated at b2daacd; automatic master CI48830315667 passes all
-four jobs ([evidence](evidence/pr47-master-ci-final.json)). PR28/30 are closed as
-incompatible with Node22/TypeScript6.0.3, with review reasons. All 11 unfinished
-files in two worktrees are privately backed up and stashed under the owner's
-cleanup request; unpublished Claude work is preserved.
-
-Partially completed: review PR48/49 together; fix stale homepage assertions,
-font application and misleading README terminal steps; verify SVG claims/font
-licensing, run local checks and normal protected integration. Prune only known
-merged/rejected refs after a history archive. The redesign remains source-only;
-published beta.4 and Site7 remain unchanged. New test results need separate proof.
+- GitHub marks #48, #49 and #50 merged. The protected merge 9a03b05 matches the
+  [reviewed CI tree](evidence/pr50-ci-verified.json). All four required checks
+  passed on 3c8f0c3. The root cause of the earlier incomplete rename-field
+  benchmark in run 48857640974 remains unknown. CI now retains attempt evidence.
+- #51 adds a simulated Product Lab. The review reproduced live API requests
+  on two sample receipt routes. Sample links now leave the saved session
+  untouched, make no live requests and open the requested sample. Mobile
+  navigation exposes all six sections. See [clean local checks](evidence/pr51-local.json).
+- The public beta and hosted site below remain at their original revisions.
+  The optional form is disabled by default. No public collection is enabled.
+- #28 and #30 closed as incompatible with the pinned Node and TypeScript
+  runtime. Private backups protect 11 unfinished files and the unpublished
+  Claude worktree remains separate. Prune only verified merged refs.
 
 Updated 2026-12-11. [Exact earlier records](evidence/pre-beta4-publication-archives.json)
 retain commands, failures and dated pending states. Completed means the stated
@@ -92,10 +87,9 @@ Docker evidence separately. [Candidate](evidence/beta4-candidate-local.json).
 
 ## Partially completed
 
-This post-publication ops/docs batch promotes native PR compatibility from
-beta.3 to the now verified beta.4/source 619f3e4 pair. Manual dispatch remains
-explicit. Its current-head checks and protected merge are still separate gates;
-no further runtime tag or Site deployment is needed for this batch.
+The Product Lab changes require their own protected checks and review. The
+local smoke used temporary SQLite, a simulated D1 interface and synthetic
+addresses. Hosted D1 storage, delivery and abuse controls remain untested.
 
 ## Blocked and unverified
 
@@ -114,10 +108,9 @@ board writes, billing/global-agent changes or announcements occurred.
 
 ## Next action
 
-Finish this promotion's final-head checks and normal expected-head merge. Then
-collect reproducible beta-user/adversarial feedback and separately approved live
-provider/OpenCrawl evidence. Use Go 1.27.5, Node 22.24.0 and pnpm 10.33.2; preserve
-original worktrees and dated reports. This is a public early beta.
+Verify the current GitHub head and integrated tree for #51, then review
+retention, performance and verification usability. Keep Go 1.27.5, Node
+22.24.0, pnpm 10.33.2 and the separately published release records intact.
 
 ## Promotion local checks — 2026-12-11
 
@@ -158,3 +151,17 @@ assertions, same-line SHA exception and redaction check stay intact; rules are
 unchanged. Focused beforeFAIL/afterPASS and normal scanner controls pass with
 gitleaks8.30.1. [Evidence](evidence/security-control-entropy.json).
 The updated PR50 head needs fresh protected CI; old failed security is retained.
+
+### Product Lab preview and optional waitlist
+
+The landing page and guided demo share a labeled simulated walkthrough,
+with interactive branch evidence and links to matching sample receipts.
+The sample dashboard adds workspace shortcuts, evidence filters, and
+a policy sandbox that cannot change real policies or verification results.
+The [optional website waitlist](WEBSITE_WAITLIST.md) requires an explicit
+build flag, target origin, and D1 binding. It is off by default.
+
+Local review: both Next.js static builds succeeded; the Product Lab browser
+smoke passed 37 checks and the waitlist browser smoke passed five with
+temporary SQLite. The source change does not deploy a Site, enable public
+signups, or send email.

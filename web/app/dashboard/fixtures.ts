@@ -12,7 +12,7 @@ export const fixture: State = {
       verdict: 'FAIL',
       reason: 'Combined contract typecheck failed',
       report: {
-        candidate_tree_oid: 'Fixture illustration — run pnpm demo for exact OIDs',
+        candidate_tree_oid: 'sample-conflicting-tree',
         classification: 'CONTRACT_BREAK',
       },
       checks: [
@@ -26,9 +26,9 @@ export const fixture: State = {
     {
       id: 'fixture-compatible',
       verdict: 'PASS',
-      reason: 'Backward-compatible API retains userId',
+      reason: 'The repaired consumer reads subjectId and the combined typecheck passes',
       report: {
-        candidate_tree_oid: 'Fixture illustration — run pnpm demo for exact OIDs',
+        candidate_tree_oid: 'sample-repaired-tree',
         classification: 'NO_DETECTED_CONFLICT',
       },
       checks: [
