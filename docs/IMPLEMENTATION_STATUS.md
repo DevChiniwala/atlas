@@ -1,5 +1,18 @@
 # Implementation status
 
+## Quality review on 2026-12-12
+
+Source changes make event retention preview-first and preserve the landing
+journal. New regressions failed against the earlier implementation. The
+isolated rerun preserved all seven rows in preview, rejected missing day values
+and removed just the old tool event on explicit apply. A failed audit write
+rolled back both deletion counts. See [retention](PROTOCOL.md#local-retention).
+
+Passed `go test -count=1 ./internal/ledger ./cmd/atlas -run 'TestPrune|TestConsentOptionsDoNotCrossCommands' -v`
+and `go test -race -count=1 ./internal/ledger ./cmd/atlas ./internal/api ./internal/coordination ./internal/agents ./internal/graph`.
+The latter includes read-only WAL, special path and schema tests. These source
+checks do not change the previously published beta.4 binary.
+
 ## Source review on 2026-12-12
 
 - GitHub marks #48, #49 and #50 merged. The protected merge 9a03b05 matches the

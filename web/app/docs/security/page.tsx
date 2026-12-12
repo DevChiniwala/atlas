@@ -31,9 +31,10 @@ export default function Page() {
       </p>
       <h2>Data retention</h2>
       <p>
-        Raw provider transcripts are not retained by default. Inspect ledger contents and the
-        documented prune behavior before deleting history. Preserve receipts needed to explain
-        integrations.
+        ATLAS leaves raw transcript capture off by default. Avoid <code>atlas prune</code> on
+        beta.4. That build deletes history immediately, even with a dry-run flag. Only use the
+        preview when your build’s help says “preview by default”. Check both the event and
+        unreferenced fact counts before approving deletion with <code>--apply</code>.
       </p>
       <h2>Reporting a vulnerability</h2>
       <p>

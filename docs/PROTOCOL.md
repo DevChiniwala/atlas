@@ -113,7 +113,34 @@ API jobs are not durable across server restarts; receipts/events are durable. Au
 - `atlas graph stale`: decisions whose referenced contract signature no longer matches the latest. Exit 1 if any are stale.
 - `atlas graph coverage PATH NAME`: which receipts verified edges involving the named symbol.
 - `atlas inspect --branch NAME`: branch-scoped graph view filtered by matching sessions.
-- `atlas prune [--older-than N]`: delete events older than N days (default 30), preserving critical types (integration.landed, verification.completed, recovery.requested, recovery.completed) and facts referenced by receipts.
+### Local retention
+
+**Source only.** The published beta.4 implementation deletes records immediately
+and can ignore a dry-run flag. Avoid that command on beta.4. Confirm the updated
+help includes "preview by default" before using these instructions.
+
+From the repository you intend to maintain, run `atlas prune --older-than 30`.
+The same preview is available with `--dry-run`. Review `eligible.events` and
+`eligible.unreferenced_facts`. In preview, `applied` is false and the two
+`pruned` counters are zero. A missing ledger stays absent. Preview and
+deletion require an up-to-date ledger, and neither migrates an older schema.
+
+- Only `atlas prune --older-than 30 --apply` authorizes deletion for that
+  invocation. The positive day count defaults to 30. The cutoff is recalculated
+  at execution, in UTC at whole-second precision. Preview counts can change.
+- The cutoff applies to events. Unreferenced facts have no timestamp, so all
+  orphan facts qualify. Receipt input, base and candidate snapshots are retained.
+- The pending, completed and reconciled landing journal survives, along with
+  verification completions, recovery requests and results, and prior pruning
+  summaries. A nonempty deletion writes one `retention.pruned` event with its
+  cutoff and counts in the same transaction. An audit failure rolls it back.
+- A duplicate or missing option, invalid day count, unknown argument or
+  conflicting `--dry-run --apply` exits 2 before deletion. Retention never
+  updates Git refs. Ledger removal does not promise physical erasure of backups.
+
+This change also opens existing local history read-only during preflight.
+An unavailable history projection never authorizes a merge. SQLite can maintain
+its own WAL sidecars when reading an existing database.
 
 ## Intent coordination
 

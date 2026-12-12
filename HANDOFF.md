@@ -67,6 +67,13 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
 
+- Retention review on 2026-12-12 reproduced three deletions from seven synthetic
+  records with the old dry-run option, including two journal records. Patched
+  preview, explicit apply, audit rollback and command flag validation. Eight
+  targeted tests and uncached race tests for six affected packages passed.
+  Preflight and preview open existing state without creating or migrating it.
+  The published beta.4 executable still has the earlier behavior.
+
 - Reviewed #51 at 7c11e4b. Reproduced the live workspace appearing instead
   of a requested sample receipt. Fixed sample routing in 6beb913 and verified
   four routes with zero API calls while preserving an existing local session.

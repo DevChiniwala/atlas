@@ -77,7 +77,9 @@ func TestPrune(t *testing.T) {
 	}
 
 	var count int
-	s.DB.QueryRow("SELECT count(*) FROM events").Scan(&count)
+	if err := s.DB.QueryRow("SELECT count(*) FROM events WHERE type != 'retention.pruned'").Scan(&count); err != nil {
+		t.Fatal(err)
+	}
 	if count != 3 {
 		t.Fatalf("expected 3 surviving events, got %d", count)
 	}

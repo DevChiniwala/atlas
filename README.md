@@ -163,7 +163,7 @@ To analyze and verify your own repository (never modifies your active checkout; 
 | `atlas intent publish` / `conflicts` | Publish scope intent or check advisory `POTENTIAL_SEMANTIC_CONFLICT` | Exit `1` if overlapping risks found |
 | `atlas claim acquire` / `renew` / `release` | Advisory epoch-fenced lease management (`1..3600`s TTL) | Clock rollback fences active claims |
 | `atlas graph` / `affected` / `stale` / `coverage` / `inspect` | Query temporal contract impact graph & branch projections | `affected`/`stale` exit `1` on matches |
-| `atlas prune [--older-than N]` | Prune non-critical events older than `N` days (default `30`) | Preserves landed/verified/recovery facts |
+| `atlas prune` (unreleased source only) | Preview old events and all unreferenced facts | See [retention](docs/PROTOCOL.md#local-retention) before applying. Beta.4 deletes immediately. |
 | `atlas agents list` / `install claude` / `run codex` | Inspect adapters, toggle Claude hooks (`--apply`), or run Codex NDJSON | Advisory observation only |
 | `atlas connect opencrawl` / `context ...` / `board ...` | Explicit consent-hashed OpenCrawl search & board reconciliation | Untrusted evidence only |
 | `atlas open` / `mcp` | Launch loopback dashboard (`127.0.0.1:7431`) or stdio MCP server | `mcp` exposes 3 tools (`server.mjs`) |
@@ -227,8 +227,12 @@ To analyze and verify your own repository (never modifies your active checkout; 
 ./bin/atlas --repo /path/to/project graph stale                           # decisions referencing changed signatures
 ./bin/atlas --repo /path/to/project graph coverage src/auth.ts AuthService # PASS receipts covering symbol
 ./bin/atlas --repo /path/to/project inspect --branch agent/a              # branch-scoped graph view
-./bin/atlas --repo /path/to/project prune --older-than 30                 # prune old non-critical events
 ```
+
+**Beta.4 retention warning.** Avoid running `atlas prune` with beta.4. It deletes
+records immediately, even with `--dry-run`. The preview and journal protections
+described in [local retention](docs/PROTOCOL.md#local-retention) require a build
+from the updated source.
 
 Verification writes receipt, event, and graph projection inside a single SQLite WAL transaction (`ReceiptWith`). Projection errors roll back the receipt transaction so CLI, API, and MCP views stay consistent. Coordination claims (`claim acquire|renew|release`) are single-host advisory epoch-fenced leases; `intent conflicts` scans up to `500` active intents (`1,000` risk cap) for advisory `POTENTIAL_SEMANTIC_CONFLICT` warnings.
 

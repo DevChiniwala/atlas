@@ -46,14 +46,22 @@ func command(ctx context.Context, args []string) int {
 	verbose := false
 	explicitTarget := false
 	pos := []string{}
+	seen := map[string]bool{}
 	for i := 0; i < len(args); i++ {
 		a := args[i]
+		switch a {
+		case "--apply", "--accept-execution", "--repo", "--target", "--receipt", "--context-task":
+			if seen[a] {
+				return failure(fmt.Errorf("duplicate option %s", a), 2)
+			}
+			seen[a] = true
+		}
 		switch a {
 		case "--json", "--no-color":
 		case "--verbose":
 			verbose = true
 		case "--repo", "--target", "--receipt", "--context-task":
-			if i+1 >= len(args) {
+			if i+1 >= len(args) || args[i+1] == "" || strings.HasPrefix(args[i+1], "--") {
 				return failure(fmt.Errorf("%s requires a value", a), 2)
 			}
 			i++
@@ -75,6 +83,13 @@ func command(ctx context.Context, args []string) int {
 			accept = true
 		case "--apply":
 			apply = true
+		case "--older-than":
+			// Keep a misplaced approval flag from being parsed as consent.
+			if i+1 >= len(args) || strings.HasPrefix(args[i+1], "--") {
+				return failure(errors.New(pruneUsage), 2)
+			}
+			i++
+			pos = append(pos, a, args[i])
 		default:
 			pos = append(pos, a)
 		}
@@ -86,6 +101,14 @@ func command(ctx context.Context, args []string) int {
 	}
 	if len(pos) == 0 {
 		return failure(fmt.Errorf("usage: atlas init|doctor|status|preflight|verify|receipt|land|config|version"), 2)
+	}
+	if len(pos) == 2 && pos[1] == "--help" {
+		pos = []string{"help", pos[0]}
+	}
+	if pos[0] != "help" && pos[0] != "--help" {
+		if err := validateConsent(pos, seen); err != nil {
+			return failure(err, 2)
+		}
 	}
 	if contextTask != "" && pos[0] != "preflight" {
 		return failure(fmt.Errorf("--context-task is only supported by preflight"), 2)
@@ -118,7 +141,8 @@ func command(ctx context.Context, args []string) int {
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]
   agents run codex PROMPT | agent-event claude | agent-event codex SESSION
-  connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply] | prune
+  connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply]
+  prune [--older-than DAYS] [--dry-run | --apply]  (preview by default)
 JSON output; --json and --no-color accepted. --verbose enables debug logging to stderr.
 Preflight never runs repository scripts. Verify requires an approved container policy.
 Provider execution is explicit and may incur costs.`)
@@ -156,12 +180,15 @@ Provider execution is explicit and may incur costs.`)
 	if !known[pos[0]] {
 		return failure(fmt.Errorf("unsupported command: %s", pos[0]), 2)
 	}
-	if pos[0] == "land" && (receipt == "" || !explicitTarget) {
+	if pos[0] == "land" && (receipt == "" || !explicitTarget || len(pos) != 1) {
 		return failure(fmt.Errorf("land requires --receipt and --target"), 2)
 	}
 	r, e := gitops.Discover(ctx, repo)
 	if e != nil {
 		return failure(e, 4)
+	}
+	if pos[0] == "prune" {
+		return pruneCommand(r, pos[1:], apply)
 	}
 	if pos[0] == "deps" {
 		return importDependencies(ctx, r.Root, pos[1:], apply)
@@ -209,7 +236,7 @@ Provider execution is explicit and may incur costs.`)
 		}
 		defer c.Close()
 		if pos[0] == "preflight" {
-			ls, le := ledger.Open(r.Common)
+			ls, le := ledger.OpenReadOnly(r.Common)
 			if le == nil {
 				defer ls.Close()
 			}
@@ -241,8 +268,6 @@ Provider execution is explicit and may incur costs.`)
 		return graphCommand(ctx, s, pos)
 	case "inspect":
 		return inspectCommand(s, pos)
-	case "prune":
-		return pruneCommand(s, pos)
 	case "receipt":
 		return receiptCommand(s, pos)
 	case "land":
@@ -348,26 +373,6 @@ func openCommand(ctx context.Context, r gitops.Repository, s *ledger.Store) int 
 	if e := api.Serve(ctx, r, s, web); e != nil {
 		return failure(e, 4)
 	}
-	return 0
-}
-
-func pruneCommand(s *ledger.Store, pos []string) int {
-	days := 30
-	for i, a := range pos[1:] {
-		if a == "--older-than" && i+2 <= len(pos[1:]) {
-			d, e := strconv.Atoi(pos[i+2])
-			if e != nil || d < 1 {
-				return failure(fmt.Errorf("--older-than requires a positive integer (days)"), 2)
-			}
-			days = d
-		}
-	}
-	cutoff := time.Now().UTC().AddDate(0, 0, -days)
-	result, e := s.Prune(cutoff)
-	if e != nil {
-		return failure(e, 4)
-	}
-	output(map[string]any{"pruned": result, "older_than_days": days, "cutoff": cutoff.Format(time.RFC3339)})
 	return 0
 }
 
