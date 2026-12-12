@@ -1,0 +1,676 @@
+@font-face {
+  font-family: Geist;
+  src: url('/fonts/geist-sans-1.4.2.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.atlas-experience,
+.atlas-workspace,
+.site-header.home-header,
+.experience-footer {
+  font-family:
+    Geist,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+.atlas-experience,
+.atlas-workspace {
+  --atlas-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --atlas-edge: color-mix(in srgb, var(--line) 80%, var(--text));
+  --atlas-signal: color-mix(in srgb, var(--good) 9%, var(--surface));
+}
+.atlas-experience h1,
+.atlas-experience h2,
+.atlas-experience h3,
+.atlas-experience p {
+  margin: 0;
+}
+.atlas-experience a:focus-visible,
+.atlas-experience button:focus-visible,
+.atlas-workspace a:focus-visible,
+.atlas-workspace button:focus-visible,
+.home-header :focus-visible {
+  outline-color: var(--good);
+}
+.atlas-experience h1,
+.atlas-experience h2,
+.atlas-experience h3 {
+  text-wrap: balance;
+}
+.atlas-experience h1 {
+  font-size: clamp(3rem, 7.2vw, 7.1rem);
+  letter-spacing: -0.07em;
+  font-weight: 700;
+  line-height: 0.94;
+}
+.atlas-experience h1 em {
+  color: var(--good);
+  font-style: normal;
+}
+.atlas-experience h2 {
+  font-size: clamp(2.2rem, 4.45vw, 4.65rem);
+  letter-spacing: -0.06em;
+  font-weight: 670;
+  line-height: 1.02;
+}
+.atlas-experience h3 {
+  font-size: clamp(1.45rem, 2.5vw, 2.3rem);
+  letter-spacing: -0.048em;
+  line-height: 1.06;
+}
+.atlas-experience section {
+  scroll-margin-top: 83px;
+}
+.atlas-experience p {
+  font-size: clamp(1rem, 1.36vw, 1.2rem);
+  line-height: 1.55;
+}
+.experience-wrap {
+  width: min(calc(100% - clamp(32px, 10vw, 152px)), 1180px);
+  margin-inline: auto;
+}
+.experience-eyebrow {
+  display: block;
+  font: 650 0.77rem/1.55 var(--atlas-mono);
+  color: var(--good);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.experience-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.experience.primary-action,
+.experience.secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  border-radius: 7px;
+  border: 1px solid var(--atlas-edge);
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.experience.primary-action {
+  background: var(--lime);
+  color: #0b0d0c;
+  border-color: var(--lime);
+}
+.experience.primary-action:hover {
+  background: #e1ff79;
+}
+.experience.secondary-action {
+  background: var(--surface);
+}
+.experience.secondary-action:hover {
+  border-color: var(--good);
+  color: var(--good);
+}
+.experience-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--good);
+  font-size: 0.92rem;
+  font-weight: 630;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-header.home-header {
+  height: 67px;
+  padding-inline: max(clamp(16px, 5vw, 76px), calc((100% - 1180px) / 2));
+}
+.home-header .wordmark {
+  font-size: 1.85rem;
+  gap: 7px;
+}
+.home-header .wordmark svg {
+  width: 34px;
+  height: 24px;
+}
+.home-header .desktop-nav {
+  gap: clamp(12px, 2vw, 30px);
+  width: auto;
+  font-size: 0.88rem;
+}
+.home-header .theme {
+  border-radius: 7px;
+}
+.home-header .home-nav-download {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 13px;
+  white-space: nowrap;
+}
+.home-header .home-nav-download:hover {
+  border-color: var(--good);
+}
+.atlas-experience .experience-hero {
+  padding: clamp(44px, 6.4vw, 88px) 0 0;
+  position: relative;
+  isolation: isolate;
+}
+.experience-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4% 0 38%;
+  background: radial-gradient(
+    ellipse 49% 74% at 50% 93%,
+    color-mix(in srgb, var(--good) 15%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+.experience-hero-copy {
+  display: grid;
+  justify-items: center;
+  gap: clamp(15px, 2.1vw, 27px);
+  text-align: center;
+}
+.experience-hero-copy p {
+  max-width: 45ch;
+}
+.experience-hero-copy .experience-actions {
+  justify-content: center;
+}
+.experience-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px 4px 5px;
+  min-height: 35px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  background: var(--bg);
+}
+.experience-pill span {
+  border-radius: 999px;
+  padding: 3px 7px;
+  background: var(--atlas-signal);
+  color: var(--good);
+  font: 0.73rem/1.4 var(--atlas-mono);
+}
+.experience-reveal {
+  position: relative;
+  margin: clamp(28px, 4vw, 62px) 0 0;
+  border: 1px solid var(--atlas-edge);
+  border-radius: 15px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 18px 85px color-mix(in srgb, #000 25%, transparent);
+}
+.experience-reveal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.experience-reveal-bar strong {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.experience-reveal-bar span,
+.experience-reveal figcaption {
+  color: var(--muted);
+  font: 0.76rem/1.5 var(--atlas-mono);
+}
+.experience-proof-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 20px;
+  padding: 20px;
+  background: var(--bg);
+}
+.experience-review {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 9px;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.experience-branch,
+.experience-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 5px 9px;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.experience-branch b {
+  grid-row: 2;
+  font-size: 0.92rem;
+  font-weight: 620;
+}
+.experience-branch code {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+.experience-branch span {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--good);
+  font-size: 0.79rem;
+}
+.experience-gate {
+  grid-template-columns: 1fr;
+  background: var(--atlas-signal);
+}
+.experience-gate span {
+  color: var(--muted);
+  font: 0.73rem/1.4 var(--atlas-mono);
+}
+.experience-gate strong {
+  font-size: 1rem;
+}
+.experience-reveal .terminal {
+  min-width: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  font: 0.84rem/1.55 var(--atlas-mono);
+}
+.experience-reveal .terminal-top {
+  display: none;
+}
+.experience-reveal .switch {
+  margin: 9px 12px 0;
+}
+.experience-reveal .switch button {
+  min-height: 44px;
+  border-radius: 5px;
+  font-size: 0.79rem;
+}
+.experience-reveal .switch button[aria-pressed='true'] {
+  color: var(--good);
+  background: var(--atlas-signal);
+}
+.experience-reveal .terminal-body {
+  padding: 10px 13px;
+  min-height: 0;
+}
+.experience-reveal .terminal .command {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.experience-reveal .term-row {
+  margin: 4px 0;
+}
+.experience-reveal .term-row > :last-child {
+  text-align: right;
+}
+.experience-reveal .terminal .divider {
+  margin: 9px 0;
+}
+.experience-reveal .terminal p,
+.experience-reveal .terminal pre {
+  font: inherit;
+}
+.experience-reveal .terminal pre {
+  margin-block: 7px;
+}
+.experience-reveal .terminal .outcome {
+  margin-top: 7px;
+  padding-top: 7px;
+}
+.experience-reveal .terminal .terminal-foot {
+  display: none;
+}
+.experience-reveal figcaption {
+  padding: 10px 20px;
+  border-top: 1px solid var(--line);
+}
+.experience-toolstrip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(12px, 4vw, 48px);
+  padding: 19px 0 22px;
+  font-size: 0.84rem;
+}
+.experience-toolstrip span {
+  color: var(--muted);
+}
+.experience-toolstrip b {
+  font-weight: 640;
+}
+.atlas-experience .experience-section {
+  padding: clamp(45px, 6.5vw, 90px) 0;
+}
+.experience-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: clamp(16px, 5vw, 70px);
+}
+.experience-story > div {
+  display: grid;
+  justify-items: start;
+  gap: 13px;
+}
+.experience-story > div:nth-child(2) {
+  align-self: end;
+}
+.experience-story p {
+  max-width: 44ch;
+}
+.experience-story code {
+  font-size: 0.9em;
+}
+.experience-section-head {
+  display: grid;
+  gap: 10px;
+  max-width: 630px;
+}
+.experience-process {
+  background: var(--surface);
+}
+.atlas-experience .workflow-cards {
+  margin-top: 24px;
+  gap: 7px;
+}
+.atlas-experience .workflow-cards button {
+  border-radius: 7px;
+  padding: 14px 16px;
+  min-height: 66px;
+  background: var(--bg);
+}
+.atlas-experience .workflow-cards button h3 {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+.atlas-experience .workflow-detail {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--bg);
+  min-width: 0;
+}
+.atlas-experience .workflow-detail pre {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.atlas-experience .workflow-detail p {
+  margin-block: 6px;
+  font-size: 1rem;
+}
+.experience-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.experience-path {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: clamp(16px, 3.5vw, 41px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.experience-path:hover {
+  border-color: var(--good);
+}
+.experience-path p {
+  font-size: 1rem;
+  max-width: 37ch;
+}
+.experience-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 63px;
+}
+.experience-mini i {
+  height: 6px;
+  width: 13%;
+  border-radius: 2px;
+  background: var(--line);
+}
+.experience-mini i:nth-child(-n + 4) {
+  background: var(--good);
+}
+.experience-mini.receipts {
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: center;
+}
+.experience-mini.receipts span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: var(--bg);
+  font: 0.75rem/1.5 var(--atlas-mono);
+}
+.experience-mini.receipts b {
+  color: var(--good);
+}
+.experience-mini.receipts span:first-child b {
+  color: var(--bad);
+}
+.experience-start {
+  background: radial-gradient(ellipse 90% 80% at 90% 100%, var(--atlas-signal), transparent);
+}
+.experience-install {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 8px;
+}
+.experience-install pre {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.experience-install p {
+  font-size: 0.93rem;
+}
+.experience-install #benchmarks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.experience-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.atlas-guided-demo {
+  padding: clamp(30px, 5vw, 70px) 0;
+}
+.experience-demo-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 23px;
+  flex-wrap: wrap;
+}
+.experience-demo-heading > div {
+  display: grid;
+  gap: 10px;
+}
+.atlas-guided-demo h1 {
+  font-size: clamp(2.4rem, 5.6vw, 5.4rem);
+  line-height: 1;
+}
+.experience-demo-heading p {
+  max-width: 58ch;
+}
+.atlas-guided-demo .preview-shell {
+  width: 100%;
+  border-radius: 12px;
+  border-color: var(--atlas-edge);
+  box-shadow: none;
+}
+.atlas-guided-demo .preview-bar {
+  padding: 12px 16px;
+  font-size: 0.88rem;
+}
+.preview-steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.preview-steps button {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-height: 47px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: none;
+  border: 1px solid transparent;
+  font-size: 0.86rem;
+  text-align: left;
+}
+.preview-steps button span {
+  color: var(--muted);
+  font: 0.72rem/1.4 var(--atlas-mono);
+}
+.preview-steps button[aria-pressed='true'] {
+  color: var(--good);
+  background: var(--atlas-signal);
+  border-color: var(--atlas-edge);
+}
+.atlas-guided-demo .preview-layout {
+  grid-template-columns: minmax(124px, 0.24fr) minmax(0, 1.76fr);
+}
+.atlas-guided-demo .preview-layout nav {
+  padding: 8px;
+}
+.atlas-guided-demo .preview-layout nav button {
+  font-size: 0.88rem;
+  text-align: left;
+  padding: 8px 11px;
+}
+.atlas-guided-demo .preview-layout nav button[aria-pressed='true'] {
+  background: var(--atlas-signal);
+}
+.atlas-guided-demo .preview-content {
+  padding: 16px clamp(12px, 3vw, 32px);
+}
+.atlas-guided-demo .preview-content h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  letter-spacing: -0.045em;
+  margin-bottom: 9px;
+}
+.atlas-guided-demo .preview-content p,
+.atlas-guided-demo .preview-risk {
+  font-size: 0.9rem;
+}
+.atlas-guided-demo .preview-evidence {
+  min-height: 0;
+}
+.atlas-guided-demo .preview-controls,
+.atlas-guided-demo .preview-chapters {
+  padding-inline: 13px;
+}
+.atlas-guided-demo .preview-chapters button {
+  min-height: 44px;
+}
+.experience-demo-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+}
+.experience-demo-footer p {
+  font-size: 0.9rem;
+}
+@media (max-width: 820px) {
+  .site-header.home-header {
+    flex-wrap: nowrap;
+  }
+  .home-header .desktop-nav {
+    display: none;
+  }
+  .home-header .mobile-menu-button {
+    display: block;
+  }
+  .experience-proof-layout {
+    gap: 10px;
+    padding: 12px;
+  }
+  .experience-proof-layout .experience-branch {
+    grid-template-columns: 1fr;
+  }
+  .experience-branch span {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+@media (max-width: 620px) {
+  .atlas-experience h1 {
+    font-size: clamp(2.5rem, 11vw, 4.2rem);
+  }
+  .experience-proof-layout,
+  .experience-story,
+  .experience-paths {
+    grid-template-columns: 1fr;
+  }
+  .experience-review {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .experience-review > :first-child,
+  .experience-gate {
+    grid-column: 1 / -1;
+  }
+  .experience-reveal-bar {
+    align-items: flex-start;
+    padding-inline: 12px;
+  }
+  .experience-reveal-bar span {
+    text-align: right;
+  }
+  .experience-reveal figcaption {
+    padding-inline: 12px;
+  }
+  .preview-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .atlas-guided-demo .preview-layout {
+    grid-template-columns: 1fr;
+  }
+  .atlas-guided-demo .preview-layout nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+  }
+  .atlas-guided-demo .preview-layout nav button {
+    flex: 1 0 26%;
+    text-align: center;
+  }
+  .atlas-experience .workflow-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

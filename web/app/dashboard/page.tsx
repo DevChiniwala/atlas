@@ -9,7 +9,16 @@ import SettingsTab from './components/SettingsTab';
 import Sidebar from './components/Sidebar';
 import GraphTab from './components/GraphTab';
 import VerificationTab from './components/VerificationTab';
-import { useLocalLedger } from './useLocalLedger';
+import WorkspaceRail from './components/WorkspaceRail';
+import { sampleReceipt, useLocalLedger } from './useLocalLedger';
+const descriptions: Record<string, string> = {
+  Overview: 'Recent integration results and the evidence behind each decision.',
+  Runs: 'Inspect recorded agent sessions and changes to the local ledger.',
+  Conflicts: 'Find incompatible changes and inspect why a candidate was blocked.',
+  Graph: 'Trace the contracts and dependencies affected by a change.',
+  Verification: 'Inspect receipts tied to specific candidate trees.',
+  Settings: 'Review the scope and behavior of this workspace.',
+};
 export default function Dashboard() {
   const [tab, setTab] = useState('Overview'),
     [selected, setSelected] = useState('');
@@ -18,29 +27,64 @@ export default function Dashboard() {
     disconnect,
     initialized,
     localConnectionAllowed,
+    canResume,
     state: ledger,
     graph,
   } = useLocalLedger();
   useEffect(() => {
-    if (new URLSearchParams(location.search).has('receipt')) setTab('Verification');
+    const params = new URLSearchParams(location.search);
+    const receipt = params.get('receipt');
+    if (receipt) {
+      setTab('Verification');
+      if (sampleReceipt(receipt)) setSelected(receipt);
+    } else {
+      const view = params.get('view');
+      if (view === 'Graph' || view === 'Settings') setTab(view);
+    }
   }, []);
   const state = ledger.data,
     live = !!token,
     loading = !initialized || (live && !ledger.ready);
   return (
-    <div className="dashboard">
+    <div className="dashboard atlas-workspace">
       <Sidebar tab={tab} setTab={setTab} />
       <main id="main">
-        <div className="dash-top">
-          <span>{live ? 'LOCAL LEDGER' : 'LAB / DETERMINISTIC FIXTURE'}</span>
-          <span className="dot" />
-          <span>{live ? 'Polling every 5 seconds' : 'Simulated display'}</span>
+        <div className="atlas-dash-heading">
+          <div>
+            <div className="atlas-dash-eyebrow">{live ? 'LOCAL LEDGER' : 'ATLAS WORKSPACE'}</div>
+            <h1>{tab}</h1>
+            <p>{descriptions[tab]}</p>
+          </div>
+          <div className="atlas-dash-location">
+            <span className="atlas-mode-pill" data-error={!!ledger.error}>
+              {!initialized
+                ? 'Loading workspace'
+                : !live
+                  ? 'Sample workspace'
+                  : ledger.error
+                    ? 'Connection interrupted'
+                    : loading
+                      ? 'Connecting'
+                      : 'Local connection'}
+            </span>
+            {!loading && <code>{state.repository.root.replace(/ — simulated display$/, '')}</code>}
+          </div>
         </div>
-        <h1>{tab}</h1>
-        {initialized && !localConnectionAllowed && (
-          <p className="notice">
-            Public demo only. Local API credentials are ignored here. Open the private loopback URL
-            printed by <code>atlas open</code> to connect.
+        {initialized && !live && (
+          <p className="notice atlas-demo-notice" role="note" aria-label="Sample workspace">
+            <strong>Sample data</strong>
+            <span>
+              No live agent activity is shown.{' '}
+              {canResume ? (
+                <a href="/dashboard/">Return to local workspace</a>
+              ) : (
+                <>
+                  {!localConnectionAllowed &&
+                    'This public demo cannot connect to your repository. '}
+                  Run <code>atlas open</code> in your repository and use the private local URL.
+                </>
+              )}
+            </span>
           </p>
         )}
         {live && (
@@ -62,20 +106,20 @@ export default function Dashboard() {
         )}
         {ledger.error && (
           <p role="alert" className="notice bad">
-            {ledger.error}. Previously loaded data may be stale. Use the token URL printed by atlas
-            open.
+            {ledger.error}. {ledger.ready && 'Previously loaded data may be stale. '}Retry the
+            connection or open the private URL printed by <code>atlas open</code>.
           </p>
         )}
         {loading ? (
           <p role="status">{ledger.error ? 'No live ledger loaded.' : 'Loading local ledger...'}</p>
         ) : (
           <>
-            <p className="muted">{state.repository.root}</p>
-            {!live && (
-              <div className="notice">
-                Fixture mode. These examples are not live agent activity. Run{' '}
-                <code>atlas open</code> to inspect your ledger.
-              </div>
+            {tab === 'Overview' && (
+              <WorkspaceRail
+                state={state}
+                graph={graph.ready || !live ? graph.data : undefined}
+                setTab={setTab}
+              />
             )}
             {['Overview', 'Verification'].includes(tab) && (
               <OverviewTab state={state} selected={selected} setSelected={setSelected} />
@@ -99,6 +143,7 @@ export default function Dashboard() {
                 }}
                 selected={selected}
                 setSelected={setSelected}
+                conflictsOnly
               />
             )}
             {tab === 'Runs' && (
@@ -122,7 +167,7 @@ export default function Dashboard() {
             )}
             {tab === 'Settings' && (
               <>
-                <SettingsTab state={state} />
+                <SettingsTab state={state} live={live} />
                 {live && <PolicyView token={token} />}
               </>
             )}

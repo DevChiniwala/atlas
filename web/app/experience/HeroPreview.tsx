@@ -10,12 +10,25 @@ export default function HeroPreview() {
     [node, setNode] = useState('AuthResponse');
   const [copied, setCopied] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
+  const firstAddressSync = useRef(true);
   useEffect(() => {
-    if (location.pathname.startsWith('/demo')) {
-      const value = Number(new URLSearchParams(location.search).get('scene'));
-      if (Number.isInteger(value) && value >= 1 && value <= 6)
-        dispatch({ type: 'go', scene: value - 1 });
-    }
+    if (!location.pathname.startsWith('/demo')) return;
+    const value = Number(new URLSearchParams(location.search).get('scene'));
+    if (Number.isInteger(value) && value >= 1 && value <= 6)
+      dispatch({ type: 'go', scene: value - 1 });
+    const onScene = (event: Event) => {
+      const change = (event as CustomEvent<{ scene: number; origin: string }>).detail;
+      if (
+        change?.origin === 'lab' &&
+        Number.isInteger(change.scene) &&
+        change.scene >= 0 &&
+        change.scene < scenes.length
+      ) {
+        dispatch({ type: 'go', scene: change.scene });
+      }
+    };
+    window.addEventListener('atlas:scenario-change', onScene);
+    return () => window.removeEventListener('atlas:scenario-change', onScene);
   }, []);
   useEffect(() => {
     if (!playing) return;
@@ -25,8 +38,23 @@ export default function HeroPreview() {
   useEffect(() => {
     if (location.pathname.startsWith('/demo')) {
       const url = new URL(location.href);
-      url.searchParams.set('scene', String(step + 1));
-      history.replaceState(null, '', url);
+      const existing = Number(url.searchParams.get('scene'));
+      const mayBeHydrating =
+        firstAddressSync.current &&
+        Number.isInteger(existing) &&
+        existing >= 1 &&
+        existing <= scenes.length &&
+        existing !== step + 1;
+      firstAddressSync.current = false;
+      if (!mayBeHydrating) {
+        url.searchParams.set('scene', String(step + 1));
+        history.replaceState(null, '', url);
+        window.dispatchEvent(
+          new CustomEvent('atlas:scenario-change', {
+            detail: { scene: step, origin: 'inspector' },
+          }),
+        );
+      }
     }
     setCopied('');
   }, [step]);
@@ -64,6 +92,19 @@ export default function HeroPreview() {
       <div className="preview-bar">
         <b>atlas / demo-app</b>
         <span>Interactive example</span>
+      </div>
+      <div className="preview-steps" aria-label="Scenario chapters">
+        {scenes.map((item, index) => (
+          <button
+            key={item[0]}
+            aria-label={`Scene ${index + 1}: ${item[0]}`}
+            aria-pressed={step === index}
+            onClick={() => go(index)}
+          >
+            <span>0{index + 1}</span>
+            {['Baseline', 'Branches', 'Contract', 'Failure', 'Repair', 'Reverify'][index]}
+          </button>
+        ))}
       </div>
       <div className="preview-layout">
         <nav aria-label="Example panels">
@@ -120,17 +161,7 @@ export default function HeroPreview() {
           {step === 5 ? 'Replay' : 'Next'}
         </button>
       </div>
-      <div className="preview-chapters" aria-label="Scenario chapters">
-        {scenes.map((item, index) => (
-          <button
-            key={item[0]}
-            aria-label={`Scene ${index + 1}: ${item[0]}`}
-            aria-pressed={step === index}
-            onClick={() => go(index)}
-          >
-            {index + 1}
-          </button>
-        ))}
+      <div className="preview-chapters" aria-label="Scenario tools">
         <button onClick={() => dispatch({ type: playing ? 'pause' : 'play' })}>
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -153,7 +184,6 @@ export default function HeroPreview() {
           Close diff
         </button>
       </dialog>
-      <p className="preview-disclosure">Sample scenario / No live repository actions</p>
     </div>
   );
 }

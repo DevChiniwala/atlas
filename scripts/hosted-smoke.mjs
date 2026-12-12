@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { expectSample, openSection, compareTerminal } from './dashboard-controls.mjs';
 import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
 import { betaTag, betaVersion, targets } from "../web/release.mjs";
@@ -114,12 +115,7 @@ try {
       name: /Parallel agents\.\s*One verified result\./,
     })
     .waitFor();
-  await page
-    .getByRole("button", { name: "Without ATLAS", exact: true })
-    .click();
-  await page.getByText("Failure found after combining").waitFor();
-  await page.getByRole("button", { name: "With ATLAS", exact: true }).click();
-  await page.getByText("Integration blocked", { exact: false }).waitFor();
+  await compareTerminal(page);
   checks.push("truthfully simulated incompatible integration toggle");
   for (const theme of ["dark", "light"]) {
     await page.evaluate((t) => {
@@ -173,8 +169,7 @@ try {
     sessionStorage.setItem("atlas-token", "hosted_fixture_token"),
   );
   await page.goto(origin + "/dashboard/#token=hosted_fragment_fixture_token");
-  await page.getByText("Fixture mode.", { exact: false }).waitFor();
-  await page.getByText("Public demo only.", { exact: false }).waitFor();
+  await expectSample(page, { hosted: true });
   assert.equal(await page.evaluate(() => location.hash), "");
   assert.equal(
     await page.evaluate(() => sessionStorage.getItem("atlas-token")),
@@ -192,7 +187,7 @@ try {
     "Verification",
     "Settings",
   ])
-    await page.getByRole("button", { name: tab, exact: false }).click();
+    await openSection(page, tab);
   assert.ok(
     !(await page.locator("body").innerText()).includes("fixture_token"),
   );

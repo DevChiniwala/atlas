@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
+import { expectSample, openSection, compareTerminal } from './dashboard-controls.mjs';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { chromium } from "@playwright/test";
@@ -136,12 +137,7 @@ try {
   await page.waitForURL(origin + "/docs/");
   await page.getByRole("heading", { name: "Run the evidence." }).waitFor();
   await page.goto(origin + "/");
-  await page
-    .getByRole("button", { name: "Without ATLAS", exact: true })
-    .click();
-  await page.getByText("Failure found after combining").waitFor();
-  await page.getByRole("button", { name: "With ATLAS", exact: true }).click();
-  await page.getByText("Integration blocked", { exact: false }).waitFor();
+  await compareTerminal(page);
   for (const theme of ["dark", "light"]) {
     await page.evaluate((value) => {
       localStorage.setItem("atlas-theme", value);
@@ -171,7 +167,7 @@ try {
     sessionStorage.setItem("atlas-token", "worker_fixture_token"),
   );
   await page.goto(origin + "/dashboard/#token=worker_fragment_fixture_token");
-  await page.getByText("Public demo only.", { exact: false }).waitFor();
+  await expectSample(page, { hosted: true });
   for (const tab of [
     "Overview",
     "Runs",
@@ -180,7 +176,7 @@ try {
     "Verification",
     "Settings",
   ])
-    await page.getByRole("button", { name: tab, exact: false }).click();
+    await openSection(page, tab);
   assert.equal(await page.evaluate(() => location.hash), "");
   assert.equal(
     await page.evaluate(() => sessionStorage.getItem("atlas-token")),

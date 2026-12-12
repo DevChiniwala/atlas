@@ -1,5 +1,16 @@
 # Website implementation status
 
+## Source changes on 2026-12-12
+
+[PR #50](evidence/pr50-ci-verified.json) integrated the homepage and README.
+[PR #51 local checks](evidence/pr51-local.json) cover the simulated Product Lab,
+local and sample session separation, six visible mobile sections, both themes
+and the optional [waitlist](WEBSITE_WAITLIST.md). Its default build has no
+signup route. The new browser scripts target this updated UI. Use the original
+release checkout for the dated hosted checks below.
+
+## Published site
+
 Updated 2026-12-11. Public Site version 7 is live at
 https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site, from separate source
 216d4a33b80430aa76890f721021e4f6f686c316, deployed 2026-12-11T16:07:24.528003+00:00.

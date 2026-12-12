@@ -1,0 +1,83 @@
+.atlas-experience .atlas-waitlist {
+  padding: clamp(36px, 6vw, 76px) 0;
+  background: var(--atlas-signal);
+}
+.waitlist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 4vw, 55px);
+}
+.waitlist-layout > div:first-child {
+  display: grid;
+  gap: 9px;
+}
+.atlas-experience .waitlist-layout h2 {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+}
+.atlas-experience .waitlist-layout p {
+  font-size: 1rem;
+}
+.waitlist-box {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.waitlist-box form {
+  display: grid;
+  gap: 7px;
+}
+.waitlist-box label {
+  font-size: 0.87rem;
+  font-weight: 630;
+}
+.waitlist-fields {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.waitlist-fields input {
+  flex: 1 1 166px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.waitlist-fields input:focus-visible {
+  outline: 2px solid var(--good);
+  outline-offset: 3px;
+}
+.waitlist-fields button {
+  border: 1px solid var(--lime);
+  background: var(--lime);
+  color: #0b0d0c;
+  font:
+    650 0.89rem/1.4 Geist,
+    system-ui,
+    sans-serif;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.waitlist-fields button:disabled {
+  opacity: 0.72;
+}
+.atlas-experience .waitlist-box p {
+  font-size: 0.82rem;
+}
+.atlas-experience .waitlist-box .waitlist-error {
+  color: var(--bad);
+}
+.waitlist-success strong {
+  color: var(--good);
+}
+@media (max-width: 690px) {
+  .waitlist-layout {
+    grid-template-columns: 1fr;
+  }
+}

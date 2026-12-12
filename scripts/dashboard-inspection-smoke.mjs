@@ -1,3 +1,4 @@
+import { openSection, expectSample, sampleNotice } from './dashboard-controls.mjs';
 import { chromium, firefox, webkit } from "@playwright/test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -143,7 +144,7 @@ try {
   });
   await page.goto(preview.url + "/dashboard/?keep=yes#token=fixture-only");
   await page.getByText("/fixture/repository", { exact: true }).waitFor();
-  await page.getByRole("button", { name: "Conflicts" }).click();
+  await openSection(page, "Conflicts");
   await page
     .getByRole("heading", { name: "Inspect combined changes" })
     .waitFor();
@@ -177,8 +178,8 @@ try {
   });
   await page.setViewportSize({ width: 1440, height: 1000 });
   checks.push("live conflict evidence fits mobile viewport");
-  await page.getByRole("button", { name: "Runs", exact: false }).click();
-  await page.getByRole("button", { name: "Conflicts" }).click();
+  await openSection(page, "Runs");
+  await openSection(page, "Conflicts");
   await page
     .getByRole("heading", { name: "CONTRACT_BREAK", exact: true })
     .waitFor();
@@ -211,7 +212,7 @@ try {
     0,
   );
   checks.push("ref refresh invalidates stale commit evidence");
-  await page.getByRole("button", { name: "Graph", exact: false }).click();
+  await openSection(page, "Graph");
   await page
     .getByRole("button", {
       name: "Inspect AuthResponse in auth.ts",
@@ -225,13 +226,10 @@ try {
     .getByText("Graph evidence returned 503", { exact: true })
     .waitFor();
   checks.push("graph query failure is visible without invented coverage");
-  await page.getByRole("button", { name: "Settings" }).click();
+  await openSection(page, "Settings");
   await page.getByText("Policy hash:").waitFor();
   checks.push("actual policy projection rendered");
-  await page
-    .getByRole("button", { name: "Verification", exact: false })
-    .first()
-    .click();
+  await openSection(page, "Verification");
   await page.getByLabel("Receipt ID", { exact: true }).fill("durable");
   await page.getByRole("button", { name: "Load receipt" }).click();
   await page.getByText("Combined contract fails", { exact: true }).waitFor();
@@ -252,17 +250,11 @@ try {
   await page.getByLabel("I approve executing the configured checks.").check();
   await page.getByRole("button", { name: "Verify candidate" }).click();
   await page.getByText("Job running").waitFor();
-  await page.getByRole("button", { name: "Runs", exact: false }).click();
-  await page
-    .getByRole("button", { name: "Verification", exact: false })
-    .first()
-    .click();
+  await openSection(page, "Runs");
+  await openSection(page, "Verification");
   await page.getByText("Job running").waitFor();
   await page.reload();
-  await page
-    .getByRole("button", { name: "Verification", exact: false })
-    .first()
-    .click();
+  await openSection(page, "Verification");
   await page.getByText("Job running").waitFor();
   assert.equal(submissions, 1);
   checks.push("job survives tab switch and reload without resubmission");
@@ -294,17 +286,11 @@ try {
     .getByText("Local API returned 401", { exact: false })
     .first()
     .waitFor();
-  assert.equal(
-    await page
-      .getByText("LAB / DETERMINISTIC FIXTURE", { exact: true })
-      .count(),
-    0,
-  );
+  assert.equal(await sampleNotice(page).count(), 0);
+  await page.getByText("Connection interrupted", { exact: true }).waitFor();
   checks.push("expired authorization shows error without fixture fallback");
   await page.getByRole("button", { name: "Disconnect local API" }).click();
-  await page
-    .getByText("LAB / DETERMINISTIC FIXTURE", { exact: true })
-    .waitFor();
+  await expectSample(page);
   assert.equal(
     await page.getByText("/fixture/repository", { exact: true }).count(),
     0,

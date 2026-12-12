@@ -1,3 +1,4 @@
+import { expectSample, openSection } from './dashboard-controls.mjs';
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -41,15 +42,14 @@ try {
     try {
       const page = await context.newPage();
       await page.goto(origin + "/dashboard/#token=fragment_fixture_credential");
-      await page.getByText("Fixture mode.", { exact: false }).waitFor();
-      await page.getByText("Public demo only.", { exact: false }).waitFor();
+      await expectSample(page, { hosted: true });
       assert.equal(await page.evaluate(() => location.hash), "");
       assert.equal(
         await page.evaluate(() => sessionStorage.getItem("atlas-token")),
         null,
       );
       for (const tab of ["Conflicts", "Graph", "Verification", "Settings"])
-        await page.getByRole("button", { name: tab, exact: false }).click();
+        await openSection(page, tab);
       await page.waitForTimeout(300);
       assert.deepEqual(api, [], "Hosted demo must never request an API");
       assert.doesNotMatch(await page.locator("body").innerText(), /fixture_credential/);
@@ -79,10 +79,42 @@ try {
     await page.getByText("/fixture/local", { exact: true }).waitFor();
     assert.ok(authorizations.length >= 4);
     assert.ok(authorizations.every((value) => value === "Bearer local_fixture_credential"));
+    // Opening sample content in a connected local tab must not read the real ledger.
+    for (const [query, selected] of [
+      ["receipt=fixture-compatible", "fixture-compatible"],
+      ["receipt=fixture-incompatible", "fixture-incompatible"],
+      ["view=Graph&sample=1", ""],
+      ["sample=1", ""],
+    ]) {
+      await page.goto(preview.url + "/");
+      const before = authorizations.length;
+      await page.goto(preview.url + "/dashboard/?" + query + "#token=ignored_fixture_credential");
+      await expectSample(page);
+      assert.equal(await page.evaluate(() => location.hash), "");
+      if (selected) {
+        await page.getByRole("heading", { level: 1, name: "Verification" }).waitFor();
+        await page.locator('.receipt-row[aria-pressed="true"]').getByText(selected, { exact: true }).waitFor();
+      } else if (query.includes("Graph")) {
+        await page.getByRole("heading", { name: "Contract dependency graph" }).waitFor();
+      }
+      await openSection(page, "Settings");
+      await page.getByRole("heading", { name: "Try the verification gate" }).waitFor();
+      assert.equal(authorizations.length, before, "A sample must not load local data");
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("atlas-token")), "local_fixture_credential");
+      await page.getByRole("link", { name: "Return to local workspace" }).click();
+      await page.getByText("/fixture/local", { exact: true }).waitFor();
+    }
+    assert.ok(authorizations.every((value) => value === "Bearer local_fixture_credential"));
+    checks.push({ origin: "loopback-samples", status: "PASS", isolated_routes: 4 });
     await page.getByRole("button", { name: "Disconnect local API" }).click();
-    await page.getByText("Fixture mode.", { exact: false }).waitFor();
+    await expectSample(page);
     assert.equal(await page.evaluate(() => sessionStorage.getItem("atlas-token")), null);
-    checks.push({ origin: "loopback", status: "PASS", refresh_and_disconnect: true });
+    await page.evaluate(() => { location.hash = "token=local_fixture_credential"; });
+    await page.getByText("/fixture/local", { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => location.hash), "");
+    await page.getByRole("button", { name: "Disconnect local API" }).click();
+    await expectSample(page);
+    checks.push({ origin: "loopback", status: "PASS", refresh_and_disconnect: true, fragment_navigation: true });
   } finally {
     await context.close();
   }

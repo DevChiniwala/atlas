@@ -1,51 +1,13 @@
 import { publicMetadataFor } from '../publication.mjs';
-import { repository } from '../release.mjs';
+import { betaTag, repository } from '../release.mjs';
 import { Demo, Header } from './components';
 import Workflow from './experience/Workflow';
+import ProductLab from './experience/ProductLab';
+import Waitlist from './experience/Waitlist';
 import './marketing.css';
-import './landing.css';
+import './atlas-experience.css';
 
-const resources = [
-  ['Quickstart', 'Install the CLI and run your first local preflight.', '/docs/getting-started/'],
-  [
-    'Sample dashboard',
-    'Inspect fixture agents, contracts, and verification receipts.',
-    '/dashboard/',
-  ],
-  ['Benchmarks', 'Review the measured fixture results, methodology, and limits.', '/benchmarks/'],
-] as const;
-
-function MergeDiagram() {
-  return (
-    <figure className="home-diagram" aria-labelledby="diagram-caption">
-      <div className="home-trace">
-        <div className="home-branches">
-          <div className="home-node">
-            <small>agent/auth</small>
-            <strong>Backend change</strong>
-            <span>Renames userId</span>
-          </div>
-          <div className="home-node">
-            <small>agent/client</small>
-            <strong>Client change</strong>
-            <span>Still reads userId</span>
-          </div>
-        </div>
-        <svg viewBox="0 0 68 94" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 15h21q12 0 12 12v8q0 12 12 12h23M0 79h21q12 0 12-12v-8q0-12 12-12" />
-        </svg>
-        <div className="home-node home-gate">
-          <small>ATLAS gate</small>
-          <strong>Combined tree</strong>
-          <span>Contract mismatch</span>
-        </div>
-      </div>
-      <figcaption id="diagram-caption">
-        Sample scenario. Both branches pass alone; the combined candidate does not.
-      </figcaption>
-    </figure>
-  );
-}
+const waitlistEnabled = process.env.NEXT_PUBLIC_ATLAS_WAITLIST === '1';
 
 export const metadata = publicMetadataFor('/');
 
@@ -53,118 +15,190 @@ export default function Home() {
   return (
     <>
       <Header landing />
-      <main id="main" className="atlas-home">
-        <section id="product" className="home-hero">
-          <div className="home-wrap home-hero-grid">
-            <div className="home-copy">
-              <span className="home-kicker">The integration layer for coding agents</span>
+      <main id="main" className="atlas-experience atlas-new-home">
+        <section id="product" className="experience-hero">
+          <div className="experience-wrap">
+            <div className="experience-hero-copy">
+              <a className="experience-pill" href="/downloads/">
+                <span>{betaTag}</span> Open-source beta
+              </a>
               <h1>
                 Parallel agents.
                 <br />
                 <em>One verified result.</em>
               </h1>
-              <p className="home-lede">
-                Git can merge two passing branches into broken code. ATLAS catches incompatible
-                TypeScript changes and checks the combined tree before it lands.
+              <p>
+                Run coding agents side by side. Catch the breaking changes Git misses and check the
+                combined code before it lands.
               </p>
-              <div className="home-actions">
-                <a className="home-primary" href="/demo/">
+              <div className="experience-actions">
+                <a className="experience primary-action" href="#atlas-lab">
+                  Run the sample
+                </a>
+                {waitlistEnabled && (
+                  <a className="experience secondary-action" href="#waitlist">
+                    Join the waitlist
+                  </a>
+                )}
+                <a className="experience secondary-action" href="/demo/">
                   Try the interactive demo
                 </a>
-                <a className="home-secondary" href="/docs/getting-started/">
+                <a className="experience secondary-action" href="/docs/getting-started/">
                   Quickstart
                 </a>
               </div>
-              <p className="home-note">Open source · Local-first · TypeScript beta</p>
             </div>
-            <Demo />
+            <ProductLab />
+            <details id="comparison">
+              <summary>Compare the raw terminal output</summary>
+              <figure className="experience-reveal" aria-label="Sample ATLAS integration checks">
+                <div className="experience-reveal-bar">
+                  <strong>Candidate review</strong>
+                  <span>auth-contract / sample repository</span>
+                </div>
+                <div className="experience-proof-layout">
+                  <div className="experience-review">
+                    <span className="experience-eyebrow">Branch inputs</span>
+                    <div className="experience-branch">
+                      <code>agent/auth</code>
+                      <b>Backend contract</b>
+                      <span>Typecheck passed</span>
+                    </div>
+                    <div className="experience-branch">
+                      <code>agent/client</code>
+                      <b>Client consumer</b>
+                      <span>Typecheck passed</span>
+                    </div>
+                    <div className="experience-gate">
+                      <span>ATLAS verification</span>
+                      <strong>Candidate rejected</strong>
+                    </div>
+                  </div>
+                  <Demo />
+                </div>
+                <figcaption>
+                  Simulated example. The two branches pass alone; their combined tree breaks
+                  TypeScript.
+                </figcaption>
+              </figure>
+            </details>
+            <div className="experience-toolstrip">
+              <span>Fits the workflow you use</span>
+              <b>Claude Code</b>
+              <b>Codex</b>
+              <b>Git</b>
+              <b>Docker verification</b>
+            </div>
           </div>
         </section>
-        <div className="home-stack">
-          <div className="home-wrap">
-            <span className="home-kicker">Built for your existing workflow</span>
-            <ul aria-label="Supported tools">
-              <li>Claude Code</li>
-              <li>Codex</li>
-              <li>Git</li>
-              <li>Docker verification</li>
-            </ul>
-          </div>
-        </div>
-        <section id="problem" className="home-section">
-          <div className="home-wrap home-proof">
-            <div className="home-copy">
-              <span className="home-kicker">What Git doesn’t check</span>
-              <h2>
-                Different files.
-                <br />
-                The same contract.
-              </h2>
+
+        <section id="problem" className="experience-section">
+          <div className="experience-wrap experience-story">
+            <div>
+              <span className="experience-eyebrow">The integration gap</span>
+              <h2>A clean merge can still break your code.</h2>
+            </div>
+            <div>
               <p>
-                One agent renames a field. Another adds a consumer for the old name. Nothing
-                overlaps in Git, but the changes break when combined.
+                One branch renames <code>userId</code>. The other adds a client that still reads it.
+                Git sees different files; ATLAS traces the shared contract.
               </p>
-              <a className="home-text-link" href="/demo/?scene=3">
-                Inspect the sample conflict
+              <a className="experience-link" href="/demo/?scene=3">
+                Follow the contract break
               </a>
             </div>
-            <MergeDiagram />
           </div>
         </section>
-        <section id="how" className="home-section home-workflow">
-          <div className="home-wrap">
-            <div className="home-copy">
-              <span className="home-kicker">How ATLAS works</span>
-              <h2>Verify the result you’ll actually land.</h2>
-              <p>
-                Detect the risk, review the affected changes, and run approved checks on the exact
-                candidate. Only a matching passing receipt makes it eligible for explicit staging.
-              </p>
+
+        <section id="how" className="experience-section experience-process">
+          <div className="experience-wrap">
+            <div className="experience-section-head">
+              <span className="experience-eyebrow">Inside the gate</span>
+              <h2>
+                Trace the change.
+                <br />
+                Verify the exact result.
+              </h2>
+              <p>From the first branch comparison to a receipt tied to the exact candidate tree.</p>
             </div>
             <Workflow />
           </div>
         </section>
-        <section id="capabilities" className="home-section">
-          <div className="home-wrap">
-            <div className="home-copy">
-              <span className="home-kicker">Product details</span>
-              <h2>Go from example to your own repo.</h2>
+
+        <section id="capabilities" className="experience-section">
+          <div className="experience-wrap">
+            <div className="experience-section-head">
+              <span className="experience-eyebrow">See it work</span>
+              <h2>Two ways into ATLAS.</h2>
             </div>
-            <div className="home-resources" id="benchmarks">
-              {resources.map(([title, description, href]) => (
-                <a key={href} href={href}>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </a>
-              ))}
-            </div>
-            <div className="home-integrations" id="integrations">
-              <p>The public demo uses fixtures. The core verification workflow runs locally.</p>
-              <a className="home-text-link" href="/integrations/">
-                Explore integrations
+            <div className="experience-paths">
+              <a href="/demo/" className="experience-path">
+                <span className="experience-eyebrow">Guided walkthrough</span>
+                <h3>Replay the conflict.</h3>
+                <p>Follow six steps from a clean baseline to a verified repair.</p>
+                <div className="experience-mini" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <span className="experience-link">Explore the scenario</span>
+              </a>
+              <a href="/dashboard/?sample=1" className="experience-path">
+                <span className="experience-eyebrow">Sample workspace</span>
+                <h3>Inspect the evidence.</h3>
+                <p>Open the dashboard and compare the passing and blocked example receipts.</p>
+                <div className="experience-mini receipts" aria-hidden="true">
+                  <span>
+                    fixture-incompatible <b>FAIL</b>
+                  </span>
+                  <span>
+                    fixture-compatible <b>PASS</b>
+                  </span>
+                </div>
+                <span className="experience-link">Open the dashboard</span>
               </a>
             </div>
           </div>
         </section>
-        <section className="home-section home-closing">
-          <div className="home-wrap">
-            <div className="home-copy">
-              <span className="home-kicker">ATLAS beta</span>
-              <h2>Keep parallel work moving.</h2>
-              <p>Check the combined code before it reaches your staging branch.</p>
+
+        {waitlistEnabled && <Waitlist />}
+        <section id="integrations" className="experience-section experience-start">
+          <div className="experience-wrap experience-story">
+            <div>
+              <span className="experience-eyebrow">Run it locally</span>
+              <h2>Try it in your own repo.</h2>
+              <p>
+                Source, Git history, and the local ledger stay on your machine in the core workflow.
+              </p>
+              <div className="experience-actions">
+                <a className="experience primary-action" href="/downloads/">
+                  Download beta
+                </a>
+                <a className="experience secondary-action" href="/docs/getting-started/">
+                  Read the quickstart
+                </a>
+              </div>
             </div>
-            <div className="home-actions">
-              <a className="home-primary" href="/downloads/">
-                Download beta
-              </a>
-              <a className="home-secondary" href={repository}>
-                View on GitHub
-              </a>
+            <div className="experience-install">
+              <span className="experience-eyebrow">With the ATLAS CLI installed</span>
+              <pre>{'$ atlas doctor\n$ atlas init\n$ atlas preflight agent/auth agent/client'}</pre>
+              <p>Use your own branch names. Review the local policy before running verification.</p>
+              <div id="benchmarks">
+                <a className="experience-link" href="/benchmarks/">
+                  Benchmarks
+                </a>
+                <a className="experience-link" href="/integrations/">
+                  Integrations
+                </a>
+              </div>
             </div>
           </div>
         </section>
       </main>
-      <footer className="home-footer">
+      <footer className="experience-footer">
         <b>atlas / AGENT INTEGRATION</b>
         <a href="/docs/">Documentation</a>
         <a href={repository}>GitHub</a>
