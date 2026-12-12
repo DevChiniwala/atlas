@@ -2,18 +2,17 @@
 
 ## Current review batch — 2026-12-12
 
-PR47 merged at b2daacd5d1b2aeb3dec525a2b5e6f12d74597fb0; automatic master
-CI48830315667 passes all four jobs. [Actual result](docs/evidence/pr47-master-ci-final.json).
-Do not repeat its release/native/Site7 work. Published beta.4 and Site7 remain
-at their separate sources below; the new homepage is not deployed.
+PR #50 integrated #48 and #49 by normal merge at
+9a03b0513efd15ee129573143e353a7c6a1d4a72. Its tree matches the synthetic
+merge tested by [run 48861312743](docs/evidence/pr50-ci-verified.json).
+All five archives passed digest and source checks. GitHub marks all three
+PRs merged. [Post-merge run](https://github.com/DevChiniwala/atlas/actions/runs/48969381955).
 
-The owner requested all open PRs reviewed/integrated and clean working trees.
-codex/pr-review-dec12 preserves original PR48 c338a1b and PR49 5431d10 ancestry
-in one candidate. PR48 Linux fails on an old heading; update all four consumers.
-Apply/test the declared Geist font. The README terminal must label its output
-illustrative, configure a valid policy before approval and use distinct compatible
-control refs. Correct graph API paths. Verify original font bytes/license and
-benchmark diagram claims. The candidate still needs local and protected CI checks.
+PR #51 was retargeted from the merged review branch to master. The initial
+Linux job failed on a retired dashboard label. The corrected source and
+[local check record](docs/evidence/pr51-local.json) are separate from release
+beta.4 and hosted Site 7. Check the latest GitHub head before continuing.
+Do not enable signups, publish a Site or issue a tag as part of this review.
 
 PR28 (Node26 definitions against supported Node22) and PR30 (incompatible TS7
 Compiler API) are closed with reasons, not merged. Dependabot major exclusions
@@ -68,12 +67,23 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
 
+- Reviewed #51 at 7c11e4b. Reproduced the live workspace appearing instead
+  of a requested sample receipt. Fixed sample routing in 6beb913 and verified
+  four routes with zero API calls while preserving an existing local session.
+  All six navigation buttons fit on phones. The shared browser checks cover
+  the real disclosure and named navigation, disconnection, token removal,
+  fragment-only reconnection and a deliberate return to the live workspace.
+- Tested 150 Node cases, Go tests and race tests across 16 packages, vet,
+  both builds, five temporary SQLite waitlist checks, 37 website checks,
+  19 Chromium inspections, 12 web checks, nine accessibility checks and
+  32 axe samples. Four samples had incomplete checks. No violations were
+  reported. See [exact commands](docs/evidence/pr51-local.json).
 - PR50 run48857640974 passed security/Windows/macOS but Linux benchmark fixture
   rename-field returned NOT_VERIFIED (expected FAIL); other23 matched. Its full
   report was not uploaded by the former success-only artifact step; root cause
   remains unverified. Preserve the current untracked benchmark report after
   failure and print failed fixture verdict/reason/check metadata. No gate or
-  expectation is weakened. Updated head needs all four green checks to merge.
+  expectation was weakened. Final head 3c8f0c3 passed all four required jobs.
 - Reviewed and normally merged PR #44 at 0df94bb (originals 24–27) and PR #45 at
   102405f (originals 29/31/39/40). Only #28/#30 remain held: Node 26 typings
   mismatch supported Node 22, and TS7 lacks the compatible Compiler API.
@@ -101,8 +111,8 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 ## Ownership and authorization
 
 All work/tools/caches/evidence stay on D:/OpenSource; use DevChiniwala only without
-switching global auth. atlas-beta4-release-record / codex/beta4-release-record owns
-this batch. atlas-beta4-release-dec11 is frozen at 27fb5bd; the independent release
+switching global auth. The current review checkout is atlas-pr-review-dec12.
+Preserve atlas-beta4-release-record at its original revision. atlas-beta4-release-dec11 is frozen at 27fb5bd; the independent release
 checkout atlas-beta4-build-dec11 is frozen at 619f3e4. The separate Site repo owns
 216d4a33b80430aa76890f721021e4f6f686c316; preserve its project ID and audience.
 
@@ -137,9 +147,9 @@ Enter-OpenSource.ps1 then explicitly select the owned checkout.
 - node scripts/hosted-integrity-smoke.mjs
 
 Fixture browser checks require approved ATLAS_DEMO_EVIDENCE. Preserve historical
-generated files and record exact new commands/source/time/hashes. Complete this
-promotion's own checks and normal integration, then prioritize reproducible
-user/adversarial reports and separately authorized real-provider/OpenCrawl trials.
+generated files and record exact new commands, source and outcomes. Check #51
+against the required jobs. Then prioritize safe retention, snapshot performance,
+clearer verification evidence and separately authorized provider trials.
 No repeat release/deployment or evidence-only PR loop is needed.
 
 ## Promotion local checks — 2026-12-11

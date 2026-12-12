@@ -1,0 +1,195 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-12T11:46:33.928Z",
+  "completed": true,
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 98
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 74
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- :(exclude)docs/evidence/**",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 90
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "NEXT_PUBLIC_ATLAS_WAITLIST": "1",
+      "exit_code": 0,
+      "duration_ms": 8548
+    },
+    {
+      "command": "node scripts/site-waitlist-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 7583
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_ms": 8945
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 15078
+    },
+    {
+      "command": "pnpm format:web:check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2929
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 117268
+    },
+    {
+      "command": "go test ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 100168
+    },
+    {
+      "command": "go test -race ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 188508
+    },
+    {
+      "command": "go vet ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1654
+    },
+    {
+      "command": "node scripts/demo.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 41733
+    },
+    {
+      "command": "node scripts/dashboard-origin-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 9869
+    },
+    {
+      "command": "node scripts/dashboard-inspection-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 13006
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 19044
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 18162
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2878
+    },
+    {
+      "command": "node scripts/website-audit.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 26503
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 214
+    },
+    {
+      "command": "node scripts/site-worker.mjs web/out dist/site-worker $ATLAS_SITE_ID",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1546
+    },
+    {
+      "command": "node scripts/site-worker-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 7490
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 693
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 130
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 116
+    }
+  ],
+  "source_commit": "6beb9134176e2ba10590849278d35ae3d1104718",
+  "diff_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "browser_provenance": "Loopback browser jobs use the recorded approved sample in docs/evidence/offline-demo.json. Dashboard origin and inspection use local mocks. No current Docker or hosted proof.",
+  "worktree_change_list_preserved": true,
+  "completed_at": "2026-12-12T11:56:26.312Z",
+  "platform": "Windows amd64",
+  "toolchain": {
+    "node": "22.24.0",
+    "pnpm": "10.33.2",
+    "go": "1.27.5",
+    "git": "2.53.0.windows.2"
+  },
+  "scope": "Clean local review checkout, including before and after reproduction with synthetic credentials. Executable paths normalized. NEXT_PUBLIC_ATLAS_WAITLIST defaults to 0. The static demo used ATLAS_EVIDENCE_FILE=dist/review-static-demo.json and no approved image. The browser lifecycle tests used ATLAS_DEMO_EVIDENCE=docs/evidence/offline-demo.json. Generated tracked reports were restored from their original bytes.",
+  "observations": {
+    "before": "Each sample receipt in a connected tab made four local API calls and displayed the local workspace.",
+    "after": "Both sample receipts selected the requested fixture. The graph and sample overview also remained isolated from the live session.",
+    "node_tests": 150,
+    "go_packages": 16,
+    "race_packages": 16,
+    "race_cached": 9,
+    "static_demo": [
+      "CONTRACT_BREAK / NOT_VERIFIED",
+      "NO_DETECTED_CONFLICT / NOT_VERIFIED"
+    ],
+    "browser": "Chrome 158.0.8127.108",
+    "dashboard_inspection": 19,
+    "origin_cases": 6,
+    "sample_routes": 4,
+    "website": 37,
+    "web": 12,
+    "accessibility": 9,
+    "axe_samples": 32,
+    "axe_violations": 0,
+    "axe_samples_with_incomplete_checks": 4,
+    "waitlist_temporary_sqlite": 5,
+    "deployed": false
+  }
+}
