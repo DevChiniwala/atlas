@@ -35,6 +35,9 @@ type Candidate struct {
 	Textual  bool
 	Messages string
 }
+
+const maxGitOutput = 32 << 20
+
 type capped struct {
 	buffer   bytes.Buffer
 	overflow bool
@@ -46,7 +49,7 @@ func (b *capped) Bytes() []byte  { return b.buffer.Bytes() }
 
 func (b *capped) Write(p []byte) (int, error) {
 	n := len(p)
-	if b.Len()+n > 32<<20 {
+	if b.Len()+n > maxGitOutput {
 		b.overflow = true
 		return n, nil
 	}
@@ -202,43 +205,6 @@ type Entry struct {
 	Data []byte
 }
 
-func (c *Candidate) Entries(ctx context.Context, oid string) ([]Entry, error) {
-	if !IsOID(oid) {
-		return nil, errors.New("invalid snapshot OID")
-	}
-	b, e := Run(ctx, c.Dir, nil, "ls-tree", "-rz", "--full-tree", oid)
-	if e != nil {
-		return nil, e
-	}
-	files := []Entry{}
-	total := 0
-	for _, entry := range bytes.Split(b, []byte{0}) {
-		if len(entry) == 0 {
-			continue
-		}
-		meta, path, ok := strings.Cut(string(entry), "\t")
-		f := strings.Fields(meta)
-		if !ok || len(f) != 3 {
-			return nil, errors.New("invalid tree entry")
-		}
-		if f[0] != "100644" && f[0] != "100755" {
-			return nil, fmt.Errorf("unsupported symlink/submodule: %s", path)
-		}
-		if !ValidPath(path) {
-			return nil, fmt.Errorf("unsupported path: %s", path)
-		}
-		v, e := Run(ctx, c.Dir, nil, "cat-file", "blob", f[2])
-		if e != nil {
-			return nil, e
-		}
-		total += len(v)
-		if total > 32<<20 || len(files) >= 10000 {
-			return nil, errors.New("snapshot exceeds analysis budget")
-		}
-		files = append(files, Entry{path, f[2], f[0], v})
-	}
-	return files, nil
-}
 func ValidPath(p string) bool {
 	if p == "" || !utf8.ValidString(p) || strings.ContainsAny(p, "\\:\x00") || strings.HasPrefix(p, "/") {
 		return false

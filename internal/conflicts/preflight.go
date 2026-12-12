@@ -48,13 +48,16 @@ func Preflight(ctx context.Context, c *gitops.Candidate) (Report, error) {
 		return r, nil
 	}
 	snapshots := map[string]map[string]string{}
-	for name, oid := range map[string]string{"base": c.Base, "left": c.Heads[0], "right": c.Heads[1], "candidate": c.Tree} {
-		files, e := c.Snapshot(ctx, oid)
+	// The first unavailable snapshot is part of the report. Keep it deterministic.
+	for _, input := range []struct{ name, oid string }{
+		{"base", c.Base}, {"left", c.Heads[0]}, {"right", c.Heads[1]}, {"candidate", c.Tree},
+	} {
+		files, e := c.Snapshot(ctx, input.oid)
 		if e != nil {
 			r.Reason = e.Error()
 			return r, nil
 		}
-		snapshots[name] = files
+		snapshots[input.name] = files
 	}
 	worker := Worker()
 	if worker == "" {
