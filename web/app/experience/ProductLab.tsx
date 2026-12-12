@@ -114,7 +114,7 @@ export default function ProductLab({ deepLink = false }: { deepLink?: boolean })
     ? '/dashboard/?receipt=fixture-compatible'
     : index === 3
       ? '/dashboard/?receipt=fixture-incompatible'
-      : '/dashboard/?view=Graph';
+      : '/dashboard/?view=Graph&sample=1';
 
   const nodeInfo = {
     backend: [

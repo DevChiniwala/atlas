@@ -146,7 +146,7 @@ export default function Home() {
                 </div>
                 <span className="experience-link">Explore the scenario</span>
               </a>
-              <a href="/dashboard/" className="experience-path">
+              <a href="/dashboard/?sample=1" className="experience-path">
                 <span className="experience-eyebrow">Sample workspace</span>
                 <h3>Inspect the evidence.</h3>
                 <p>Open the dashboard and compare the passing and blocked example receipts.</p>

@@ -26,7 +26,7 @@ export default function Page() {
                 verify the repair.
               </p>
             </div>
-            <a className="experience secondary-action" href="/dashboard/">
+            <a className="experience secondary-action" href="/dashboard/?sample=1">
               Open sample dashboard
             </a>
           </div>

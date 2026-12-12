@@ -9,6 +9,7 @@ export default function WorkspaceRail({
   graph?: GraphView;
   setTab: (tab: string) => void;
 }) {
+  const links = graph?.edges?.length ?? 0;
   const passed = state.receipts.filter((receipt) => receipt.verdict === 'PASS').length;
   const blocked = state.receipts.filter((receipt) => receipt.verdict === 'FAIL').length;
   const stops = [
@@ -22,7 +23,7 @@ export default function WorkspaceRail({
     ],
     [
       'Contract graph',
-      graph ? `${graph.edges?.length ?? 0} recorded links` : 'Evidence not loaded',
+      graph ? `${links} recorded link${links === 1 ? '' : 's'}` : 'Evidence not loaded',
       'Graph',
     ],
     [

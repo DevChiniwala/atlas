@@ -151,6 +151,9 @@ try{
   for(const width of [320,390,768]){
     await page.setViewportSize({width,height:840});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`dashboard overflow at ${width}`);
+    const nav=page.getByRole('navigation',{name:'Dashboard sections'});
+    assert.equal(await nav.getByRole('button').count(),6);
+    assert.ok(await nav.evaluate(el=>el.scrollWidth<=el.clientWidth),`dashboard sections hidden at ${width}`);
   }
   checks.push('dashboard stays within 320–768px viewports');
   await page.setViewportSize({width:1440,height:1000});
