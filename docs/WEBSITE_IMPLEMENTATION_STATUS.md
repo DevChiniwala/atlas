@@ -3,7 +3,8 @@
 ## Source changes on 2026-12-12
 
 [PR #50](evidence/pr50-ci-verified.json) integrated the homepage and README.
-[PR #51 local checks](evidence/pr51-local.json) cover the simulated Product Lab,
+PR #51 merged as `0195731` after the [tested merge](evidence/pr51-ci-verified.json)
+and protected master produced the same tree. [Local checks](evidence/pr51-local.json) cover the simulated Product Lab,
 local and sample session separation, six visible mobile sections, both themes
 and the optional [waitlist](WEBSITE_WAITLIST.md). Its default build has no
 signup route. The new browser scripts target this updated UI. Use the original

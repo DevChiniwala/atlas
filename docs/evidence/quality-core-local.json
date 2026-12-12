@@ -1,0 +1,270 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-12T17:00:10.371Z",
+  "completed": true,
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 70,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 54,
+      "stdout_sha256": "960a7b294c5aeef09e50d3a000d2120f357e90070516e31b7740ef0ad60c6112",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- :(exclude)docs/evidence/**",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 69,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_ms": 30938,
+      "stdout_sha256": "4f43d24446e888ab04cb4432a86e2d6588deef2c595e85b56816a0dda5f64f4f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 859,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2035,
+      "stdout_sha256": "48da1b870bd703ea7a51c4c1bb2eb6b4ed0323fa17cdc99f81fde481fa400bc4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 83076,
+      "stdout_sha256": "32db9fdf71ba7ade0927800b1d18d248fa1e36cec627448eeceef1b0f8ff38a4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 80326,
+      "stdout_sha256": "dfa60f862eecc89fe13032e6745eb47b52cd6dbca44b6a1d03199119cfa137c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test -race ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 91707,
+      "stdout_sha256": "d458550be2ace44e828221fcaadf7f828f5c5f79ca0f72776e15aa703cf8f0e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go vet ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 953,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/demo.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 26652,
+      "stdout_sha256": "0d3265af31625f2c1ef5fcf0c4c7777f995d03cbfb45f96133e8d761cdb8c638",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-origin-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 7059,
+      "stdout_sha256": "090dd47c434f3e0663cdb038188f0bc38b854126306fff26a80d43c24f8642fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-inspection-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 11773,
+      "stdout_sha256": "0b8c83e329d07ad4d343a1f8480881c2b5818e9a37874892a92fc578b244741c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 15771,
+      "stdout_sha256": "c91d1db758184696b9cca8673307ba20069fb7893fb6e316988d5989a00c4f01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 13222,
+      "stdout_sha256": "a586664a76cced3d1d53e8361c9d35e59a70fb29e6075a24beaa8be534cbb567",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2141,
+      "stdout_sha256": "1d9b4c48b177fbf9edce9175959070e3067a9d568c73752fc167078c14fbf50d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-audit.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 17136,
+      "stdout_sha256": "26da7ca2ecc23a99f024ca7f1f7d2dffe47e0e3db588995164012b633dc9a8dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 160,
+      "stdout_sha256": "d3cb3f8b6a4dd64946a65390d9367de293ed20a2eb4c76c6d7cce868731bdcc9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/site-worker.mjs web/out dist/site-worker $ATLAS_SITE_ID",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1115,
+      "stdout_sha256": "0996e876bdc71e3c15d30ffed21f23673748f44c93997bc362e891071dc714cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/site-worker-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 4794,
+      "stdout_sha256": "ee729d2da93abe6fa40755707129d7cc7759165452fa78bf3f0751cbeaeb25dc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 389,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 84,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 90,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_commit": "47df2f45554f87f554991ca1534b660130a08faf",
+  "diff_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "browser_provenance": "Loopback browser jobs use the recorded approved sample in docs/evidence/offline-demo.json. Dashboard origin and inspection use local mocks. No current Docker or hosted proof.",
+  "worktree_change_list_preserved": true,
+  "completed_at": "2026-12-12T17:06:41.033Z",
+  "results": {
+    "go_packages": 16,
+    "go_cached": 5,
+    "race_packages": 16,
+    "race_cached": 5,
+    "node_tests_passed": 150,
+    "offline": [
+      {
+        "fixture": "incompatible",
+        "classification": "CONTRACT_BREAK",
+        "verdict": "NOT_VERIFIED"
+      },
+      {
+        "fixture": "compatible",
+        "classification": "NO_DETECTED_CONFLICT",
+        "verdict": "NOT_VERIFIED"
+      }
+    ],
+    "dashboard_inspection": 19,
+    "origins": 6,
+    "chrome": "158.0.8127.108",
+    "web": 12,
+    "accessibility": 9,
+    "website_v2": 37,
+    "axe": {
+      "samples": 32,
+      "violations": 0,
+      "incomplete": [
+        [
+          "/",
+          "dark",
+          [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        ],
+        [
+          "/demo/",
+          "dark",
+          [
+            "aria-prohibited-attr"
+          ]
+        ],
+        [
+          "/",
+          "light",
+          [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        ],
+        [
+          "/demo/",
+          "light",
+          [
+            "aria-prohibited-attr"
+          ]
+        ]
+      ],
+      "samples_without_incomplete_field": 6
+    }
+  },
+  "environment": {
+    "os": "Windows x64",
+    "node": "22.24.0",
+    "go": "1.27.5",
+    "pnpm": "10.33.2",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_ATLAS_WAITLIST": "0",
+    "ATLAS_DEMO_EVIDENCE": "docs/evidence/offline-demo.json",
+    "ATLAS_EVIDENCE_FILE": "dist/review-static-demo.json",
+    "ATLAS_TEST_IMAGE": "unset"
+  },
+  "hash_scope": "Standard output and error as UTF-8 after removal of token values. Absolute tool and checkout paths normalized in commands. Generated evidence was saved privately and original tracked records restored."
+}

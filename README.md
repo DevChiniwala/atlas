@@ -27,6 +27,11 @@
 
 ---
 
+> [!WARNING]
+> **Avoid `atlas prune` on beta.4, including `--dry-run`.** That binary can
+> delete old records immediately. [Preview-first retention](docs/PROTOCOL.md#local-retention)
+> requires a build from the updated source.
+
 > [!NOTE]
 > **[ATLAS v0.1.0-beta.4](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4) is published** (source `619f3e4`). All eight immutable release assets, SHA-256 checksums, GitHub build provenance attestations, CycloneDX 1.6 SBOM (238 components), and five native cross-platform archives have verified evidence. The [public website and fixture dashboard](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) (Site version 7) is live with verified 97-asset integrity, security headers, and browser checks. Earlier `v0.1.0-beta.1` packages retain their disclosed [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md). See [implementation status and limits](docs/IMPLEMENTATION_STATUS.md).
 
@@ -97,6 +102,11 @@ pnpm demo
 
 > [!TIP]
 > On Windows, build `bin/atlas.exe` (`go build -o bin/atlas.exe ./cmd/atlas`) and invoke `.\bin\atlas.exe`. Keep the binary inside `bin/` because it locates the trusted TypeScript analyzer (`analyzers/typescript/`) and adapters (`adapters/`) relative to that executable path.
+
+In a source build, `./bin/atlas doctor --text` summarizes local tools.
+With two committed branches, add `--text` to `preflight` to see the changed
+contract, consumer and next step. `verify` and `receipt show` also support
+this view. JSON remains the default. These flags are absent from beta.4.
 
 The terminal plate above is an illustration, not captured output. Configure a
 valid local image and required checks before approving a policy. The conflict
@@ -228,11 +238,6 @@ To analyze and verify your own repository (never modifies your active checkout; 
 ./bin/atlas --repo /path/to/project graph coverage src/auth.ts AuthService # PASS receipts covering symbol
 ./bin/atlas --repo /path/to/project inspect --branch agent/a              # branch-scoped graph view
 ```
-
-**Beta.4 retention warning.** Avoid running `atlas prune` with beta.4. It deletes
-records immediately, even with `--dry-run`. The preview and journal protections
-described in [local retention](docs/PROTOCOL.md#local-retention) require a build
-from the updated source.
 
 Verification writes receipt, event, and graph projection inside a single SQLite WAL transaction (`ReceiptWith`). Projection errors roll back the receipt transaction so CLI, API, and MCP views stay consistent. Coordination claims (`claim acquire|renew|release`) are single-host advisory epoch-fenced leases; `intent conflicts` scans up to `500` active intents (`1,000` risk cap) for advisory `POTENTIAL_SEMANTIC_CONFLICT` warnings.
 

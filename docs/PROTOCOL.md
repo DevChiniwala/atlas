@@ -51,7 +51,21 @@ runtime also enforces bounded regular UTF-8 files, portable paths and license re
 The published snapshot/import.json records capture provenance. See DEPENDENCY_IMPORT.md
 for selection, native tsconfig mapping, commit requirements and crash recovery.
 
-CLI responses use JSON. `--repo PATH` chooses a local repository. `--json` and `--no-color` are accepted; JSON is currently the only report renderer. Branch inputs are local branch names or full `refs/heads/` refs, never shell commands. Exactly two distinct branches and one merge base are supported.
+Reports default to JSON. Use `--repo PATH` to choose a local repository.
+`--json` and `--no-color` remain accepted. Branch inputs are local names or
+full `refs/heads/` refs. Preflight and verification compare exactly two
+distinct branches with one merge base.
+
+Source builds also accept `--text` on `doctor`, `preflight`, `verify` and
+`receipt show`. Use a single format per command. Text output summarizes
+the first four new diagnostics, three changes, two consumer references per
+change and three analysis limitations. It escapes terminal control characters
+and shortens individual fields. Check logs, command arguments and cached
+history excerpts stay out of the summary. Use the default JSON report for
+full evidence and automation. Command and configuration errors still return
+JSON. The choice of renderer leaves the exit status and the stored receipt
+unchanged. Retrieving a failed or incomplete receipt successfully exits 0.
+Inspect its `verdict` before making any decision.
 
 Exit codes: 0 successful operation or no static conflict detected; 1 detected conflict, failed verification or refused landing; 2 invalid invocation/configuration; 3 UNKNOWN static analysis or NOT_VERIFIED gate; 4 execution/environment failure. Exit 0 from preflight is not permission to land.
 
@@ -112,7 +126,8 @@ API jobs are not durable across server restarts; receipts/events are durable. Au
 - `atlas graph affected PATH NAME`: which active sessions have changesets depending on the named contract. Exit 1 if any are affected.
 - `atlas graph stale`: decisions whose referenced contract signature no longer matches the latest. Exit 1 if any are stale.
 - `atlas graph coverage PATH NAME`: which receipts verified edges involving the named symbol.
-- `atlas inspect --branch NAME`: branch-scoped graph view filtered by matching sessions.
+- `atlas inspect --branch NAME` selects the exact local branch. `fix` and `refs/heads/fix` are equivalent. `team/fix` is a separate branch.
+
 ### Local retention
 
 **Source only.** The published beta.4 implementation deletes records immediately

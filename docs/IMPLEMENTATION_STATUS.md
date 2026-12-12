@@ -2,6 +2,30 @@
 
 ## Quality review on 2026-12-12
 
+**Integrated website source.** #51 merged normally at 0195731. The [review
+record](evidence/pr51-ci-verified.json) matches all five archive digests and the
+actual master tree. [Protected master run](https://github.com/DevChiniwala/atlas/actions/runs/48999482788).
+Hosted Site 7 and public beta.4 remain separate. Avoid `atlas prune` on
+beta.4, including `--dry-run`.
+
+**Local source checks.** [23 commands on clean 47df2f4](evidence/quality-core-local.json)
+passed. Go tests and race each covered 16 packages (five cached). Vet, 150
+Node tests, static export, formatting, 19 Chromium dashboard checks, six
+origin cases, 37 website checks, 12 web smoke checks, nine accessibility
+checks and workflow lint passed. Axe reported zero violations over 32 samples.
+Four samples had recorded incomplete items and six lacked an incomplete
+field. The no-image demo returned CONTRACT_BREAK and NO_DETECTED_CONFLICT
+with NOT_VERIFIED receipts. No current local Docker result is inferred.
+
+**Git and CLI.** [Snapshot timings and commands](BENCHMARKS.md#snapshot-reader)
+show an unchanged normalized report for the 128-file scenario. Uncached
+`go test -count=1 ./internal/gitops ./internal/conflicts ./internal/verification ./internal/sandbox`
+covered bounded frames, repeated blobs, binary content, SHA-1/SHA-256, rejected
+paths and cancellation. The terminal view preserves JSON defaults and exit
+codes. Branch inspection now distinguishes `fix` from `team/fix`. A separate
+local probe exercised `doctor --text`, both preflights and both no-image
+verification/receipt round trips, including TS2339 at the affected consumer.
+
 Source changes make event retention preview-first and preserve the landing
 journal. New regressions failed against the earlier implementation. The
 isolated rerun preserved all seven rows in preview, rejected missing day values
@@ -121,8 +145,8 @@ board writes, billing/global-agent changes or announcements occurred.
 
 ## Next action
 
-Verify the current GitHub head and integrated tree for #51, then review
-retention, performance and verification usability. Keep Go 1.27.5, Node
+Review the exact protected CI for the retention and snapshot changes. Verify
+fresh dashboard consent, stale branches, expiry and incomplete evidence. Keep Go 1.27.5, Node
 22.24.0, pnpm 10.33.2 and the separately published release records intact.
 
 ## Promotion local checks — 2026-12-11
