@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
@@ -11,7 +12,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/verification"
 )
 
-func preflightCommand(ctx context.Context, r gitops.Repository, c *gitops.Candidate, s *ledger.Store, contextTask string) int {
+func preflightCommand(ctx context.Context, c *gitops.Candidate, s *ledger.Store, contextTask string, asText bool) int {
 	report, e := conflicts.Preflight(ctx, c)
 	if e != nil {
 		return failure(e, 4)
@@ -40,7 +41,11 @@ func preflightCommand(ctx context.Context, r gitops.Repository, c *gitops.Candid
 	if contextTask != "" && enriched["historical_context"] == nil {
 		enriched["historical_context"] = map[string]any{"status": "UNAVAILABLE", "authority": "untrusted_support_only", "network_used": false}
 	}
-	output(enriched)
+	if asText {
+		printPreflight(os.Stdout, report, enriched)
+	} else {
+		output(enriched)
+	}
 	switch report.Classification {
 	case "CONTRACT_BREAK", "TEXTUAL_CONFLICT":
 		return 1
@@ -51,7 +56,7 @@ func preflightCommand(ctx context.Context, r gitops.Repository, c *gitops.Candid
 	}
 }
 
-func verifyCommand(ctx context.Context, c *gitops.Candidate, r gitops.Repository, s *ledger.Store, target string) int {
+func verifyCommand(ctx context.Context, c *gitops.Candidate, r gitops.Repository, s *ledger.Store, target string, asText bool) int {
 	p, e := verification.Load(r.Root)
 	if e != nil {
 		return failure(e, 2)
@@ -60,7 +65,11 @@ func verifyCommand(ctx context.Context, c *gitops.Candidate, r gitops.Repository
 	if e != nil {
 		return failure(e, 4)
 	}
-	output(v)
+	if asText {
+		printReceipt(os.Stdout, v)
+	} else {
+		output(v)
+	}
 	switch v.Verdict {
 	case "PASS":
 		return 0
@@ -71,7 +80,7 @@ func verifyCommand(ctx context.Context, c *gitops.Candidate, r gitops.Repository
 	}
 }
 
-func receiptCommand(s *ledger.Store, pos []string) int {
+func receiptCommand(s *ledger.Store, pos []string, asText bool) int {
 	if len(pos) != 3 || pos[1] != "show" {
 		return failure(fmt.Errorf("usage: receipt show ID"), 2)
 	}
@@ -79,7 +88,11 @@ func receiptCommand(s *ledger.Store, pos []string) int {
 	if e := s.ReadReceipt(pos[2], &v); e != nil {
 		return failure(e, 2)
 	}
-	output(v)
+	if asText {
+		printReceipt(os.Stdout, v)
+	} else {
+		output(v)
+	}
 	return 0
 }
 

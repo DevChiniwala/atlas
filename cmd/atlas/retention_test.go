@@ -16,7 +16,6 @@ func commandOutput(t *testing.T, args ...string) (int, string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer out.Close()
 	original := os.Stdout
 	defer func() { os.Stdout = original }()
 	os.Stdout = out

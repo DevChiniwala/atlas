@@ -50,14 +50,16 @@ func command(ctx context.Context, args []string) int {
 	for i := 0; i < len(args); i++ {
 		a := args[i]
 		switch a {
-		case "--apply", "--accept-execution", "--repo", "--target", "--receipt", "--context-task":
+		case "--text", "--apply", "--accept-execution", "--repo", "--target", "--receipt", "--context-task":
 			if seen[a] {
 				return failure(fmt.Errorf("duplicate option %s", a), 2)
 			}
 			seen[a] = true
 		}
 		switch a {
-		case "--json", "--no-color":
+		case "--json":
+			seen[a] = true
+		case "--text", "--no-color":
 		case "--verbose":
 			verbose = true
 		case "--repo", "--target", "--receipt", "--context-task":
@@ -110,6 +112,10 @@ func command(ctx context.Context, args []string) int {
 			return failure(err, 2)
 		}
 	}
+	asText := seen["--text"]
+	if asText && (seen["--json"] || (pos[0] != "preflight" && pos[0] != "verify" && pos[0] != "receipt" && pos[0] != "doctor")) {
+		return failure(errors.New("use --text alone for doctor, preflight, verify or receipt show"), 2)
+	}
 	if contextTask != "" && pos[0] != "preflight" {
 		return failure(fmt.Errorf("--context-task is only supported by preflight"), 2)
 	}
@@ -137,13 +143,17 @@ func command(ctx context.Context, args []string) int {
   board reconcile ID [--message-id NUMBER] [--expect HASH --accept-read]
   board observations ID
   task create TITLE | task update ID STATUS
-  intent publish TASK AGENT SCOPE OPERATION
+  intent publish TASK AGENT SCOPE OPERATION | intent conflicts
+  inspect --branch NAME | graph | graph stale
+  graph affected PATH NAME | graph coverage PATH NAME
   claim acquire AGENT SCOPE TTL | claim renew|release AGENT SCOPE EPOCH TTL
   agents list | agents install|uninstall claude [--apply]
   agents run codex PROMPT | agent-event claude | agent-event codex SESSION
   connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply]
   prune [--older-than DAYS] [--dry-run | --apply]  (preview by default)
-JSON output; --json and --no-color accepted. --verbose enables debug logging to stderr.
+Use --text on doctor, preflight, verify or receipt show for a short report.
+Reports default to JSON. Use --json explicitly for automation. --no-color is accepted.
+--verbose enables debug logging to stderr.
 Preflight never runs repository scripts. Verify requires an approved container policy.
 Provider execution is explicit and may incur costs.`)
 		return 0
@@ -156,7 +166,7 @@ Provider execution is explicit and may incur costs.`)
 		}
 		return 0
 	case "doctor":
-		return doctor(ctx, repo)
+		return doctor(ctx, repo, asText)
 	case "connect":
 		if len(pos) != 3 || pos[1] != "opencrawl" {
 			return failure(fmt.Errorf("connect opencrawl ENDPOINT"), 2)
@@ -240,14 +250,21 @@ Provider execution is explicit and may incur costs.`)
 			if le == nil {
 				defer ls.Close()
 			}
-			return preflightCommand(ctx, r, c, ls, contextTask)
+			return preflightCommand(ctx, c, ls, contextTask, asText)
 		}
 		s, e := ledger.Open(r.Common)
 		if e != nil {
 			return failure(e, 4)
 		}
 		defer s.Close()
-		return verifyCommand(ctx, c, r, s, target)
+		return verifyCommand(ctx, c, r, s, target, asText)
+	}
+	var branch string
+	if pos[0] == "inspect" {
+		branch, e = inspectionBranch(pos)
+		if e != nil {
+			return failure(e, 2)
+		}
 	}
 	s, e := ledger.Open(r.Common)
 	if e != nil {
@@ -267,9 +284,9 @@ Provider execution is explicit and may incur costs.`)
 	case "graph":
 		return graphCommand(ctx, s, pos)
 	case "inspect":
-		return inspectCommand(s, pos)
+		return inspectCommand(s, branch)
 	case "receipt":
-		return receiptCommand(s, pos)
+		return receiptCommand(s, pos, asText)
 	case "land":
 		return landCommand(ctx, r, s, receipt, target)
 	case "config":
@@ -513,12 +530,15 @@ func connectionStatus(ctx context.Context, repo string) string {
 		return "repository unavailable"
 	}
 	c, e := connections.Read(r.Common)
+	if errors.Is(e, os.ErrNotExist) {
+		return "not connected"
+	}
 	if e != nil {
-		return "not connected (reconnect to migrate legacy configuration)"
+		return "not connected (saved configuration unavailable or invalid)"
 	}
 	return c.Status + " (last discovery " + c.CheckedAt + "; current connectivity not probed)"
 }
-func doctor(ctx context.Context, repo string) int {
+func doctor(ctx context.Context, repo string, asText bool) int {
 	tools := []map[string]any{}
 	missing := false
 	for _, name := range []string{"git", "node", "docker", "claude", "codex"} {
@@ -557,7 +577,12 @@ func doctor(ctx context.Context, repo string) int {
 			break
 		}
 	}
-	output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": analyzerHealthy(ctx), "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": providerAuth, "verification": "NOT_VERIFIED"})
+	analyzer := analyzerHealthy(ctx)
+	if asText {
+		printDoctor(os.Stdout, tools, analyzer, opencrawlStatus)
+	} else {
+		output(map[string]any{"schema_version": "1", "tools": tools, "analyzer_available": analyzer, "opencrawl": opencrawlStatus, "agent_adapters": map[string]any{"claude": agents.CapabilitiesFor("claude"), "codex": agents.CapabilitiesFor("codex")}, "provider_authentication": providerAuth, "verification": "NOT_VERIFIED"})
+	}
 	if missing {
 		return 4
 	}

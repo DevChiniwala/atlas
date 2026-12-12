@@ -8,19 +8,23 @@ import (
 	"github.com/DevChiniwala/atlas/internal/ledger"
 )
 
-func inspectCommand(s *ledger.Store, pos []string) int {
-	branch := ""
-	for i, a := range pos[1:] {
-		if a == "--branch" && i+2 <= len(pos[1:]) {
-			branch = pos[i+2]
-		}
-	}
-	if branch == "" && len(pos) > 1 {
+func inspectionBranch(pos []string) (string, error) {
+	var branch string
+	switch {
+	case len(pos) == 3 && pos[1] == "--branch":
+		branch = pos[2]
+	case len(pos) == 2:
 		branch = pos[1]
 	}
-	if branch == "" {
-		return failure(fmt.Errorf("usage: inspect --branch NAME"), 2)
+	short := strings.TrimPrefix(branch, "refs/heads/")
+	if short == "" || strings.HasPrefix(short, "--") {
+		return "", fmt.Errorf("usage: inspect --branch NAME")
 	}
+	return branch, nil
+}
+
+func inspectCommand(s *ledger.Store, branch string) int {
+	short := strings.TrimPrefix(branch, "refs/heads/")
 	svc := graph.Service{Store: s}
 	view, e := svc.FullGraph()
 	if e != nil {
@@ -28,7 +32,7 @@ func inspectCommand(s *ledger.Store, pos []string) int {
 	}
 	var matchedSessions []graph.Session
 	for _, sess := range view.Sessions {
-		if strings.HasSuffix(sess.BranchRef, "/"+branch) || sess.BranchRef == branch {
+		if strings.TrimPrefix(sess.BranchRef, "refs/heads/") == short {
 			matchedSessions = append(matchedSessions, sess)
 		}
 	}
