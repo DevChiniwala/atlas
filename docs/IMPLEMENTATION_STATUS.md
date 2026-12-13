@@ -1,5 +1,58 @@
 # Implementation status
 
+## Dashboard review on 2026-12-13
+
+**Integrated.** [PR #53](https://github.com/DevChiniwala/atlas/pull/53)
+merged at `fc3546c` with the [tested tree and five matching archives](evidence/pr53-ci-verified.json).
+The [master run](https://github.com/DevChiniwala/atlas/actions/runs/49096485072)
+passed security, Windows and macOS. Linux timed out in the fragment reconnect
+check after disconnect. The exact timeout did not reproduce locally. A new
+regression failed on the earlier flow because it reloaded the document.
+Connection changes now remount only the workspace, scrub the fragment and
+clear the old projection before the new response. The regression also
+covers a delayed state reply and blocked session storage.
+
+**Implemented in source.** Inspect a committed pair, filter diagnostics,
+carry both names and commits into review, check policy and approve one job.
+A detected pre-submit change clears consent. The client compares returned
+receipt inputs and policy with reviewed values in the active review. Job
+polling can resume across a reload without resubmission. Saved receipt
+lookup, links and export work independently of the job lifetime.
+
+The graph groups contracts by recorded session with one to three columns,
+a keyboard table, scoped filters and dependency navigation across pages.
+Browser tests use 75 sessions and contracts, changed policy and refs,
+rate limiting, missing jobs, a malformed PASS, partial query errors and
+expired authorization. Periodic state and graph reads pause when hidden.
+
+**Local evidence.** All 25 commands on `311158b` passed. This includes
+two static exports, 152 Node tests, 17 Go packages with race checks (cached),
+vet, 35 dashboard inspection checks, six origin scenarios, 41 website checks,
+12 web and nine accessibility checks. Axe reported no violations or incomplete
+items across 32 route and theme combinations. The no-image demo reported
+CONTRACT_BREAK and NO_DETECTED_CONFLICT with two NOT_VERIFIED receipts.
+A separate
+`go test -race -count=1 ./...` passed all 17 packages uncached. A private
+Playwright probe found zero violations or incomplete items across 14 expanded
+dashboard states. Three mock sessions completed 40 reconnects each.
+The [run record](evidence/quality-ui-local.json) preserves the earlier failed
+timeout test, its correction, the graph import error and the successful rerun.
+A discovery timeout sends no board call. A timeout after sending leaves
+delivery uncertain. Tests use loopback mocks. No external write occurred.
+
+**Public check.** [Site 8](WEBSITE_DEPLOYMENT.md) superseded Site 7. All
+100 assets, five headers, 12 public routes, both themes and fixture isolation
+passed. The published interface still uses the direct terminal and links
+beta.4. The newer dashboard and Product Lab are source changes. **Avoid
+`atlas prune` on beta.4, even with `--dry-run`.**
+
+**Partial.** V1 job submission accepts refs and resolves them asynchronously.
+A client recheck cannot close the race. Reload restores the running ID,
+without restoring the full previous review. Graph paging does not reduce
+the size of state or graph responses. Automated checks do not certify
+accessibility. See the [quality plan](QUALITY_PLAN.md) for measured costs,
+proposed acceptance tests and the next beta.
+
 ## Receipt correctness on 2026-12-13
 
 **Integrated.** [PR #52](https://github.com/DevChiniwala/atlas/pull/52) merged normally
@@ -35,7 +88,7 @@ Docker engine and real provider workflows remain unverified here.
 **Integrated website source.** #51 merged normally at 0195731. The [review
 record](evidence/pr51-ci-verified.json) matches all five archive digests and the
 actual master tree. [Protected master run](https://github.com/DevChiniwala/atlas/actions/runs/48999482788).
-Hosted Site 7 and public beta.4 remain separate. Avoid `atlas prune` on
+Site 7 was a separate deployment from beta.4. Avoid `atlas prune` on
 beta.4, including `--dry-run`.
 
 **Local source checks.** [23 commands on clean 47df2f4](evidence/quality-core-local.json)
@@ -110,7 +163,8 @@ report digests, clean source/script and job timing are verified. These are stati
 and mock checks, separate from real Linux CI Docker execution and live providers.
 [Native proof](evidence/beta4-native-published-five.json).
 
-Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+[Site 8](evidence/site8-hosted.json) superseded this deployment.
+Historical Site 7 succeeded at 2026-12-11T16:07:24.528003+00:00, from
 separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
 anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
 12 public routes, both themes at 320–3840px, mobile navigation, five download
@@ -131,7 +185,7 @@ individual PASS/combined FAIL and PASS, and four required Docker regressions pas
 Three mocked-API browsers pass19 checks each; web 12/a11y 9/site 30/axe 32 have zero
 selected-case violations. Incomplete findings remain; this is not certification.
 [Final public integration proof](https://github.com/DevChiniwala/atlas/pull/45#issuecomment-7616696854).
-Original29/31/39/40 are merged. Only28/30 remain held; do not repeat integrations.
+PRs #29, #31, #39 and #40 merged. PRs #28 and #30 later closed without a merge.
 
 Real source fixes cover init aliases, repeated-clock task events, rollback,
 correct task exits and API query-log privacy. Root-relative handles reject
@@ -160,7 +214,7 @@ addresses. Hosted D1 storage, delivery and abuse controls remain untested.
 
 ## Blocked and unverified
 
-- Held PR #28 Node 26 typings and #30 incompatible TS7 are excluded with reasons.
+- Closed PRs #28 and #30 document the Node 26 and TypeScript 7 compatibility gaps.
 - Authenticated Claude/Codex calls await cost approval; real OpenCrawl awaits an
   endpoint. Local mocks/auth status do not establish interoperability.
 - Local container checks without an approved image skip honestly; missing
@@ -175,10 +229,9 @@ board writes, billing/global-agent changes or announcements occurred.
 
 ## Next action
 
-Check the protected CI for the receipt reads and staging gate. Follow with
-the dashboard handoff, stale branch and policy warnings, accessible graph
-and large-history tests. Keep the beta.4 prune warning until a separately
-authorized replacement package is verified.
+Test a prior-format ledger upgrade on a disposable copy and rehearse a
+fresh install. Keep the beta.4 warning visible until a separately authorized
+replacement is verified. See [quality priorities](QUALITY_PLAN.md).
 
 ## Promotion local checks — 2026-12-11
 

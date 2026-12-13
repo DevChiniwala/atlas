@@ -1,21 +1,25 @@
 # Roadmap
 
-Published beta.4 from 619f3e4 packages the reviewed init/task/privacy/React fixes,
-retaining Go 1.27.5/Node 22.24.0 security pins and TypeScript 6.0.3. All eight
-actual assets/provenance, actual 238-component structural SBOM (format assertions
-off), five native packages and Site 7 hosted checks pass.
-[Acceptance map](RELEASE_AUDIT.md), [current status](IMPLEMENTATION_STATUS.md).
+Start with the [ranked quality plan](QUALITY_PLAN.md) for effort estimates,
+acceptance tests and reasons to defer larger changes. [Implementation status](IMPLEMENTATION_STATUS.md)
+and the [release audit](RELEASE_AUDIT.md) distinguish available builds.
 
-Finish this native PR-pin/docs promotion through its own checked normal PR.
-No new runtime tag or Site deployment is needed. Prior releases remain immutable;
-beta.1's advisory stays disclosed. Hold incompatible Node26 typings/TS7 proposals.
+1. **Corrective beta.** The published beta.4 predates preview-first cleanup
+   and receipt integrity fixes. **Avoid `atlas prune` on beta.4, even with
+   `--dry-run`.** Verify upgrades using a copy of an older ledger, then
+   package the reviewed source and validate all five native archives.
+   Release and Site updates require separate approval. Preserve all prior assets.
+2. **First successful integration.** Help a developer diagnose an incomplete
+   policy, locate the affected caller, approve one run and find its receipt.
+   Test the flow with five willing users before expanding the setup options.
+3. **Trust and performance.** Bind reviewed commits and policy to the server
+   job through an opt-in protocol extension. Measure summary reads and
+   cursor paging against today's [response sizes](BENCHMARKS.md#dashboard-read-cost).
+4. **Evidence quality.** Exercise real TypeScript project layouts, collect
+   compatible controls and evaluate stale decisions. Keep all 24 labeled
+   synthetic cases. Test live agent interoperability only with consent.
 
-Next: reproducible beta-user reports, additional adversarial fixtures and
-separately approved authenticated provider trials / real OpenCrawl endpoint.
-Current mocks are not live interoperability; no paid call or history/board upload
-is enabled by publication. Benchmarks measure 24 synthetic fixtures, not actual
-agent effectiveness. Containers and local hooks are not hostile multi-tenant isolation.
-
-After verified user trials: authenticated cross-machine coordination, PostgreSQL,
-cross-repository contracts, additional languages, decision invalidation benchmarks
-and optional protected PR integration. No schedule or production-ready claim.
+[Site 8](WEBSITE_DEPLOYMENT.md) still links beta.4. The initial signed-in
+provider trials, distributed identities and cross-machine coordination remain
+future work. Keep the supported Node 22 / TypeScript 6 toolchain until the
+major-version compatibility gaps are addressed.

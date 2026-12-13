@@ -1,5 +1,12 @@
 # Website implementation status
 
+## Source changes on 2026-12-13
+
+The [local regression record](evidence/quality-ui-local.json) covers branch
+handoff, one-use approval, job recovery, changed policy and commit warnings,
+durable receipt navigation, filters and responsive graph paging. The API
+contract is unchanged. See [remaining risks](QUALITY_PLAN.md).
+
 ## Source changes on 2026-12-12
 
 [PR #50](evidence/pr50-ci-verified.json) integrated the homepage and README.
@@ -7,12 +14,28 @@ PR #51 merged as `0195731` after the [tested merge](evidence/pr51-ci-verified.js
 and protected master produced the same tree. [Local checks](evidence/pr51-local.json) cover the simulated Product Lab,
 local and sample session separation, six visible mobile sections, both themes
 and the optional [waitlist](WEBSITE_WAITLIST.md). Its default build has no
-signup route. The new browser scripts target this updated UI. Use the original
-release checkout for the dated hosted checks below.
+signup route. The default browser script targets the new Product Lab.
+Use the [versioned checks](WEBSITE_DEPLOYMENT.md) for Site 8.
 
 ## Published site
 
-Updated 2026-12-11. Public Site version 7 is live at
+[Public Site 8](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) serves the terminal simulation
+and fixture dashboard. The deployment succeeded on 2026-12-11 at 17:36 UTC
+from Site source `b75064f4d84d1ee62b6f2c82cac808b5842a6986`. Website
+source `c338a1b` links to the published beta.4 packages from `619f3e4`.
+The Product Lab and newer local dashboard in this checkout are unpublished.
+
+On 2026-12-13 we verified all 100 asset hashes, five headers, conditional
+requests, redirects, read-only behavior and CSP enforcement. The browser
+checks covered 12 public routes, both themes at widths from 320 to 3840px,
+mobile navigation, five download links and all six dashboard sections.
+The fixture cleared synthetic credentials and made zero API requests.
+[Browser record](evidence/site8-hosted.json) · [Build](evidence/site8-build.json) ·
+[Hosted integrity](evidence/site8-integrity.json).
+
+### Previous deployment
+
+On 2026-12-11 Site version 7 was live at
 https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site, from separate source
 216d4a33b80430aa76890f721021e4f6f686c316, deployed 2026-12-11T16:07:24.528003+00:00.
 It links published beta.4/source 619f3e4. Actual hosted QA passes 97 byte hashes,
@@ -43,8 +66,8 @@ twelve Go-server checks, nine accessibility checks and thirty-two axe page/theme
 states. Automated incompletes remain recorded; this is not physical-device or
 formal accessibility certification. [CI](evidence/beta4-release-ci-final.json).
 
-The released-source public export and retained builder emit Worker
-81ff2fd71c53525b433808a13a679852ebf540ee3698ab7c75fe061fc85ee046; hosted hashes match exactly.
+The historical Site 7 public export and retained builder produced Worker
+81ff2fd71c53525b433808a13a679852ebf540ee3698ab7c75fe061fc85ee046. Its archived hosted hashes matched.
 
 Custom-domain ownership, authenticated live providers and a real OpenCrawl endpoint
 remain unverified. No model call, history upload, global provider configuration or

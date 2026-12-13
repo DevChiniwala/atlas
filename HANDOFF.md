@@ -1,6 +1,26 @@
 # ATLAS coordination handoff
 
-## Current review batch — 2026-12-12
+## Quality review on 2026-12-13
+
+[Site 8](docs/WEBSITE_DEPLOYMENT.md) serves the direct terminal and fixture
+dashboard. It links beta.4. **Avoid `atlas prune` on that binary, even with
+`--dry-run`.** Preview-first retention and receipt integrity fixes are in
+source. Recheck with corrected source if a receipt's integrity is in doubt.
+
+PR #52 merged at `abac38871f03d5f33c9d75eae68f519736a993d8`.
+PR #53 merged at `fc3546cd119933c676483120efa2349da05de22a`.
+The latter matches tested tree `082541e950631d6674416ad56ca73a89a896e1f4`.
+[PR evidence](docs/evidence/pr53-ci-verified.json) · [Master run](https://github.com/DevChiniwala/atlas/actions/runs/49096485072).
+The PR checks passed. The Linux master browser step timed out during
+reconnection. Preserve the [failure](docs/evidence/quality-ui-local.json)
+and check the revised connection flow in the follow-up.
+
+Use the [quality plan](docs/QUALITY_PLAN.md) for the next corrective beta.
+Keep v1 requests unchanged. A browser can detect drift before and after
+submission but cannot pin the server's later branch resolution. A passing
+result identifies its own inputs. No new tag or deployment is included.
+
+## Review batch — 2026-12-12
 
 PR #50 integrated #48 and #49 by normal merge at
 9a03b0513efd15ee129573143e353a7c6a1d4a72. Its tree matches the synthetic
@@ -24,10 +44,10 @@ All 11 unfinished files in original master and beta-release-dec04 were preserved
 in byte-verified private backups and named local stashes. Restore instructions
 and exact OIDs: D:/OpenSource/reviews/atlas-pr-cleanup-2026-12-12/RESTORE-WIP.md.
 No unfinished payload was pushed. Claude foundation-wave-a remains clean and
-unpublished at 1bcdf8a. Prune only known merged/rejected refs after a recoverable
-archive and exact head checks. No force update or protection bypass.
+unpublished at 1bcdf8a. Keep earlier remote branches unless the owner explicitly requests their
+removal after an archive and exact head checks. No force update or protection bypass.
 
-Updated 2026-12-11. Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md first.
+Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md first.
 [Exact pre-publication records](docs/evidence/pre-beta4-publication-archives.json)
 retain earlier pending states; do not repeat completed merges/tags/dispatches/deployments.
 
@@ -54,7 +74,8 @@ report digests, clean source/script and job timing are verified. These are stati
 and mock checks, separate from real Linux CI Docker execution and live providers.
 [Native proof](docs/evidence/beta4-native-published-five.json).
 
-Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+[Site 8](docs/evidence/site8-hosted.json) superseded this deployment.
+Historical Site 7 succeeded at 2026-12-11T16:07:24.528003+00:00, from
 separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
 anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
 12 public routes, both themes at 320–3840px, mobile navigation, five download
@@ -68,6 +89,23 @@ Prior beta.1/beta.2/beta.3 assets and Site proofs remain immutable. Beta.1 retai
 its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
+
+- 2026-12-13. Verified #53's expected parents and merged tree. The
+  [local evidence](docs/evidence/quality-ui-local.json) for this follow-up
+  is separate from CI on #53. Retained the failed board timeout result and
+  corrected its loopback fixture without changing the sender.
+- Confirmed that a new fragment after disconnect reloaded the document.
+  Switched credentials in place and reset the workspace, with a held response
+  test that requires the previous repository to disappear. The original
+  Linux timeout was intermittent and did not recur in local attempts.
+- Connected preflight to explicit single-use verification. Added branch and
+  policy drift warnings, recovery without resubmission, diagnostic filters,
+  exact receipt navigation and export. Graph cards reflow by session, with
+  a keyboard table and cross-page dependency links.
+- Matched Site 8 to the saved Site and website source. Rebuilt the Worker
+  from Git bytes, checked all 100 assets and kept the direct-terminal
+  profile separate from the next Product Lab deployment. See [browser](docs/evidence/site8-hosted.json)
+  and [integrity](docs/evidence/site8-integrity.json). Waitlist stays off.
 
 - 2026-12-13. PR #52 merged normally at `abac388`. Its [five archives](docs/evidence/pr52-ci-verified.json)
   matched the tested tree. The [master run](https://github.com/DevChiniwala/atlas/actions/runs/49069291197)
@@ -119,7 +157,7 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
   failure and print failed fixture verdict/reason/check metadata. No gate or
   expectation was weakened. Final head 3c8f0c3 passed all four required jobs.
 - Reviewed and normally merged PR #44 at 0df94bb (originals 24–27) and PR #45 at
-  102405f (originals 29/31/39/40). Only #28/#30 remain held: Node 26 typings
+  102405f (originals 29/31/39/40). PRs #28 and #30 closed because Node 26 typings
   mismatch supported Node 22, and TS7 lacks the compatible Compiler API.
 - Beta.4 packages init alias/junction denials, existing-policy preservation,
   clock-independent atomic task lineage/rollback, correct exits and private API
@@ -147,8 +185,9 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 All work/tools/caches/evidence stay on D:/OpenSource; use DevChiniwala only without
 switching global auth. The current review checkout is atlas-pr-review-dec12.
 Preserve atlas-beta4-release-record at its original revision. atlas-beta4-release-dec11 is frozen at 27fb5bd; the independent release
-checkout atlas-beta4-build-dec11 is frozen at 619f3e4. The separate Site repo owns
-216d4a33b80430aa76890f721021e4f6f686c316; preserve its project ID and audience.
+checkout atlas-beta4-build-dec11 is frozen at 619f3e4. Preserve the earlier Site 7 checkout.
+The read-only review of Site 8 used atlas-site8-review-dec13/.sites-checkout at
+`b75064f4d84d1ee62b6f2c82cac808b5842a6986`. Keep the Site ID and public audience.
 
 Original master 8a549ba's unfinished files are privately backed up and stashed
 under the owner's cleanup request, with original bytes recoverable. Claude
@@ -157,7 +196,8 @@ master push, force update, tag/asset replacement or protection bypass. Four stri
 Actions-app-bound checks include admins and resolved conversations. Review count
 zero is not independent human approval.
 
-The owner authorized the next beta, existing Site and normal protected integration.
+The earlier release and Site authorizations were used. Keep normal protected
+integration separate from approval to publish any new release or Site.
 Security-inbox monitoring is already confirmed. Paid provider-call approval is
 unanswered; no real OpenCrawl endpoint was supplied. Do not invoke models, upload
 transcripts/history, post board messages, change global agents/billing or announce
@@ -177,14 +217,13 @@ Enter-OpenSource.ps1 then explicitly select the owned checkout.
 - pnpm test; pnpm format:web:check; pnpm --filter @atlas/web build
 - node scripts/web-smoke.mjs; node scripts/a11y-smoke.mjs
 - node scripts/publication-smoke.mjs; node scripts/website-v2-smoke.mjs
-- node scripts/hosted-smoke.mjs --require-headers
+- node scripts/hosted-smoke.mjs --require-headers --site-version=8
 - node scripts/hosted-integrity-smoke.mjs
 
 Fixture browser checks require approved ATLAS_DEMO_EVIDENCE. Preserve historical
 generated files and record exact new commands, source and outcomes.
-For subsequent dashboard changes, test branch handoff, one approval per
-submission and review of stale results. Use the current protected source
-after its checks pass. Authenticated provider trials require separate consent.
+Keep testing branch handoff, one approval per submission, stale results and
+job recovery. The next public deliverable is a verified corrective beta. Authenticated provider trials require separate consent.
 No repeat release/deployment or evidence-only PR loop is needed.
 
 ## Promotion local checks — 2026-12-11

@@ -1,5 +1,12 @@
 # Beta release runbook
 
+## Next corrective beta
+
+**Avoid `atlas prune` on beta.4, even with `--dry-run`.** The binary predates
+the cleanup and receipt integrity fixes. Run the [upgrade and release checks](QUALITY_PLAN.md)
+on the next candidate. Validate the existing public site with the
+[Site 8 profile](WEBSITE_DEPLOYMENT.md) until an approved Product Lab deployment.
+
 ## Beta.4 publication checkpoint (complete)
 
 Beta.4 is published from 619f3e4b1af4c2a54436762e45ef31fa49777da2, release 478091674, at
@@ -23,7 +30,8 @@ report digests, clean source/script and job timing are verified. These are stati
 and mock checks, separate from real Linux CI Docker execution and live providers.
 [Native proof](evidence/beta4-native-published-five.json).
 
-Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+[Site 8](evidence/site8-hosted.json) superseded this deployment.
+Historical Site 7 succeeded at 2026-12-11T16:07:24.528003+00:00, from
 separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
 anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
 12 public routes, both themes at 320–3840px, mobile navigation, five download
@@ -34,8 +42,8 @@ audience/design/builder are preserved. Only static output/notices are hosted.
 [browser](evidence/beta4-hosted-smoke.json), [integrity](evidence/beta4-hosted-integrity.json).
 
 Do not recreate beta.4, repeat its native dispatch or deploy unchanged Site bytes.
-Prior tag/assets remain immutable. This native-pin/docs promotion needs its own
-checked protected PR; it creates no runtime release. Procedures below apply to
+Prior tags and assets stay immutable. The native pin was promoted through
+the protected workflow. Procedures below apply to
 future versions or explicitly labeled historical actions.
 
 ## Beta.3 publication checkpoint (complete)
@@ -46,8 +54,7 @@ source. Release 477290732 published 2026-12-10T20:37:56Z. Do not recreate the ta
 replace assets, repeat native dispatch or redeploy unchanged Site bytes.
 Beta.1/beta.2 and prior Site proofs remain intact; beta.1 retains its advisory.
 The owner notification gate is already cleared; do not repeat it or invent a
-report. Promotion of current docs/native PR pin needs its own checked normal PR
-integration, not another runtime release. Commands below describe future release
+report. Commands below describe future release
 procedures or explicitly labeled historical actions, not republishing instructions.
 
 For a future release, use a fresh checkout of the tested exact master commit.
@@ -66,7 +73,7 @@ version-bound asset proof and repeat header/integrity/browser tests. Keep the
 Site audience, source identity and original brand/design. A local candidate is
 not an uploaded release or a hosted result.
 
-## Current owner check
+## Confirmed owner check
 
 GitHub private vulnerability reporting is enabled. On 2026-12-04 the owner
 confirmed **"Yes, I monitor it"** for the existing default notification destination.
@@ -188,10 +195,11 @@ Record source/tag/release/attestation IDs, Site source/archive/version IDs, actu
 URLs and QA evidence. Update HANDOFF.md, IMPLEMENTATION_STATUS.md and RELEASE_AUDIT.md.
 Do not announce launch readiness while an owner check or required gate is absent.
 
-For this beta, repeat actual anonymous website checks with:
+Repeat anonymous checks for Site 8 with the following commands. When a
+Product Lab release is approved, use the separate [deployment checks](WEBSITE_DEPLOYMENT.md).
 
 ```sh
-node scripts/hosted-smoke.mjs --require-headers
+node scripts/hosted-smoke.mjs --require-headers --site-version=8
 node scripts/hosted-integrity-smoke.mjs
 ```
 

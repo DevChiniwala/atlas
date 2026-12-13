@@ -11,7 +11,7 @@
 <a href="package.json"><img src="https://img.shields.io/badge/node-22.24.0-F7F5EF?style=flat&labelColor=0B0D0C" alt="Node 22.24.0"/></a>
 <a href="package.json"><img src="https://img.shields.io/badge/typescript-6.0.3-F7F5EF?style=flat&labelColor=0B0D0C" alt="TypeScript 6.0.3"/></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-CBF833?style=flat&labelColor=0B0D0C" alt="Apache-2.0 License"/></a>
-<a href="https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site"><img src="https://img.shields.io/badge/site-live%20fixture%20v7-F7F5EF?style=flat&labelColor=0B0D0C" alt="Live Fixture Site v7"/></a>
+<a href="https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site"><img src="https://img.shields.io/badge/site-live%20fixture%20v8-F7F5EF?style=flat&labelColor=0B0D0C" alt="Live Fixture Site v8"/></a>
 
 <p>
   <a href="#why-atlas">Why ATLAS</a> ·
@@ -33,7 +33,7 @@
 > requires a build from the updated source.
 
 > [!NOTE]
-> **[ATLAS v0.1.0-beta.4](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4) is published** (source `619f3e4`). All eight immutable release assets, SHA-256 checksums, GitHub build provenance attestations, CycloneDX 1.6 SBOM (238 components), and five native cross-platform archives have verified evidence. The [public website and fixture dashboard](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) (Site version 7) is live with verified 97-asset integrity, security headers, and browser checks. Earlier `v0.1.0-beta.1` packages retain their disclosed [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md). See [implementation status and limits](docs/IMPLEMENTATION_STATUS.md).
+> **[ATLAS v0.1.0-beta.4](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4) is published** (source `619f3e4`). All eight immutable release assets, SHA-256 checksums, GitHub build provenance attestations, CycloneDX 1.6 SBOM (238 components), and five native cross-platform archives have verified evidence. The [public website and fixture dashboard](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) (Site 8) passed [100 asset checks](docs/evidence/site8-integrity.json) and [hosted browser tests](docs/evidence/site8-hosted.json). It still links beta.4. Earlier `v0.1.0-beta.1` packages retain their disclosed [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md). See [implementation status and limits](docs/IMPLEMENTATION_STATUS.md) and the [quality plan](docs/QUALITY_PLAN.md).
 
 **Parallel agents. One verified result.**
 
@@ -308,7 +308,7 @@ node scripts/package.mjs
 node scripts/package-smoke.mjs
 ```
 
-Binaries and `manifest.json` are written under `dist/`; distributable `.tar.gz`/`.zip` bundles, `SHA256SUMS`, and `manifest.json` go to `dist/packages/` (see [package instructions](docs/PACKAGE_README.md) and [website deployment](docs/WEBSITE_DEPLOYMENT.md)). To repeat anonymous checks against the [public website](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site), run `node scripts/hosted-smoke.mjs`.
+Binaries and `manifest.json` are written under `dist/`; distributable `.tar.gz`/`.zip` bundles, `SHA256SUMS`, and `manifest.json` go to `dist/packages/` (see [package instructions](docs/PACKAGE_README.md) and [website deployment](docs/WEBSITE_DEPLOYMENT.md)). To repeat anonymous checks against the [public website](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site), run `node scripts/hosted-smoke.mjs --require-headers --site-version=8` and `node scripts/hosted-integrity-smoke.mjs`.
 
 <h2 id="scope--security-limits">Scope &amp; Security Limits</h2>
 

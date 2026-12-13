@@ -1,5 +1,26 @@
 # Engineering decisions
 
+## 2026-12-13 — carry a reviewed pair through verification
+
+A developer should be able to investigate a break, run the approved checks
+and reopen the exact evidence without retyping long refs. Use existing v1
+requests, explicit one-run consent and a fresh comparison before posting.
+A changed pair or policy invalidates consent. The receipt panel shows
+post-submit drift because a client cannot pin the server's later ref lookup.
+Do not resubmit on reload or treat graph coverage as permission to land.
+See [protocol limits](PROTOCOL.md#review-and-recovery-in-the-dashboard).
+
+Group visible symbols by recorded session and adapt columns to the available
+width. Native buttons, a table, paging and cross-page links keep provenance
+available at 320px and with a keyboard. A 75-symbol browser fixture exercises
+selection changes. Client paging leaves the [v1 payload cost](BENCHMARKS.md#dashboard-read-cost)
+unchanged. An opt-in summary API is a separate decision.
+
+Hosted checks have two explicit profiles. Site 8 still shows the terminal
+directly. The next export requires a disclosure in the Product Lab. Preserve
+both checks and pin the manifest independently. A failed new-interface gate
+cannot fall back to an old profile.
+
 ## 2026-12-13 — one integrity rule for stored receipts
 
 Use the exact row key and typed SHA-256 digest in every stored-receipt reader.
