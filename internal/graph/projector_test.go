@@ -7,13 +7,16 @@ import (
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/receipt"
 	"testing"
 )
 
 func projectFixture(t *testing.T, s *ledger.Store, id, verdict string, evidence json.RawMessage) {
 	t.Helper()
 	input := VerificationInput{ID: id, Verdict: verdict, Created: "2026-11-26T00:00:00Z", Reason: "fixture outcome", Report: conflicts.Report{Repository: gitops.Repository{Common: "fixture-repo"}, Base: "base", Heads: []string{"left", "right"}, Refs: []string{"refs/heads/left", "refs/heads/right"}, Tree: "tree", Classification: "NO_DETECTED_CONFLICT", Evidence: evidence}}
-	if e := s.ReceiptWith(id, map[string]string{"id": id, "verdict": verdict}, func(tx *sql.Tx) error { return ProjectVerification(tx, input) }); e != nil {
+	stored := receipt.Receipt{ID: id, Report: input.Report, Verdict: verdict, Reason: input.Reason, Created: input.Created}
+	stored.Hash = stored.Digest()
+	if e := s.ReceiptWith(id, stored, func(tx *sql.Tx) error { return ProjectVerification(tx, input) }); e != nil {
 		t.Fatal(e)
 	}
 }
