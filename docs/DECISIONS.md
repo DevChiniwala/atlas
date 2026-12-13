@@ -1,5 +1,14 @@
 # Engineering decisions
 
+## 2026-12-14 — test the interactive area across the footer breakpoint
+
+The mobile screenshot looked legible while the Documentation link's
+interactive height was just 12 CSS pixels. Check bounding boxes for all
+three links in both themes. Test either side of the 600px layout change
+and keep a visible keyboard focus indicator. The local dashboard bundle
+must retain its indexing restrictions even when testing publication
+metadata with a separate export.
+
 ## 2026-12-14 — distinguish policy diagnosis, approval and proof
 
 A new developer could see a valid policy yet have no image or approval.

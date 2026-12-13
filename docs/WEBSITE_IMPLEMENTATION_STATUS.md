@@ -2,6 +2,19 @@
 
 ## Source review on 2026-12-14
 
+The [footer regression](evidence/footer-local.json) failed on the old layout
+at 320px. Documentation was only 12 CSS pixels tall. All three footer links
+now measure at least 44 by 44 CSS pixels in both themes from 320px to
+3840px, including checks at 600px and 601px. The 47 website checks
+passed. Separate pointer and keyboard checks covered 14 layouts.
+
+Lighthouse 13.6.0 flagged target size in the earlier mobile build. The
+check passed after the change in both local exports. The default build
+intentionally disables indexing. The publication preview used
+`https://atlas.example.invalid` and passed the indexing check. These are
+single local observations per preset. They do not measure the hosted site
+or establish full accessibility compliance.
+
 [PR #54](evidence/pr54-ci-verified.json) merged at `fda2b1f`. The reconnect
 regression passed on Linux, with 35 dashboard checks in each of three engines.
 The next [source checks](evidence/policy-local.json) cover a setup guide linked

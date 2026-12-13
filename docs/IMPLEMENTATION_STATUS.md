@@ -1,5 +1,14 @@
 # Implementation status
 
+## Mobile footer on 2026-12-14
+
+On `4ce82bd` both static builds and their publication checks passed.
+The [local test record](evidence/footer-local.json) covers 47 website
+checks, 12 web checks, nine accessibility checks and 32 automated axe
+samples. The footer touch targets now have a 44px minimum in both
+dimensions. Reproduce with `node scripts/website-v2-smoke.mjs` after the
+static build. This source change has not been deployed to Site 8.
+
 ## Policy setup and upgrades on 2026-12-14
 
 **Integrated dashboard.** [PR #54](https://github.com/DevChiniwala/atlas/pull/54) merged normally at

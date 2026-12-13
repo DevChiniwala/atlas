@@ -1,0 +1,389 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-13T22:29:25.580Z",
+  "completed": true,
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 93,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 61,
+      "stdout_sha256": "8bf9bf11e5ddb203531ee56853ce5fe958ea10a803e1e12a71fbb18f0a7de19e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- :(exclude)docs/evidence/**",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 77,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "overrides": {
+        "ATLAS_PUBLIC_ORIGIN": "https://atlas.example.invalid",
+        "ATLAS_RELEASE_PUBLISHED": "1"
+      },
+      "exit_code": 0,
+      "duration_ms": 7622,
+      "stdout_sha256": "4996d48fb9f1025dff3d6d3f8dd01407f6a03bcb57e2680d15c0b6ea351761f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "cwd": ".",
+      "overrides": {
+        "ATLAS_PUBLIC_ORIGIN": "https://atlas.example.invalid",
+        "ATLAS_RELEASE_PUBLISHED": "1"
+      },
+      "exit_code": 0,
+      "duration_ms": 833,
+      "stdout_sha256": "f93864c13bc258225daf2f925aaa787b3b9319e176e75b2bcae1be940b9ec48e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node <private>/perf-preview14/lab.mjs",
+      "cwd": ".",
+      "overrides": {
+        "CI": "1"
+      },
+      "exit_code": 0,
+      "duration_ms": 29291,
+      "stdout_sha256": "921094ef20ef7d214e84fe05a1ce3d5012f38f08d32339227ebcd526a22bd5bb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_ms": 7190,
+      "stdout_sha256": "5cf1397965c55aaac781954d0bc7e97de3deca13c409a586ff223609b72ab2f8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2539,
+      "stdout_sha256": "27b0756a85b694b25adb7b763b4ef8d268a063624c4491587713801f67cd8afe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web typecheck",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2725,
+      "stdout_sha256": "e98731002f47ea5e45a5e515cafc3f9fe12037f7c77014ae6c02eef93b37d41d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 17486,
+      "stdout_sha256": "e799de2674caae938f29dab8acadf916edbfd61b451bf4d3ec17da5a9bb8b933",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 21161,
+      "stdout_sha256": "5d9ea35d45c262574c33cfed93900176ce78822cfcba5fadb13f2b90c589486f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2408,
+      "stdout_sha256": "37febf0f0855a1ccebb587e7753ffbe54f5b3271df7ed4f352f72887de5ddd25",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-audit.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 22067,
+      "stdout_sha256": "26da7ca2ecc23a99f024ca7f1f7d2dffe47e0e3db588995164012b633dc9a8dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 159,
+      "stdout_sha256": "ddf6c30772050f5f52be878570a958ee151c3c130edfe77528866aba3da9139f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/site-worker.mjs web/out dist/site-worker $ATLAS_SITE_ID",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1134,
+      "stdout_sha256": "e4bd262ae29c36e77fb0587d5e056d33d76b580f4654294bd07ee0c37c5ea8b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/site-worker-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 6227,
+      "stdout_sha256": "9c3a4df20ca4c44b58a4b9172816562539e2259195b605850a43daddd4e1c0f2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node <private>/perf-fixed14/lab.mjs",
+      "cwd": ".",
+      "overrides": {
+        "CI": "1"
+      },
+      "exit_code": 0,
+      "duration_ms": 29090,
+      "stdout_sha256": "3d2cccee1a6a9637165d50fcd63bd53f256173dccf4c0f0c6b7af9839f96b2cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 113,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 101,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 99,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_commit": "4ce82bd35352b41a1b887fd5755f345b7f7e71d3",
+  "diff_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "browser_provenance": "Loopback browser jobs use the recorded approved sample in docs/evidence/offline-demo.json. Dashboard origin and inspection use local mocks. No current Docker or hosted proof.",
+  "worktree_change_list_preserved": true,
+  "completed_at": "2026-12-13T22:31:56.114Z",
+  "results": {
+    "web": 12,
+    "chrome": "158.0.8127.108",
+    "accessibility": 9,
+    "website_v2": 47,
+    "axe": {
+      "samples": 32,
+      "violations": 0,
+      "incomplete": [],
+      "samples_without_incomplete_field": 0
+    }
+  },
+  "environment": {
+    "os": "Windows x64",
+    "node": "22.24.0",
+    "go": "1.27.5",
+    "pnpm": "10.33.2",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_ATLAS_WAITLIST": "0",
+    "ATLAS_DEMO_EVIDENCE": "docs/evidence/offline-demo.json",
+    "ATLAS_EVIDENCE_FILE": "dist/review-static-demo.json",
+    "ATLAS_TEST_IMAGE": "unset"
+  },
+  "hash_scope": "Standard output and error as UTF-8 after removal of token values. Absolute tool and checkout paths normalized in commands. Generated evidence was saved privately and original tracked records restored.",
+  "scope": "Source checkout with recorded sample data on loopback. The two static exports ran sequentially. The last build left local indexing restrictions in place. No deployment or remote provider access.",
+  "regression": {
+    "before": "The new assertion failed against the previous footer CSS.",
+    "assertion": "dark Documentation footer target at 320px measured 281.625 × 12",
+    "css_minimum": 44,
+    "dimensions": "width and height in CSS pixels, all three footer links",
+    "widths_checked_per_theme": [
+      320,
+      375,
+      390,
+      412,
+      600,
+      601,
+      768,
+      1024,
+      1280,
+      1440,
+      1920,
+      3840
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "additional_pointer_and_focus_check": {
+      "chrome": "158.0.8127.108",
+      "viewports": 14,
+      "widths": [
+        320,
+        375,
+        412,
+        600,
+        601,
+        768,
+        1440
+      ],
+      "min_height": 44,
+      "min_width": 44.21875,
+      "links_hit_at_center": 42,
+      "github_keyboard_focus_solid": true
+    }
+  },
+  "exports": [
+    {
+      "tested_at": "2026-12-13T22:29:34.279Z",
+      "mode": "public-build-test",
+      "origin": "https://atlas.example.invalid",
+      "deployed": false,
+      "checks": 18
+    },
+    {
+      "tested_at": "2026-12-13T22:31:19.308Z",
+      "mode": "local",
+      "origin": null,
+      "deployed": false,
+      "checks": 18
+    }
+  ],
+  "lighthouse": {
+    "scope": "One mobile and one desktop observation on loopback per build. Equivalent to node scripts/website-performance.mjs with private output paths and --disable-background-networking. These scores do not establish WCAG conformance or field performance.",
+    "diagnosis": "The earlier mobile report failed target-size. Both modes passed that audit after the change. is-crawlable was the only remaining weighted non-performance failure on the local export, as expected for noindex. The reserved-domain preview passed it.",
+    "prior_local": {
+      "executed_at": "2026-12-13T22:22:50.061Z",
+      "runs": [
+        {
+          "preset": "mobile",
+          "version": "13.6.0",
+          "categories": {
+            "performance": 0.98,
+            "accessibility": 0.96,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "metrics": {
+            "first-contentful-paint": 1214.4669,
+            "largest-contentful-paint": 1214.4669,
+            "total-blocking-time": 157,
+            "cumulative-layout-shift": 0
+          },
+          "warnings": []
+        },
+        {
+          "preset": "desktop",
+          "version": "13.6.0",
+          "categories": {
+            "performance": 0.95,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "metrics": {
+            "first-contentful-paint": 329.0694,
+            "largest-contentful-paint": 329.0694,
+            "total-blocking-time": 172.46529999999996,
+            "cumulative-layout-shift": 0.02997219308550184
+          },
+          "warnings": []
+        }
+      ]
+    },
+    "revised_local": {
+      "executed_at": "2026-12-13T22:31:55.759Z",
+      "runs": [
+        {
+          "preset": "mobile",
+          "version": "13.6.0",
+          "categories": {
+            "performance": 0.98,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "metrics": {
+            "first-contentful-paint": 1212.2277,
+            "largest-contentful-paint": 1212.2277,
+            "total-blocking-time": 178,
+            "cumulative-layout-shift": 0.008953110609926164
+          },
+          "warnings": []
+        },
+        {
+          "preset": "desktop",
+          "version": "13.6.0",
+          "categories": {
+            "performance": 1,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 0.63
+          },
+          "metrics": {
+            "first-contentful-paint": 329.2198,
+            "largest-contentful-paint": 329.2198,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.02997219308550184
+          },
+          "warnings": []
+        }
+      ]
+    },
+    "publication_preview": {
+      "executed_at": "2026-12-13T22:30:03.569Z",
+      "runs": [
+        {
+          "preset": "mobile",
+          "version": "13.6.0",
+          "categories": {
+            "performance": 0.99,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "metrics": {
+            "first-contentful-paint": 1233.7817,
+            "largest-contentful-paint": 1233.7817,
+            "total-blocking-time": 127,
+            "cumulative-layout-shift": 0.008953110609926164
+          },
+          "warnings": []
+        },
+        {
+          "preset": "desktop",
+          "version": "13.6.0",
+          "categories": {
+            "performance": 1,
+            "accessibility": 1,
+            "best-practices": 1,
+            "seo": 1
+          },
+          "metrics": {
+            "first-contentful-paint": 329.1339,
+            "largest-contentful-paint": 329.1339,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.02997219308550184
+          },
+          "warnings": []
+        }
+      ]
+    }
+  }
+}
