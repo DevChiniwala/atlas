@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import ReceiptCard from './ReceiptCard';
-import { loadPolicy, usePolicy } from './PolicyView';
+import { loadPolicy, PolicyHelp, usePolicy } from './PolicyView';
 import { jobValid } from '../validation';
 import { useJob } from '../useJob';
 import { branchProblem, loadBranches, matchesReview, type BranchChoice } from '../branches';
@@ -179,7 +179,7 @@ export default function VerificationTab({
           ) : policy.status === 'missing' ? (
             'Run atlas init to create a policy.'
           ) : policy.status === 'invalid' ? (
-            'Policy invalid. Run atlas config validate.'
+            'Policy incomplete or invalid.'
           ) : (
             'Review and approve the policy in the CLI first.'
           )}
@@ -193,6 +193,7 @@ export default function VerificationTab({
           </button>
         )}
       </div>
+      {active && connected && policy && !ready && <PolicyHelp />}
       {review && (
         <div className="atlas-review-pair">
           <strong>From preflight · {review.classification}</strong>

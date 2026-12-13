@@ -54,8 +54,11 @@ func Load(root string) (Policy, error) {
 	}
 	return p, nil
 }
+
+var imageID = regexp.MustCompile(`^sha256:[a-f0-9]{64}$`)
+
 func (p Policy) Validate() error {
-	if p.Version != 1 || !regexp.MustCompile(`^sha256:[a-f0-9]{64}$`).MatchString(p.Image) {
+	if p.Version != 1 || !imageID.MatchString(p.Image) {
 		return errors.New("policy requires version 1 and a local immutable sha256 image ID")
 	}
 	if len(p.Checks) == 0 || len(p.Checks) > 16 {
@@ -145,7 +148,7 @@ func Verify(ctx context.Context, c *gitops.Candidate, p Policy, s *ledger.Store,
 		return finish(e.Error())
 	}
 	if !s.Approved(r.PolicyHash) {
-		return finish("policy is not approved; review config and run atlas config approve --accept-execution")
+		return finish("policy is not approved. Run atlas config explain --text and review the exact commands before approval")
 	}
 	candidateEntries, e := c.Entries(ctx, c.Tree)
 	if e != nil {

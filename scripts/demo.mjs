@@ -312,6 +312,13 @@ for (const compatible of [false, true]) {
     );
   }
   run(binary, ["--repo", dir, "init"], root);
+  const explain = (status) => {
+    const result = JSON.parse(run(binary, ["--repo", dir, "config", "explain"], root, status));
+    assert.equal(result.verification, "NOT_VERIFIED");
+    assert.equal(result.exit_code, status);
+    return result;
+  };
+  assert.equal(explain(2).status, "incomplete");
   let receipt;
   const individual = [];
   if (image) {
@@ -346,11 +353,18 @@ for (const compatible of [false, true]) {
       ],
     };
     write(".atlas/config.json", JSON.stringify(config));
+    const pending = explain(3);
+    assert.equal(pending.approval, "unapproved");
+    assert.equal(pending.image_status, "present");
     run(
       binary,
-      ["--repo", dir, "config", "approve", "--accept-execution"],
+      ["--repo", dir, "config", "approve", "--expect", pending.policy_hash, "--accept-execution"],
       root,
     );
+    const ready = explain(0);
+    assert.equal(ready.approval, "approved");
+    assert.equal(ready.policy_hash, pending.policy_hash);
+    assert.deepEqual(ready.timeouts_seconds, [60]);
     for (const branch of ["agent/a", "agent/b"]) {
       const check = JSON.parse(
         run(binary, ["--repo", dir, "verify", "main", branch], root),

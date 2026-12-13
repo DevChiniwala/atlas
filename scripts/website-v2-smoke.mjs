@@ -191,10 +191,15 @@ try{
   await page.goto(base+'/downloads/');
   await page.getByRole('note',{name:'Retention warning'}).getByText('atlas prune',{exact:true}).waitFor();
   await page.goto(base+'/docs/getting-started/');
+  await page.getByRole('link',{name:'setup guide',exact:true}).click();
+  await page.locator('#verification-setup').waitFor();
+  await page.getByText('atlas --repo /path/to/repo config explain --text',{exact:true}).waitFor();
+  assert.equal(new URL(page.url()).hash,'#verification-setup');
+  await page.goto(base+'/docs/getting-started/');
   await page.getByText('CONTRACT_BREAK',{exact:true}).waitFor();
   await page.getByRole('link',{name:'explore the sample workspace'}).click();
   await page.getByRole('note',{name:'Sample workspace'}).waitFor();
-  checks.push('beta retention warning and walkthrough link to isolated sample');
+  checks.push('beta retention warning, read-only verification setup and isolated sample links');
   await page.goto(base+'/docs/');await page.getByRole('heading',{name:'Local API reference'}).waitFor();
   await page.getByRole('heading',{name:'Configuration reference'}).waitFor();checks.push('API and policy reference rendered');
   await page.route('**/api/v1/state',route=>route.fulfill({json:{mode:'live',repository:{root:'mock-local-api'},tasks:[],claims:[],events:[],receipts:[],graph:[]}}));

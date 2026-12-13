@@ -273,12 +273,22 @@ func (s *Store) Approve(hash string) error {
 	_, e := s.DB.Exec("INSERT OR IGNORE INTO approvals VALUES(?,?)", hash, time.Now().UTC().Format(time.RFC3339Nano))
 	return e
 }
-func (s *Store) Approved(hash string) bool {
+
+// LookupApproval distinguishes an absent approval from an unreadable ledger.
+func (s *Store) LookupApproval(hash string) (bool, error) {
 	if !ValidHash(hash) {
-		return false
+		return false, errors.New("invalid policy fingerprint")
 	}
 	var n int
-	return s.DB.QueryRow("SELECT 1 FROM approvals WHERE policy_hash=?", hash).Scan(&n) == nil
+	err := s.DB.QueryRow("SELECT 1 FROM approvals WHERE policy_hash=?", hash).Scan(&n)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
+	return err == nil, err
+}
+func (s *Store) Approved(hash string) bool {
+	approved, err := s.LookupApproval(hash)
+	return err == nil && approved
 }
 func (s *Store) Receipt(id string, v any) error {
 	return s.ReceiptWith(id, v, nil)

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:atlas:config-report:1",
+  "title": "ATLAS configuration diagnostic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","status","policy_path","required_checks","timeouts_seconds","approval","image_status","verification","next_step","exit_code"],
+  "properties": {
+    "schema_version": {"const":"1"},
+    "policy_path": {"const":".atlas/config.json"},
+    "status": {"enum":["missing","incomplete","invalid","unreadable","valid"]},
+    "policy_hash": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "image": {"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+    "required_checks": {"type":"integer","minimum":0,"maximum":16},
+    "timeouts_seconds": {"type":"array","maxItems":16,"items":{"type":"integer","minimum":1,"maximum":600}},
+    "approval": {"enum":["not_checked","unknown","unapproved","approved"]},
+    "image_status": {"enum":["not_checked","engine_unavailable","unconfirmed","present"]},
+    "verification": {"const":"NOT_VERIFIED"},
+    "next_step": {"type":"string","minLength":1},
+    "exit_code": {"enum":[0,2,3,4]}
+  },
+  "if": {"properties":{"status":{"const":"valid"}}},
+  "then": {
+    "required": ["policy_hash","image"],
+    "properties": {"required_checks":{"minimum":1},"timeouts_seconds":{"minItems":1}},
+    "oneOf": [
+      {"properties":{"approval":{"const":"approved"},"image_status":{"const":"present"},"exit_code":{"const":0}}},
+      {"properties":{"approval":{"const":"unapproved"},"image_status":{"enum":["present","unconfirmed","engine_unavailable"]},"exit_code":{"const":3}}},
+      {"properties":{"approval":{"const":"approved"},"image_status":{"enum":["unconfirmed","engine_unavailable"]},"exit_code":{"const":3}}},
+      {"properties":{"approval":{"const":"unknown"},"image_status":{"const":"not_checked"},"exit_code":{"const":4}}}
+    ]
+  },
+  "else": {
+    "properties": {"policy_hash":false,"image":false,"required_checks":{"const":0},"timeouts_seconds":{"maxItems":0},"approval":{"const":"not_checked"},"image_status":{"const":"not_checked"}},
+    "if": {"properties":{"status":{"const":"unreadable"}}},
+    "then": {"properties":{"exit_code":{"const":4}}},
+    "else": {"properties":{"exit_code":{"const":2}}}
+  }
+}

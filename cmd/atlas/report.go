@@ -151,7 +151,7 @@ func printReceipt(w io.Writer, v verification.Receipt) {
 	case "FAIL":
 		fmt.Fprintln(w, "Next  Landing is blocked. Correct the conflict or failed check and obtain a new receipt.")
 	default:
-		fmt.Fprintln(w, "Next  Landing is blocked. Resolve the missing evidence, check atlas config validate and retry verification.")
+		fmt.Fprintln(w, "Next  Landing is blocked. Run atlas config explain --text, resolve missing evidence and retry verification.")
 	}
 }
 
@@ -163,9 +163,9 @@ func printDoctor(w io.Writer, tools []map[string]any, analyzer bool, history str
 			state = "found"
 		}
 		if tool["name"] == "docker" && tool["available"] == true {
-			state = "engine unavailable"
+			state = "local Linux engine unavailable"
 			if tool["engine_available"] == true {
-				state = "engine reachable"
+				state = "local Linux engine reachable"
 			}
 		}
 		fmt.Fprintf(w, "  %-10s %s\n", tool["name"], state)
@@ -177,4 +177,5 @@ func printDoctor(w io.Writer, tools []map[string]any, analyzer bool, history str
 	}
 	fmt.Fprintln(w, "  OpenCrawl ", singleLine(history))
 	fmt.Fprintln(w, "Provider authentication was not tested. Docker is required for verification only.")
+	fmt.Fprintln(w, "In your repository, run atlas config explain --text to check verification setup.")
 }
