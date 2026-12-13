@@ -101,6 +101,14 @@ type Receipt struct {
 }
 
 func (r Receipt) Digest() string { r.Hash = ""; return ledger.Hash(r) }
+
+// Intact checks the storage key and content fingerprint together. It does not
+// authenticate the writer or authorize landing. Land rechecks those preconditions
+// that depend on the current policy, repository and references.
+func (r Receipt) Intact(id string) bool {
+	return id != "" && r.ID == id && ledger.ValidHash(r.Hash) && r.Digest() == r.Hash
+}
+
 func Target(ctx context.Context, r gitops.Repository, target string) (string, error) {
 	if !strings.HasPrefix(target, "refs/heads/atlas/") {
 		return "", errors.New("target must be under refs/heads/atlas/")
@@ -236,7 +244,7 @@ func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, i
 	if len(receipt.Report.Refs) != 2 || len(receipt.Report.Heads) != 2 {
 		return "", errors.New("malformed receipt inputs")
 	}
-	if !ledger.ValidHash(receipt.Hash) || receipt.Hash != receipt.Digest() || receipt.Verdict != "PASS" || receipt.Target != target || receipt.Report.Repository.Common != r.Common || receipt.PolicyHash != ledger.Hash(p) || !s.Approved(receipt.PolicyHash) {
+	if !receipt.Intact(id) || receipt.Verdict != "PASS" || receipt.Target != target || receipt.Report.Repository.Common != r.Common || receipt.PolicyHash != ledger.Hash(p) || !s.Approved(receipt.PolicyHash) {
 		return "", errors.New("receipt is invalid, unaccepted, or policy/repository/target changed")
 	}
 	if e := p.Validate(); e != nil {

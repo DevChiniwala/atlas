@@ -73,7 +73,7 @@ func (s *Server) inspectionHandler(w http.ResponseWriter, r *http.Request) bool 
 			http.Error(w, "receipt not found", 404)
 			return true
 		}
-		if e != nil || receipt.ID != id || receipt.Hash == "" || receipt.Digest() != receipt.Hash {
+		if e != nil || !receipt.Intact(id) {
 			http.Error(w, "receipt integrity unavailable", 500)
 			return true
 		}
