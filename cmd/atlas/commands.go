@@ -111,9 +111,9 @@ func command(ctx context.Context, args []string) int {
 	}
 	configExplain := len(pos) == 2 && pos[0] == "config" && pos[1] == "explain"
 	asText := seen["--text"]
-	supportsText := configExplain || pos[0] == "preflight" || pos[0] == "verify" || pos[0] == "receipt" || pos[0] == "doctor"
+	supportsText := configExplain || pos[0] == "demo" || pos[0] == "preflight" || pos[0] == "verify" || pos[0] == "receipt" || pos[0] == "doctor"
 	if asText && (seen["--json"] || !supportsText) {
-		return failure(errors.New("use --text alone for doctor, config explain, preflight, verify or receipt show"), 2)
+		return failure(errors.New("use --text alone for doctor, demo, config explain, preflight, verify or receipt show"), 2)
 	}
 	if contextTask != "" && pos[0] != "preflight" {
 		return failure(fmt.Errorf("--context-task is only supported by preflight"), 2)
@@ -150,7 +150,7 @@ func command(ctx context.Context, args []string) int {
   agents run codex PROMPT | agent-event claude | agent-event codex SESSION
   connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply]
   prune [--older-than DAYS] [--dry-run | --apply]  (preview by default)
-Use --text on doctor, config explain, preflight, verify or receipt show for a short report.
+Use --text on doctor, demo, config explain, preflight, verify or receipt show for a short report.
 Reports default to JSON. Use --json explicitly for automation. --no-color is accepted.
 --verbose enables debug logging to stderr.
 Preflight never runs repository scripts. Verify requires an approved container policy.
@@ -159,6 +159,9 @@ Provider execution is explicit and may incur costs.`)
 	case "demo":
 		exe, _ := os.Executable()
 		cmd := exec.CommandContext(ctx, "node", filepath.Join(filepath.Dir(exe), "..", "scripts", "demo.mjs"))
+		if asText {
+			cmd.Args = append(cmd.Args, "--text")
+		}
 		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 		if err := cmd.Run(); err != nil {
 			return failure(err, 4)
