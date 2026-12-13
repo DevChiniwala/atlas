@@ -3,6 +3,7 @@ package graph
 import (
 	"encoding/json"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/receipt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -62,8 +63,9 @@ func testEvidence() json.RawMessage {
 
 func seedReceipt(t *testing.T, s *ledger.Store, id string) {
 	t.Helper()
-	receipt := map[string]string{"id": id, "verdict": "PASS"}
-	if err := s.Receipt(id, receipt); err != nil {
+	stored := receipt.Receipt{ID: id, Verdict: "PASS"}
+	stored.Hash = stored.Digest()
+	if err := s.Receipt(id, stored); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -378,6 +380,13 @@ func TestReceiptCoverage(t *testing.T) {
 	}
 	if coverage[0].SymbolCount == 0 {
 		t.Fatal("expected non-zero symbol count in coverage")
+	}
+	// A valid-looking verdict must not turn an altered receipt into coverage.
+	if _, err := s.DB.Exec("UPDATE receipts SET payload=json_set(payload, '$.reason', 'changed') WHERE id='receipt-1'"); err != nil {
+		t.Fatal(err)
+	}
+	if records, err := svc.ReceiptCoverage("src/auth.ts", "AuthResponse"); err == nil || len(records) != 0 {
+		t.Fatal("damaged receipt still presented as passing coverage")
 	}
 }
 

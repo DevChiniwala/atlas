@@ -69,6 +69,19 @@ Inspect its `verdict` before making any decision.
 
 Exit codes: 0 successful operation or no static conflict detected; 1 detected conflict, failed verification or refused landing; 2 invalid invocation/configuration; 3 UNKNOWN static analysis or NOT_VERIFIED gate; 4 execution/environment failure. Exit 0 from preflight is not permission to land.
 
+### Receipt reads
+
+`atlas receipt show ID` opens an existing ledger read-only. Lookup never initializes
+a new ledger or migrates an existing one. An absent ledger or ID returns exit 2.
+Unreadable state, malformed content or mismatched receipt identity returns a
+generic JSON error with exit 4, even in text mode. A valid stored FAIL or
+NOT_VERIFIED receipt is readable with exit 0. Its verdict still blocks landing.
+
+The CLI, local API, graph coverage, board planner and staging path require the stored ID to
+match the requested row and the digest to match the typed receipt. A matching
+digest establishes local consistency only. Landing also rechecks current Git
+inputs, the target, policy and execution proof.
+
 ## Policy
 
 `atlas init` creates `.atlas/config.json` and a private ledger under the Git common directory. The initial policy is deliberately unusable. A valid policy looks like:
@@ -104,7 +117,7 @@ refused. Missing runners/transport failures never become PASS.
 unused port and prints its actual URL. The default remains 7431. Smoke tests use
 ephemeral ports so an existing user preview is left running.
 
-- GET `/api/v1/state`: bounded repository/tasks/claims/events/receipts/graph projection.
+- GET `/api/v1/state` reads one SQLite snapshot. It includes up to 100 tasks, 100 claims, 100 events, 30 full receipts in newest-first order and 500 facts. It returns 500 before sending any partial state if a receipt in that window fails validation. Intact receipts remain accessible individually by ID.
 - GET `/api/v1/tasks`: task list with id, title, status, created_at.
 - GET `/api/v1/agents`: agent claims and sessions.
 - GET `/api/v1/changesets`: changeset list with session/receipt/SHA references.

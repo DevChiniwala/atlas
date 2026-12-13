@@ -26,6 +26,32 @@ before fetching [binary-safe object batches](https://git-scm.com/docs/git-cat-fi
 It verifies every blob against its tree ID and bounds both payload bytes
 and framing. One full-budget blob uses a bounded individual read.
 
+## Dashboard read cost
+
+```sh
+go test -run '^$' -bench '^BenchmarkDashboardReads$' -benchtime=10x -count=3 -benchmem ./internal/api
+```
+
+[Raw output](evidence/receipt-regressions.json) from Windows x64, Ryzen 7
+7435HS and Go 1.27.5. Each row reports a single response size and the median of
+three ten-request means. Allocation figures include the Go HTTP test recorder.
+Setup used the normal SQLite receipt transaction with synthetic failed checks,
+one 16 KiB ASCII log, two symbols, one dependency and one session per record.
+
+| Route | Stored receipts | Bytes per response | Median ms per request | Median bytes allocated per request |
+| --- | ---: | ---: | ---: | ---: |
+| state | 1 | 36,265 | 0.344 | 193,430 |
+| state | 100 | 2,383,702 | 17.674 | 24,956,660 |
+| graph | 1 | 2,805 | 0.225 | 18,953 |
+| graph | 100 | 271,681 | 2.588 | 1,948,122 |
+
+The v1 state window repeats evidence inside recent events and the 30 latest
+receipts. The graph endpoint returns all recorded graph rows. Response sizes
+can vary slightly with timestamps. These are in-process handler costs.
+Transport, network latency, rendering, verifier execution and agent performance
+are outside the measurement. Future summary and paging designs should retain
+direct access to each complete, validated receipt.
+
 ## Combined verification corpus
 
 Build bin/atlas (bin/atlas.exe on Windows), install the pinned dependencies once,

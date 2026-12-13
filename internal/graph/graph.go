@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/receipt"
 	"time"
 )
 
@@ -276,7 +277,7 @@ func staleDecisions(q queryer) ([]StaleDecision, error) {
 
 func (svc *Service) ReceiptCoverage(symbolPath, symbolName string) ([]CoverageReceipt, error) {
 	rows, e := svc.Store.DB.Query(`
-		SELECT cs.receipt_id, cs.id,
+		SELECT cs.receipt_id, cs.id, r.payload,
 			(SELECT COUNT(*) FROM graph_symbols gs2 WHERE gs2.changeset_id = cs.id),
 			(SELECT COUNT(*) FROM graph_edges ge2 WHERE ge2.changeset_id = cs.id)
 		FROM changesets cs JOIN receipts r ON r.id=cs.receipt_id
@@ -295,12 +296,13 @@ func (svc *Service) ReceiptCoverage(symbolPath, symbolName string) ([]CoverageRe
 	var result []CoverageReceipt
 	for rows.Next() {
 		var cr CoverageReceipt
-		var receiptID sql.NullString
-		if e := rows.Scan(&receiptID, &cr.ChangesetID, &cr.SymbolCount, &cr.EdgeCount); e != nil {
+		var payload []byte
+		if e := rows.Scan(&cr.ReceiptID, &cr.ChangesetID, &payload, &cr.SymbolCount, &cr.EdgeCount); e != nil {
 			return nil, e
 		}
-		if receiptID.Valid {
-			cr.ReceiptID = receiptID.String
+		var stored receipt.Receipt
+		if json.Unmarshal(payload, &stored) != nil || !stored.Intact(cr.ReceiptID) || stored.Verdict != "PASS" {
+			return nil, errors.New("receipt integrity unavailable")
 		}
 		result = append(result, cr)
 	}

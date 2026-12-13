@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 	"fmt"
 	"os"
 
@@ -80,13 +82,25 @@ func verifyCommand(ctx context.Context, c *gitops.Candidate, r gitops.Repository
 	}
 }
 
-func receiptCommand(s *ledger.Store, pos []string, asText bool) int {
+func receiptCommand(r gitops.Repository, pos []string, asText bool) int {
 	if len(pos) != 3 || pos[1] != "show" {
 		return failure(fmt.Errorf("usage: receipt show ID"), 2)
 	}
+	s, err := ledger.OpenReadOnly(r.Common)
+	if errors.Is(err, os.ErrNotExist) {
+		return failure(errors.New("receipt not found"), 2)
+	}
+	if err != nil {
+		return failure(errors.New("receipt ledger unavailable"), 4)
+	}
+	defer s.Close()
 	var v verification.Receipt
-	if e := s.ReadReceipt(pos[2], &v); e != nil {
-		return failure(e, 2)
+	err = s.ReadReceipt(pos[2], &v)
+	if errors.Is(err, sql.ErrNoRows) {
+		return failure(errors.New("receipt not found"), 2)
+	}
+	if err != nil || !v.Intact(pos[2]) {
+		return failure(errors.New("receipt integrity unavailable"), 4)
 	}
 	if asText {
 		printReceipt(os.Stdout, v)

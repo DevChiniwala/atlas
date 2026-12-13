@@ -67,7 +67,7 @@ func Build(ctx context.Context, r gitops.Repository, s *ledger.Store, receiptID,
 		return p, "", errors.New("invalid receipt or board destination; use a registered non-system agent and non-system channel")
 	}
 	var receipt verification.Receipt
-	if s.ReadReceipt(receiptID, &receipt) != nil || receipt.ID != receiptID || !hashPattern.MatchString(receipt.Hash) || receipt.Digest() != receipt.Hash || filepath.Clean(receipt.Report.Repository.Common) != filepath.Clean(r.Common) {
+	if s.ReadReceipt(receiptID, &receipt) != nil || !receipt.Intact(receiptID) || filepath.Clean(receipt.Report.Repository.Common) != filepath.Clean(r.Common) {
 		return p, "", errors.New("receipt integrity or repository mismatch")
 	}
 	if receipt.Verdict != "PASS" && receipt.Verdict != "FAIL" && receipt.Verdict != "NOT_VERIFIED" {

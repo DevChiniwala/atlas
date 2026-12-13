@@ -1,0 +1,315 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-13T05:11:52.306Z",
+  "completed": true,
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 61,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 49,
+      "stdout_sha256": "e00e3745720d0e75db013a8eeb08a38ed52b2e1c828fec0b1865a99e96c32cc3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- :(exclude)docs/evidence/**",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 61,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_ms": 34376,
+      "stdout_sha256": "7d2b36ca0dbda7c3e230896cbcbfe905c40547522bb07b327a285083c2683d50",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1681,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 3217,
+      "stdout_sha256": "48da1b870bd703ea7a51c4c1bb2eb6b4ed0323fa17cdc99f81fde481fa400bc4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 68436,
+      "stdout_sha256": "af92974950d73889808e103d6961d513c7989b527c814e8ad0c4aa5644e1b7ba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 68406,
+      "stdout_sha256": "80a9b0db578f5e6dae3ff9e75ed24cb8f88182e79c9de4afb177521c48db753c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test -race ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 78430,
+      "stdout_sha256": "8a90cab3a073ea61d991133c575fc1c911091531be6aa75da67736e110360f1b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go vet ./...",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1462,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/demo.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 21059,
+      "stdout_sha256": "0d3265af31625f2c1ef5fcf0c4c7777f995d03cbfb45f96133e8d761cdb8c638",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-origin-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 7650,
+      "stdout_sha256": "090dd47c434f3e0663cdb038188f0bc38b854126306fff26a80d43c24f8642fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-inspection-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 11374,
+      "stdout_sha256": "0b8c83e329d07ad4d343a1f8480881c2b5818e9a37874892a92fc578b244741c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 15627,
+      "stdout_sha256": "480e532a8143c0b75d717bb7ee54fd64fc331c30aa93e518fde396c252089ce5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 11516,
+      "stdout_sha256": "e07b9ca1839683214fbd490eced4396900c9982bda628e9c533aa317156d24a4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2113,
+      "stdout_sha256": "ca064e2ef3310c812ab3ec0acda28af52c8b8aa7d23e1d4b53d327a4885ef09d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-audit.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 17188,
+      "stdout_sha256": "26da7ca2ecc23a99f024ca7f1f7d2dffe47e0e3db588995164012b633dc9a8dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 145,
+      "stdout_sha256": "378efc33c0b8f8a4e9bb78666b9fee2754dd9acbccb5df8644ba3866f47021e1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/site-worker.mjs web/out dist/site-worker $ATLAS_SITE_ID",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1252,
+      "stdout_sha256": "f7c977a196ede8adf0e3ee7e4df80a1eada8383f983ef8cb44050f1a34c3b468",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/site-worker-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 4707,
+      "stdout_sha256": "700fb17960a19fd809f972f93e38747b17e13e146042d8bb30cdd9c1dc17b70b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 478,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 89,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 79,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_commit": "9fc2bf8464ddc1cc60b96e8f5e8f1ea68ab9201a",
+  "diff_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "browser_provenance": "Loopback browser jobs use the recorded approved sample in docs/evidence/offline-demo.json. Dashboard origin and inspection use local mocks. No current Docker or hosted proof.",
+  "worktree_change_list_preserved": true,
+  "completed_at": "2026-12-13T05:17:41.937Z",
+  "results": {
+    "go_packages": 17,
+    "go_cached": 10,
+    "race_packages": 17,
+    "race_cached": 10,
+    "node_tests_passed": 150,
+    "offline": [
+      {
+        "fixture": "incompatible",
+        "classification": "CONTRACT_BREAK",
+        "verdict": "NOT_VERIFIED"
+      },
+      {
+        "fixture": "compatible",
+        "classification": "NO_DETECTED_CONFLICT",
+        "verdict": "NOT_VERIFIED"
+      }
+    ],
+    "dashboard_inspection": 19,
+    "origins": 6,
+    "chrome": "158.0.8127.108",
+    "web": 12,
+    "accessibility": 9,
+    "website_v2": 37,
+    "axe": {
+      "samples": 32,
+      "violations": 0,
+      "incomplete": [
+        [
+          "/",
+          "dark",
+          [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        ],
+        [
+          "/demo/",
+          "dark",
+          [
+            "aria-prohibited-attr"
+          ]
+        ],
+        [
+          "/",
+          "light",
+          [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        ],
+        [
+          "/demo/",
+          "light",
+          [
+            "aria-prohibited-attr"
+          ]
+        ]
+      ],
+      "samples_without_incomplete_field": 6
+    }
+  },
+  "environment": {
+    "os": "Windows x64",
+    "node": "22.24.0",
+    "go": "1.27.5",
+    "pnpm": "10.33.2",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_ATLAS_WAITLIST": "0",
+    "ATLAS_DEMO_EVIDENCE": "docs/evidence/offline-demo.json",
+    "ATLAS_EVIDENCE_FILE": "dist/review-static-demo.json",
+    "ATLAS_TEST_IMAGE": "unset"
+  },
+  "hash_scope": "Standard output and error as UTF-8 after removal of token values. Absolute tool and checkout paths normalized in commands. Generated evidence was saved privately and original tracked records restored.",
+  "adapter_checks": {
+    "scope": "Real local ATLAS MCP process with disposable repositories, local mock OpenCrawl endpoints and no provider or container calls.",
+    "commands": [
+      {
+        "command": "node scripts/mcp-smoke.mjs",
+        "output": {
+          "schema_version": "1",
+          "checks": 7,
+          "completed": true,
+          "cases": [
+            "actual atlas mcp entrypoint, stdio discovery and execution annotation",
+            "actual CLI object status",
+            "offline static analysis does not grant verification",
+            "missing approved policy cannot become PASS",
+            "prefixed invalid branch components refused before execution",
+            "actual incompatible child executable returns a private error",
+            "server responds after a child failure"
+          ],
+          "provider_calls": false,
+          "container_checks_run": false
+        },
+        "exit_code": 0
+      },
+      {
+        "command": "node scripts/context-smoke.mjs",
+        "output": {
+          "checks": 9,
+          "classification": "CONTRACT_BREAK",
+          "verdict": "NOT_VERIFIED",
+          "context": "mock_verified_live_unverified"
+        },
+        "exit_code": 0
+      },
+      {
+        "command": "node scripts/board-smoke.mjs",
+        "output": {
+          "checks": 16,
+          "acknowledged": "ACKNOWLEDGED",
+          "ambiguous": "OUTCOME_UNKNOWN",
+          "gate": "NOT_VERIFIED"
+        },
+        "exit_code": 0
+      }
+    ]
+  }
+}

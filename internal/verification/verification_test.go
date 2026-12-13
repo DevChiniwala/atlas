@@ -195,7 +195,7 @@ func TestReceiptTampering(t *testing.T) {
 	// A positive control below proves all other landing preconditions hold.
 	v := Receipt{ID: "synthetic-tamper-control", Target: "refs/heads/atlas/staging", PolicyHash: ledger.Hash(p), Image: p.Image, Verdict: "PASS", ExecutionProfile: sandbox.Profile, ManifestHash: manifest.Hash(), Checks: []CheckResult{{Name: "test", Argv: p.Checks[0].Argv, Status: "PASS", Exit: 0}}, Report: conflicts.Report{Repository: r, Refs: c.Refs, Heads: c.Heads, Tree: c.Tree, Classification: "NO_DETECTED_CONFLICT"}}
 	v.Hash = v.Digest()
-	for _, kind := range []string{"changed-content", "empty-hash", "uppercase-hash"} {
+	for _, kind := range []string{"changed-content", "empty-hash", "uppercase-hash", "wrong-storage-key"} {
 		bad := v
 		bad.ID = "synthetic-tamper-" + kind
 		bad.Hash = bad.Digest()
@@ -207,10 +207,14 @@ func TestReceiptTampering(t *testing.T) {
 		case "uppercase-hash":
 			bad.Hash = strings.ToUpper(bad.Hash)
 		}
-		if e = s.Receipt(bad.ID, bad); e != nil {
+		key := bad.ID
+		if kind == "wrong-storage-key" {
+			key = "unrelated-receipt-id"
+		}
+		if e = s.Receipt(key, bad); e != nil {
 			t.Fatal(e)
 		}
-		if _, e = Land(ctx, r, p, s, bad.ID, bad.Target); e == nil || e.Error() != "receipt is invalid, unaccepted, or policy/repository/target changed" {
+		if _, e = Land(ctx, r, p, s, key, bad.Target); e == nil || e.Error() != "receipt is invalid, unaccepted, or policy/repository/target changed" {
 			t.Fatalf("expected fingerprint rejection for %s, got %v", kind, e)
 		}
 		if old, e := Target(ctx, r, v.Target); e != nil || old != "" {
