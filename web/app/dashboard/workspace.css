@@ -830,3 +830,59 @@ html[data-theme='light'] .atlas-unverified {
     padding: 10px;
   }
 }
+
+.atlas-workspace .atlas-receipt-link {
+  display: inline-block;
+  background: transparent;
+  min-height: 44px;
+  padding: 5px 0;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--good);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.atlas-workspace .atlas-receipt-link code {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.atlas-page-window {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px;
+}
+.atlas-page-window span {
+  margin-right: auto;
+  font: 0.8rem var(--atlas-mono);
+}
+.atlas-page-window .theme {
+  min-height: 44px;
+}
+.atlas-relationships,
+.atlas-relationships li,
+.atlas-session summary code {
+  overflow-wrap: anywhere;
+}
+.atlas-relationships li {
+  margin-bottom: 14px;
+}
+.atlas-workspace .atlas-runs-filter {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+.atlas-workspace .atlas-runs-filter input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+}

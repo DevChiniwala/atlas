@@ -181,6 +181,11 @@ try{
   await page.getByLabel('Graph zoom',{exact:true}).filter({hasText:'125%'}).waitFor();
   checks.push('fixture graph keyboard inspection, filtering, reset and zoom');
   await page.screenshot({path:path.join(root,'docs/evidence/dashboard-v2-graph.png'),fullPage:true});
+  await page.getByRole('button',{name:'Open receipt fixture-incompatible',exact:true}).first().click();
+  await page.getByRole('note',{name:'Sample workspace'}).waitFor();
+  await page.getByText('Combined contract typecheck failed',{exact:true}).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('receipt'),'fixture-incompatible');
+  checks.push('fixture graph opens the exact local sample receipt');
   for(const route of ['/downloads/','/integrations/','/benchmarks/',...['getting-started','concepts','cli','integrations','opencrawl','security'].map(slug=>`/docs/${slug}/`)]){const response=await page.goto(base+route);assert.equal(response.status(),200);await page.locator('h1').waitFor();await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`mobile overflow: ${route}`);await page.setViewportSize({width:1440,height:1000});}
   checks.push('all new static routes load directly without 320px overflow');
   await page.goto(base+'/downloads/');

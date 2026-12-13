@@ -93,3 +93,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.graph-related {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+}
+.graph-related .theme,
+.graph-table .theme {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+}
+.graph-table ul {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+.graph-table td .theme {
+  min-width: 140px;
+}
+.graph-table td {
+  vertical-align: top;
+}

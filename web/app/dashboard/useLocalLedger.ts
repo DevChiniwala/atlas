@@ -141,6 +141,12 @@ const graphValid = (value: unknown): boolean => {
           (row) =>
             row &&
             typeof row === 'object' &&
+            (key !== 'sessions' ||
+              row.ended_at === undefined ||
+              typeof row.ended_at === 'string') &&
+            (key !== 'changesets' ||
+              row.receipt_id === undefined ||
+              typeof row.receipt_id === 'string') &&
             (key !== 'symbols' ||
               row.commit_sha === undefined ||
               typeof row.commit_sha === 'string') &&

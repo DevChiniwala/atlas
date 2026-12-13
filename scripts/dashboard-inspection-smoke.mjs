@@ -34,6 +34,51 @@ try {
   let limitGraph = false;
   let changedAtStart = false;
   let jobPolls = 0;
+  let coverageMode = 'offline';
+  let queries = 0;
+  const history = Array.from({ length: 75 }, (_, i) => i);
+  const graph = {
+    sessions: history.map((i) => ({
+      id: 'session-' + i,
+      agent: i === 74 ? 'codex' : 'fixture',
+      branch_ref: 'refs/heads/topic-' + i,
+      status: 'completed',
+      started_at: '2026-11-20T00:00:00Z',
+    })),
+    changesets: history.map((i) => ({
+      id: 'change-' + i,
+      session_id: 'session-' + i,
+      receipt_id: i === 74 ? 'durable' : 'record-' + i,
+      base_sha: 'd'.repeat(40),
+      head_sha: firstHeadValue(i),
+      candidate_sha: 'c'.repeat(40),
+      created_at: '2026-11-20T00:00:00Z',
+    })),
+    symbols: history.map((i) => ({
+      id: 'symbol-' + i,
+      changeset_id: 'change-' + i,
+      snapshot: 'left',
+      path: i === 74 ? 'auth.ts' : 'caller-' + i + '.ts',
+      qualified_name: i === 74 ? 'AuthResponse' : 'Consumer' + i,
+      kind: 'interface',
+      signature_hash: 'signature',
+      commit_sha: firstHeadValue(i),
+    })),
+    edges: [
+      {
+        id: 'caller-edge',
+        from_symbol_id: 'symbol-0',
+        to_symbol_id: 'symbol-74',
+        edge_kind: 'reference',
+        confidence: 'compiler-bound',
+      },
+    ],
+    decisions: [],
+    stale_decisions: [],
+  };
+  function firstHeadValue(i) {
+    return (i + 1).toString(16).padStart(40, '0');
+  }
   let movedBranch = false;
   let policyApproved = false;
   let policyVersion = 'a';
@@ -61,27 +106,49 @@ try {
         receipts: [],
         graph: [],
       };
-    else if (path.endsWith('/graph'))
+    else if (path.endsWith('/graph')) body = graph;
+    else if (path.endsWith('/graph/affected')) {
+      queries++;
       body = {
-        sessions: [],
-        changesets: [],
-        symbols: [
+        affected: [
           {
-            id: 'symbol1',
-            changeset_id: 'change1',
-            snapshot: 'left',
-            path: 'auth.ts',
-            qualified_name: 'AuthResponse',
-            kind: 'interface',
-            signature_hash: 'signature',
+            session_id: 'observed',
+            agent: 'codex',
+            branch_ref: 'refs/heads/active',
+            symbols: ['ActiveLoginPage'],
           },
         ],
-        edges: [],
-        decisions: [],
-        stale_decisions: [],
       };
-    else if (path.includes('/graph/')) status = 503;
-    else if (path.endsWith('/branches'))
+    } else if (path.endsWith('/graph/coverage')) {
+      queries++;
+      if (coverageMode === 'offline') status = 503;
+      else if (coverageMode === 'invalid')
+        body = {
+          coverage: [
+            { receipt_id: '../bad', changeset_id: 'bad', symbol_count: -1, edge_count: 1 },
+          ],
+        };
+      else
+        body = {
+          coverage: [
+            { receipt_id: 'covered', changeset_id: 'prior', symbol_count: 3, edge_count: 2 },
+          ],
+        };
+    } else if (path.endsWith('/receipts/covered')) {
+      body = {
+        ...receipt,
+        id: 'covered',
+        verdict: 'PASS',
+        reason: 'Successful earlier candidate',
+        policy_hash: 'a'.repeat(64),
+        report: {
+          classification: 'NO_DETECTED_CONFLICT',
+          input_shas: [firstHead, secondHead],
+          candidate_tree_oid: 'c'.repeat(40),
+        },
+        checks: [{ name: 'typecheck', status: 'PASS', exit_code: 0, log: '' }],
+      };
+    } else if (path.endsWith('/branches'))
       body = {
         branches: [
           {
@@ -328,9 +395,61 @@ try {
       exact: true,
     })
     .click();
+  const canvas = page.getByRole('group', { name: 'Contract dependencies' });
+  assert.equal(await canvas.locator('.contract-node').count(), 12);
+  assert.equal(await canvas.locator('path[marker-end]').count(), 0);
+  await page.getByText('Contracts 1–6 of 75', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Consumer0 / caller-0.ts / left', exact: true }).click();
+  await page.getByRole('heading', { name: 'Consumer0', exact: true }).waitFor();
+  await page.getByText('Contracts 73–75 of 75', { exact: true }).waitFor();
+  assert.equal(
+    await page.getByRole('button', { name: 'Next contracts', exact: true }).isDisabled(),
+    true,
+  );
+  await page.getByRole('button', { name: 'Previous contracts', exact: true }).click();
+  await page.getByText('Contracts 67–72 of 75', { exact: true }).waitFor();
+  const table = page.getByText('Accessible graph table and provenance', { exact: true });
+  await table.click();
+  await page.getByRole('button', { name: 'Next inventory', exact: true }).click();
+  await page.getByText('Inventory 21–40 of 75', { exact: true }).waitFor();
+  await table.click();
+  await page.getByRole('searchbox', { name: 'Filter contracts' }).fill('durable');
+  await page.getByRole('button', { name: 'Inspect AuthResponse in auth.ts', exact: true }).click();
+  assert.equal(await canvas.locator('.contract-node').count(), 2);
+  assert.equal(queries, 0);
+  checks.push(
+    '75 contracts page correctly, cross-page dependencies remain navigable, and receipt filters constrain the canvas',
+  );
   await page.getByText('Affected sessions and verification coverage', { exact: true }).click();
   await page.getByText('Graph evidence returned 503', { exact: true }).waitFor();
-  checks.push('graph query failure is visible without invented coverage');
+  await page.getByText('ActiveLoginPage', { exact: true }).waitFor();
+  checks.push('graph query failure preserves affected sessions without invented coverage');
+  coverageMode = 'invalid';
+  const refresh = page.getByRole('button', { name: 'Refresh evidence' });
+  await refresh.click();
+  await page.getByText('Invalid graph evidence', { exact: true }).waitFor();
+  assert.equal(await page.getByText('../bad', { exact: true }).count(), 0);
+  coverageMode = 'valid';
+  await refresh.click();
+  await page.getByRole('button', { name: 'Open receipt covered' }).click();
+  await page.getByText('Successful earlier candidate', { exact: true }).waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'lookup-heading');
+  assert.equal(new URL(page.url()).searchParams.get('receipt'), 'covered');
+  assert.equal(submissions, 0);
+  checks.push(
+    'valid coverage opens the exact historical receipt by ID after rejecting invalid evidence',
+  );
+  await openSection(page, 'Runs');
+  await page.getByRole('button', { name: 'Next sessions', exact: true }).click();
+  await page.getByText('Sessions 11–20 of 75', { exact: true }).waitFor();
+  await page.getByRole('searchbox', { name: 'Filter sessions' }).fill('durable');
+  await page.getByText('refs/heads/topic-74', { exact: true }).click();
+  await page.getByRole('button', { name: 'Open receipt durable', exact: true }).click();
+  await page.getByText('Combined contract fails', { exact: true }).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('receipt'), 'durable');
+  assert.equal(await page.getByText('Successful earlier candidate', { exact: true }).count(), 0);
+  assert.equal(submissions, 0);
+  checks.push('filtered session opens its exact receipt without carrying over the earlier verdict');
   await openSection(page, 'Settings');
   await page.getByText('Policy hash:').waitFor();
   checks.push('actual policy projection rendered');

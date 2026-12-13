@@ -14,12 +14,14 @@ export default function LiveChecks({
   tab,
   setTab,
   connected,
+  lookup,
 }: {
   token: string;
   repository: string;
   tab: string;
   setTab: (tab: string) => void;
   connected: boolean;
+  lookup: number;
 }) {
   const [draft, setDraft] = useState<BranchChoice>({ left: '', right: '' });
   const [locked, setLocked] = useState(false);
@@ -49,7 +51,7 @@ export default function LiveChecks({
             inspect={() => setTab('Conflicts')}
             settings={() => setTab('Settings')}
           />
-          <ReceiptLookup token={token} />
+          <ReceiptLookup key={lookup} token={token} focus={lookup > 0} />
         </div>
       </div>
     </>

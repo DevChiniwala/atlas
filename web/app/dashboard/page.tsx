@@ -18,6 +18,7 @@ const descriptions: Record<string, string> = {
   Settings: 'Review the scope and behavior of this workspace.',
 };
 export default function Dashboard() {
+  const [lookup, setLookup] = useState(0);
   const [tab, setTab] = useState('Overview'),
     [selected, setSelected] = useState('');
   const {
@@ -43,6 +44,18 @@ export default function Dashboard() {
   const state = ledger.data,
     live = !!token,
     loading = !initialized || (live && !ledger.ready);
+  function openReceipt(id: string) {
+    // Stay in the current tab so a running job continues without a second submission.
+    // A sample receipt is resolved locally and must never start an API request.
+    const sample = sampleReceipt(id);
+    if ((live && sample) || (!live && !sample)) return;
+    const url = new URL(location.href);
+    url.searchParams.set('receipt', id);
+    history.replaceState(null, '', url.pathname + url.search);
+    if (live) setLookup((n) => n + 1);
+    else setSelected(id);
+    setTab('Verification');
+  }
   return (
     <div className="dashboard atlas-workspace">
       <Sidebar tab={tab} setTab={setTab} />
@@ -150,6 +163,7 @@ export default function Dashboard() {
                 tab={tab}
                 setTab={setTab}
                 connected={!ledger.error}
+                lookup={lookup}
               />
             )}
             {(tab === 'Overview' || (!live && tab === 'Verification')) && (
@@ -172,7 +186,11 @@ export default function Dashboard() {
               />
             )}
             {tab === 'Runs' && (
-              <RunsTab state={state} graph={graph.ready || !live ? graph.data : undefined} />
+              <RunsTab
+                state={state}
+                graph={graph.ready || !live ? graph.data : undefined}
+                openReceipt={openReceipt}
+              />
             )}
             {tab === 'Graph' && (
               <>
@@ -181,7 +199,12 @@ export default function Dashboard() {
                     {graph.error ? 'No live graph loaded.' : 'Loading local graph...'}
                   </p>
                 ) : (
-                  <GraphTab graph={graph.data} fixture={!live} token={token} />
+                  <GraphTab
+                    graph={graph.data}
+                    fixture={!live}
+                    token={token}
+                    openReceipt={openReceipt}
+                  />
                 )}
               </>
             )}

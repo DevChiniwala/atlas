@@ -134,7 +134,7 @@ export default function GraphCanvas({
               key={s.id}
               style={style(positions.get(s.id)!)}
               className={`contract-node${outdated ? ' stale-node' : ''}`}
-              title={`${s.snapshot} / ${s.kind} / ${s.path}`}
+              title={`${s.snapshot} / ${s.kind} / ${s.path} / ${s.commit_sha || s.id}`}
               aria-label={`Inspect ${s.qualified_name} in ${s.path}${outdated ? ', stale decision' : ''}`}
               aria-pressed={selected === s.id}
               onClick={() => select(s.id)}
@@ -143,7 +143,10 @@ export default function GraphCanvas({
                 {outdated ? 'Stale · ' : ''}
                 {s.qualified_name}
               </strong>
-              <span>{s.path}</span>
+              <span>
+                {s.commit_sha && s.commit_sha.length >= 7 ? s.commit_sha.slice(0, 7) + ' · ' : ''}
+                {s.path}
+              </span>
             </button>
           );
         })}
