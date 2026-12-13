@@ -2,6 +2,9 @@
 
 ## Unreleased — retention and dashboard reliability
 
+- Receipt display, API summaries, graph coverage, board planning and staging check the stored
+  receipt ID and digest. Lookup leaves fresh projects uninitialized.
+
 - `doctor`, `preflight`, `verify` and `receipt show` support concise `--text`
   reports. JSON remains the default. Branch inspection matches exact names.
 - Git reads immutable blobs in bounded batches and checks content against the

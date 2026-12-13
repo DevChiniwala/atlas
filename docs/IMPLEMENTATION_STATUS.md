@@ -1,5 +1,35 @@
 # Implementation status
 
+## Receipt correctness on 2026-12-13
+
+**Integrated.** [PR #52](https://github.com/DevChiniwala/atlas/pull/52) merged normally
+at `abac388` with the [tested tree and five matching archives](evidence/pr52-ci-verified.json).
+The Linux run includes 24 synthetic cases and four required Docker regressions.
+[Master validation](https://github.com/DevChiniwala/atlas/actions/runs/49069291197).
+The public beta.4 and hosted Site remain on separate versions.
+
+**Fixed in source.** The [failure and rerun log](evidence/receipt-regressions.json)
+shows three inconsistencies. Lookup displayed altered content, the dashboard
+summary accepted rows rejected by the detail API, and staging could select a
+valid synthetic receipt through the wrong ledger key. All now check both ID
+and digest. The staging test also accepts its correct control. Receipt lookup
+opens SQLite read-only. State reads one transaction and fails without sending
+partial results if any displayed receipt is damaged.
+
+The graph coverage query now verifies each matching PASS as well. Its regression
+failed on d754e3c before that change. A fixed legacy-format digest confirms older
+receipt content stays readable while landing requires the current execution proof.
+
+**Verified locally.** [Commands and hashes on 9fc2bf8](evidence/receipt-local.json).
+All 23 matrix commands passed, including Go and race tests in 17 packages
+(10 cached in each), vet, 150 Node tests, 12 web smoke and nine accessibility
+checks. On this pre-redesign build axe reports no violations, four samples
+with incomplete items and six missing that field. The three additional local
+smokes passed 7 MCP, 9 mock context and 16 mock board assertions. Five affected
+packages also passed an uncached race run prior to the graph change. The [API benchmark](BENCHMARKS.md#dashboard-read-cost)
+measures the existing v1 response sizes using synthetic history. The local
+Docker engine and real provider workflows remain unverified here.
+
 ## Quality review on 2026-12-12
 
 **Integrated website source.** #51 merged normally at 0195731. The [review
@@ -124,8 +154,8 @@ Docker evidence separately. [Candidate](evidence/beta4-candidate-local.json).
 
 ## Partially completed
 
-The Product Lab changes require their own protected checks and review. The
-local smoke used temporary SQLite, a simulated D1 interface and synthetic
+The Product Lab source merged in #51. The optional signup feature remains
+disabled. Its local smoke used temporary SQLite, a simulated D1 interface and synthetic
 addresses. Hosted D1 storage, delivery and abuse controls remain untested.
 
 ## Blocked and unverified
@@ -145,9 +175,10 @@ board writes, billing/global-agent changes or announcements occurred.
 
 ## Next action
 
-Review the exact protected CI for the retention and snapshot changes. Verify
-fresh dashboard consent, stale branches, expiry and incomplete evidence. Keep Go 1.27.5, Node
-22.24.0, pnpm 10.33.2 and the separately published release records intact.
+Check the protected CI for the receipt reads and staging gate. Follow with
+the dashboard handoff, stale branch and policy warnings, accessible graph
+and large-history tests. Keep the beta.4 prune warning until a separately
+authorized replacement package is verified.
 
 ## Promotion local checks — 2026-12-11
 

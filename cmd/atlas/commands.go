@@ -259,6 +259,9 @@ Provider execution is explicit and may incur costs.`)
 		defer s.Close()
 		return verifyCommand(ctx, c, r, s, target, asText)
 	}
+	if pos[0] == "receipt" {
+		return receiptCommand(r, pos, asText)
+	}
 	var branch string
 	if pos[0] == "inspect" {
 		branch, e = inspectionBranch(pos)
@@ -285,8 +288,6 @@ Provider execution is explicit and may incur costs.`)
 		return graphCommand(ctx, s, pos)
 	case "inspect":
 		return inspectCommand(s, branch)
-	case "receipt":
-		return receiptCommand(s, pos, asText)
 	case "land":
 		return landCommand(ctx, r, s, receipt, target)
 	case "config":

@@ -24,7 +24,7 @@ All 11 unfinished files in original master and beta-release-dec04 were preserved
 in byte-verified private backups and named local stashes. Restore instructions
 and exact OIDs: D:/OpenSource/reviews/atlas-pr-cleanup-2026-12-12/RESTORE-WIP.md.
 No unfinished payload was pushed. Claude foundation-wave-a remains clean and
-unpublished at1bcdf8a. Prune only known merged/rejected refs after a recoverable
+unpublished at 1bcdf8a. Prune only known merged/rejected refs after a recoverable
 archive and exact head checks. No force update or protection bypass.
 
 Updated 2026-12-11. Read ATLAS_MASTER_BUILD_PROMPT.md and AGENTS.md first.
@@ -68,6 +68,18 @@ Prior beta.1/beta.2/beta.3 assets and Site proofs remain immutable. Beta.1 retai
 its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
+
+- 2026-12-13. PR #52 merged normally at `abac388`. Its [five archives](docs/evidence/pr52-ci-verified.json)
+  matched the tested tree. The [master run](https://github.com/DevChiniwala/atlas/actions/runs/49069291197)
+  is a separate source check. The published beta.4 binary still needs the prune warning.
+- [Receipt regression evidence](docs/evidence/receipt-regressions.json) covers the original
+  failures and corrected reads, a wrong-key staging refusal in a temporary repo
+  and a passing control. The coverage path also rejects an altered PASS. A fixed
+  8a549ba digest tests the older wire format. ID and digest must agree wherever a stored receipt
+  is read. [Local checks](docs/evidence/receipt-local.json) use the pre-redesign UI.
+  Keep dashboard changes separate so both changes can be reviewed independently.
+- [Dashboard measurements](docs/BENCHMARKS.md#dashboard-read-cost) quantify repeated data in
+  v1. No provider call, release, Site change or waitlist activation occurred.
 
 - Matched #51 to its exact parent commits and all five GitHub archive digests.
   The Linux Docker scenarios and all 24 benchmark cases passed. The local
@@ -140,7 +152,7 @@ checkout atlas-beta4-build-dec11 is frozen at 619f3e4. The separate Site repo ow
 
 Original master 8a549ba's unfinished files are privately backed up and stashed
 under the owner's cleanup request, with original bytes recoverable. Claude
-foundation-wave-a at1bcdf8a stays unpublished and preserved. Use normal expected-head PR merges; no direct
+foundation-wave-a at 1bcdf8a stays unpublished and preserved. Use normal expected-head PR merges; no direct
 master push, force update, tag/asset replacement or protection bypass. Four strict
 Actions-app-bound checks include admins and resolved conversations. Review count
 zero is not independent human approval.

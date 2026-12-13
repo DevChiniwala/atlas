@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-13",
+  "scope": "Disposable local repositories and synthetic ledger records. Output normalized to LF. Synthetic receipts in unit tests are gate controls only. No container or provider activity.",
+  "go": "1.27.5",
+  "platform": "windows/amd64",
+  "test_source": "d754e3cce28828dea918c800168acc8c5a38ab2e",
+  "commands": [
+    {
+      "command": "go test -count=1 -run 'TestReceiptDisplayRequiresIntactEvidence|TestStateAndDetailRequireIntactReceipts|TestStateKeepsNewestThirtyReceiptsInOrder|TestReceiptTampering' ./cmd/atlas ./internal/api ./internal/verification",
+      "source": "0c4fe7b829b9ffd598c80a476984bcdcb1771ef3",
+      "changes": "Added the three receipt tests from the test source, before changing the Go implementation.",
+      "exit_code": 1,
+      "expected": "reproduction",
+      "output": "--- FAIL: TestReceiptDisplayRequiresIntactEvidence (1.02s)\n    receipt_test.go:32: a receipt lookup initialized a fresh ledger\n    receipt_test.go:68: receipt changed (text false) should give a private execution error, got code 0\n    receipt_test.go:68: receipt alias (text false) should give a private execution error, got code 0\n    receipt_test.go:68: receipt malformed (text false) should give a private execution error, got code 2\n    receipt_test.go:68: receipt changed (text true) should give a private execution error, got code 0\n    receipt_test.go:68: receipt alias (text true) should give a private execution error, got code 0\n    receipt_test.go:68: receipt malformed (text true) should give a private execution error, got code 2\nFAIL\nFAIL\tgithub.com/DevChiniwala/atlas/cmd/atlas\t1.244s\n--- FAIL: TestStateAndDetailRequireIntactReceipts (0.04s)\n    --- FAIL: TestStateAndDetailRequireIntactReceipts/alias (0.02s)\n        receipt_state_test.go:63: unexpected or partial state response, status 200 (expected 500)\n    --- FAIL: TestStateAndDetailRequireIntactReceipts/changed (0.01s)\n        receipt_state_test.go:63: unexpected or partial state response, status 200 (expected 500)\n    --- FAIL: TestStateAndDetailRequireIntactReceipts/missing-hash (0.01s)\n        receipt_state_test.go:63: unexpected or partial state response, status 200 (expected 500)\nFAIL\nFAIL\tgithub.com/DevChiniwala/atlas/internal/api\t0.272s\n--- FAIL: TestReceiptTampering (2.27s)\n    verification_test.go:218: expected fingerprint rejection for wrong-storage-key, got <nil>\nFAIL\nFAIL\tgithub.com/DevChiniwala/atlas/internal/verification\t2.816s\nFAIL"
+    },
+    {
+      "command": "go test -count=1 -run 'TestReceiptDisplayRequiresIntactEvidence|TestStateAndDetailRequireIntactReceipts|TestStateKeepsNewestThirtyReceiptsInOrder|TestReceiptTampering' ./cmd/atlas ./internal/api ./internal/verification",
+      "source": "d754e3cce28828dea918c800168acc8c5a38ab2e",
+      "changes": "Run on the matching Go working files before commit.",
+      "exit_code": 0,
+      "output": "ok  \tgithub.com/DevChiniwala/atlas/cmd/atlas\t1.262s\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t0.237s\nok  \tgithub.com/DevChiniwala/atlas/internal/verification\t3.907s"
+    },
+    {
+      "command": "go test -count=1 -race ./cmd/atlas ./internal/api ./internal/board ./internal/verification ./internal/ledger",
+      "source": "d754e3cce28828dea918c800168acc8c5a38ab2e",
+      "changes": "Run on matching Go sources prior to the benchmark addition.",
+      "exit_code": 0,
+      "output": "ok  \tgithub.com/DevChiniwala/atlas/cmd/atlas\t22.405s\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t14.016s\nok  \tgithub.com/DevChiniwala/atlas/internal/board\t14.615s\nok  \tgithub.com/DevChiniwala/atlas/internal/verification\t13.334s\nok  \tgithub.com/DevChiniwala/atlas/internal/ledger\t4.649s"
+    },
+    {
+      "command": "go test -run '^$' -bench '^BenchmarkDashboardReads$' -benchtime=10x -count=3 -benchmem ./internal/api",
+      "source": "d754e3cce28828dea918c800168acc8c5a38ab2e",
+      "changes": "Run on the matching working files before commit.",
+      "exit_code": 0,
+      "output": "goos: windows\ngoarch: amd64\npkg: github.com/DevChiniwala/atlas/internal/api\ncpu: AMD Ryzen 7 7435HS                             \nBenchmarkDashboardReads/receipts-1/state-16   \t      10\t    440360 ns/op\t     36265 bytes/response\t  193722 B/op\t     213 allocs/op\nBenchmarkDashboardReads/receipts-1/state-16   \t      10\t    343880 ns/op\t     36265 bytes/response\t  193430 B/op\t     209 allocs/op\nBenchmarkDashboardReads/receipts-1/state-16   \t      10\t    341960 ns/op\t     36265 bytes/response\t  191912 B/op\t     208 allocs/op\nBenchmarkDashboardReads/receipts-1/graph-16   \t      10\t    248840 ns/op\t      2805 bytes/response\t   24791 B/op\t     413 allocs/op\nBenchmarkDashboardReads/receipts-1/graph-16   \t      10\t    225000 ns/op\t      2805 bytes/response\t   18953 B/op\t     362 allocs/op\nBenchmarkDashboardReads/receipts-1/graph-16   \t      10\t    168940 ns/op\t      2805 bytes/response\t   18916 B/op\t     362 allocs/op\nBenchmarkDashboardReads/receipts-100/state-16 \t      10\t  16983300 ns/op\t   2383702 bytes/response\t24956496 B/op\t    4579 allocs/op\nBenchmarkDashboardReads/receipts-100/state-16 \t      10\t  20751240 ns/op\t   2383702 bytes/response\t24973069 B/op\t    4607 allocs/op\nBenchmarkDashboardReads/receipts-100/state-16 \t      10\t  17673570 ns/op\t   2383702 bytes/response\t24956660 B/op\t    4594 allocs/op\nBenchmarkDashboardReads/receipts-100/graph-16 \t      10\t   2216950 ns/op\t    271681 bytes/response\t 1353402 B/op\t   13190 allocs/op\nBenchmarkDashboardReads/receipts-100/graph-16 \t      10\t   2900500 ns/op\t    271681 bytes/response\t 1948122 B/op\t   13200 allocs/op\nBenchmarkDashboardReads/receipts-100/graph-16 \t      10\t   2588020 ns/op\t    271681 bytes/response\t 2066225 B/op\t   13201 allocs/op\nPASS\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t1.013s"
+    },
+    {
+      "command": "go test -count=1 -run '^TestReceiptCoverage$' ./internal/graph",
+      "source": "d754e3cce28828dea918c800168acc8c5a38ab2e",
+      "changes": "Added the changed-reason assertion to the coverage test before requiring a checked receipt.",
+      "exit_code": 1,
+      "expected": "reproduction",
+      "output": "--- FAIL: TestReceiptCoverage (0.04s)\n    graph_test.go:387: damaged receipt still presented as passing coverage\nFAIL\nFAIL\tgithub.com/DevChiniwala/atlas/internal/graph\t1.651s\nFAIL"
+    },
+    {
+      "command": "go test -count=1 -run 'TestHistoricalDigestAndStorageIdentity|TestReceiptCoverage|TestProjectionAtomicAndTruthful|TestReceiptDisplayRequiresIntactEvidence|TestStateAndDetailRequireIntactReceipts|TestReceiptTampering' ./internal/receipt ./internal/graph ./cmd/atlas ./internal/api ./internal/verification",
+      "source": "9fc2bf8464ddc1cc60b96e8f5e8f1ea68ab9201a",
+      "changes": "Run on matching working files before commit, including a reference digest for the 8a549ba wire format.",
+      "exit_code": 0,
+      "output": "ok  \tgithub.com/DevChiniwala/atlas/internal/receipt\t2.181s\nok  \tgithub.com/DevChiniwala/atlas/internal/graph\t1.709s\nok  \tgithub.com/DevChiniwala/atlas/cmd/atlas\t1.374s\nok  \tgithub.com/DevChiniwala/atlas/internal/api\t0.232s\nok  \tgithub.com/DevChiniwala/atlas/internal/verification\t3.166s"
+    }
+  ]
+}

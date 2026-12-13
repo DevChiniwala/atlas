@@ -12,6 +12,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/graph"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/receipt"
 	"github.com/DevChiniwala/atlas/internal/sandbox"
 	"io"
 	"os"
@@ -75,32 +76,11 @@ func (p Policy) Validate() error {
 	return nil
 }
 
-type CheckResult struct {
-	Name      string   `json:"name"`
-	Argv      []string `json:"argv"`
-	Status    string   `json:"status"`
-	Exit      int      `json:"exit_code"`
-	Duration  int64    `json:"duration_ms"`
-	Log       string   `json:"log"`
-	Truncated bool     `json:"truncated"`
-}
-type Receipt struct {
-	ID               string           `json:"id"`
-	Report           conflicts.Report `json:"report"`
-	Target           string           `json:"target_ref"`
-	Old              string           `json:"target_old_sha"`
-	PolicyHash       string           `json:"policy_hash"`
-	Image            string           `json:"executor_image_digest"`
-	Checks           []CheckResult    `json:"checks"`
-	Verdict          string           `json:"verdict"`
-	Reason           string           `json:"reason"`
-	Created          string           `json:"created_at"`
-	Hash             string           `json:"receipt_hash"`
-	ExecutionProfile string           `json:"execution_profile,omitempty"`
-	ManifestHash     string           `json:"input_manifest_hash,omitempty"`
-}
+// Keep the verification API stable while allowing graph reads to check the
+// same stored evidence without depending on the verification engine.
+type CheckResult = receipt.CheckResult
+type Receipt = receipt.Receipt
 
-func (r Receipt) Digest() string { r.Hash = ""; return ledger.Hash(r) }
 func Target(ctx context.Context, r gitops.Repository, target string) (string, error) {
 	if !strings.HasPrefix(target, "refs/heads/atlas/") {
 		return "", errors.New("target must be under refs/heads/atlas/")
@@ -236,7 +216,7 @@ func Land(ctx context.Context, r gitops.Repository, p Policy, s *ledger.Store, i
 	if len(receipt.Report.Refs) != 2 || len(receipt.Report.Heads) != 2 {
 		return "", errors.New("malformed receipt inputs")
 	}
-	if !ledger.ValidHash(receipt.Hash) || receipt.Hash != receipt.Digest() || receipt.Verdict != "PASS" || receipt.Target != target || receipt.Report.Repository.Common != r.Common || receipt.PolicyHash != ledger.Hash(p) || !s.Approved(receipt.PolicyHash) {
+	if !receipt.Intact(id) || receipt.Verdict != "PASS" || receipt.Target != target || receipt.Report.Repository.Common != r.Common || receipt.PolicyHash != ledger.Hash(p) || !s.Approved(receipt.PolicyHash) {
 		return "", errors.New("receipt is invalid, unaccepted, or policy/repository/target changed")
 	}
 	if e := p.Validate(); e != nil {

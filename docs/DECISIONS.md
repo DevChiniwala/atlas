@@ -1,5 +1,19 @@
 # Engineering decisions
 
+## 2026-12-13 — one integrity rule for stored receipts
+
+Use the exact row key and typed SHA-256 digest in every stored-receipt reader.
+A valid receipt placed under another key can misidentify the user's choice.
+The shared internal receipt package lets graph coverage validate historical
+passes without importing the verification engine and creating a cycle. The
+CLI opens receipt state read-only. The dashboard takes a single read
+transaction for its projections and rejects an inconsistent receipt window
+before writing a response. This preserves v1 fields and the newest-first order.
+It trades some extra validation cost for agreement with the detail route.
+Individual intact receipts remain readable if another row is damaged.
+See the [measured cost](BENCHMARKS.md#dashboard-read-cost). Local hashes
+cannot establish authorship or constrain someone who can rewrite the ledger.
+
 ## 2026-12-12 — combined PR review and recoverable cleanup
 
 Preserve original PR48/49 commits in a codex integration branch and check their
