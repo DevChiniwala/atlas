@@ -55,22 +55,31 @@ export default function ReceiptLookup({ token }: { token: string }) {
     setRevision((n) => n + 1);
   }
   return (
-    <section className="panel">
+    <section className="panel atlas-lookup">
       <h2>Find a durable receipt</h2>
-      <label>
-        Receipt ID
-        <input
-          value={id}
-          onChange={(e) => {
-            setID(e.target.value);
-            setReceipt(undefined);
-          }}
-          disabled={busy}
-        />
-      </label>
-      <button onClick={load} disabled={busy || !id.trim()}>
-        Load receipt
-      </button>
+      <p>Look up a saved receipt, even after the local server restarts.</p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!busy && id.trim()) load();
+        }}
+      >
+        <label>
+          Receipt ID
+          <input
+            value={id}
+            onChange={(e) => {
+              setID(e.target.value);
+              setError('');
+              setReceipt(undefined);
+            }}
+            disabled={busy}
+          />
+        </label>
+        <button type="submit" className="theme" disabled={busy || !id.trim()}>
+          {busy ? 'Loading…' : 'Load receipt'}
+        </button>
+      </form>
       {error && <p role="alert">{error}</p>}
       {receipt && <ReceiptCard receipt={receipt} />}
     </section>

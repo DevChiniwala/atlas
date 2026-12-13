@@ -1,14 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
-import InspectionTab from './components/InspectionTab';
+import LiveChecks from './components/LiveChecks';
 import PolicyView from './components/PolicyView';
-import ReceiptLookup from './components/ReceiptLookup';
 import OverviewTab from './components/OverviewTab';
 import RunsTab from './components/RunsTab';
 import SettingsTab from './components/SettingsTab';
 import Sidebar from './components/Sidebar';
 import GraphTab from './components/GraphTab';
-import VerificationTab from './components/VerificationTab';
 import WorkspaceRail from './components/WorkspaceRail';
 import { sampleReceipt, useLocalLedger } from './useLocalLedger';
 const descriptions: Record<string, string> = {
@@ -53,7 +51,11 @@ export default function Dashboard() {
           <div>
             <div className="atlas-dash-eyebrow">{live ? 'LOCAL LEDGER' : 'ATLAS WORKSPACE'}</div>
             <h1>{tab}</h1>
-            <p>{descriptions[tab]}</p>
+            <p>
+              {live && tab === 'Verification'
+                ? 'Review the branches and policy before running checks on the combined tree.'
+                : descriptions[tab]}
+            </p>
           </div>
           <div className="atlas-dash-location">
             <span className="atlas-mode-pill" data-error={!!ledger.error}>
@@ -88,8 +90,19 @@ export default function Dashboard() {
           </p>
         )}
         {live && (
-          <div className="notice">
-            <span>Last ledger refresh: {ledger.refreshed || 'not yet loaded'}</span>
+          <div className="notice atlas-refresh">
+            <span>
+              {ledger.refreshed ? (
+                <>
+                  Last ledger refresh{' '}
+                  <time dateTime={ledger.refreshed} title={ledger.refreshed}>
+                    {new Date(ledger.refreshed).toLocaleTimeString()}
+                  </time>
+                </>
+              ) : (
+                'Waiting for the first ledger refresh'
+              )}
+            </span>
             <button
               className="theme"
               onClick={() => {
@@ -97,7 +110,7 @@ export default function Dashboard() {
                 graph.retry();
               }}
             >
-              Retry connection
+              {ledger.error || graph.error ? 'Retry connection' : 'Refresh now'}
             </button>
             <button className="theme" onClick={disconnect}>
               Disconnect local API
@@ -108,6 +121,14 @@ export default function Dashboard() {
           <p role="alert" className="notice bad">
             {ledger.error}. {ledger.ready && 'Previously loaded data may be stale. '}Retry the
             connection or open the private URL printed by <code>atlas open</code>.
+          </p>
+        )}
+        {live && graph.error && ['Overview', 'Runs', 'Graph'].includes(tab) && (
+          <p role="alert" className="notice bad">
+            {graph.error}.{' '}
+            {graph.ready
+              ? 'Previously loaded graph data may be stale.'
+              : 'Session and dependency data unavailable.'}
           </p>
         )}
         {loading ? (
@@ -121,19 +142,23 @@ export default function Dashboard() {
                 setTab={setTab}
               />
             )}
-            {['Overview', 'Verification'].includes(tab) && (
-              <OverviewTab state={state} selected={selected} setSelected={setSelected} />
-            )}
             {live && (
-              <div hidden={tab !== 'Verification'}>
-                <VerificationTab token={token} repository={state.repository.root} />
-                <ReceiptLookup token={token} />
-              </div>
+              <LiveChecks
+                key={state.repository.root}
+                token={token}
+                repository={state.repository.root}
+                tab={tab}
+                setTab={setTab}
+                connected={!ledger.error}
+              />
             )}
-            {live && (
-              <div hidden={tab !== 'Conflicts'}>
-                <InspectionTab token={token} />
-              </div>
+            {(tab === 'Overview' || (!live && tab === 'Verification')) && (
+              <OverviewTab
+                state={state}
+                selected={selected}
+                setSelected={setSelected}
+                inspect={live ? () => setTab('Conflicts') : undefined}
+              />
             )}
             {tab === 'Conflicts' && !live && (
               <OverviewTab
@@ -151,11 +176,6 @@ export default function Dashboard() {
             )}
             {tab === 'Graph' && (
               <>
-                {graph.error && (
-                  <p role="alert" className="notice bad">
-                    {graph.error}. Previously loaded graph data may be stale.
-                  </p>
-                )}
                 {live && !graph.ready ? (
                   <p role="status">
                     {graph.error ? 'No live graph loaded.' : 'Loading local graph...'}

@@ -603,3 +603,230 @@
 .policy-example-verdict span {
   color: var(--muted);
 }
+/* Verification and inspection share the branch selector and action styles. */
+.atlas-refresh,
+.atlas-policy-summary,
+.atlas-next-action,
+.atlas-job-status,
+.atlas-lookup form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.atlas-refresh > span,
+.atlas-policy-summary > span {
+  margin-right: auto;
+}
+.atlas-refresh time {
+  font-family: var(--atlas-mono);
+  color: var(--text);
+}
+.atlas-refresh .theme,
+.atlas-workspace .panel .theme {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.atlas-workspace .panel :is(.theme, .primary):disabled {
+  opacity: 1;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.atlas-workspace .panel .primary {
+  padding: 12px 18px;
+  font-weight: 650;
+  font-size: 0.93rem;
+  background: var(--lime);
+  color: #10140e;
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+.atlas-workspace .panel .primary:not(:disabled):hover {
+  background: #dcff76;
+  color: #10140e;
+}
+.atlas-workspace .panel .theme:not(:disabled):hover {
+  border-color: var(--good);
+  color: var(--good);
+}
+.atlas-workspace :is(input, select, summary):focus-visible,
+.atlas-workspace h2[tabindex]:focus-visible {
+  outline: 2px solid var(--good);
+  outline-offset: 3px;
+}
+.atlas-verify-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 14px;
+}
+.atlas-workspace .atlas-verify,
+.atlas-workspace .atlas-lookup {
+  padding: clamp(15px, 2vw, 26px);
+}
+.atlas-verify .atlas-panel-head {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.atlas-workspace .atlas-verify h2 {
+  scroll-margin-top: 24px;
+}
+.atlas-workspace .atlas-panel-head h2 {
+  margin: 0;
+}
+.atlas-workspace .atlas-policy-summary,
+.atlas-review-pair {
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 0.89rem;
+}
+.atlas-policy-summary code,
+.atlas-head-id {
+  color: var(--good);
+  font: 0.84rem var(--atlas-mono);
+}
+.atlas-workspace .atlas-review-pair {
+  background: var(--atlas-signal);
+}
+.atlas-workspace .atlas-review-pair p {
+  margin-bottom: 0;
+  color: var(--text);
+}
+.atlas-pair,
+.atlas-branch-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.atlas-workspace .atlas-pair label,
+.atlas-workspace .atlas-branch-form label,
+.atlas-lookup label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 540;
+}
+.atlas-workspace .atlas-pair input,
+.atlas-workspace .atlas-branch-form select,
+.atlas-lookup input {
+  width: 100%;
+  min-height: 44px;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.atlas-head-id {
+  display: block;
+  margin-top: 8px;
+}
+.atlas-workspace .atlas-consent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  font-size: 0.95rem;
+  min-height: 44px;
+  gap: 10px;
+}
+.atlas-consent input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--good);
+}
+.atlas-consent:has(input:enabled) {
+  cursor: pointer;
+}
+.atlas-next-action {
+  margin-block: 10px;
+}
+.atlas-branch-form button {
+  grid-column: 1/-1;
+  justify-self: start;
+}
+.atlas-next-action > span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.atlas-workspace .panel p.bad {
+  color: var(--bad);
+}
+.atlas-lookup form {
+  align-items: flex-end;
+  margin: 16px 0;
+}
+.atlas-lookup label {
+  flex: 1 1 160px;
+}
+.atlas-lookup .theme {
+  min-height: 46px;
+}
+.atlas-unverified {
+  color: #ffcb72;
+}
+html[data-theme='light'] .atlas-unverified {
+  color: #7b4900;
+}
+.atlas-workspace .atlas-receipt-head {
+  flex-wrap: wrap;
+}
+.atlas-input-summary {
+  padding: 10px 0;
+  display: grid;
+  gap: 8px;
+}
+.atlas-input-summary > div {
+  display: flex;
+  gap: 6px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.atlas-input-summary code {
+  color: var(--muted);
+}
+.atlas-workspace .panel .atlas-verdict-explanation {
+  color: var(--text);
+  font-weight: 520;
+}
+.atlas-workspace .atlas-empty {
+  padding: 24px;
+}
+.atlas-workspace .atlas-empty .primary {
+  margin-top: 8px;
+}
+@media (max-width: 1060px) {
+  .atlas-verify-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .atlas-pair,
+  .atlas-branch-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atlas-next-action > button,
+  .atlas-branch-form > button {
+    width: 100%;
+  }
+  .atlas-refresh {
+    gap: 6px;
+  }
+  .atlas-refresh > span {
+    width: 100%;
+  }
+  .atlas-refresh .theme {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+  }
+  .atlas-workspace .atlas-policy-summary {
+    padding: 10px;
+  }
+}

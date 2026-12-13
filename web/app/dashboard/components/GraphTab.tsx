@@ -1,4 +1,5 @@
 'use client';
+import GraphCanvas from './GraphCanvas';
 import GraphEvidence from './GraphEvidence';
 import ConfidenceKey from './ConfidenceKey';
 import { useState } from 'react';
@@ -22,31 +23,28 @@ export default function GraphTab({
   const symbols = graph.symbols || [],
     sessions = graph.sessions || [],
     allEdges = graph.edges || [];
+  const bySymbol = new Map(symbols.map((symbol) => [symbol.id, symbol]));
+  const byChange = new Map((graph.changesets || []).map((change) => [change.id, change]));
   const edges = confidence
     ? allEdges.filter((edge) => (edge.confidence || 'unspecified') === confidence)
     : allEdges;
   const stale = graph.stale_decisions || [];
-  const visible = symbols.filter((s) =>
-    `${s.path} ${s.qualified_name}`.toLowerCase().includes(query.toLowerCase()),
-  );
-  const sessionHeight = Math.ceil(sessions.length / 3) * 110;
-  const sessionPositions = new Map(
-    sessions.map((s, i) => [s.id, { x: 40 + (i % 3) * 260, y: 30 + Math.floor(i / 3) * 110 }]),
-  );
+  const bySession = new Map(sessions.map((s) => [s.id, s]));
+  const staleIds = new Set(stale.map((d) => d.decision_id));
+  const needle = query.trim().toLowerCase();
+  const visible = needle
+    ? symbols.filter((s) => {
+        const change = byChange.get(s.changeset_id),
+          owner = change && bySession.get(change.session_id);
+        return [s.path, s.qualified_name, s.commit_sha, owner?.agent, owner?.branch_ref].some(
+          (field) => field?.toLowerCase().includes(needle),
+        );
+      })
+    : symbols;
   const activeSession = sessions.find((s) => `session:${s.id}` === selected);
-  const positions = new Map(
-    visible.map((s, i) => [
-      s.id,
-      {
-        x: 40 + (i % 3) * 260,
-        y: sessionHeight + 50 + Math.floor(i / 3) * 120,
-      },
-    ]),
-  );
-  const active = symbols.find((s) => s.id === selected);
-  const changeset = (graph.changesets || []).find((c) => c.id === active?.changeset_id);
-  const session = sessions.find((s) => s.id === changeset?.session_id);
-  const height = sessionHeight + Math.max(220, Math.ceil(visible.length / 3) * 120 + 50);
+  const active = bySymbol.get(selected);
+  const changeset = active ? byChange.get(active.changeset_id) : undefined;
+  const session = changeset ? bySession.get(changeset.session_id) : undefined;
   return (
     <>
       <div className="stats graph-stats">
@@ -80,8 +78,11 @@ export default function GraphTab({
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Symbol or file path"
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSelected('');
+              }}
+              placeholder="Symbol, file, agent, branch or snapshot ID"
             />
           </label>
           <button
@@ -89,7 +90,7 @@ export default function GraphTab({
             disabled={zoom <= 0.75}
             aria-label="Zoom out"
           >
-            −
+            Zoom out
           </button>
           <output aria-label="Graph zoom">{Math.round(zoom * 100)}%</output>
           <button
@@ -97,7 +98,7 @@ export default function GraphTab({
             disabled={zoom >= 2}
             aria-label="Zoom in"
           >
-            +
+            Zoom in
           </button>
           <button
             onClick={() => {
@@ -109,141 +110,20 @@ export default function GraphTab({
             Reset view
           </button>
         </div>
-        {!visible.length && symbols.length > 0 && (
+        {!visible.length && symbols.length > 0 && sessions.length > 0 && (
           <p role="status">No contracts match this filter.</p>
         )}
         {visible.length || sessions.length ? (
-          <div
-            className="graph-scroll"
-            tabIndex={0}
-            role="region"
-            aria-label="Scrollable contract graph"
-          >
-            <svg
-              width={800 * zoom}
-              height={height * zoom}
-              viewBox={`0 0 800 ${height}`}
-              role="group"
-              aria-label="Contract dependencies"
-            >
-              <defs>
-                <marker
-                  id="graph-arrow"
-                  viewBox="0 0 10 10"
-                  refX="9"
-                  refY="5"
-                  markerWidth="7"
-                  markerHeight="7"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
-                </marker>
-              </defs>
-              {visible.map((symbol) => {
-                const change = (graph.changesets || []).find((c) => c.id === symbol.changeset_id);
-                const a = sessionPositions.get(change?.session_id || ''),
-                  b = positions.get(symbol.id);
-                return a && b ? (
-                  <path
-                    key={`session-link:${symbol.id}`}
-                    d={`M ${a.x + 110} ${a.y + 70} L ${b.x + 110} ${b.y}`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeDasharray="4 6"
-                    opacity=".45"
-                  >
-                    <title>Recorded session via changeset {change?.id}</title>
-                  </path>
-                ) : null;
-              })}
-              {sessions.map((session) => {
-                const pos = sessionPositions.get(session.id)!;
-                return (
-                  <g
-                    key={session.id}
-                    transform={`translate(${pos.x},${pos.y})`}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Inspect agent session ${session.agent} ${session.id}`}
-                    aria-pressed={selected === `session:${session.id}`}
-                    className="contract-node"
-                    onClick={() => setSelected(`session:${session.id}`)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelected(`session:${session.id}`);
-                      }
-                    }}
-                  >
-                    <rect width="220" height="70" rx="10" />
-                    <text x="12" y="25">
-                      {session.agent.slice(0, 25)}
-                    </text>
-                    <text x="12" y="47" className="node-path">
-                      Session / {session.status}
-                    </text>
-                  </g>
-                );
-              })}
-              {edges.map((e) => {
-                const a = positions.get(e.from_symbol_id),
-                  b = positions.get(e.to_symbol_id);
-                if (!a || !b) return null;
-                return (
-                  <path
-                    key={e.id}
-                    d={`M ${a.x + 110} ${a.y + 70} C ${a.x + 110} ${a.y + 105}, ${b.x + 110} ${b.y + 105}, ${b.x + 110} ${b.y + 70}`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    markerEnd="url(#graph-arrow)"
-                  >
-                    <title>
-                      {e.edge_kind} / {e.confidence}
-                    </title>
-                  </path>
-                );
-              })}
-              {visible.map((s) => {
-                const pos = positions.get(s.id)!;
-                const isStale = stale.some(
-                  (d) => d.contract_path === s.path && d.contract_name === s.qualified_name,
-                );
-                return (
-                  <g
-                    key={s.id}
-                    transform={`translate(${pos.x},${pos.y})`}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Inspect ${s.qualified_name} in ${s.path}`}
-                    aria-pressed={selected === s.id}
-                    className={`contract-node ${isStale ? 'stale-node' : ''}`}
-                    onClick={() => setSelected(s.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelected(s.id);
-                      }
-                    }}
-                  >
-                    <rect width="220" height="70" rx="10" />
-                    <text x="12" y="25">
-                      {s.qualified_name.length > 25
-                        ? s.qualified_name.slice(0, 22) + '...'
-                        : s.qualified_name}
-                    </text>
-                    <text x="12" y="47" className="node-path">
-                      {s.path.length > 29 ? '...' + s.path.slice(-26) : s.path}
-                    </text>
-                    <title>
-                      {s.snapshot} / {s.kind}
-                      {isStale ? ' / STALE DECISION' : ''}
-                    </title>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
+          <GraphCanvas
+            sessions={sessions}
+            symbols={visible}
+            edges={edges}
+            stale={stale}
+            byChange={byChange}
+            zoom={zoom}
+            selected={selected}
+            select={setSelected}
+          />
         ) : (
           <p role="status">
             {symbols.length
@@ -256,7 +136,10 @@ export default function GraphTab({
         <summary>Accessible graph table and provenance</summary>
         <div className="graph-scroll">
           <table>
-            <caption>Recorded symbol dependencies; no inferred links</caption>
+            <caption>
+              Recorded dependencies for the selected confidence. The text filter changes the diagram
+              only.
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Source</th>
@@ -267,8 +150,8 @@ export default function GraphTab({
             </thead>
             <tbody>
               {edges.map((edge) => {
-                const from = symbols.find((s) => s.id === edge.from_symbol_id),
-                  to = symbols.find((s) => s.id === edge.to_symbol_id);
+                const from = bySymbol.get(edge.from_symbol_id),
+                  to = bySymbol.get(edge.to_symbol_id);
                 return (
                   <tr key={edge.id}>
                     <td>{from ? `${from.path}: ${from.qualified_name}` : edge.from_symbol_id}</td>
@@ -325,6 +208,14 @@ export default function GraphTab({
                 </dd>
                 <dt>Snapshot</dt>
                 <dd>{active.snapshot}</dd>
+                {active.commit_sha && (
+                  <>
+                    <dt>Snapshot ID</dt>
+                    <dd className="wrap">
+                      <code>{active.commit_sha}</code>
+                    </dd>
+                  </>
+                )}
                 <dt>Signature hash</dt>
                 <dd className="wrap">
                   <code>{active.signature_hash}</code>
@@ -361,9 +252,7 @@ export default function GraphTab({
             <div key={d.id} className="event">
               <b>{d.contract_name}</b>
               <span>{d.assessment}</span>
-              {(d.superseded_by || stale.some((s) => s.decision_id === d.id)) && (
-                <strong className="bad">STALE</strong>
-              )}
+              {(d.superseded_by || staleIds.has(d.id)) && <strong className="bad">STALE</strong>}
               <p>{d.reason}</p>
             </div>
           ))}

@@ -3,14 +3,28 @@ export type Receipt = {
   verdict: string;
   reason: string;
   created_at?: string;
-  report: { candidate_tree_oid: string; classification: string };
-  checks: { name: string; status: string; log: string }[];
+  report: {
+    candidate_tree_oid: string;
+    classification: string;
+    input_shas?: string[];
+    refs?: string[];
+  };
+  policy_hash?: string;
+  target_ref?: string;
+  checks: {
+    name: string;
+    status: string;
+    log: string;
+    duration_ms?: number;
+    exit_code?: number;
+    truncated?: boolean;
+  }[];
 };
 export type State = {
   mode: string;
   repository: { root: string };
   tasks: { id: string; title: string; status: string }[];
-  claims: { scope: string; agent: string; epoch: number; state: string }[];
+  claims: { scope: string; agent: string; epoch: number; state: string; expires_ms: number }[];
   events: { sequence: number; type: string; recorded_at: string }[];
   receipts: Receipt[];
   graph: unknown[];
@@ -41,6 +55,7 @@ export type GSymbol = {
   kind: string;
   signature_hash: string;
   source_line?: number;
+  commit_sha?: string;
 };
 export type GEdge = {
   id: string;

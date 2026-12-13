@@ -1,12 +1,16 @@
 'use client';
+import { useState } from 'react';
 import type { Receipt } from '../types';
 export default function ReceiptCard({ receipt }: { receipt?: Receipt }) {
+  const [expanded, setExpanded] = useState(false);
   return (
     <div className="panel">
       <div className="atlas-receipt-head">
         <h2>Verification evidence</h2>
         {receipt && (
-          <span className={`badge ${receipt.verdict === 'PASS' ? 'good' : 'bad'}`}>
+          <span
+            className={`badge ${receipt.verdict === 'PASS' ? 'good' : receipt.verdict === 'FAIL' ? 'bad' : 'atlas-unverified'}`}
+          >
             {receipt.verdict}
           </span>
         )}
@@ -21,18 +25,46 @@ export default function ReceiptCard({ receipt }: { receipt?: Receipt }) {
             <p className="eyebrow">CANDIDATE TREE</p>
             <code className="wrap">{receipt.report.candidate_tree_oid}</code>
           </div>
+          {receipt.report.input_shas?.length === 2 && (
+            <div className="atlas-input-summary">
+              {receipt.report.input_shas.map((sha, i) => (
+                <div key={i}>
+                  <span>
+                    {receipt.report.refs?.[i]?.replace(/^refs\/heads\//, '') ||
+                      (i ? 'Right' : 'Left')}
+                  </span>
+                  <code title={sha}>{sha.slice(0, 12)}</code>
+                </div>
+              ))}
+            </div>
+          )}
+          <p className="atlas-verdict-explanation">
+            {receipt.verdict === 'PASS'
+              ? 'Required checks passed for this candidate. Review the recorded inputs before staging.'
+              : receipt.verdict === 'FAIL'
+                ? 'Landing blocked. Resolve the conflict or failed check and verify the updated branches.'
+                : 'Landing blocked. Required evidence is missing. Review the policy and environment, then verify again.'}
+          </p>
+          {!receipt.checks.length && <p>No checks recorded in this receipt.</p>}
           {receipt.checks.map((c) => (
             <div key={c.name}>
               <h3>
                 {c.name} / {c.status}
               </h3>
+              {c.status !== 'NOT_VERIFIED' && c.exit_code !== undefined && c.exit_code >= 0 && (
+                <p>
+                  Exit {c.exit_code}
+                  {c.duration_ms !== undefined && <> · {c.duration_ms} ms</>}
+                </p>
+              )}
               <pre>{c.log || 'No stdout/stderr captured.'}</pre>
+              {c.truncated && <p>Log truncated. Only the retained output is shown.</p>}
             </div>
           ))}
           <div className="atlas-receipt-footer">
-            <details>
+            <details onToggle={(event) => setExpanded(event.currentTarget.open)}>
               <summary>Complete receipt metadata and evidence</summary>
-              <pre>{JSON.stringify(receipt, null, 2)}</pre>
+              {expanded && <pre>{JSON.stringify(receipt, null, 2)}</pre>}
             </details>
             <button
               className="receipt-download"

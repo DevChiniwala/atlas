@@ -272,7 +272,12 @@ export default function ProductLab({ deepLink = false }: { deepLink?: boolean })
               <code>{candidate.tree}</code>
             </button>
           </div>
-          <div className="lab-node-inspector" id={panelId} aria-label="Graph node details">
+          <div
+            className="lab-node-inspector"
+            role="region"
+            id={panelId}
+            aria-label="Graph node details"
+          >
             <div key={`${activeNode}:${index}`} className="lab-node-detail">
               <strong>{nodeInfo[activeNode][0]}</strong>
               <span>{nodeInfo[activeNode][1]}</span>

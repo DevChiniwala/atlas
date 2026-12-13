@@ -1,172 +1,278 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import ReceiptCard from './ReceiptCard';
-import { jobValid, type VerificationJob as Job } from '../validation';
+import { loadPolicy, usePolicy } from './PolicyView';
+import { jobValid } from '../validation';
+import { useJob } from '../useJob';
+import { branchProblem, loadBranches, matchesReview, type BranchChoice } from '../branches';
 
+type Props = {
+  token: string;
+  repository: string;
+  draft: BranchChoice;
+  setDraft: (draft: BranchChoice) => void;
+  onLock: (locked: boolean) => void;
+  active: boolean;
+  connected: boolean;
+  inspect: () => void;
+  settings: () => void;
+};
 export default function VerificationTab({
   token,
   repository,
-}: {
-  token: string;
-  repository: string;
-}) {
-  const [left, setLeft] = useState('agent/a'),
-    [right, setRight] = useState('agent/b');
-  const [approved, setApproved] = useState(false),
-    [busy, setBusy] = useState(false),
-    [job, setJob] = useState<Job>(),
-    [error, setError] = useState(''),
-    [pollError, setPollError] = useState('');
-  const lock = useRef(false);
-  const storageKey = `atlas-job:${repository}`;
-  const running = job?.state === 'running';
+  draft,
+  setDraft,
+  onLock,
+  active,
+  connected,
+  inspect,
+  settings,
+}: Props) {
+  const { left, right, review } = draft;
+  const { policy, error: policyError, reload } = usePolicy(token, active && connected);
+  const { job, setJob, pollError, setPollError, running } = useJob(token, repository);
+  const [approval, setApproval] = useState<BranchChoice>();
+  const [submittedPolicy, setSubmittedPolicy] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [stale, setStale] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const pending = useRef<AbortController | null>(null);
+  const problem = branchProblem(draft);
+  const ready = connected && active && policy?.status === 'valid' && policy.approved;
+  const locked = busy || running;
+  const actual = job?.receipt;
+  const changedTree =
+    actual &&
+    review &&
+    (review.tree !== actual.report.candidate_tree_oid ||
+      review.heads.some((sha, i) => sha !== actual.report.input_shas?.[i]));
+  const changedPolicy = actual && submittedPolicy && submittedPolicy !== actual.policy_hash;
+  const canApprove = ready && !locked && !problem && !stale && !changedTree && !changedPolicy;
+  const approved = canApprove && approval === draft;
+
+  useEffect(() => onLock(locked), [locked, onLock]);
   useEffect(() => {
-    try {
-      const id = sessionStorage.getItem(storageKey);
-      if (id && /^[A-Za-z0-9_-]{1,128}$/.test(id)) setJob({ id, state: 'running' });
-    } catch {}
-  }, [storageKey]);
+    if (!active || !connected) setApproval(undefined);
+  }, [active, connected]);
   useEffect(() => {
-    if (!job) return;
-    try {
-      if (job.state === 'running') sessionStorage.setItem(storageKey, job.id);
-      else sessionStorage.removeItem(storageKey);
-    } catch {}
-  }, [job, storageKey]);
+    if (!connected) pending.current?.abort();
+    return () => pending.current?.abort();
+  }, [connected, token]);
   useEffect(() => {
-    if (!running || !job) return;
-    const controller = new AbortController();
-    let timer: ReturnType<typeof setTimeout>;
-    const poll = async () => {
-      let delay = 1500;
-      try {
-        const response = await fetch(`/api/v1/jobs/${encodeURIComponent(job.id)}`, {
-          headers: { Authorization: `Bearer ${token}` },
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
-        });
-        if (response.status === 404) {
-          setJob({ ...job, state: 'unavailable' });
-          throw Error(
-            'Job no longer exists; the server may have restarted. Check receipts before submitting again',
-          );
-        }
-        if (response.status === 429) {
-          const seconds = Number(response.headers.get('Retry-After'));
-          delay =
-            Number.isFinite(seconds) && seconds > 0
-              ? Math.max(1500, Math.min(60, seconds) * 1000)
-              : 60000;
-        }
-        if (!response.ok) throw Error(`Job status returned ${response.status}`);
-        const next = await response.json();
-        if (!jobValid(next) || next.id !== job.id) throw Error('Invalid job response');
-        setJob(next);
-        setPollError('');
-      } catch (e) {
-        if (!controller.signal.aborted)
-          setPollError(e instanceof Error ? e.message : 'Job status unavailable');
-      }
-      if (!controller.signal.aborted) timer = setTimeout(poll, delay);
-    };
-    timer = setTimeout(poll, 1500);
-    return () => {
-      controller.abort();
-      clearTimeout(timer);
-    };
-  }, [running, job?.id, token]);
+    setError('');
+    setStale(false);
+    setSubmittedPolicy(undefined);
+    setApproval(undefined);
+    if (review) {
+      setJob(undefined);
+      setPollError('');
+      heading.current?.focus();
+    }
+  }, [draft, review]);
+
+  // The server resolves names when it creates the candidate. The fresh lookups
+  // catch movement since inspection. Only the receipt identifies tested OIDs.
   async function request(cancel = false) {
-    if (lock.current || (!cancel && !approved)) return;
-    lock.current = true;
+    if (pending.current || (cancel ? !running : !approved)) return;
+    const controller = new AbortController();
+    pending.current = controller;
     setBusy(true);
     setError('');
+    if (!cancel) {
+      setApproval(undefined);
+      setPollError('');
+      setJob(undefined);
+    }
     try {
+      if (!cancel && review) {
+        const { branches } = await loadBranches(token, controller.signal);
+        if (!matchesReview(branches, draft)) {
+          setStale(true);
+          throw Error('Branch heads changed. No verification was submitted. Run preflight again.');
+        }
+      }
+      if (!cancel) {
+        const current = await loadPolicy(token, controller.signal);
+        if (!current.approved || current.policy_hash !== policy?.policy_hash) {
+          reload();
+          throw Error(
+            'Policy changed. No verification was submitted. Review the current policy before approving.',
+          );
+        }
+      }
+      if (controller.signal.aborted) return;
       const response = await fetch(
         cancel ? `/api/v1/jobs/${encodeURIComponent(job!.id)}/cancel` : '/api/v1/verify',
         {
           method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-          },
-          body: cancel ? undefined : JSON.stringify({ left, right, approved }),
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: cancel ? undefined : JSON.stringify({ left, right, approved: true }),
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
         },
       );
-      if (!response.ok)
+      if (!response.ok) {
+        if (!cancel && response.status === 422) {
+          reload();
+          throw Error('The local policy is missing, invalid or unapproved. Review it in Settings.');
+        }
+        if (!cancel && response.status === 429)
+          throw Error(
+            'Verification is busy or rate limited. Check recent receipts before retrying.',
+          );
         throw Error(
           `${cancel ? 'Cancellation' : 'Verification'} request returned ${response.status}`,
         );
+      }
       if (!cancel) {
         const next = await response.json();
-        if (!jobValid(next)) throw Error('Invalid verification response');
-        setJob(next);
+        if (!jobValid(next))
+          throw Error('Invalid verification response. Check receipts before retrying.');
+        if (!controller.signal.aborted) {
+          setSubmittedPolicy(policy?.policy_hash);
+          setJob(next);
+        }
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Request failed');
+      if (!controller.signal.aborted)
+        setError(
+          e instanceof Error && !(e instanceof DOMException || e instanceof TypeError)
+            ? e.message
+            : 'Could not confirm the request. Check recent receipts before retrying.',
+        );
     } finally {
-      lock.current = false;
+      pending.current = null;
       setBusy(false);
     }
   }
+  function update(next: BranchChoice) {
+    if (locked) return;
+    setDraft(next);
+    setJob(undefined);
+    setPollError('');
+  }
   return (
-    <div className="panel">
-      <h2>Run approved policy</h2>
-      <p>
-        Checks execute in a restricted local container. Review and approve the policy with the CLI
-        first.
-      </p>
-      {(error || pollError) && (
-        <p role="alert" className="bad">
-          {error || pollError}. No successful outcome is assumed.
-        </p>
-      )}
-      <div className="verify-form">
-        <label>
-          Left branch
-          <input
-            value={left}
-            disabled={busy || running}
-            onChange={(e) => setLeft(e.target.value)}
-          />
-        </label>
-        <label>
-          Right branch
-          <input
-            value={right}
-            disabled={busy || running}
-            onChange={(e) => setRight(e.target.value)}
-          />
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={approved}
-            onChange={(e) => setApproved(e.target.checked)}
-          />{' '}
-          I approve executing the configured checks.
-        </label>
-        <button
-          className="primary"
-          disabled={!approved || busy || running || !left.trim() || !right.trim()}
-          onClick={() => request()}
-        >
-          Verify candidate
+    <section className="panel atlas-verify" aria-labelledby="verify-heading">
+      <div className="atlas-panel-head">
+        <h2 id="verify-heading" ref={heading} tabIndex={-1}>
+          Run approved policy
+        </h2>
+        <button type="button" className="theme" disabled={locked} onClick={inspect}>
+          Inspect branches
         </button>
-        {job && (
-          <p role="status">
-            Job {job.state}{' '}
-            {running && (
-              <button className="theme" disabled={busy} onClick={() => request(true)}>
-                Cancel
-              </button>
-            )}
-          </p>
+      </div>
+      <p>Checks run in a restricted local container. The CLI controls policy approval.</p>
+      <div className="atlas-policy-summary">
+        <span>
+          {!connected ? (
+            'Local connection interrupted'
+          ) : policyError ? (
+            policyError
+          ) : !policy ? (
+            'Checking policy…'
+          ) : ready ? (
+            <>
+              CLI approval recorded · {policy.checks?.length} required{' '}
+              {policy.checks?.length === 1 ? 'check' : 'checks'} ·{' '}
+              <code title={policy.policy_hash}>{policy.policy_hash?.slice(0, 12)}</code>
+            </>
+          ) : policy.status === 'missing' ? (
+            'Run atlas init to create a policy.'
+          ) : policy.status === 'invalid' ? (
+            'Policy invalid. Run atlas config validate.'
+          ) : (
+            'Review and approve the policy in the CLI first.'
+          )}
+        </span>
+        <button className="theme" type="button" onClick={settings}>
+          Policy details
+        </button>
+        {connected && !ready && (policy || policyError) && (
+          <button className="theme" type="button" onClick={reload}>
+            Check again
+          </button>
         )}
       </div>
+      {review && (
+        <div className="atlas-review-pair">
+          <strong>From preflight · {review.classification}</strong>
+          <p>
+            Verification resolves these names again. Compare the receipt with the commits below.
+          </p>
+        </div>
+      )}
+      <div className="verify-form">
+        <div className="atlas-pair">
+          {(['Left', 'Right'] as const).map((label, i) => (
+            <div key={label}>
+              <label>
+                {label} branch
+                <input
+                  placeholder={i ? 'agent/b' : 'agent/a'}
+                  spellCheck={false}
+                  autoComplete="off"
+                  value={i ? right : left}
+                  disabled={locked}
+                  onChange={(e) =>
+                    update(i ? { left, right: e.target.value } : { left: e.target.value, right })
+                  }
+                />
+              </label>
+              {review && (
+                <code className="atlas-head-id" title={review.heads[i]}>
+                  {review.heads[i].slice(0, 12)}
+                </code>
+              )}
+            </div>
+          ))}
+        </div>
+        {problem && !running && <p role="status">{problem}</p>}
+        <label className="atlas-consent">
+          <input
+            type="checkbox"
+            disabled={!canApprove}
+            checked={approved}
+            onChange={(e) => setApproval(e.target.checked ? draft : undefined)}
+          />
+          I approve executing the configured checks.
+        </label>
+        <div className="atlas-next-action">
+          <button className="primary" type="button" disabled={!approved} onClick={() => request()}>
+            Verify candidate
+          </button>
+          <span>One run only. No branch will be updated.</span>
+        </div>
+      </div>
+      {(error || pollError) && (
+        <p role="alert" className="bad">
+          {error || pollError} No successful outcome is assumed.
+        </p>
+      )}
+      {job && (
+        <p role="status" className="atlas-job-status">
+          Job {job.state}{' '}
+          {running && (
+            <button className="theme" disabled={busy} onClick={() => request(true)}>
+              Cancel
+            </button>
+          )}
+        </p>
+      )}
       {job?.error && <p role="alert">{job.error}</p>}
+      {job && !submittedPolicy && job.state !== 'unavailable' && (
+        <p>Restored from the job ID. Compare the receipt with your intended branches and policy.</p>
+      )}
+      {(changedTree || changedPolicy) && (
+        <p role="alert" className="bad">
+          {changedTree && 'The receipt covers different commits or a different tree. '}
+          {changedPolicy && 'The recorded policy differs from the one reviewed. '}
+          Run a new preflight and review the current policy before proceeding.
+        </p>
+      )}
       {job?.receipt && <ReceiptCard receipt={job.receipt} />}
       {job?.state === 'completed' && !job.receipt && (
         <p>No receipt was returned. Completion alone does not establish PASS.</p>
       )}
-    </div>
+    </section>
   );
 }

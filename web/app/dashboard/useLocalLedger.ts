@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GraphView, State } from './types';
 import { receiptValid } from './validation';
 import { fixture, fixtureGraph } from './fixtures';
@@ -10,6 +10,7 @@ function useProjection<T>(
   interval: number,
   valid: (value: unknown) => boolean,
 ) {
+  const retryAfter = useRef(0);
   const [revision, setRevision] = useState(0);
   const [refreshed, setRefreshed] = useState('');
   const [data, setData] = useState(initial),
@@ -18,8 +19,19 @@ function useProjection<T>(
   useEffect(() => {
     if (!token) return;
     const controller = new AbortController();
-    let timer: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let pending = false;
+    let due = retryAfter.current;
+    // A tab coming back into view should catch up once. Do not start a second
+    // request or bypass a server cooldown on repeated focus/refresh.
+    const schedule = () => {
+      clearTimeout(timer);
+      if (controller.signal.aborted || pending || document.hidden) return;
+      timer = setTimeout(refresh, Math.max(0, due - Date.now()));
+    };
     const refresh = async () => {
+      if (controller.signal.aborted || pending || document.hidden) return;
+      pending = true;
       let delay = interval;
       try {
         const response = await fetch(path, {
@@ -32,6 +44,8 @@ function useProjection<T>(
             Number.isFinite(seconds) && seconds > 0
               ? Math.max(interval, Math.min(60, seconds) * 1000)
               : 60000;
+          retryAfter.current = Date.now() + delay;
+          throw Error(`Local API returned 429. Retrying automatically in ${delay / 1000}s.`);
         }
         if (!response.ok) throw Error(`Local API returned ${response.status}`);
         const value = await response.json();
@@ -46,10 +60,14 @@ function useProjection<T>(
         if (!controller.signal.aborted)
           setError(e instanceof Error ? e.message : 'Local API unavailable');
       }
-      if (!controller.signal.aborted) timer = setTimeout(refresh, delay);
+      pending = false;
+      due = Date.now() + delay;
+      schedule();
     };
-    refresh();
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
     return () => {
+      document.removeEventListener('visibilitychange', schedule);
       controller.abort();
       clearTimeout(timer);
     };
@@ -82,7 +100,9 @@ const stateValid = (value: unknown): boolean => {
         c &&
         typeof c.scope === 'string' &&
         typeof c.agent === 'string' &&
-        typeof c.state === 'string',
+        typeof c.state === 'string' &&
+        Number.isSafeInteger(c.epoch) &&
+        Number.isSafeInteger(c.expires_ms),
     ) &&
     Array.isArray(s.events) &&
     s.events.every(
@@ -121,6 +141,9 @@ const graphValid = (value: unknown): boolean => {
           (row) =>
             row &&
             typeof row === 'object' &&
+            (key !== 'symbols' ||
+              row.commit_sha === undefined ||
+              typeof row.commit_sha === 'string') &&
             fields.every((field) => typeof row[field] === 'string'),
         ))
     );

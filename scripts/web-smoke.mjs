@@ -10,7 +10,33 @@ try{
  await page.goto(origin+'/');await page.getByRole('heading',{name:/Parallel agents\.\s*One verified result\./}).waitFor();await compareTerminal(page);
  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>scrollY===0);await page.screenshot({path:path.join(root,'docs/evidence/website-desktop.png'),fullPage:true});await page.getByRole('button',{name:'Toggle light and dark theme'}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.screenshot({path:path.join(root,'docs/evidence/website-light.png'),fullPage:true});
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>scrollY===0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'mobile horizontal overflow');await page.screenshot({path:path.join(root,'docs/evidence/website-mobile.png'),fullPage:true});
- await page.goto(url);await page.getByText('LOCAL LEDGER',{exact:true}).waitFor();await openSection(page,'Verification');await page.getByRole('heading',{name:'Run approved policy'}).waitFor();assert.equal(await page.getByRole('button',{name:'Verify candidate'}).isDisabled(),true);await page.getByRole('checkbox').check();await page.getByRole('button',{name:'Verify candidate'}).click();await page.getByRole('status').filter({hasText:'Job completed'}).waitFor({timeout:60000});await page.getByRole('button',{name:'Verify candidate'}).click();await page.getByRole('button',{name:'Cancel',exact:true}).click();await page.getByRole('status').filter({hasText:'Job cancelled'}).waitFor({timeout:60000});await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:path.join(root,'docs/evidence/dashboard-live.png'),fullPage:true});
+ await page.goto(url);
+ await page.getByText('LOCAL LEDGER',{exact:true}).waitFor();
+ await openSection(page,'Conflicts');
+ for(const [label,ref] of [['Left branch','refs/heads/agent/a'],['Right branch','refs/heads/agent/b']]){
+   await page.getByRole('combobox',{name: label}).selectOption(ref);
+ }
+ await page.getByRole('button',{name:'Run preflight'}).click();
+ await page.getByRole('heading',{name:'NO_DETECTED_CONFLICT',exact:true}).waitFor({timeout:55000});
+ await page.getByRole('button',{name:'Review these branches'}).click();
+ await page.getByRole('heading',{name:'Run approved policy'}).waitFor();
+ const verify = page.getByRole('button',{name:'Verify candidate'});
+ const approve = page.getByRole('checkbox',{name:'I approve executing the configured checks.'});
+ assert.equal(await verify.isDisabled(),true);
+ assert.equal(await page.getByRole('textbox',{name:'Left branch'}).inputValue(),'refs/heads/agent/a');
+ assert.equal(await page.getByRole('textbox',{name:'Right branch'}).inputValue(),'refs/heads/agent/b');
+ await approve.check();
+ await verify.click();
+ await page.getByRole('status').filter({hasText:'Job completed'}).waitFor({timeout:60000});
+ assert.equal(await approve.isChecked(),false);
+ assert.equal(await verify.isDisabled(),true);
+ await approve.check();
+ await verify.click();
+ await page.getByRole('button',{name:'Cancel',exact:true}).click();
+ await page.getByRole('status').filter({hasText:'Job cancelled'}).waitFor({timeout:60000});
+ assert.equal(await approve.isChecked(),false);
+ await page.setViewportSize({width:1440,height:1000});
+ await page.screenshot({path:path.join(root,'docs/evidence/dashboard-live.png'),fullPage:true});
  await openSection(page,'Runs');await page.getByRole('heading',{name:'Event ledger'}).waitFor();await page.goto(origin+'/docs/');await page.getByRole('heading',{name:'Run the evidence.'}).waitFor();await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement?.textContent),'Skip to content');assert.deepEqual(errors,[]);
- const unauthorized=await context.request.get(origin+'/api/v1/state');assert.equal(unauthorized.status(),401);const result={executed_at:new Date().toISOString(),browser:browser.version(),checks:['desktop website','demo toggle','light theme','mobile overflow','live ledger dashboard','approval disabled by default','explicit verification job completion','verification job cancellation','events','docs','keyboard skip link','unauthorized API denied'],page_errors:errors};fs.writeFileSync(path.join(root,'docs/evidence/web-smoke.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+ const unauthorized=await context.request.get(origin+'/api/v1/state');assert.equal(unauthorized.status(),401);const result={executed_at:new Date().toISOString(),browser:browser.version(),checks:['desktop website','demo toggle','light theme','mobile overflow','live ledger dashboard','live preflight handoff and fresh approval per execution','explicit verification job completion','verification job cancellation','events','docs','keyboard skip link','unauthorized API denied'],page_errors:errors};fs.writeFileSync(path.join(root,'docs/evidence/web-smoke.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }finally{await browser?.close();server.kill()}

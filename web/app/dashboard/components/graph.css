@@ -39,31 +39,47 @@
   background: var(--bg);
   max-height: 650px;
 }
-.contract-node {
-  cursor: pointer;
-  outline: none;
+.graph-surface {
+  position: relative;
+  margin-inline: auto;
 }
-.contract-node rect {
-  fill: var(--surface);
-  stroke: var(--line);
-  stroke-width: 2;
+.graph-surface svg {
+  display: block;
 }
-.contract-node text {
-  fill: var(--text);
-  font-size: 14px;
-  pointer-events: none;
+.atlas-workspace .panel .contract-node {
+  position: absolute;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.22em;
+  align-content: center;
+  text-align: left;
+  padding: 0.5em 0.85em;
+  border: 2px solid var(--line);
+  border-radius: 0.65em;
+  color: var(--text);
+  background: var(--surface);
+  line-height: 1.45;
 }
-.contract-node .node-path {
-  fill: var(--muted);
-  font-size: 11px;
+.contract-node :is(strong, span) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.contract-node[aria-pressed='true'] rect,
-.contract-node:focus-visible rect {
-  stroke: var(--good);
-  stroke-width: 3;
+.contract-node span {
+  color: var(--muted);
+  font-size: 0.89em;
 }
-.contract-node.stale-node rect {
-  stroke: var(--bad);
+.atlas-workspace .panel .contract-node:is(:hover, [aria-pressed='true']) {
+  border-color: var(--good);
+}
+.atlas-workspace .panel .contract-node[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--good);
+}
+.atlas-workspace .panel .contract-node.stale-node {
+  border-color: var(--bad);
+}
+.graph-toolbar button {
+  font-size: 0.875rem;
 }
 .graph-toolbar button:disabled {
   opacity: 0.5;

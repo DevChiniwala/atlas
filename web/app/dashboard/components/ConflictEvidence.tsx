@@ -1,5 +1,5 @@
 ﻿'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 const object = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
@@ -9,38 +9,30 @@ const text = (value: unknown) =>
   typeof value === 'string' || typeof value === 'number' ? String(value) : 'not recorded';
 export default function ConflictEvidence({ report }: { report: Record<string, unknown> }) {
   const [query, setQuery] = useState('');
+  const [showReport, setShowReport] = useState(false);
   const evidence = object(report.evidence),
     diagnostics = list(evidence.introduced).map(object),
     changes = list(evidence.changes).map(object);
   const visible = diagnostics.filter((d) =>
-    `${text(d.path)} ${text(d.message)}`.toLowerCase().includes(query.toLowerCase()),
+    `${text(d.path)}:${text(d.line)}:${text(d.column)} TS${text(d.code)} ${text(d.message)}`
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
   );
   return (
     <>
-      <dl>
-        <dt>Base commit</dt>
-        <dd className="wrap">
-          <code>{text(report.base_sha)}</code>
-        </dd>
-        <dt>Input commits</dt>
-        <dd className="wrap">
-          {list(report.input_shas).map((sha, i) => (
-            <p key={i}>
-              <code>{text(sha)}</code>
-            </p>
-          ))}
-        </dd>
-        <dt>Candidate tree</dt>
-        <dd className="wrap">
-          <code>{text(report.candidate_tree_oid)}</code>
-        </dd>
-      </dl>
       {typeof report.reason === 'string' && <p>{report.reason}</p>}
       <h4>Combined-code diagnostics</h4>
-      <label>
-        Filter diagnostics
-        <input value={query} onChange={(e) => setQuery(e.target.value)} />
-      </label>
+      {diagnostics.length > 0 && (
+        <label>
+          Filter diagnostics
+          <input
+            type="search"
+            placeholder="File, TS code or message"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+      )}
       {visible.map((d, i) => (
         <article key={i}>
           <h5>
@@ -95,10 +87,31 @@ export default function ConflictEvidence({ report }: { report: Record<string, un
           </ul>
         </div>
       )}
-      <p>
-        Review the reported contract and its consumers together, then rerun preflight and the
-        approved verification policy. This view never grants landing authorization.
-      </p>
+      <details>
+        <summary>Base, input commits and candidate tree</summary>
+        <dl>
+          <dt>Base commit</dt>
+          <dd className="wrap">
+            <code>{text(report.base_sha)}</code>
+          </dd>
+          {list(report.input_shas).map((sha, i) => (
+            <Fragment key={i}>
+              <dt className="wrap">{text(list(report.refs)[i])}</dt>
+              <dd className="wrap">
+                <code>{text(sha)}</code>
+              </dd>
+            </Fragment>
+          ))}
+          <dt>Candidate tree</dt>
+          <dd className="wrap">
+            <code>{text(report.candidate_tree_oid)}</code>
+          </dd>
+        </dl>
+      </details>
+      <details onToggle={(event) => setShowReport(event.currentTarget.open)}>
+        <summary>Complete preflight JSON</summary>
+        {showReport && <pre>{JSON.stringify(report, null, 2)}</pre>}
+      </details>
     </>
   );
 }
