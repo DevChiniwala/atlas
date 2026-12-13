@@ -27,10 +27,23 @@ try{
   for(const theme of ['dark','light']){
     await page.goto(base+'/');
     await page.evaluate(theme=>{localStorage.setItem('atlas-theme',theme);document.documentElement.dataset.theme=theme},theme);
-    for(const width of [320,375,390,768,1024,1280,1440,1920,3840]){
+    for(const width of [320,375,390,412,600,601,768,1024,1280,1440,1920,3840]){
       await page.setViewportSize({width,height:1000});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${theme} overflow at ${width}`);
-      checks.push(`${theme} landing layout ${width}`);
+      const targets = await page.getByRole('contentinfo').getByRole('link').evaluateAll(links =>
+        links.map(link => {
+          const {width, height} = link.getBoundingClientRect();
+          return {label: link.textContent.trim(), width, height};
+        })
+      );
+      assert.equal(targets.length, 3);
+      for (const target of targets) {
+        assert.ok(
+          target.width >= 44 && target.height >= 44,
+          `${theme} ${target.label} footer target at ${width}px measured ${target.width} × ${target.height}`
+        );
+      }
+      checks.push(`${theme} landing layout and footer targets ${width}`);
     }
     await page.setViewportSize({width:1440,height:1000});
     await page.screenshot({path:path.join(root,`docs/evidence/website-v2-${theme}.png`),fullPage:true});
