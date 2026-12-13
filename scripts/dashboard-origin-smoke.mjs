@@ -51,6 +51,10 @@ try {
       for (const tab of ["Conflicts", "Graph", "Verification", "Settings"])
         await openSection(page, tab);
       await page.waitForTimeout(300);
+      await page.evaluate(() => { location.hash = "token=ignored_hosted_credential"; });
+      await page.waitForFunction(() => !location.hash);
+      await expectSample(page, { hosted: true });
+      assert.equal(await page.evaluate(() => sessionStorage.getItem("atlas-token")), null);
       assert.deepEqual(api, [], "Hosted demo must never request an API");
       assert.doesNotMatch(await page.locator("body").innerText(), /fixture_credential/);
       checks.push({ origin, status: "PASS", api_requests: api.length });
@@ -61,12 +65,16 @@ try {
 
   const context = await browser.newContext();
   const authorizations = [];
-  await context.route("**/api/v1/**", (route) => {
+  let releaseState;
+  const holdState = new Promise(resolve => { releaseState = resolve; });
+  await context.route("**/api/v1/**", async (route) => {
     authorizations.push(route.request().headers().authorization);
     const isState = new URL(route.request().url()).pathname.endsWith("/state");
+    const rotated = route.request().headers().authorization === "Bearer rotated_fixture_credential";
+    if (isState && rotated) await holdState;
     return route.fulfill({
       json: isState
-        ? { mode: "live", repository: { root: "/fixture/local" }, tasks: [], claims: [], events: [], receipts: [] }
+        ? { mode: "live", repository: { root: rotated ? "/fixture/rotated" : "/fixture/local" }, tasks: [], claims: [], events: [], receipts: [] }
         : { sessions: [], changesets: [], symbols: [], edges: [], decisions: [], stale_decisions: [] },
     });
   });
@@ -109,13 +117,38 @@ try {
     await page.getByRole("button", { name: "Disconnect local API" }).click();
     await expectSample(page);
     assert.equal(await page.evaluate(() => sessionStorage.getItem("atlas-token")), null);
-    await page.evaluate(() => { location.hash = "token=local_fixture_credential"; });
+    // A new fragment must not require another document load. The old flow
+    // reloaded the private URL between disconnect and the next handshake.
+    await page.evaluate(() => {
+      window.sameDashboardDocument = true;
+      location.hash = "token=local_fixture_credential";
+    });
     await page.getByText("/fixture/local", { exact: true }).waitFor();
     assert.equal(await page.evaluate(() => location.hash), "");
+    assert.equal(await page.evaluate(() => window.sameDashboardDocument), true, "Reconnecting reloaded the document");
+    await page.evaluate(() => { location.hash = "token=rotated_fixture_credential"; });
+    try {
+      await page.getByText("Connecting", { exact: true }).waitFor();
+      assert.equal(await page.getByText("/fixture/local", { exact: true }).count(), 0);
+      assert.equal(await page.evaluate(() => location.hash), "");
+    } finally {
+      releaseState();
+    }
+    await page.getByText("/fixture/rotated", { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem("atlas-token")), "rotated_fixture_credential");
+    assert.equal(await page.evaluate(() => window.sameDashboardDocument), true);
     await page.getByRole("button", { name: "Disconnect local API" }).click();
     await expectSample(page);
-    checks.push({ origin: "loopback", status: "PASS", refresh_and_disconnect: true, fragment_navigation: true });
+    // A private fragment must also work when browser storage is unavailable.
+    await page.evaluate(() => {
+      Storage.prototype.getItem = Storage.prototype.setItem = () => { throw Error("storage denied"); };
+      location.hash = "token=local_fixture_credential";
+    });
+    await page.getByText("/fixture/local", { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => location.hash), "");
+    checks.push({ origin: "loopback", status: "PASS", refresh_and_disconnect: true, fragment_navigation: true, rotation: true, blocked_storage: true });
   } finally {
+    releaseState();
     await context.close();
   }
   const result = { schema_version: "1", browser: browser.version(), simulated_origins: true, checks };

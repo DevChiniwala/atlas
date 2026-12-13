@@ -8,7 +8,7 @@ import SettingsTab from './components/SettingsTab';
 import Sidebar from './components/Sidebar';
 import GraphTab from './components/GraphTab';
 import WorkspaceRail from './components/WorkspaceRail';
-import { sampleReceipt, useLocalLedger } from './useLocalLedger';
+import { sampleReceipt, useConnection, useLocalLedger } from './useLocalLedger';
 const descriptions: Record<string, string> = {
   Overview: 'Recent integration results and the evidence behind each decision.',
   Runs: 'Inspect recorded agent sessions and changes to the local ledger.',
@@ -18,18 +18,23 @@ const descriptions: Record<string, string> = {
   Settings: 'Review the scope and behavior of this workspace.',
 };
 export default function Dashboard() {
+  const connection = useConnection();
+  // Never put the credential into a key. A fresh workspace discards prior
+  // requests, approvals, job state and cached projections in one render.
+  return <Workspace key={connection.revision} {...connection} />;
+}
+
+function Workspace({
+  token,
+  disconnect,
+  initialized,
+  localConnectionAllowed,
+  canResume,
+}: ReturnType<typeof useConnection>) {
   const [lookup, setLookup] = useState(0);
   const [tab, setTab] = useState('Overview'),
     [selected, setSelected] = useState('');
-  const {
-    token,
-    disconnect,
-    initialized,
-    localConnectionAllowed,
-    canResume,
-    state: ledger,
-    graph,
-  } = useLocalLedger();
+  const { state: ledger, graph } = useLocalLedger(token);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const receipt = params.get('receipt');
