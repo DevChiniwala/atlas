@@ -105,6 +105,16 @@ function snapshot() {
 try {
   fs.mkdirSync(repo);
   fs.mkdirSync(old);
+  const candidate = process.env.ATLAS_UPGRADE_COMMIT;
+  if (candidate !== undefined) {
+    assert.match(candidate, /^[a-f0-9]{40}$/);
+    assert.equal(run('git', ['rev-parse', 'HEAD'], 0, root), candidate);
+    assert.equal(
+      run('git', ['status', '--porcelain'], 0, root),
+      '',
+      'Expected clean candidate source',
+    );
+  }
   // Extract exactly the checked bytes, independently of subsequent input changes.
   const archive = path.join(temp, expected.name);
   fs.writeFileSync(archive, bytes, { flag: 'wx' });
@@ -224,6 +234,8 @@ try {
     JSON.stringify({
       completed: true,
       baseline: baseline.tag,
+      candidate_source: candidate,
+      candidate_binary_sha256: hash(fs.readFileSync(current)),
       archive: expected.name,
       sha256: expected.sha256,
       ledger_schema: schema,

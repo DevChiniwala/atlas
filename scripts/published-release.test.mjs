@@ -7,11 +7,35 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import {
   nativeEvidenceFilename,
+  stageUpgradeInput,
   releaseProofFromMetadata,
   validatePublishedManifest,
   downloadVerifiedAsset,
   releaseSource,
 } from "./published-release-smoke.mjs";
+
+test("stage only the verified beta.4 archive for a separate upgrade job", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-upgrade-input-"));
+  const name = "atlas-0.1.0-beta.4-linux-amd64.tar.gz";
+  const file = path.join(dir, name);
+  const destination = path.join(dir, "upgrade-input");
+  t.after(() => {
+    for (const path of [file, destination]) fs.rmSync(path, { force: true });
+    fs.rmdirSync(dir);
+  });
+  const bytes = Buffer.from("fixture");
+  const asset = { name, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") };
+  const proof = { tag: "v0.1.0-beta.4", assets: [asset] };
+  fs.writeFileSync(file, "changed");
+  assert.throws(() => stageUpgradeInput(file, dir, proof), /changed/);
+  fs.writeFileSync(file, bytes);
+  assert.throws(() => stageUpgradeInput(file, dir, { ...proof, tag: "v0.1.0-beta.3" }));
+  assert.throws(() => stageUpgradeInput(file, dir, { ...proof, assets: [] }));
+  assert.ok(!fs.existsSync(destination));
+  stageUpgradeInput(file, dir, proof);
+  assert.deepEqual(fs.readFileSync(destination), bytes);
+  assert.throws(() => stageUpgradeInput(file, dir, proof), { code: "EEXIST" });
+});
 
 test("explicit later releases require complete published metadata without replacing beta.1 identity", () => {
   const tag = "v0.1.0-beta.2",
