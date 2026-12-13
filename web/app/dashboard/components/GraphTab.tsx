@@ -140,7 +140,8 @@ export default function GraphTab({
                 contracts.setPage(0);
                 setSelected('');
               }}
-              placeholder="Symbol, file, agent, branch, commit or receipt"
+              placeholder="Search the graph"
+              title="Search by symbol, file, agent, branch, commit or receipt"
             />
           </label>
           <button

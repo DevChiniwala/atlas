@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+import { graphLayout } from '../graphLayout';
 import type { GChangeset, GEdge, GSession, GSymbol, GStale } from '../types';
 type Props = {
   sessions: GSession[];
@@ -22,20 +24,27 @@ export default function GraphCanvas({
   selected,
   select,
 }: Props) {
-  const cols = Math.min(3, Math.max(sessions.length, symbols.length, 1));
-  const width = cols * 260 + 20;
-  const sessionHeight = Math.ceil(sessions.length / cols) * 110;
-  const height = sessionHeight + Math.max(60, Math.ceil(symbols.length / cols) * 120 + 50);
-  const position = (i: number, offset: number, step: number) => ({
-    x: 30 + (i % cols) * 260,
-    y: offset + Math.floor(i / cols) * step,
-  });
-  const sessionPositions = new Map(sessions.map((s, i) => [s.id, position(i, 25, 110)]));
-  const positions = new Map(symbols.map((s, i) => [s.id, position(i, sessionHeight + 30, 120)]));
+  const container = useRef<HTMLDivElement>(null);
+  const [available, setAvailable] = useState(246);
+  useEffect(() => {
+    const element = container.current;
+    if (!element) return;
+    const measure = () => setAvailable(element.clientWidth);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    measure();
+    return () => observer.disconnect();
+  }, []);
+  const { card, width, height, tiles, sessionsAt, symbolsAt, ownership, link } = graphLayout(
+    sessions,
+    symbols,
+    byChange,
+    available,
+  );
   const style = ({ x, y }: { x: number; y: number }) => ({
     left: x * zoom,
     top: y * zoom,
-    width: 220 * zoom,
+    width: card * zoom,
     height: 70 * zoom,
     fontSize: 14 * zoom,
   });
@@ -43,7 +52,13 @@ export default function GraphCanvas({
     stale.map((s) => JSON.stringify([s.contract_path, s.contract_name])),
   );
   return (
-    <div className="graph-scroll" tabIndex={0} role="region" aria-label="Scrollable contract graph">
+    <div
+      ref={container}
+      className="graph-scroll"
+      tabIndex={0}
+      role="region"
+      aria-label="Scrollable contract graph"
+    >
       <div
         className="graph-surface"
         role="group"
@@ -72,12 +87,12 @@ export default function GraphCanvas({
           </defs>
           {symbols.map((symbol) => {
             const change = byChange.get(symbol.changeset_id);
-            const a = sessionPositions.get(change?.session_id || ''),
-              b = positions.get(symbol.id);
+            const a = sessionsAt.get(change?.session_id || ''),
+              b = symbolsAt.get(symbol.id);
             return a && b ? (
               <path
                 key={`session-link:${symbol.id}`}
-                d={`M ${a.x + 110} ${a.y + 70} L ${b.x + 110} ${b.y}`}
+                d={ownership(a, b)}
                 fill="none"
                 stroke="currentColor"
                 strokeDasharray="4 6"
@@ -89,13 +104,13 @@ export default function GraphCanvas({
           })}
 
           {edges.map((e) => {
-            const a = positions.get(e.from_symbol_id),
-              b = positions.get(e.to_symbol_id);
+            const a = symbolsAt.get(e.from_symbol_id),
+              b = symbolsAt.get(e.to_symbol_id);
             if (!a || !b) return null;
             return (
               <path
                 key={e.id}
-                d={`M ${a.x + 110} ${a.y + 70} C ${a.x + 110} ${a.y + 105}, ${b.x + 110} ${b.y + 105}, ${b.x + 110} ${b.y + 70}`}
+                d={link(a, b)}
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -108,31 +123,35 @@ export default function GraphCanvas({
             );
           })}
         </svg>
-        {sessions.map((s) => {
-          const key = `session:${s.id}`;
-          return (
-            <button
-              type="button"
-              key={key}
-              style={style(sessionPositions.get(s.id)!)}
-              className="contract-node"
-              aria-label={`Inspect agent session ${s.agent} ${s.id}`}
-              title={s.branch_ref}
-              aria-pressed={selected === key}
-              onClick={() => select(key)}
-            >
-              <strong>{s.agent}</strong>
-              <span>Session / {s.status}</span>
-            </button>
-          );
-        })}
-        {symbols.map((s) => {
+        {tiles.map((tile) => {
+          if (tile.kind === 'session') {
+            const s = tile.data;
+            const key = `session:${s.id}`;
+            return (
+              <button
+                type="button"
+                key={key}
+                style={style(tile)}
+                className="contract-node"
+                aria-label={`Inspect agent session ${s.agent} ${s.id}`}
+                title={s.branch_ref}
+                aria-pressed={selected === key}
+                onClick={() => select(key)}
+              >
+                <strong>{s.agent}</strong>
+                <span>
+                  {s.branch_ref.replace(/^refs\/heads\//, '') || 'Session'} · {s.status}
+                </span>
+              </button>
+            );
+          }
+          const s = tile.data;
           const outdated = staleContracts.has(JSON.stringify([s.path, s.qualified_name]));
           return (
             <button
               type="button"
               key={s.id}
-              style={style(positions.get(s.id)!)}
+              style={style(tile)}
               className={`contract-node${outdated ? ' stale-node' : ''}`}
               title={`${s.snapshot} / ${s.kind} / ${s.path} / ${s.commit_sha || s.id}`}
               aria-label={`Inspect ${s.qualified_name} in ${s.path}${outdated ? ', stale decision' : ''}`}

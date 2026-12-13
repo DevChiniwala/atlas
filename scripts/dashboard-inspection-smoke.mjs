@@ -398,6 +398,34 @@ try {
   const canvas = page.getByRole('group', { name: 'Contract dependencies' });
   assert.equal(await canvas.locator('.contract-node').count(), 12);
   assert.equal(await canvas.locator('path[marker-end]').count(), 0);
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.waitForFunction(() => {
+    const box = document.querySelector('.graph-scroll');
+    return box && box.scrollWidth <= box.clientWidth;
+  });
+  const tiles = await canvas
+    .locator('.contract-node')
+    .evaluateAll((nodes) =>
+      nodes.map((n) => ({
+        label: n.getAttribute('aria-label'),
+        x: n.offsetLeft,
+        y: n.offsetTop,
+        bottom: n.offsetTop + n.offsetHeight,
+      })),
+    );
+  assert.match(tiles[0].label, /^Inspect agent session codex session-74$/);
+  assert.match(tiles[1].label, /^Inspect AuthResponse in auth.ts$/);
+  assert.ok(
+    tiles.every((tile, i) => !i || (tile.x === tiles[0].x && tile.y >= tiles[i - 1].bottom)),
+  );
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.waitForFunction(
+    () =>
+      new Set([...document.querySelectorAll('.contract-node')].map((n) => n.offsetLeft)).size === 3,
+  );
+  checks.push(
+    'paired session and symbol nodes reflow without overlap or horizontal scrolling at 320px',
+  );
   await page.getByText('Contracts 1–6 of 75', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Consumer0 / caller-0.ts / left', exact: true }).click();
   await page.getByRole('heading', { name: 'Consumer0', exact: true }).waitFor();

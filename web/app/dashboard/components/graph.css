@@ -45,6 +45,7 @@
 }
 .graph-surface svg {
   display: block;
+  pointer-events: none;
 }
 .atlas-workspace .panel .contract-node {
   position: absolute;
@@ -61,6 +62,7 @@
   line-height: 1.45;
 }
 .contract-node :is(strong, span) {
+  background-color: inherit;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
