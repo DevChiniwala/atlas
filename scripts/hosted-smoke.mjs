@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectSample, openSection, compareTerminal } from './dashboard-controls.mjs';
+import { expectSample, openSection, compareTerminal, compareSampleOutput } from "./dashboard-controls.mjs";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { chromium } from "@playwright/test";
 import { betaTag, betaVersion, targets } from "../web/release.mjs";
 const root = path.resolve(import.meta.dirname, "..");
@@ -9,11 +10,16 @@ const dist = path.join(root, "dist");
 fs.mkdirSync(dist, { recursive: true });
 assert.equal(fs.lstatSync(dist).isSymbolicLink(), false);
 const origin = "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site";
+const args = process.argv.slice(2);
 assert.ok(
-  process.argv.slice(2).every((arg) => arg === "--require-headers"),
-  "Usage: node scripts/hosted-smoke.mjs [--require-headers]",
+  new Set(args).size === args.length &&
+  args.every((arg) => arg === "--require-headers" || arg === "--site-version=8"),
+  "Usage: node scripts/hosted-smoke.mjs [--require-headers] [--site-version=8]",
 );
-const requireHeaders = process.argv.includes("--require-headers");
+const site8 = args.includes("--site-version=8");
+if (site8) assert.equal(betaTag, "v0.1.0-beta.4", "Site 8 expects the beta.4 downloads");
+const requireHeaders = args.includes("--require-headers");
+const report = site8 ? "hosted-smoke-site8" : "hosted-smoke";
 const requiredHeaders = [
   "strict-transport-security",
   "content-security-policy",
@@ -32,7 +38,7 @@ function checkHeaders(response) {
     ),
   );
 }
-const directory = path.join(dist, "hosted-smoke");
+const directory = path.join(dist, report);
 fs.mkdirSync(directory, { recursive: true });
 assert.equal(fs.lstatSync(directory).isSymbolicLink(), false);
 const routes = [
@@ -71,7 +77,8 @@ try {
     );
     assert.ok(body.includes(`${origin}/og.png`), route + " social image");
     if (route === "/") headers = Object.fromEntries(res.headers.entries());
-    results.push({ route, status: res.status, bytes: Buffer.byteLength(body) });
+    results.push({ route, status: res.status, bytes: Buffer.byteLength(body),
+      observed_sha256: createHash("sha256").update(body).digest("hex") });
   }
   const robots = await fetch(origin + "/robots.txt"),
     sitemap = await fetch(origin + "/sitemap.xml"),
@@ -115,7 +122,8 @@ try {
       name: /Parallel agents\.\s*One verified result\./,
     })
     .waitFor();
-  await compareTerminal(page);
+  if (site8) await compareSampleOutput(page);
+  else await compareTerminal(page);
   checks.push("truthfully simulated incompatible integration toggle");
   for (const theme of ["dark", "light"]) {
     await page.evaluate((t) => {
@@ -169,7 +177,12 @@ try {
     sessionStorage.setItem("atlas-token", "hosted_fixture_token"),
   );
   await page.goto(origin + "/dashboard/#token=hosted_fragment_fixture_token");
-  await expectSample(page, { hosted: true });
+  if (site8) {
+    await page.getByText("Fixture mode.", { exact: false }).waitFor();
+    await page.getByText("Public demo only.", { exact: false }).waitFor();
+  } else {
+    await expectSample(page, { hosted: true });
+  }
   assert.equal(await page.evaluate(() => location.hash), "");
   assert.equal(
     await page.evaluate(() => sessionStorage.getItem("atlas-token")),
@@ -186,8 +199,10 @@ try {
     "Graph",
     "Verification",
     "Settings",
-  ])
-    await openSection(page, tab);
+  ]) {
+    if (site8) await page.getByRole("button", { name: tab, exact: false }).click();
+    else await openSection(page, tab);
+  }
   assert.ok(
     !(await page.locator("body").innerText()).includes("fixture_token"),
   );
@@ -219,6 +234,7 @@ try {
     completed,
     origin,
     source_tag: betaTag,
+    expected_interface: site8 ? "site-8" : "product-lab",
     anonymous: true,
     required_security_headers: requireHeaders,
     routes: results,
@@ -230,10 +246,10 @@ try {
       .filter(([k, v]) => v === null && k !== "server")
       .map(([k]) => k + " absent on actual host"),
     scope:
-      "Actual anonymous hosted HTTP/browser QA after public cutover. Synthetic dashboard tokens only. Header absence is recorded, not a security certification.",
+      "Anonymous browser checks with synthetic tokens. Observed HTML hashes describe the responses only. They do not establish the deployed source or full asset integrity.",
   };
   fs.writeFileSync(
-    path.join(dist, "hosted-smoke.json"),
+    path.join(dist, report + ".json"),
     JSON.stringify(result, null, 2) + "\n",
   );
   console.log(JSON.stringify(result));

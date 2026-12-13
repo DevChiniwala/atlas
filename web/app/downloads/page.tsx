@@ -25,6 +25,13 @@ export default function Downloads() {
           ? 'Choose your platform, verify the archive, then extract it to a directory you own.'
           : 'Downloads are not enabled in this export. Check GitHub Releases for current publication status; local packaging does not publish a release.'}
       </p>
+      {betaVersion === '0.1.0-beta.4' && (
+        <p className="guide-callout" role="note" aria-label="Retention warning">
+          <strong>Preserve your ledger.</strong> Avoid <code>atlas prune</code> in beta.4, including{' '}
+          <code>--dry-run</code>. That build can delete history immediately.
+          <a href="/docs/security/"> Read the retention guidance</a>.
+        </p>
+      )}
       {!available && (
         <p>
           <a href={`${repository}/releases`}>Check GitHub Releases</a>
@@ -64,7 +71,7 @@ export default function Downloads() {
         }
       </pre>
       <p>
-        On Windows use <code>.\\bin\\atlas.exe</code> in place of <code>./bin/atlas</code>. The
+        On Windows use <code>{'.\\bin\\atlas.exe'}</code> in place of <code>./bin/atlas</code>. The
         initial dependency download needs network access unless the pinned packages are already
         cached. After setup, preflight works offline.
       </p>

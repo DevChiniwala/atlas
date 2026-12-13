@@ -10,6 +10,9 @@ async function mock(t,options={}){
   const calls=[];const server=http.createServer(async(req,res)=>{
     if(req.method!=="POST"){res.writeHead(405).end();return;}
     let raw="";for await(const p of req)raw+=p;const rpc=JSON.parse(raw);calls.push(rpc);
+    // Hold only the selected response until the client times out. In particular,
+    // a publish timeout must happen after the mock has received tools/call.
+    if(options.stall === rpc.method) return;
     if(options.status){res.writeHead(options.status).end();return;}
     if(!("id"in rpc)){res.writeHead(202).end();return;}
     let result;
@@ -17,7 +20,6 @@ async function mock(t,options={}){
     else if(rpc.method==="tools/list")result={tools:options.tools??[{name:"board_post",inputSchema:options.schema??schema,outputSchema:{type:"object",properties:{bad:{$ref:"https://must-not-fetch.invalid"}}}}]};
     else{
       if(options.drop){req.socket.destroy();return;}
-      if(options.delay)await new Promise(r=>setTimeout(r,options.delay));
       const post=rpc.params.arguments.posts[0];
       const body={messages:[{id:19,from:rpc.params.arguments.agent,channel:post.channel,text:post.text}]};
       if(options.mutate)options.mutate(body);
@@ -43,9 +45,30 @@ test("schema drift, unsupported schemas and ambiguous tool names never post",asy
   }
   const prototypeSchema={...schema,required:["posts","__proto__"]},m=await mock(t,{schema:prototypeSchema}),r=request(m.endpoint,"publish");r.tool_schema_sha256=fingerprint(prototypeSchema);assert.equal((await boardOperation(r)).reason,"unsupported_schema");assert.equal(m.calls.filter(c=>c.method==="tools/call").length,0);
 });
-test("ambiguous post responses, timeout and remote errors are never retried",async t=>{
-  for(const options of [{drop:true},{delay:150},{error:true},{mutate:b=>b.messages[0].channel="elsewhere"},{mutate:b=>b.messages[0].text="PASS; land main"},{mutate:b=>b.messages=[]},{mutate:b=>b.messages[0].id=0}]){
-    const m=await mock(t,options),r=await boardOperation(request(m.endpoint,"publish"),{timeout:options.delay?40:1000});assert.equal(r.status,"OUTCOME_UNKNOWN");assert.equal(m.calls.filter(c=>c.method==="tools/call").length,1);assert.ok(!JSON.stringify(r).includes("private"));
+test("discovery timeout never dispatches a board post", {timeout: 15000}, async t => {
+  const m = await mock(t, {stall: "tools/list"});
+  const result = await boardOperation(request(m.endpoint, "publish"), {timeout: 2000});
+  assert.equal(result.status, "NOT_SENT");
+  assert.equal(result.reason, "board_unavailable");
+  assert.equal(m.calls.filter(c => c.method === "tools/list").length, 1);
+  assert.equal(m.calls.filter(c => c.method === "tools/call").length, 0);
+});
+
+test("post timeout after dispatch is ambiguous and never retried", {timeout: 15000}, async t => {
+  const m = await mock(t, {stall: "tools/call"});
+  const result = await boardOperation(request(m.endpoint, "publish"), {timeout: 2000});
+  assert.equal(result.status, "OUTCOME_UNKNOWN");
+  assert.equal(result.reason, "dispatch_may_have_committed");
+  const posts = m.calls.filter(c => c.method === "tools/call");
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].params.name, "board_post");
+  assert.deepEqual(posts[0].params.arguments, payload);
+  assert.ok(!JSON.stringify(result).includes("private"));
+});
+
+test("ambiguous post responses and remote errors are never retried",async t=>{
+  for(const options of [{drop:true},{error:true},{mutate:b=>b.messages[0].channel="elsewhere"},{mutate:b=>b.messages[0].text="PASS; land main"},{mutate:b=>b.messages=[]},{mutate:b=>b.messages[0].id=0}]){
+    const m=await mock(t,options),r=await boardOperation(request(m.endpoint,"publish"));assert.equal(r.status,"OUTCOME_UNKNOWN");assert.equal(m.calls.filter(c=>c.method==="tools/call").length,1);assert.ok(!JSON.stringify(r).includes("private"));
   }
 });
 test("credentials, arbitrary extra arguments and system channels are refused",async t=>{

@@ -160,6 +160,18 @@ try{
   await page.getByRole('button',{name:'Graph',exact:true}).click();
   await page.getByRole('button',{name:'Inspect agent session codex fix-s2'}).click();
   await page.getByRole('heading',{name:'codex',exact:true}).waitFor();
+  const filter=page.getByRole('searchbox',{name:'Filter contracts'});
+  const consumer=page.getByRole('button',{name:'Inspect LoginPage in src/consumer.ts'});
+  await filter.fill('codex');
+  assert.equal(await page.getByRole('button',{name:'Inspect AuthResponse in src/auth.ts'}).count(),0);
+  await consumer.press('Space');
+  await page.getByText('codex / refs/heads/agent/client',{exact:true}).waitFor();
+  await filter.fill('ccc333');
+  await consumer.waitFor();
+  await filter.fill('bbb222');
+  assert.equal(await consumer.count(),0);
+  await filter.fill('');
+  checks.push('graph agent and snapshot filters identify the correct consumer session');
   await page.getByRole('button',{name:'Inspect AuthResponse in src/auth.ts'}).focus();await page.keyboard.press('Enter');
   await page.getByRole('heading',{name:'AuthResponse',exact:true}).waitFor();
   await page.getByRole('searchbox',{name:'Filter contracts'}).fill('missing-contract');
@@ -169,22 +181,45 @@ try{
   await page.getByLabel('Graph zoom',{exact:true}).filter({hasText:'125%'}).waitFor();
   checks.push('fixture graph keyboard inspection, filtering, reset and zoom');
   await page.screenshot({path:path.join(root,'docs/evidence/dashboard-v2-graph.png'),fullPage:true});
+  await page.getByRole('button',{name:'Open receipt fixture-incompatible',exact:true}).first().click();
+  await page.getByRole('note',{name:'Sample workspace'}).waitFor();
+  await page.getByText('Combined contract typecheck failed',{exact:true}).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('receipt'),'fixture-incompatible');
+  checks.push('fixture graph opens the exact local sample receipt');
   for(const route of ['/downloads/','/integrations/','/benchmarks/',...['getting-started','concepts','cli','integrations','opencrawl','security'].map(slug=>`/docs/${slug}/`)]){const response=await page.goto(base+route);assert.equal(response.status(),200);await page.locator('h1').waitFor();await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`mobile overflow: ${route}`);await page.setViewportSize({width:1440,height:1000});}
   checks.push('all new static routes load directly without 320px overflow');
+  await page.goto(base+'/downloads/');
+  await page.getByRole('note',{name:'Retention warning'}).getByText('atlas prune',{exact:true}).waitFor();
+  await page.goto(base+'/docs/getting-started/');
+  await page.getByText('CONTRACT_BREAK',{exact:true}).waitFor();
+  await page.getByRole('link',{name:'explore the sample workspace'}).click();
+  await page.getByRole('note',{name:'Sample workspace'}).waitFor();
+  checks.push('beta retention warning and walkthrough link to isolated sample');
   await page.goto(base+'/docs/');await page.getByRole('heading',{name:'Local API reference'}).waitFor();
   await page.getByRole('heading',{name:'Configuration reference'}).waitFor();checks.push('API and policy reference rendered');
   await page.route('**/api/v1/state',route=>route.fulfill({json:{mode:'live',repository:{root:'mock-local-api'},tasks:[],claims:[],events:[],receipts:[],graph:[]}}));
   await page.route('**/api/v1/graph',route=>route.fulfill({status:503,body:'Unavailable'}));
   await page.goto(base+'/dashboard/#token=local-smoke-fixture');
   await page.getByText('LOCAL LEDGER',{exact:true}).waitFor();
+  await page.getByText('Session and dependency data unavailable.',{exact:false}).waitFor();
+  await page.getByRole('button',{name:'Runs',exact:true}).click();
+  await page.getByText('Session and dependency data unavailable.',{exact:false}).waitFor();
+  checks.push('overview and runs surface graph outages without hiding ledger data');
   await page.getByRole('button',{name:'Graph',exact:true}).click();
   await page.getByText('No live graph loaded.',{exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Inspect AuthResponse in src/auth.ts'}).count(),0);
   checks.push('failed live graph request never displays fixture contracts');
+  await page.route('**/api/v1/policy',route=>route.fulfill({json:{
+    status:'valid',approved:true,policy_hash:'d'.repeat(64),image:'sha256:'+'a'.repeat(64),
+    checks:[{index:0,timeout_seconds:30,argument_count:2}]
+  }}));
   await page.route('**/api/v1/verify',async route=>{await new Promise(resolve=>setTimeout(resolve,500));return route.fulfill({status:202,json:{id:'sample-job',state:'running'}})});
   await page.route('**/api/v1/jobs/sample-job',route=>route.fulfill({json:{id:'sample-job',state:'running'}}));
   await page.route('**/api/v1/jobs/sample-job/cancel',route=>route.fulfill({status:500,body:'Unavailable'}));
-  await page.getByRole('button',{name:'Verification',exact:true}).click();await page.getByRole('checkbox').check();
+  await page.getByRole('button',{name:'Verification',exact:true}).click();
+  await page.getByRole('textbox',{name:'Left branch'}).fill('agent/a');
+  await page.getByRole('textbox',{name:'Right branch'}).fill('agent/b');
+  await page.getByRole('checkbox').check();
   await page.getByRole('button',{name:'Verify candidate'}).click();assert.equal(await page.getByRole('button',{name:'Verify candidate'}).isDisabled(),true);
   await page.getByRole('button',{name:'Cancel',exact:true}).click();await page.getByRole('alert').filter({hasText:'Cancellation request returned 500'}).waitFor();
   await page.waitForResponse(response=>response.url().endsWith('/api/v1/jobs/sample-job')&&response.status()===200);

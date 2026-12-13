@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { readSiteBuildProof } from "./site-worker.mjs";
+import { compareTerminal, compareSampleOutput } from "./dashboard-controls.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const output = path.join(root, "dist/hosted-integrity-smoke.json");
 fs.mkdirSync(path.dirname(output), { recursive: true });
@@ -12,7 +13,9 @@ fs.writeFileSync(
   JSON.stringify({ completed: false, started_at: new Date().toISOString() }) +
     "\n",
 );
-const selected = readSiteBuildProof(root, process.argv.slice(2));
+const args = process.argv.slice(2);
+const productLab = args[0] === "--product-lab";
+const selected = readSiteBuildProof(root, productLab ? args.slice(1) : args);
 const build = selected.proof;
 const origin = "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site";
 const headers = [
@@ -94,12 +97,8 @@ try {
     );
   });
   await page.goto(origin + "/");
-  await page
-    .getByRole("button", { name: "Without ATLAS", exact: true })
-    .click();
-  await page.getByText("Failure found after combining").waitFor();
-  await page.getByRole("button", { name: "With ATLAS", exact: true }).click();
-  await page.getByText("Integration blocked", { exact: false }).waitFor();
+  if (productLab) await compareTerminal(page);
+  else await compareSampleOutput(page);
   assert.deepEqual(await page.evaluate(() => globalThis.atlasCspEvents), []);
   const blocked = page.waitForEvent("console", {
     predicate: (message) =>
@@ -148,6 +147,7 @@ const result = {
   site_version: build.site_version,
   worker_sha256: build.worker_sha256,
   assets: rows.sort((a, b) => a.route.localeCompare(b.route)),
+  expected_interface: productLab ? "product-lab" : "direct-terminal",
   http_controls: {
     etag_304: true,
     head_200: true,

@@ -21,7 +21,12 @@ export async function openSection(page, name) {
 
 export async function compareTerminal(page) {
   await page.getByText('Compare the raw terminal output', { exact: true }).press('Enter');
-  const sample = page.getByRole('figure', { name: 'Sample ATLAS integration checks' });
+  await compareSampleOutput(page.getByRole('figure', { name: 'Sample ATLAS integration checks' }));
+}
+
+// Site 8 exposes the same simulation directly. Newer builds put it inside
+// a named disclosure, which compareTerminal must open first.
+export async function compareSampleOutput(sample) {
   await sample.getByRole('button', { name: 'Without ATLAS', exact: true }).click();
   await sample.getByText('Failure found after combining').waitFor();
   await sample.getByRole('button', { name: 'With ATLAS', exact: true }).click();

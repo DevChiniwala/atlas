@@ -133,6 +133,31 @@ ephemeral ports so an existing user preview is left running.
 
 API jobs are not durable across server restarts; receipts/events are durable. Authenticated API requests are limited to 120 per minute per server. Policy, report and receipt shapes are defined in pkg/protocol/contracts.schema.json and checked against real recorded receipts. Runtime checks additionally enforce approval, ref freshness, unique check names and executable paths; a schema-valid receipt alone never authorizes landing. The stdio MCP server exposes `atlas_status`, `atlas_preflight`, and `atlas_verify` tools. Verify requires a pre-approved container policy, is not read-only annotated, and has a 10-minute timeout. Argument injection is rejected.
 
+### Review and recovery in the dashboard
+
+Only a loopback session can submit a verification. Branch inspection carries
+both branch names and their resolved commits into a review. A manual pair
+can also be entered. The client refreshes state before a submission, clears
+one-run consent on selection or policy changes and blocks detected drift.
+It sends the existing v1 branch names and explicit approval. The server
+resolves those names when preparing the job. They can still move between
+the refresh and resolution. Compare the returned commits and policy hash
+with the reviewed values before using a receipt. A PASS applies only to
+the candidate identified in that receipt.
+
+The browser keeps the running job ID in session storage by repository.
+A reload resumes polling without submitting anything. A missing job after
+restart stops polling. Check durable receipts before trying again.
+Background state and graph reads pause while the document is hidden.
+Pending jobs keep polling and handle rate limits independently. The hosted
+fixture has no access to local tokens, calls or receipt data.
+
+Graph filters and page controls apply to the client view. A link to another
+page can still open its contract. The dependency table and inspector provide
+full labels, direction and confidence. Coverage is historical evidence.
+The selected receipt and current target still require independent validation
+by the CLI before landing.
+
 ## Temporal graph CLI
 
 - `atlas graph`: full graph view (sessions, changesets, symbols, edges, decisions).

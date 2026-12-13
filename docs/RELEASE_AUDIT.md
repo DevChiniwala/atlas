@@ -1,7 +1,9 @@
 # Release acceptance audit
 
-Updated 2026-12-11. Public early beta; PASS means observed scope, not production
-certification. [Pre-publication audit](evidence/pre-beta4-publication-archives.json)
+Updated 2026-12-13. PASS covers only the evidence stated in each row.
+This is an early beta. **Avoid `atlas prune` on beta.4, even with `--dry-run`.**
+The published binaries lack the source fixes in [#52](evidence/pr52-ci-verified.json)
+and [#53](evidence/pr53-ci-verified.json). [Pre-publication audit](evidence/pre-beta4-publication-archives.json)
 retains dated states.
 
 ## Current beta.4 evidence
@@ -27,7 +29,8 @@ report digests, clean source/script and job timing are verified. These are stati
 and mock checks, separate from real Linux CI Docker execution and live providers.
 [Native proof](evidence/beta4-native-published-five.json).
 
-Public Site version 7 is terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from
+[Site 8](evidence/site8-hosted.json) superseded this deployment.
+Historical Site 7 succeeded at 2026-12-11T16:07:24.528003+00:00, from
 separate source 216d4a33b80430aa76890f721021e4f6f686c316. It links verified beta.4 packages. Actual
 anonymous hosted checks pass all 97 byte hashes/five headers, HTTP controls,
 12 public routes, both themes at 320–3840px, mobile navigation, five download
@@ -51,17 +54,18 @@ audience/design/builder are preserved. Only static output/notices are hosted.
 | Adapters/config preservation | Opt-in installs/uninstalls, fake streams and metadata; no paid calls | PASS mock; live UNVERIFIED |
 | Optional OpenCrawl | Discovery/schema/failure/injection/consent/ambiguous-delivery mocks; no endpoint | PASS mock; real UNVERIFIED |
 | Sensitive history defaults | Capture/upload off, bounded metadata/redaction and explicit consent | PASS scoped |
-| Website/dashboard | Site 7 actual 97 hashes/five headers/12 routes/themes/mobile/fixture isolation/CSP denial | PASS hosted |
-| Current source CI | PR46/master/tag source jobs pass; this new promotion still needs its own checks | PASS released source |
+| Website/dashboard | [Site 8](evidence/site8-integrity.json) 100 hashes and five headers, [12 routes and fixture isolation](evidence/site8-hosted.json) | PASS hosted |
+| Current source CI | [PR #53](evidence/pr53-ci-verified.json) passed. [Linux on master](https://github.com/DevChiniwala/atlas/actions/runs/49096485072) timed out on reconnect. [Local revision](evidence/quality-ui-local.json) includes a regression | See individual runs |
 | Benchmarks | 24 labeled synthetic cases, actual Git/path/compiler/container outputs; no real-agent productivity claim | PASS synthetic |
 | Licenses/notices | Dependency inventory, original texts, bundled/browser notices retained | PASS audit scope |
-| Accurate docs/status | Exact beta.4/native/Site7 proof and pre-publication archives; limits explicit | PASS stated scope |
+| Accurate docs/status | Versioned beta.4, native, Site 7 and Site 8 records | PASS stated scope |
 
 ## Remaining work
 
-Complete this native-pin/docs promotion's own current-head CI and normal protected
-integration. Prior release success cannot replace those checks. No further tag
-or Site redeployment is needed. Held Node26/TS7 proposals are not suitable fixes.
+Follow the [quality plan](QUALITY_PLAN.md) for a corrective release. Keep
+the existing artifacts and hosted revision until a replacement is separately
+approved and verified. The Node 26 and TypeScript 7 upgrade PRs closed with
+compatibility gaps.
 Authenticated providers await separate cost approval; OpenCrawl awaits a real
 endpoint. No paid call/history upload/board write/announcement occurred. Owner
 notification monitoring is already confirmed.

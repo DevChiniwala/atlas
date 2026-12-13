@@ -2,6 +2,15 @@
 
 ## Unreleased — retention and dashboard reliability
 
+- Review the two branches from a preflight, recheck policy and head changes,
+  approve a single verification and reopen jobs or saved receipts from the
+  dashboard. A changed candidate stays visible even if its checks pass.
+- Follow graph dependencies and verification coverage across pages. Session
+  and symbol cards now fit narrow screens. Inactive pages pause background
+  ledger refreshes. The public fixture stays separate from local projects.
+- Keep Site 8's terminal checks separate from the unpublished Product Lab.
+  The [public evidence](docs/evidence/site8-hosted.json) supersedes Site 7.
+
 - Receipt display, API summaries, graph coverage, board planning and staging check the stored
   receipt ID and digest. Lookup leaves fresh projects uninitialized.
 

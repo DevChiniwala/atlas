@@ -1,0 +1,322 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-13T10:07:06.278Z",
+  "completed": true,
+  "pr": 53,
+  "run_id": 49071053710,
+  "url": "https://github.com/DevChiniwala/atlas/actions/runs/49071053710",
+  "head": "ae31731ebf200e944022da96c7cf35df68f4d4bc",
+  "source_commit": "21cfa65e99f7c8d4f7fef8d4a9b9f999598a7906",
+  "tested_tree": "082541e950631d6674416ad56ca73a89a896e1f4",
+  "jobs": [
+    {
+      "id": 150944467885,
+      "name": "test (windows-latest)",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:19:46Z",
+      "completed_at": "2026-12-13T05:31:38Z"
+    },
+    {
+      "id": 150944468130,
+      "name": "security",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:19:44Z",
+      "completed_at": "2026-12-13T05:20:17Z"
+    },
+    {
+      "id": 150944468260,
+      "name": "test (macos-latest)",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:19:45Z",
+      "completed_at": "2026-12-13T05:30:06Z"
+    },
+    {
+      "id": 150944468276,
+      "name": "test (ubuntu-24.04)",
+      "conclusion": "success",
+      "started_at": "2026-12-13T05:19:45Z",
+      "completed_at": "2026-12-13T05:45:28Z"
+    }
+  ],
+  "archives": [
+    {
+      "id": 16658836339,
+      "name": "evidence-Linux",
+      "bytes": 232971,
+      "sha256": "c7e62b8d87782da0071524596bf54e966fe6dc986ef052857436343cf49b4432",
+      "entries": [
+        "native-package.json",
+        "docker-package.json",
+        "publication-local.json",
+        "publication-public.json"
+      ]
+    },
+    {
+      "id": 16658238551,
+      "name": "evidence-macOS",
+      "bytes": 75615,
+      "sha256": "1ea5662d3e7aa1b0c06bc2e6588b6200f2ee808889280279f0107fb5a2c28313",
+      "entries": [
+        "publication-local.json",
+        "publication-public.json",
+        "native-package.json"
+      ]
+    },
+    {
+      "id": 16657464707,
+      "name": "evidence-Windows",
+      "bytes": 75924,
+      "sha256": "2e8707bdfbc6735dcf8cadfa0e123c8eb6af73aaa00d41f7b8541d224f8b8a23",
+      "entries": [
+        "publication-local.json",
+        "native-package.json",
+        "publication-public.json"
+      ]
+    },
+    {
+      "id": 16658662719,
+      "name": "docker-and-browser-evidence-Linux",
+      "bytes": 1710536,
+      "sha256": "9277ce2a5ec3f5e757ac156eebc687da0f81e7b2db8085ecf5f1d864a8a39372",
+      "entries": [
+        "ci-demo.json",
+        "ci-project-config-demo.json",
+        "ci-benchmark-v2.json",
+        "ci-board-docker.json",
+        "ci-project-references-demo.json",
+        "ci-snapshot-packages-demo.json",
+        "ci-imported-packages-demo.json",
+        "ci-verification-tests.txt",
+        "dashboard-origin-smoke.json",
+        "dashboard-inspection-chromium.json",
+        "dashboard-inspection-firefox.json",
+        "dashboard-inspection-webkit.json",
+        "web-smoke.json",
+        "a11y-smoke.json",
+        "website-v2-smoke.json",
+        "website-axe.json",
+        "website-v2-light.png",
+        "website-v2-mobile.png",
+        "dashboard-live.png",
+        "website-v2-dark.png"
+      ]
+    },
+    {
+      "id": 16658721137,
+      "name": "benchmark-attempt-Linux",
+      "bytes": 72315,
+      "sha256": "3ae4bfe23a1f15ab85bbdea0bb32e9cec6f2c518460db00a760eff98b3514c9a",
+      "entries": [
+        "ci-benchmark-v2.json"
+      ]
+    }
+  ],
+  "phases": {
+    "Linux": [
+      {
+        "phase": "docker-package",
+        "platform": "linux",
+        "arch": "x64",
+        "checks": 15,
+        "commands": 14,
+        "original_report_sha256": "c9994b799ddb4da5db45f9e0abef9d0ca5d888007cee2563573b9ae9e0810bc0"
+      },
+      {
+        "phase": "native-package",
+        "platform": "linux",
+        "arch": "x64",
+        "checks": 15,
+        "commands": 14,
+        "original_report_sha256": "24277cbded8e9ffa9fe9749fbc6f5597dc5d0b546862560456aa87be37ebad9e"
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18,
+        "original_report_sha256": "cf18c3f4bf483e4d2c4672fcdbfd46ce84be435cd2af010f1ec4e161899ed67d"
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18,
+        "original_report_sha256": "dc7eba254b96259c995b0c081961c3a3adf27c25806dcca8bddcd873c78c7318"
+      }
+    ],
+    "Windows": [
+      {
+        "phase": "native-package",
+        "platform": "win32",
+        "arch": "x64",
+        "checks": 15,
+        "commands": 14,
+        "original_report_sha256": "c64ac19de286753396071f771b7b0e540bdd59c6a0f36421edc2c0b2baa6670d"
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18,
+        "original_report_sha256": "ca4521f1d5bd49153805bb6a346d6953d04cef61ba9c9020b6ca2a6e02a68dbc"
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18,
+        "original_report_sha256": "07670d6e8c99adfd117c0906d06aaf23e42a166aa5004ba88bed18b25c8b8bd1"
+      }
+    ],
+    "macOS": [
+      {
+        "phase": "native-package",
+        "platform": "darwin",
+        "arch": "arm64",
+        "checks": 15,
+        "commands": 14,
+        "original_report_sha256": "2b6aac649c914d7c9cf66693799a48fc0a74f176083aebb7d33863151d993ead"
+      },
+      {
+        "phase": "publication-local",
+        "checks": 18,
+        "original_report_sha256": "1cc39208b4d3b7e36cd4bfe9d4a885f6d730827125be4f152b051b5027515b64"
+      },
+      {
+        "phase": "publication-public",
+        "checks": 18,
+        "original_report_sha256": "d8bfcdaf7b4a9a28a8e7a35cff094e99fb70bf70cf444274caef5773c5293036"
+      }
+    ]
+  },
+  "benchmark": {
+    "fixtures": 24,
+    "expectations_met": true,
+    "statuses": {
+      "PASS": 11,
+      "FAIL": 12,
+      "NOT_VERIFIED": 1
+    }
+  },
+  "image": "sha256:6c271b15bd116fb33ffafb17d9de8dd2c8c76829d64cbb6dafe75ab27047913b",
+  "demos": [
+    {
+      "file": "ci-demo.json",
+      "mode": "atlas-defaults",
+      "individual": [
+        [
+          "PASS",
+          "PASS"
+        ],
+        [
+          "PASS",
+          "PASS"
+        ]
+      ],
+      "combined": [
+        "FAIL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "ci-project-config-demo.json",
+      "mode": "local-tsconfig",
+      "individual": [
+        [
+          "PASS",
+          "PASS"
+        ],
+        [
+          "PASS",
+          "PASS"
+        ]
+      ],
+      "combined": [
+        "FAIL",
+        "PASS"
+      ],
+      "scope_drop": "NOT_VERIFIED"
+    },
+    {
+      "file": "ci-project-references-demo.json",
+      "mode": "project-references",
+      "individual": [
+        [
+          "PASS",
+          "PASS"
+        ],
+        [
+          "PASS",
+          "PASS"
+        ]
+      ],
+      "combined": [
+        "FAIL",
+        "PASS"
+      ],
+      "scope_drop": "NOT_VERIFIED"
+    },
+    {
+      "file": "ci-snapshot-packages-demo.json",
+      "mode": "git-snapshot-packages",
+      "individual": [
+        [
+          "PASS",
+          "PASS"
+        ],
+        [
+          "PASS",
+          "PASS"
+        ]
+      ],
+      "combined": [
+        "FAIL",
+        "PASS"
+      ],
+      "scope_drop": "NOT_VERIFIED"
+    },
+    {
+      "file": "ci-imported-packages-demo.json",
+      "mode": "explicit-imported-packages",
+      "individual": [
+        [
+          "PASS",
+          "PASS"
+        ],
+        [
+          "PASS",
+          "PASS"
+        ]
+      ],
+      "combined": [
+        "FAIL",
+        "PASS"
+      ],
+      "scope_drop": "NOT_VERIFIED"
+    }
+  ],
+  "required_docker_regressions": 4,
+  "browser": {
+    "web": 12,
+    "a11y": 9,
+    "website_v2": 37,
+    "axe_cases": 32,
+    "violations": 0,
+    "missing_incomplete_field": 6,
+    "items_needing_review": 4,
+    "inspection": [
+      {
+        "browser": "chromium",
+        "checks": 19,
+        "errors": 0,
+        "kind": "mocked API browser integration"
+      },
+      {
+        "browser": "firefox",
+        "checks": 19,
+        "errors": 0,
+        "kind": "mocked API browser integration"
+      },
+      {
+        "browser": "webkit",
+        "checks": 19,
+        "errors": 0,
+        "kind": "mocked API browser integration"
+      }
+    ],
+    "origin_cases": 6
+  },
+  "scope": "Actual final-head PR53 CI artifact ZIP digests, exact tested merge source, report hashes, phases and freshness verified. Three native development package executions, real Linux Docker fixtures/24 synthetic benchmarks, and mocked-API three-browser plus local integration/website checks. Scope excludes publication, the ARM release matrix, live providers, measured agent productivity and WCAG certification. See the raw axe report for automated coverage."
+}

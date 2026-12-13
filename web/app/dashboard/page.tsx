@@ -1,16 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
-import InspectionTab from './components/InspectionTab';
+import LiveChecks from './components/LiveChecks';
 import PolicyView from './components/PolicyView';
-import ReceiptLookup from './components/ReceiptLookup';
 import OverviewTab from './components/OverviewTab';
 import RunsTab from './components/RunsTab';
 import SettingsTab from './components/SettingsTab';
 import Sidebar from './components/Sidebar';
 import GraphTab from './components/GraphTab';
-import VerificationTab from './components/VerificationTab';
 import WorkspaceRail from './components/WorkspaceRail';
-import { sampleReceipt, useLocalLedger } from './useLocalLedger';
+import { sampleReceipt, useConnection, useLocalLedger } from './useLocalLedger';
 const descriptions: Record<string, string> = {
   Overview: 'Recent integration results and the evidence behind each decision.',
   Runs: 'Inspect recorded agent sessions and changes to the local ledger.',
@@ -20,17 +18,23 @@ const descriptions: Record<string, string> = {
   Settings: 'Review the scope and behavior of this workspace.',
 };
 export default function Dashboard() {
+  const connection = useConnection();
+  // Never put the credential into a key. A fresh workspace discards prior
+  // requests, approvals, job state and cached projections in one render.
+  return <Workspace key={connection.revision} {...connection} />;
+}
+
+function Workspace({
+  token,
+  disconnect,
+  initialized,
+  localConnectionAllowed,
+  canResume,
+}: ReturnType<typeof useConnection>) {
+  const [lookup, setLookup] = useState(0);
   const [tab, setTab] = useState('Overview'),
     [selected, setSelected] = useState('');
-  const {
-    token,
-    disconnect,
-    initialized,
-    localConnectionAllowed,
-    canResume,
-    state: ledger,
-    graph,
-  } = useLocalLedger();
+  const { state: ledger, graph } = useLocalLedger(token);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const receipt = params.get('receipt');
@@ -45,6 +49,18 @@ export default function Dashboard() {
   const state = ledger.data,
     live = !!token,
     loading = !initialized || (live && !ledger.ready);
+  function openReceipt(id: string) {
+    // Stay in the current tab so a running job continues without a second submission.
+    // A sample receipt is resolved locally and must never start an API request.
+    const sample = sampleReceipt(id);
+    if ((live && sample) || (!live && !sample)) return;
+    const url = new URL(location.href);
+    url.searchParams.set('receipt', id);
+    history.replaceState(null, '', url.pathname + url.search);
+    if (live) setLookup((n) => n + 1);
+    else setSelected(id);
+    setTab('Verification');
+  }
   return (
     <div className="dashboard atlas-workspace">
       <Sidebar tab={tab} setTab={setTab} />
@@ -53,7 +69,11 @@ export default function Dashboard() {
           <div>
             <div className="atlas-dash-eyebrow">{live ? 'LOCAL LEDGER' : 'ATLAS WORKSPACE'}</div>
             <h1>{tab}</h1>
-            <p>{descriptions[tab]}</p>
+            <p>
+              {live && tab === 'Verification'
+                ? 'Review the branches and policy before running checks on the combined tree.'
+                : descriptions[tab]}
+            </p>
           </div>
           <div className="atlas-dash-location">
             <span className="atlas-mode-pill" data-error={!!ledger.error}>
@@ -88,8 +108,19 @@ export default function Dashboard() {
           </p>
         )}
         {live && (
-          <div className="notice">
-            <span>Last ledger refresh: {ledger.refreshed || 'not yet loaded'}</span>
+          <div className="notice atlas-refresh">
+            <span>
+              {ledger.refreshed ? (
+                <>
+                  Last ledger refresh{' '}
+                  <time dateTime={ledger.refreshed} title={ledger.refreshed}>
+                    {new Date(ledger.refreshed).toLocaleTimeString()}
+                  </time>
+                </>
+              ) : (
+                'Waiting for the first ledger refresh'
+              )}
+            </span>
             <button
               className="theme"
               onClick={() => {
@@ -97,7 +128,7 @@ export default function Dashboard() {
                 graph.retry();
               }}
             >
-              Retry connection
+              {ledger.error || graph.error ? 'Retry connection' : 'Refresh now'}
             </button>
             <button className="theme" onClick={disconnect}>
               Disconnect local API
@@ -108,6 +139,14 @@ export default function Dashboard() {
           <p role="alert" className="notice bad">
             {ledger.error}. {ledger.ready && 'Previously loaded data may be stale. '}Retry the
             connection or open the private URL printed by <code>atlas open</code>.
+          </p>
+        )}
+        {live && graph.error && ['Overview', 'Runs', 'Graph'].includes(tab) && (
+          <p role="alert" className="notice bad">
+            {graph.error}.{' '}
+            {graph.ready
+              ? 'Previously loaded graph data may be stale.'
+              : 'Session and dependency data unavailable.'}
           </p>
         )}
         {loading ? (
@@ -121,19 +160,24 @@ export default function Dashboard() {
                 setTab={setTab}
               />
             )}
-            {['Overview', 'Verification'].includes(tab) && (
-              <OverviewTab state={state} selected={selected} setSelected={setSelected} />
-            )}
             {live && (
-              <div hidden={tab !== 'Verification'}>
-                <VerificationTab token={token} repository={state.repository.root} />
-                <ReceiptLookup token={token} />
-              </div>
+              <LiveChecks
+                key={state.repository.root}
+                token={token}
+                repository={state.repository.root}
+                tab={tab}
+                setTab={setTab}
+                connected={!ledger.error}
+                lookup={lookup}
+              />
             )}
-            {live && (
-              <div hidden={tab !== 'Conflicts'}>
-                <InspectionTab token={token} />
-              </div>
+            {(tab === 'Overview' || (!live && tab === 'Verification')) && (
+              <OverviewTab
+                state={state}
+                selected={selected}
+                setSelected={setSelected}
+                inspect={live ? () => setTab('Conflicts') : undefined}
+              />
             )}
             {tab === 'Conflicts' && !live && (
               <OverviewTab
@@ -147,21 +191,25 @@ export default function Dashboard() {
               />
             )}
             {tab === 'Runs' && (
-              <RunsTab state={state} graph={graph.ready || !live ? graph.data : undefined} />
+              <RunsTab
+                state={state}
+                graph={graph.ready || !live ? graph.data : undefined}
+                openReceipt={openReceipt}
+              />
             )}
             {tab === 'Graph' && (
               <>
-                {graph.error && (
-                  <p role="alert" className="notice bad">
-                    {graph.error}. Previously loaded graph data may be stale.
-                  </p>
-                )}
                 {live && !graph.ready ? (
                   <p role="status">
                     {graph.error ? 'No live graph loaded.' : 'Loading local graph...'}
                   </p>
                 ) : (
-                  <GraphTab graph={graph.data} fixture={!live} token={token} />
+                  <GraphTab
+                    graph={graph.data}
+                    fixture={!live}
+                    token={token}
+                    openReceipt={openReceipt}
+                  />
                 )}
               </>
             )}

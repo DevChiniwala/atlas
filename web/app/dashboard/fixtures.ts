@@ -69,12 +69,22 @@ export const fixtureGraph: GraphView = {
       candidate_sha: 'ddd444',
       created_at: '2026-01-01T00:03:00Z',
     },
+    {
+      id: 'fix-cs2',
+      session_id: 'fix-s2',
+      receipt_id: 'fixture-incompatible',
+      base_sha: 'aaa111',
+      head_sha: 'ccc333',
+      candidate_sha: 'ddd444',
+      created_at: '2026-01-01T00:04:00Z',
+    },
   ],
   symbols: [
     {
       id: 'fix-sym1',
       changeset_id: 'fix-cs1',
       snapshot: 'left',
+      commit_sha: 'bbb222',
       path: 'src/auth.ts',
       qualified_name: 'AuthResponse',
       kind: 'interface',
@@ -83,8 +93,9 @@ export const fixtureGraph: GraphView = {
     },
     {
       id: 'fix-sym2',
-      changeset_id: 'fix-cs1',
+      changeset_id: 'fix-cs2',
       snapshot: 'right',
+      commit_sha: 'ccc333',
       path: 'src/consumer.ts',
       qualified_name: 'LoginPage',
       kind: 'function',

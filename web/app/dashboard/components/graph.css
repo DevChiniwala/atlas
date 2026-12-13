@@ -39,31 +39,49 @@
   background: var(--bg);
   max-height: 650px;
 }
-.contract-node {
-  cursor: pointer;
-  outline: none;
+.graph-surface {
+  position: relative;
+  margin-inline: auto;
 }
-.contract-node rect {
-  fill: var(--surface);
-  stroke: var(--line);
-  stroke-width: 2;
-}
-.contract-node text {
-  fill: var(--text);
-  font-size: 14px;
+.graph-surface svg {
+  display: block;
   pointer-events: none;
 }
-.contract-node .node-path {
-  fill: var(--muted);
-  font-size: 11px;
+.atlas-workspace .panel .contract-node {
+  position: absolute;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.22em;
+  align-content: center;
+  text-align: left;
+  padding: 0.5em 0.85em;
+  border: 2px solid var(--line);
+  border-radius: 0.65em;
+  color: var(--text);
+  background: var(--surface);
+  line-height: 1.45;
 }
-.contract-node[aria-pressed='true'] rect,
-.contract-node:focus-visible rect {
-  stroke: var(--good);
-  stroke-width: 3;
+.contract-node :is(strong, span) {
+  background-color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.contract-node.stale-node rect {
-  stroke: var(--bad);
+.contract-node span {
+  color: var(--muted);
+  font-size: 0.89em;
+}
+.atlas-workspace .panel .contract-node:is(:hover, [aria-pressed='true']) {
+  border-color: var(--good);
+}
+.atlas-workspace .panel .contract-node[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--good);
+}
+.atlas-workspace .panel .contract-node.stale-node {
+  border-color: var(--bad);
+}
+.graph-toolbar button {
+  font-size: 0.875rem;
 }
 .graph-toolbar button:disabled {
   opacity: 0.5;
@@ -76,4 +94,29 @@
   .graph-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.graph-related {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+}
+.graph-related .theme,
+.graph-table .theme {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+}
+.graph-table ul {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+.graph-table td .theme {
+  min-width: 140px;
+}
+.graph-table td {
+  vertical-align: top;
 }

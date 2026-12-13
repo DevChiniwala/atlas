@@ -27,7 +27,11 @@ export default function ConfidenceKey({
           probabilities.
         </p>
       </div>
-      <div className="confidence-categories" aria-label="Filter by dependency confidence">
+      <div
+        className="confidence-categories"
+        role="group"
+        aria-label="Filter by dependency confidence"
+      >
         <button type="button" aria-pressed={!selected} onClick={() => select('')}>
           <strong>All links</strong>
           <span>{edges.length}</span>

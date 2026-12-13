@@ -1,0 +1,143 @@
+{
+  "schema_version": "1",
+  "checked_at": "2026-12-13T10:09:20.949Z",
+  "origin": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+  "website_version": 8,
+  "site_source": "b75064f4d84d1ee62b6f2c82cac808b5842a6986",
+  "website_source": "c338a1b24f91c4f123cc5cfb16a6cda7b87cc5c7",
+  "release_tag": "v0.1.0-beta.4",
+  "release_source": "619f3e4b1af4c2a54436762e45ef31fa49777da2",
+  "deployment_status": "succeeded",
+  "updated_at": "2026-12-11T17:36:14.043639+00:00",
+  "access": "public",
+  "worker_sha256": "e86cdd901fc601252d48a752dfe0d7736deb2aa2c3ecbacc72879028f5ffd0d1",
+  "assets": 100,
+  "static_bytes": 2376339,
+  "provenance": "The Sites deployment record matched the latest saved version ID. The site checkout was clean. The retained build script at blob a273ab8745b2c17202e918d653b1fd75cd7153c4 and export were read as Git bytes. All file digests and rebuilt Worker matched that revision's provenance.json.",
+  "earlier_checks": [
+    {
+      "check": "Compare served HTML with the Site 7 manifest",
+      "outcome": "MISMATCH",
+      "routes": 13,
+      "matching": 0,
+      "explanation": "The previously documented version 7 had been superseded. All 13 observed HTML hashes match the version 8 export."
+    },
+    {
+      "check": "node scripts/hosted-smoke.mjs --require-headers",
+      "outcome": "FAIL",
+      "explanation": "The source Product Lab disclosure has not been deployed. The Site 8 terminal is directly visible. The current-source gate remains separate."
+    }
+  ],
+  "commands": [
+    "node scripts/build-static-worker.mjs out OUTPUT SITE_ID (in the saved Site 8 source with exact LF blobs)",
+    "node scripts/hosted-smoke.mjs --require-headers --site-version=8",
+    "node scripts/hosted-integrity-smoke.mjs --build-proof dist/site8-review-13/build/build-proof.json"
+  ],
+  "expected_build_record": "site8-build.json",
+  "authenticated_provider_calls": false,
+  "deployed_by_check": false,
+  "browser": {
+    "schema_version": "1",
+    "recorded_at": "2026-12-13T10:09:20.949Z",
+    "completed": true,
+    "origin": "https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site",
+    "source_tag": "v0.1.0-beta.4",
+    "expected_interface": "site-8",
+    "anonymous": true,
+    "required_security_headers": true,
+    "routes": [
+      {
+        "route": "/",
+        "status": 200,
+        "bytes": 24061,
+        "observed_sha256": "5b6e007dc553ce27bbe3e84715afbbe5ed0f613568bacf112db4dba7af124c2a"
+      },
+      {
+        "route": "/demo/",
+        "status": 200,
+        "bytes": 14245,
+        "observed_sha256": "1fbe9f28a50a30c895b3a82c4ee18b29f86a086931a0a33c45fd9a2253de8a45"
+      },
+      {
+        "route": "/docs/",
+        "status": 200,
+        "bytes": 28863,
+        "observed_sha256": "d781290d2f8723dfbe96c8614b9a20474b8c39a085cec78cb6af2e78d0dc49c0"
+      },
+      {
+        "route": "/downloads/",
+        "status": 200,
+        "bytes": 20474,
+        "observed_sha256": "2d39e5941cd59c9db8c0e0860fa10d1ed2d09dc4b4ffffe4ae7a47ad961898e4"
+      },
+      {
+        "route": "/integrations/",
+        "status": 200,
+        "bytes": 14406,
+        "observed_sha256": "235e7cb766692002a95718f612dcd6c64c68d3a073ce03f7125caae9732bf77c"
+      },
+      {
+        "route": "/benchmarks/",
+        "status": 200,
+        "bytes": 16533,
+        "observed_sha256": "d5f8a6c15f11902453cfee03957e78bad63ec86bf98935a6e48d26007e119845"
+      },
+      {
+        "route": "/docs/getting-started/",
+        "status": 200,
+        "bytes": 16973,
+        "observed_sha256": "c78b1154e42dcb46f1a9b8dc3d30efb59c9b143158c1c28f8552edde5dfcc1f0"
+      },
+      {
+        "route": "/docs/concepts/",
+        "status": 200,
+        "bytes": 15759,
+        "observed_sha256": "a64de238b712c0efb2ce53c5ea95d212ac35f8efbb9efc36ead9155701686cfc"
+      },
+      {
+        "route": "/docs/cli/",
+        "status": 200,
+        "bytes": 16177,
+        "observed_sha256": "25b753aac59de4e05aa7ae4c8b698618230922fd2b613d8314cd949e5dbe0f59"
+      },
+      {
+        "route": "/docs/integrations/",
+        "status": 200,
+        "bytes": 15551,
+        "observed_sha256": "4fd553e3bab9d7d983a1a45f56ee66ec7884af65e7f134486d0b2e2e02d500dd"
+      },
+      {
+        "route": "/docs/opencrawl/",
+        "status": 200,
+        "bytes": 15368,
+        "observed_sha256": "55ea28f66c3bb80d14543bb35b78cf192da11f1b8f991b2bfb4f1dec7b1bfb58"
+      },
+      {
+        "route": "/docs/security/",
+        "status": 200,
+        "bytes": 15693,
+        "observed_sha256": "07ed93488e0d1b30790a516e4350e891bd15987310d81b1ca46021da0c56a16a"
+      }
+    ],
+    "checks": [
+      "12 public routes, metadata, sitemap, robots, notices and real 404",
+      "truthfully simulated incompatible integration toggle",
+      "both themes from 320px to 3840px",
+      "mobile navigation and Escape",
+      "five exact published beta download links",
+      "public dashboard clears synthetic tokens, has no API requests and renders all six tabs"
+    ],
+    "page_errors": [],
+    "api_requests": [],
+    "observed_headers": {
+      "strict-transport-security": "max-age=31536000",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'sha256-2RGwuzP8EEv1ykniKv83q37cRaVcvHEWVFvO59G5r7Q=' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-xM+t9OQkMogZeYFN3H+8ZOsqaeM8XqabPQgLrQ+QKW0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+      "server": "cloudflare"
+    },
+    "header_limitations": [],
+    "scope": "Anonymous browser checks with synthetic tokens. Observed HTML hashes describe the responses only. They do not establish the deployed source or full asset integrity."
+  }
+}

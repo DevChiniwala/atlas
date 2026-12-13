@@ -159,18 +159,6 @@
   position: relative;
   isolation: isolate;
 }
-.experience-hero::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 4% 0 38%;
-  background: radial-gradient(
-    ellipse 49% 74% at 50% 93%,
-    color-mix(in srgb, var(--good) 15%, transparent),
-    transparent
-  );
-  pointer-events: none;
-}
 .experience-hero-copy {
   display: grid;
   justify-items: center;
@@ -474,7 +462,7 @@
   color: var(--bad);
 }
 .experience-start {
-  background: radial-gradient(ellipse 90% 80% at 90% 100%, var(--atlas-signal), transparent);
+  background: var(--bg);
 }
 .experience-install {
   width: 100%;

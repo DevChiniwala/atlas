@@ -2,26 +2,61 @@
 
 ## Current public deployment
 
-Site version 7 is public at https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site.
-It returned terminal succeeded at 2026-12-11T16:07:24.528003+00:00, from separate Site
-source 216d4a33b80430aa76890f721021e4f6f686c316, and links actual beta.4 packages/source 619f3e4.
-All 97 original hashes/five headers, HTTP304/HEAD/405/308, 12 routes/themes/mobile,
-five downloads, six fixture tabs/token isolation and blocked-inline CSP control
-pass. Normal page errors/API requests are zero.
-[Deployment](evidence/beta4-site-deployment.json), [browser](evidence/beta4-hosted-smoke.json),
-[integrity](evidence/beta4-hosted-integrity.json). Current manifest describes version 7;
-earlier manifests remain intact. Preserve Site identity/public audience/design.
-The Go engine and real project data stay on the user's machine.
+[Public Site 8](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) serves the terminal simulation
+and fixture dashboard. The deployment succeeded on 2026-12-11 at 17:36 UTC
+from Site source `b75064f4d84d1ee62b6f2c82cac808b5842a6986`. Website
+source `c338a1b` links to the published beta.4 packages from `619f3e4`.
+The Product Lab and newer local dashboard in this checkout are unpublished.
+
+On 2026-12-13 we verified all 100 asset hashes, five headers, conditional
+requests, redirects, read-only behavior and CSP enforcement. The browser
+checks covered 12 public routes, both themes at widths from 320 to 3840px,
+mobile navigation, five download links and all six dashboard sections.
+The fixture cleared synthetic credentials and made zero API requests.
+[Browser record](evidence/site8-hosted.json) · [Build](evidence/site8-build.json) ·
+[Hosted integrity](evidence/site8-integrity.json).
+
+### Repeat the anonymous checks
+
+```sh
+node scripts/hosted-smoke.mjs --require-headers --site-version=8
+node scripts/hosted-integrity-smoke.mjs
+```
+
+The second command reads [the current manifest](evidence/site-current-build.json).
+To reproduce the archived check using the exact builder output, add
+`--build-proof docs/evidence/site8-build.json`. Keep this file immutable.
+The Site 7 manifest initially matched zero of 13 served HTML files. Checking
+the saved Site 8 source and its retained builder accounted for all 13.
+[Historical deployment](evidence/beta4-site-deployment.json) ·
+[Site 7 browser](evidence/beta4-hosted-smoke.json) ·
+[Site 7 integrity](evidence/beta4-hosted-integrity.json).
+
+### Check a future Product Lab deployment
+
+After separate publication approval, use the strict default browser profile
+and pass the new builder's manifest explicitly. The current public terminal
+will fail the Product Lab disclosure check by design. Never retry automatically
+with an older interface to turn a failed gate green.
+
+```sh
+node scripts/hosted-smoke.mjs --require-headers
+node scripts/hosted-integrity-smoke.mjs --product-lab --build-proof dist/site-worker/build-proof.json
+```
+
+Update the current manifest only after the new bytes, headers and browser
+flows match that exact revision. Keep the existing Site identity and audience.
+The Go engine and project data stay on the developer's machine.
 
 ## Static Worker hardening
 
-Public Site version 7 uses the documented Sites Worker ESM format. Next.js
+Site 8 uses the documented Sites Worker ESM format. Next.js
 still uses `output: 'export'`: the wrapper embeds the existing static bytes,
-adding no SSR, Next API routes or Go API. Preserve the Site ID/URL/audience and
-97 original assets. Only the separate Site manifest omits `static`. No runtime
+adding no SSR, Next API routes or Go API. Preserve the Site ID, URL, audience and
+all assets from the approved export. Only the separate Site manifest omits `static`. No runtime
 dependencies, upstream requests, credentials, storage or environment bindings.
 
-Site version 7 was built from released source with Node 22.24.0. The retained Site builder
+The earlier Site version 7 was built from released source with Node 22.24.0. The retained Site builder
 is unchanged; its emitted Worker/assets match the core builder exactly despite
 the core's later local-proof-reader helper. Existing hosting manifest/design and
 public audience are unchanged. Every new export needs its own manifest/hosted
@@ -39,7 +74,7 @@ this is local evidence. Each HTML page hashes its own inline Next payloads.
 Inline styles remain allowed for the UI; unsafe inline/eval scripts do not.
 Writes return 405; original notices, metadata, 404s and immutable chunks remain.
 
-`node scripts/hosted-smoke.mjs --require-headers` requires all
+The `--require-headers` switch requires all
 five headers on public pages, crawler/notices files and 404s. Version-2 missing
 headers remain historical in beta-hosted-smoke.json. Do not infer hosted headers
 from local tests. The Site source includes the builder and original Apache license.
@@ -76,7 +111,7 @@ no engine, project ledger, session or credential is copied. Actual anonymous
 hosted checks pass all 12 public routes, metadata, crawler files, notices, real
 404s, both themes/mobile, simulation controls, five release links and public
 dashboard credential clearing/zero API requests. See beta-site-publication.json
-and beta-hosted-smoke.json; rerun with `node scripts/hosted-smoke.mjs`.
+and beta-hosted-smoke.json. See the version-specific checks above.
 
 At that version-2 checkpoint, host responses omitted HSTS, CSP,
 X-Content-Type-Options, Referrer-Policy and Permissions-Policy. The then-reviewed
@@ -165,7 +200,7 @@ node scripts/a11y-smoke.mjs
 Only a successfully generated approved-image fixture is suitable for those job
 checks. If Docker is unavailable, static/responsive checks still work; do not
 report the live verification flow as passed. The anonymous hosted test is separate
-and needs no local engine or policy: `node scripts/hosted-smoke.mjs`.
+and needs no local engine or policy. Use the version-specific commands above.
 
 ## Earlier private hosted preview (historical version 1)
 

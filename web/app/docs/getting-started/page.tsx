@@ -24,16 +24,31 @@ export default function Page() {
         }
       </pre>
       <p>
-        Windows: build <code>bin/atlas.exe</code> and use that executable. These commands run from
-        the repository root.
+        Run these from the source checkout. On Windows use{' '}
+        <code>go build -o bin/atlas.exe ./cmd/atlas</code> and <code>{'.\\bin\\atlas.exe'}</code>.
+        Keep the binary in <code>bin/</code> so it can locate the bundled analyzer. Source builds
+        also accept <code>doctor --text</code> for a shorter report.
       </p>
       <h2>2. Inspect the offline scenario</h2>
       <pre>{'pnpm demo'}</pre>
       <p>
-        The generated repositories contain two individually compatible branches. One combined
-        candidate breaks AuthResponse; the other retains the old field. Without an execution image,
-        verification correctly reports NOT_VERIFIED.
+        The demo creates temporary Git repositories. Both pairs merge cleanly. Look for these two
+        results in the output, or <a href="/dashboard/?sample=1">explore the sample workspace</a>.
       </p>
+      <dl>
+        <dt>CONTRACT_BREAK</dt>
+        <dd>
+          One branch replaces <code>AuthResponse.userId</code> with <code>subjectId</code>. A new
+          caller on the other branch still reads <code>userId</code>. Update the caller or retain
+          the old field while migrating it.
+        </dd>
+        <dt>NO_DETECTED_CONFLICT</dt>
+        <dd>The control keeps the original field. Static analysis found no conflict.</dd>
+        <dt>NOT_VERIFIED</dt>
+        <dd>
+          Expected for both receipts without a configured verifier. The gate still blocks landing.
+        </dd>
+      </dl>
       <h2>3. Run actual checks</h2>
       <p>
         Build the verifier locally, pin its immutable image ID, then run the fixture again. No model
@@ -59,8 +74,16 @@ export default function Page() {
         }
       </pre>
       <p>
-        Open the local token URL printed by the last command. Keep it private. Review your own
-        policy before approval and verification.
+        Substitute two distinct committed local branches for the example names. Open the private URL
+        printed by the last command. Keep the token on your machine. In the source dashboard, choose{' '}
+        <strong>Conflicts</strong>, run preflight, then select{' '}
+        <strong>Review these branches</strong>. This fills the verification form without starting
+        checks.
+      </p>
+      <p>
+        Review your <a href="/docs/#configuration">policy</a> and approve it in the CLI before
+        running checks. Verify the input commits in the resulting receipt. A staging update is a
+        <a href="/docs/cli/"> separate CLI action</a>.
       </p>
     </Guide>
   );

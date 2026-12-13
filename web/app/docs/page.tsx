@@ -34,7 +34,9 @@ export default function Docs() {
         </pre>
         <p>
           On Windows, build <code>bin/atlas.exe</code>. The demo without a configured verifier runs
-          static analysis and reports NOT_VERIFIED for execution.
+          static analysis and reports NOT_VERIFIED for execution. Follow the{' '}
+          <a href="/docs/getting-started/">walkthrough</a> to interpret both outcomes and build the
+          local dashboard.
         </p>
         <h2>Run container verification</h2>
         <pre>
@@ -49,9 +51,14 @@ export default function Docs() {
         <h2>Your repository</h2>
         <pre>
           {
-            'atlas --repo /path/to/repo init\natlas --repo /path/to/repo preflight agent/a agent/b\n# Review .atlas/config.json and pin a local image ID.\natlas --repo /path/to/repo config approve --accept-execution\natlas --repo /path/to/repo verify agent/a agent/b\natlas --repo /path/to/repo land --receipt ID --target refs/heads/atlas/staging'
+            './bin/atlas --repo /path/to/repo init\n./bin/atlas --repo /path/to/repo preflight agent/a agent/b'
           }
         </pre>
+        <p>
+          Substitute your project path and two local branches. Preflight checks committed changes.
+          Follow the <a href="/docs/cli/">CLI guide</a> to approve a reviewed policy, verify the
+          pair and inspect the receipt before moving a staging ref.
+        </p>
         <h2 id="configuration">Configuration reference</h2>
         <p>
           <code>atlas init</code> creates <code>.atlas/config.json</code>. The initial policy
