@@ -1,0 +1,109 @@
+{
+  "source_commit": "d536a640d8a994c23bcf375c8a6ce8f643c1a71c",
+  "tree": "8f139a74b91b75a09c881f5826e0e1786f89bea5",
+  "started_at": "2026-12-13T15:35:51.095Z",
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "duration_ms": 63,
+      "exit": 0,
+      "stdout_sha256": "f6717393851bb36747e1e147c77222b6c123c0e8e5c2ebe91f163694ca458d6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "duration_ms": 63,
+      "exit": 0,
+      "stdout_sha256": "2571cbd4196fbf81c2545f78e5ed4314991244257915a4343a8ee3e71c37e33b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain",
+      "duration_ms": 79,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm install --frozen-lockfile --ignore-scripts",
+      "duration_ms": 1404,
+      "exit": 0,
+      "stdout_sha256": "ee1771a496a52df210a38f2d6cc6cc0c3f5d73148cc5e365a28a0bb5bc61ae6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "duration_ms": 3054,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "./bin/atlas.exe doctor",
+      "duration_ms": 2083,
+      "exit": 0,
+      "stdout_sha256": "d4f8d3b3f4702afc00556e99f6540aa9a148efc7a1c91cc62212920ad3bf4a0c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "./bin/atlas.exe doctor --text",
+      "duration_ms": 1098,
+      "exit": 0,
+      "stdout_sha256": "796ce6297b4f9abdfa47011e7097e6cce1b49691a8b1df8109b60362b0a773cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm demo",
+      "duration_ms": 30474,
+      "exit": 0,
+      "stdout_sha256": "55dae69b5107cb64ad6a9be865bf51eda1af4cfd20be96d3a542e718b7d83b53",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "duration_ms": 36746,
+      "exit": 0,
+      "stdout_sha256": "b9978c3dfe23ca832f7f4182d70946171b089e0bedd5c131ea5d3693e132c84b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web typecheck",
+      "duration_ms": 5305,
+      "exit": 0,
+      "stdout_sha256": "e98731002f47ea5e45a5e515cafc3f9fe12037f7c77014ae6c02eef93b37d41d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain",
+      "duration_ms": 82,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "completed": true,
+  "doctor": {
+    "analyzer_available": true,
+    "verification": "NOT_VERIFIED",
+    "docker_engine": false
+  },
+  "demo": [
+    [
+      "CONTRACT_BREAK",
+      "NOT_VERIFIED"
+    ],
+    [
+      "NO_DETECTED_CONFLICT",
+      "NOT_VERIFIED"
+    ]
+  ],
+  "finished_at": "2026-12-13T15:37:11.557Z",
+  "repository": "https://github.com/DevChiniwala/atlas.git",
+  "branch": "codex/atlas-verification-ux-dec12",
+  "snapshot": "Public single-branch clone without credentials. Verified source, tree and clean status. A frozen offline pnpm install from cache preceded the recorded commands. The clone was later used for separate feature work.",
+  "os": "Windows x64",
+  "node": "22.24.0",
+  "go": "1.27.5",
+  "pnpm": "10.33.2",
+  "git": "2.53.0.windows.2"
+}

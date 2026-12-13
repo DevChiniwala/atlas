@@ -1,5 +1,13 @@
 # Website implementation status
 
+## Source review on 2026-12-14
+
+[PR #54](evidence/pr54-ci-verified.json) merged at `fda2b1f`. The reconnect
+regression passed on Linux, with 35 dashboard checks in each of three engines.
+The next [source checks](evidence/policy-local.json) cover a setup guide linked
+from the unapproved verification form and policy settings. The API is unchanged.
+These updates do not change the live Site 8 export.
+
 ## Source changes on 2026-12-13
 
 The [local regression record](evidence/quality-ui-local.json) covers branch

@@ -1,0 +1,19 @@
+ATLAS demo   Two temporary Git repositories
+
+Breaking change   CONTRACT_BREAK
+  Git merged cleanly   tree e65b10b032a8
+  TypeScript diagnostics   agent/a 0   agent/b 0
+  auth.ts:1   AuthResponse replaces userId with subjectId
+  consumer.ts:1   TS2339  The caller still reads userId.
+  Checks   no individual checks ran   combined NOT_VERIFIED
+  Landing blocked.
+
+Compatible control   NO_DETECTED_CONFLICT
+  Git merged cleanly   tree 180c53312da8
+  TypeScript diagnostics   agent/a 0   agent/b 0
+  auth.ts:1   AuthResponse keeps userId and adds subjectId
+  Checks   no individual checks ran   combined NOT_VERIFIED
+  Landing blocked.
+
+Keep userId until callers migrate, or update both branches together.
+No container checks ran. Set up the local verifier to test the combined code.

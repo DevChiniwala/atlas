@@ -55,10 +55,20 @@ audience/design/builder are preserved. Only static output/notices are hosted.
 | Optional OpenCrawl | Discovery/schema/failure/injection/consent/ambiguous-delivery mocks; no endpoint | PASS mock; real UNVERIFIED |
 | Sensitive history defaults | Capture/upload off, bounded metadata/redaction and explicit consent | PASS scoped |
 | Website/dashboard | [Site 8](evidence/site8-integrity.json) 100 hashes and five headers, [12 routes and fixture isolation](evidence/site8-hosted.json) | PASS hosted |
-| Current source CI | [PR #53](evidence/pr53-ci-verified.json) passed. [Linux on master](https://github.com/DevChiniwala/atlas/actions/runs/49096485072) timed out on reconnect. [Local revision](evidence/quality-ui-local.json) includes a regression | See individual runs |
+| Source CI | [#54](evidence/pr54-ci-verified.json) passes the reconnect regression after the [earlier timeout](https://github.com/DevChiniwala/atlas/actions/runs/49096485072). [Policy and upgrade checks](evidence/policy-local.json) are a separate revision. | See per-revision results |
 | Benchmarks | 24 labeled synthetic cases, actual Git/path/compiler/container outputs; no real-agent productivity claim | PASS synthetic |
 | Licenses/notices | Dependency inventory, original texts, bundled/browser notices retained | PASS audit scope |
 | Accurate docs/status | Versioned beta.4, native, Site 7 and Site 8 records | PASS stated scope |
+
+## Corrective beta rehearsal
+
+The [clean dashboard clone](evidence/pr54-clean-install.json) and [policy
+walkthrough](evidence/policy-setup.json) ran offline after dependency setup.
+The [Windows and WSL rehearsals](evidence/policy-local.json) used checked
+beta.4 archives and disposable ledgers. The upgrade preserved the earlier receipts
+and refused two invalid lookups. Schema 1–3 tests use historical definitions
+and synthetic data. Repeat [these checks](BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
+on remaining platforms before a new public release.
 
 ## Remaining work
 

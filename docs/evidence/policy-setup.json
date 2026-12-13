@@ -1,0 +1,170 @@
+{
+  "source_commit": "8a977b4f6e963f2625c8b35034181ab963b607d4",
+  "recorded_at": "2026-12-13T22:09:35.488Z",
+  "completed": true,
+  "fixture": "Fresh Windows repository, synthetic policy and deliberately unsupported Docker endpoint. No image was run or downloaded. Commands executed in this disposable project only. The approval targets the synthetic policy.",
+  "records": [
+    {
+      "case": "fresh project",
+      "command": "atlas config explain",
+      "exit": 2,
+      "response": {
+        "schema_version": "1",
+        "policy_path": ".atlas/config.json",
+        "status": "missing",
+        "required_checks": 0,
+        "timeouts_seconds": [],
+        "approval": "not_checked",
+        "image_status": "not_checked",
+        "verification": "NOT_VERIFIED",
+        "next_step": "Run atlas init to create an unapproved policy, then choose a local image and required checks.",
+        "exit_code": 2
+      }
+    },
+    {
+      "case": "create starter",
+      "command": "atlas init",
+      "exit": 0,
+      "execution_approved": false
+    },
+    {
+      "case": "starter",
+      "command": "atlas config explain",
+      "exit": 2,
+      "response": {
+        "schema_version": "1",
+        "policy_path": ".atlas/config.json",
+        "status": "incomplete",
+        "required_checks": 0,
+        "timeouts_seconds": [],
+        "approval": "not_checked",
+        "image_status": "not_checked",
+        "verification": "NOT_VERIFIED",
+        "next_step": "Set a local Linux image ID (sha256) and 1–16 required checks in .atlas/config.json. Run atlas config validate after editing.",
+        "exit_code": 2
+      }
+    },
+    {
+      "case": "starter text",
+      "command": "atlas config explain --text",
+      "exit": 2,
+      "response": "Policy  .atlas/config.json  incomplete\nVerification  NOT_VERIFIED  No checks ran.\nNext  Set a local Linux image ID (sha256) and 1–16 required checks in .atlas/config.json. Run atlas config validate after editing."
+    },
+    {
+      "case": "blocked invalid policy",
+      "command": "atlas config explain",
+      "exit": 2,
+      "response": {
+        "schema_version": "1",
+        "policy_path": ".atlas/config.json",
+        "status": "invalid",
+        "required_checks": 0,
+        "timeouts_seconds": [],
+        "approval": "not_checked",
+        "image_status": "not_checked",
+        "verification": "NOT_VERIFIED",
+        "next_step": "Check .atlas/config.json. Use a regular file up to 64 KiB, version 1, with no links or unknown fields.",
+        "exit_code": 2
+      }
+    },
+    {
+      "case": "valid, unapproved",
+      "command": "atlas config explain",
+      "exit": 3,
+      "response": {
+        "schema_version": "1",
+        "policy_path": ".atlas/config.json",
+        "status": "valid",
+        "policy_hash": "241fd6375f9c11accd8c2ef859682f7b7cdfe0466e7c1a69dcccda9fe6cbbb81",
+        "image": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "required_checks": 1,
+        "timeouts_seconds": [
+          12
+        ],
+        "approval": "unapproved",
+        "image_status": "engine_unavailable",
+        "verification": "NOT_VERIFIED",
+        "next_step": "Check that Docker is running with a local Linux engine and rerun atlas config explain.",
+        "exit_code": 3
+      }
+    },
+    {
+      "case": "review changed",
+      "command": "atlas config approve --expect 241fd6375f9c11accd8c2ef859682f7b7cdfe0466e7c1a69dcccda9fe6cbbb81 --accept-execution",
+      "exit": 2,
+      "result": {
+        "error": "policy changed since review, inspect it again before approving",
+        "exit_code": 2,
+        "schema_version": "1"
+      }
+    },
+    {
+      "case": "no approval written",
+      "command": "atlas config validate",
+      "exit": 0,
+      "result": {
+        "approved": false,
+        "policy_hash": "ed285fe0a144179321efdf8d52ed0f5802dfc14ed8ee7b900f8dead51c990892"
+      }
+    },
+    {
+      "case": "explicit matching approval",
+      "command": "atlas config approve --expect ed285fe0a144179321efdf8d52ed0f5802dfc14ed8ee7b900f8dead51c990892 --accept-execution",
+      "exit": 0,
+      "result": {
+        "approved": true,
+        "policy_hash": "ed285fe0a144179321efdf8d52ed0f5802dfc14ed8ee7b900f8dead51c990892"
+      }
+    },
+    {
+      "case": "reinitialize",
+      "command": "atlas init",
+      "exit": 0,
+      "execution_approved": true
+    },
+    {
+      "case": "approved without local engine",
+      "command": "atlas config explain",
+      "exit": 3,
+      "response": {
+        "schema_version": "1",
+        "policy_path": ".atlas/config.json",
+        "status": "valid",
+        "policy_hash": "ed285fe0a144179321efdf8d52ed0f5802dfc14ed8ee7b900f8dead51c990892",
+        "image": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "required_checks": 1,
+        "timeouts_seconds": [
+          15
+        ],
+        "approval": "approved",
+        "image_status": "engine_unavailable",
+        "verification": "NOT_VERIFIED",
+        "next_step": "Check that Docker is running with a local Linux engine and rerun atlas config explain.",
+        "exit_code": 3
+      }
+    },
+    {
+      "case": "previous stale policy still unapproved",
+      "command": "atlas config explain",
+      "exit": 3,
+      "response": {
+        "schema_version": "1",
+        "policy_path": ".atlas/config.json",
+        "status": "valid",
+        "policy_hash": "241fd6375f9c11accd8c2ef859682f7b7cdfe0466e7c1a69dcccda9fe6cbbb81",
+        "image": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "required_checks": 1,
+        "timeouts_seconds": [
+          12
+        ],
+        "approval": "unapproved",
+        "image_status": "engine_unavailable",
+        "verification": "NOT_VERIFIED",
+        "next_step": "Check that Docker is running with a local Linux engine and rerun atlas config explain.",
+        "exit_code": 3
+      }
+    }
+  ],
+  "commands": 12,
+  "refs_changed": false
+}

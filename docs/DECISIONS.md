@@ -1,5 +1,24 @@
 # Engineering decisions
 
+## 2026-12-14 — distinguish policy diagnosis, approval and proof
+
+A new developer could see a valid policy yet have no image or approval.
+Running validation or rejecting an approval could initialize a database.
+Repeated initialization also reported false for an approved policy.
+
+Use a read-only approval lookup that distinguishes no record from failed
+access. Validate the action and explicit consent before writable access.
+For reviewed automation, compare the optional expected fingerprint with
+the same parsed policy used for storage. A different digest must leave
+approval untouched. Existing explicit approvals without a fingerprint
+continue working for compatibility.
+
+Probe only the configured local Linux engine. Restrict inspection to one
+validated image ID. Never print arbitrary check names, arguments or raw
+engine output. A successful diagnostic reports setup prerequisites and
+always retains `NOT_VERIFIED`. The CLI remains the only approval surface.
+The HTTP and MCP request contracts are unchanged.
+
 ## 2026-12-13 — carry a reviewed pair through verification
 
 A developer should be able to investigate a break, run the approved checks

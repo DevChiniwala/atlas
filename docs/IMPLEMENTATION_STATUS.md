@@ -1,5 +1,62 @@
 # Implementation status
 
+## Policy setup and upgrades on 2026-12-14
+
+**Integrated dashboard.** [PR #54](https://github.com/DevChiniwala/atlas/pull/54) merged normally at
+`fda2b1f46602f86a5aeb591121f3b7ac48eb1e04` on 2026-12-14 IST.
+The [reviewed merge evidence](evidence/pr54-ci-verified.json) covers tree
+`8f139a74b91b75a09c881f5826e0e1786f89bea5`, four jobs and five verified archive
+digests. Linux, Windows, macOS and security passed. The browser suite includes
+35 dashboard assertions apiece on Chromium, Firefox and WebKit, six origin
+cases, 41 website checks, 12 live-server checks and nine accessibility checks.
+The origin flow includes the reconnect that timed out on the preceding
+master run. [Post-merge checks](https://github.com/DevChiniwala/atlas/actions/runs/49170348943).
+
+**Implemented in source.** `config explain` and `config validate` inspect
+the existing policy and approval without creating or migrating a ledger.
+Reinitialization reports the real approval state. Approval can now require
+the exact reviewed hash with `--expect`. An invalid or stale request is
+refused before a writable open. The diagnostic and doctor restrict Docker
+queries to a local Linux engine. Setup success leaves the candidate
+unverified. The HTTP and MCP interfaces are unchanged.
+
+The [compiled CLI walkthrough](evidence/policy-setup.json) used 12 commands,
+six schema-checked reports and a fresh project with an intentionally
+unsupported Docker endpoint. No ref changed. The [compact demo](evidence/demo-short.txt)
+renders actual Git and compiler findings without logs or full paths. JSON
+remains the default. The dashboard and docs link to the setup guide.
+
+**Upgrade evidence.** The optional `pnpm test:upgrade` harness checked the
+published beta.4 Windows and Linux x64 archives against their retained digests. It generated
+a NOT_VERIFIED receipt and used a copy of the schema 4 fixture database.
+All three previews left every row unchanged. The first apply removed one
+old event and one unreferenced fact, retained seven protected records and
+appended one audit record. The next apply removed nothing. A misindexed
+receipt and an altered receipt failed lookup. Neither could move staging.
+No beta.4 cleanup command was executed.
+
+The [legacy tests](../internal/ledger/upgrade_test.go) load the original
+schema 1 and 2 definitions, preserve approvals, event ordering, task and
+claim state and exercise a failed migration followed by rollback and retry.
+The [schema 3 test](../internal/ledger/ledger_test.go) preserves historical
+graph rows without inventing commit or analyzer provenance.
+
+**Verified locally.** The 30-command run on `8a977b4` passed, including 157 Node tests,
+17 uncached Go race-test packages and both static builds. See [commands and output hashes](evidence/policy-local.json).
+The [follow-up check](evidence/native-upgrade-local.json) exercises the
+PR-only archive transfer on `0707a15`. It passed 158 Node tests, 12 web
+checks, nine accessibility checks, typechecking, formatting and actionlint.
+[Independent fresh clone](evidence/pr54-clean-install.json) refers to the
+preceding dashboard revision `d536a64`. It used the frozen dependency cache.
+[Setup and approval semantics](PROTOCOL.md#diagnose-and-approve-a-policy).
+
+**Remaining.** The Windows and WSL checks used genuine earlier binaries with a
+synthetic, deliberately incomplete policy. It cannot establish a live
+provider session or a new public release. The new source has no published
+packages. Keep the beta.4 cleanup warning and [release gates](BETA_RELEASE_RUNBOOK.md)
+until a replacement passes. The opt-in server-side candidate binding and
+smaller history responses in the [quality plan](QUALITY_PLAN.md) remain open.
+
 ## Dashboard review on 2026-12-13
 
 **Integrated.** [PR #53](https://github.com/DevChiniwala/atlas/pull/53)
@@ -229,9 +286,10 @@ board writes, billing/global-agent changes or announcements occurred.
 
 ## Next action
 
-Test a prior-format ledger upgrade on a disposable copy and rehearse a
-fresh install. Keep the beta.4 warning visible until a separately authorized
-replacement is verified. See [quality priorities](QUALITY_PLAN.md).
+Check the five native CI reports against the candidate source before merging.
+Review the corrective beta source and release evidence separately.
+Keep the beta.4 warning visible until the new distribution is verified.
+See [quality priorities](QUALITY_PLAN.md).
 
 ## Promotion local checks — 2026-12-11
 

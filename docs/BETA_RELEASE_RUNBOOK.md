@@ -7,6 +7,49 @@ the cleanup and receipt integrity fixes. Run the [upgrade and release checks](QU
 on the next candidate. Validate the existing public site with the
 [Site 8 profile](WEBSITE_DEPLOYMENT.md) until an approved Product Lab deployment.
 
+### Rehearse an upgrade from beta.4
+
+Use the [existing release archive](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4)
+for the current OS and architecture. Keep the archive intact. Build the
+candidate CLI in `bin/`, install the workspace dependencies with the frozen
+lockfile and populate the pnpm cache first. Then run the following command
+in the source checkout with the archive's actual path.
+
+```sh
+pnpm test:upgrade PATH_TO_BETA4_ARCHIVE
+```
+
+This opt-in rehearsal compares the archive length and SHA-256 with the
+[retained release record](evidence/beta4-release-verification.json) before
+extracting the checked bytes. The older package installs its production
+dependencies from the offline store without install scripts. Node 22's
+experimental SQLite API is used solely in this test. The test creates its
+own Git project and deliberately unverified beta.4 receipt, adds dated
+fixture rows, checkpoints the database and operates on a separate copy.
+It takes no user ledger as input. It never invokes cleanup on beta.4.
+
+Require three unchanged previews, one explicitly applied cleanup, an empty
+second pass, preservation of the seven protected records and original
+database, readable earlier evidence, and refusals after altering a receipt
+or its storage key. Inspect the separate PASS, stale-input and compare-and-swap
+controls in CI. The [Windows and WSL runs](evidence/policy-local.json) used
+schema 4 on both sides. They cover compatibility with that release. The [ledger tests](../internal/ledger/upgrade_test.go)
+exercise the older migrations. Also run
+`go test -race -count=1 ./internal/ledger -run 'TestLegacyLedgerContinuity|TestV3Migration|TestExistingLedgerModes'`
+to check rollback, retry and missing historical provenance.
+
+For pull requests that update the release or upgrade harness, the existing
+[native validation workflow](../.github/workflows/published-release.yml)
+keeps the already attested beta.4 download in the runner's ignored `dist/`
+directory. It checks the digest again before handing the archive to the
+rehearsal and never uploads the binary. A separate step builds the candidate
+from the tested merge, checks the clean source commit, and records the
+candidate digest in `upgrade-rehearsal.json` next to the original native
+release report. The checkout does not persist Git credentials. The extra
+step has no attestation token. Manual release verification keeps its existing
+scope. When advancing the PR pin, update the baseline and archive checks
+together. Do not substitute earlier upgrade results for a new release check.
+
 ## Beta.4 publication checkpoint (complete)
 
 Beta.4 is published from 619f3e4b1af4c2a54436762e45ef31fa49777da2, release 478091674, at

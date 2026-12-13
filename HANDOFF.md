@@ -1,5 +1,30 @@
 # ATLAS coordination handoff
 
+## First run and upgrade review on 2026-12-14
+
+**Read first.** [Site 8](docs/WEBSITE_DEPLOYMENT.md) still links the
+public beta.4 binaries. **Do not use `atlas prune` on beta.4, including
+`--dry-run`.** The published build lacks preview-first retention and receipt
+integrity fixes. Build from reviewed source to exercise these changes.
+
+[PR #54](https://github.com/DevChiniwala/atlas/pull/54) merged normally at
+`fda2b1f46602f86a5aeb591121f3b7ac48eb1e04` on 2026-12-14 IST.
+The [reviewed merge evidence](docs/evidence/pr54-ci-verified.json) covers tree
+`8f139a74b91b75a09c881f5826e0e1786f89bea5`, four jobs and five verified archive
+digests. Linux, Windows, macOS and security passed. The browser suite includes
+35 dashboard assertions apiece on Chromium, Firefox and WebKit, six origin
+cases, 41 website checks, 12 live-server checks and nine accessibility checks.
+The origin flow includes the reconnect that timed out on the preceding
+master run. [Post-merge checks](https://github.com/DevChiniwala/atlas/actions/runs/49170348943).
+
+The next change is on `codex/atlas-policy-readiness-dec13` in
+`D:/OpenSource/repositories/atlas-quality-check-dec13`, an independent
+clone. It was aligned with the protected dashboard merge at `8a977b4`.
+The [local run](docs/evidence/policy-local.json), [upgrade procedure](docs/BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
+and [priorities](docs/QUALITY_PLAN.md) describe the evidence and remaining work.
+Check the current GitHub head before repeating any review. A normal PR merge
+does not publish binaries, change the live site or authorize external trials.
+
 ## Quality review on 2026-12-13
 
 [Site 8](docs/WEBSITE_DEPLOYMENT.md) serves the direct terminal and fixture
@@ -13,7 +38,7 @@ The latter matches tested tree `082541e950631d6674416ad56ca73a89a896e1f4`.
 [PR evidence](docs/evidence/pr53-ci-verified.json) · [Master run](https://github.com/DevChiniwala/atlas/actions/runs/49096485072).
 The PR checks passed. The Linux master browser step timed out during
 reconnection. Preserve the [failure](docs/evidence/quality-ui-local.json)
-and check the revised connection flow in the follow-up.
+as historical evidence. PR #54 includes the passing regression.
 
 Use the [quality plan](docs/QUALITY_PLAN.md) for the next corrective beta.
 Keep v1 requests unchanged. A browser can detect drift before and after
@@ -89,6 +114,21 @@ Prior beta.1/beta.2/beta.3 assets and Site proofs remain immutable. Beta.1 retai
 its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
+
+- 2026-12-14. Verified PR #54's five artifacts, tested merge and protected
+  merge tree. A separate [anonymous clone](docs/evidence/pr54-clean-install.json)
+  passed both doctor views, no-image demo, static build and typecheck.
+- Added an [opt-in text demo](docs/evidence/demo-short.txt), [policy diagnostic](docs/evidence/policy-setup.json)
+  and optional hash-bound approval. Covered stale consent, malformed policy,
+  missing and changed images, remote context refusal and inaccessible state.
+- Ran beta.4 Windows and Linux x64 archives against disposable ledgers.
+  Added schema 1–3 preservation and rollback tests alongside the schema 4
+  rehearsal. The 30-command run on `8a977b4` passed, including 157 Node tests,
+17 uncached Go race-test packages and both static builds. The [local record](docs/evidence/policy-local.json)
+  distinguishes mocked and real inputs. [Native rehearsal](docs/evidence/native-upgrade-local.json)
+  checks the separate CI wiring on `0707a15`. The last rerun passed 158 Node tests,
+  12 web checks and nine accessibility checks. No provider call or deployment occurred.
+
 
 - 2026-12-13. Verified #53's expected parents and merged tree. The
   [local evidence](docs/evidence/quality-ui-local.json) for this follow-up
@@ -183,7 +223,7 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 ## Ownership and authorization
 
 All work/tools/caches/evidence stay on D:/OpenSource; use DevChiniwala only without
-switching global auth. The current review checkout is atlas-pr-review-dec12.
+switching global auth. The dashboard review checkout is atlas-pr-review-dec12.
 Preserve atlas-beta4-release-record at its original revision. atlas-beta4-release-dec11 is frozen at 27fb5bd; the independent release
 checkout atlas-beta4-build-dec11 is frozen at 619f3e4. Preserve the earlier Site 7 checkout.
 The read-only review of Site 8 used atlas-site8-review-dec13/.sites-checkout at
