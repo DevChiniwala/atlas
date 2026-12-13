@@ -54,6 +54,9 @@ func TestConnectionStatusUsesRequestedRepo(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
+	if status := connectionStatus(context.Background(), dir); status != "not connected" {
+		t.Fatalf("fresh repository: %s", status)
+	}
 	if e = connections.Save(r.Common, "https://example.com/mcp"); e != nil {
 		t.Fatal(e)
 	}

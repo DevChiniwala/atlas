@@ -1,5 +1,33 @@
 # Reproducible synthetic benchmarks
 
+## Snapshot reader
+
+Build the CLI for your platform in `bin/`, then run `node benchmarks/snapshot.mjs`.
+It creates its own disposable Git repository and reports three serial CLI
+invocations. The fixed rename-field scenario contains two TypeScript files and
+126 unchanged text files. The probe checks both input commits, candidate tree,
+TS2339, rejection, repeatable report hash, an unchanged checkout and absence
+of a newly created ledger.
+
+| Windows x64 source | Run 1 (ms) | Run 2 (ms) | Run 3 (ms) | Median (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| [b4c8bd2, one process per blob](evidence/snapshot-before.json) | 29347 | 28970 | 28955 | 28970 |
+| [0be086f, bounded batches](evidence/snapshot-after.json) | 6354 | 6166 | 6179 | 6179 |
+
+These six observations include Git, CLI and TypeScript startup on one
+Ryzen 7 7435HS host. The first revision ran before the second. Background
+load and cache warmth were uncontrolled. The report hashes match after
+excluding only the changing repository location. This small comparison
+does not estimate performance on other hardware, large TypeScript programs
+or container verification.
+
+The reader budgets the [tree listing](https://git-scm.com/docs/git-ls-tree)
+before fetching [binary-safe object batches](https://git-scm.com/docs/git-cat-file#_batch_output).
+It verifies every blob against its tree ID and bounds both payload bytes
+and framing. One full-budget blob uses a bounded individual read.
+
+## Combined verification corpus
+
 Build bin/atlas (bin/atlas.exe on Windows), install the pinned dependencies once,
 then run `pnpm bench`. Version 2 generates 24 deterministic Git repositories with
 fixed author dates and SHA-1 format, measures real merge-tree/path-diff operations,

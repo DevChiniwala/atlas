@@ -1,14 +1,17 @@
 package ledger
 
 import (
+	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	_ "modernc.org/sqlite"
+	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 )
 
@@ -43,27 +46,81 @@ func ValidHash(hash string) bool {
 	}
 	return true
 }
+
+const currentSchema = 4
+
 func Open(common string) (*Store, error) {
-	dir := filepath.Join(common, "atlas")
-	if e := os.MkdirAll(dir, 0700); e != nil {
-		return nil, e
+	return openLedger(common, "rwc")
+}
+
+// OpenReadOnly never creates a database or migrates schema. A WAL reader
+// may still need SQLite's shared memory and WAL sidecars.
+func OpenReadOnly(common string) (*Store, error) {
+	return openLedger(common, "ro")
+}
+
+// OpenForPrune requires an existing, up-to-date database.
+func OpenForPrune(common string) (*Store, error) {
+	return openLedger(common, "rw")
+}
+
+func openLedger(common, mode string) (*Store, error) {
+	dir, err := filepath.Abs(filepath.Join(common, "atlas"))
+	if err != nil {
+		return nil, err
 	}
-	db, e := sql.Open("sqlite", filepath.Join(dir, "ledger.sqlite"))
+	if mode == "rwc" {
+		if err := os.MkdirAll(dir, 0700); err != nil {
+			return nil, err
+		}
+	}
+	info, err := os.Lstat(dir)
+	if err != nil {
+		return nil, err
+	}
+	if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+		return nil, errors.New("invalid local state directory")
+	}
+	file := filepath.Join(dir, "ledger.sqlite")
+	info, err = os.Lstat(file)
+	if err == nil && !info.Mode().IsRegular() {
+		return nil, errors.New("invalid ledger file")
+	}
+	if err != nil && (mode != "rwc" || !errors.Is(err, os.ErrNotExist)) {
+		return nil, err
+	}
+
+	// Escape ?, # and % in real repository paths before adding SQLite options.
+	name := filepath.ToSlash(file)
+	if !strings.HasPrefix(name, "/") {
+		name = "/" + name
+	}
+	uri := url.URL{Scheme: "file", Path: name, RawQuery: "mode=" + mode}
+	db, e := sql.Open("sqlite", uri.String())
 	if e != nil {
 		return nil, e
 	}
 	db.SetMaxOpenConns(1)
 	s := &Store{db}
 	fail := func(e error) (*Store, error) { db.Close(); return nil, e }
-	if _, e = db.Exec("PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;"); e != nil {
+	if _, e = db.Exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;"); e != nil {
 		return fail(e)
 	}
 	var version int
 	if e = db.QueryRow("PRAGMA user_version").Scan(&version); e != nil {
 		return fail(e)
 	}
-	if version > 4 {
+	if version > currentSchema {
 		return fail(errors.New("ledger schema is newer than this binary"))
+	}
+	if mode != "rwc" {
+		if version != currentSchema {
+			return fail(errors.New("ledger schema needs migration before use"))
+		}
+		return s, nil
+	}
+	if _, e = db.Exec("PRAGMA journal_mode=WAL"); e != nil {
+		return fail(e)
 	}
 	if version == 0 {
 		tx, e := db.Begin()
@@ -285,20 +342,13 @@ type PruneResult struct {
 	Facts  int64 `json:"facts_deleted"`
 }
 
-func (s *Store) Prune(olderThan time.Time) (PruneResult, error) {
-	var r PruneResult
-	cutoff := olderThan.UTC().Format(time.RFC3339Nano)
-	tx, e := s.DB.Begin()
-	if e != nil {
-		return r, e
-	}
-	defer tx.Rollback()
-	res, e := tx.Exec("DELETE FROM events WHERE recorded_at < ? AND type NOT IN ('integration.landed','verification.completed','recovery.requested','recovery.completed')", cutoff)
-	if e != nil {
-		return r, e
-	}
-	r.Events, _ = res.RowsAffected()
-	res, e = tx.Exec(`DELETE FROM facts WHERE snapshot NOT IN (
+// These are the same predicates for preview and apply. Receipt inputs and the
+// landing journal are necessary even after an interrupted verification or ref update.
+const eligibleEvents = `unixepoch(recorded_at) < ?
+ AND type NOT IN ('integration.landing','integration.landed','integration.reconciled',
+                  'verification.completed','recovery.requested','recovery.completed','retention.pruned')`
+
+const orphanFacts = `snapshot NOT IN (
 		SELECT DISTINCT json_extract(payload,'$.report.candidate_tree_oid') FROM receipts
 		WHERE json_extract(payload,'$.report.candidate_tree_oid') IS NOT NULL
 	) AND snapshot NOT IN (
@@ -308,13 +358,61 @@ func (s *Store) Prune(olderThan time.Time) (PruneResult, error) {
 		SELECT DISTINCT inputs.value FROM receipts,
 		json_each(receipts.payload,'$.report.input_shas') AS inputs
 		WHERE inputs.type = 'text'
-	)`)
-	if e != nil {
-		return PruneResult{}, e
+	)`
+
+type PrunePreview struct {
+	Events int64 `json:"events"`
+	Facts  int64 `json:"unreferenced_facts"`
+}
+
+// PreviewPrune counts both sets in a single read snapshot without issuing a DELETE.
+func (s *Store) PreviewPrune(olderThan time.Time) (PrunePreview, error) {
+	var p PrunePreview
+	err := s.DB.QueryRow(`SELECT
+	 (SELECT count(*) FROM events WHERE `+eligibleEvents+`),
+	 (SELECT count(*) FROM facts WHERE `+orphanFacts+`)`, olderThan.Unix()).Scan(&p.Events, &p.Facts)
+	if err != nil {
+		return PrunePreview{}, err
 	}
-	r.Facts, _ = res.RowsAffected()
-	if e = tx.Commit(); e != nil {
-		return PruneResult{}, e
+	return p, nil
+}
+
+func (s *Store) Prune(olderThan time.Time) (PruneResult, error) {
+	var r PruneResult
+	tx, err := s.DB.Begin()
+	if err != nil {
+		return r, err
+	}
+	defer tx.Rollback()
+	res, err := tx.Exec("DELETE FROM events WHERE "+eligibleEvents, olderThan.Unix())
+	if err != nil {
+		return PruneResult{}, err
+	}
+	if r.Events, err = res.RowsAffected(); err != nil {
+		return PruneResult{}, err
+	}
+	res, err = tx.Exec("DELETE FROM facts WHERE " + orphanFacts)
+	if err != nil {
+		return PruneResult{}, err
+	}
+	if r.Facts, err = res.RowsAffected(); err != nil {
+		return PruneResult{}, err
+	}
+	if r.Events != 0 || r.Facts != 0 {
+		payload, err := json.Marshal(struct {
+			Cutoff string `json:"cutoff"`
+			PruneResult
+		}{olderThan.UTC().Truncate(time.Second).Format(time.RFC3339), r})
+		if err != nil {
+			return PruneResult{}, err
+		}
+		if _, err = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?)",
+			"prune:"+rand.Text(), "retention.pruned", string(payload), time.Now().UTC().Format(time.RFC3339Nano)); err != nil {
+			return PruneResult{}, err
+		}
+	}
+	if err = tx.Commit(); err != nil {
+		return PruneResult{}, err
 	}
 	return r, nil
 }

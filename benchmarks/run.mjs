@@ -120,16 +120,7 @@ export function oracle(files) {
   return { exit_code: diagnostics.length ? 1 : 0, diagnostics };
 }
 
-export function benchmark(args = process.argv.slice(2)) {
-  const config = options(args);
-  const image = process.env.ATLAS_BENCH_TEST_IMAGE ?? '';
-  assert.ok(
-    !image || /^sha256:[a-f0-9]{64}$/.test(image),
-    'ATLAS_BENCH_TEST_IMAGE must be an approved immutable local image ID',
-  );
-
-  const corpus = fixtures.filter((f) => !config.ids || config.ids.includes(f.id));
-
+export function fixtureEnvironment() {
   const env = { ...process.env };
   for (const k of Object.keys(env)) {
     if (k.startsWith('GIT_') || ['ATLAS_OPENCRAWL_TOKEN', 'ATLAS_TEST_IMAGE'].includes(k)) {
@@ -147,6 +138,20 @@ export function benchmark(args = process.argv.slice(2)) {
     GIT_AUTHOR_DATE: '2000-01-01T00:00:00Z',
     GIT_COMMITTER_DATE: '2000-01-01T00:00:00Z',
   });
+  return env;
+}
+
+export function benchmark(args = process.argv.slice(2)) {
+  const config = options(args);
+  const image = process.env.ATLAS_BENCH_TEST_IMAGE ?? '';
+  assert.ok(
+    !image || /^sha256:[a-f0-9]{64}$/.test(image),
+    'ATLAS_BENCH_TEST_IMAGE must be an approved immutable local image ID',
+  );
+
+  const corpus = fixtures.filter((f) => !config.ids || config.ids.includes(f.id));
+
+  const env = fixtureEnvironment();
 
   const tempRoot = fs.realpathSync(os.tmpdir());
   const rows = [];

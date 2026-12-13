@@ -8,11 +8,13 @@ merge tested by [run 48861312743](docs/evidence/pr50-ci-verified.json).
 All five archives passed digest and source checks. GitHub marks all three
 PRs merged. [Post-merge run](https://github.com/DevChiniwala/atlas/actions/runs/48969381955).
 
-PR #51 was retargeted from the merged review branch to master. The initial
-Linux job failed on a retired dashboard label. The corrected source and
-[local check record](docs/evidence/pr51-local.json) are separate from release
-beta.4 and hosted Site 7. Check the latest GitHub head before continuing.
-Do not enable signups, publish a Site or issue a tag as part of this review.
+PR #51 merged normally at 01957319dbf34229b1e5c2c12f2e6e2397d0f7b0
+after a fix for the old dashboard label, sample isolation and mobile navigation.
+[PR evidence](docs/evidence/pr51-ci-verified.json) covers the tested tree
+063eab4ee6b9ca736eaf31de141d051a8781e910. The protected master merge has
+that exact tree. [Master run](https://github.com/DevChiniwala/atlas/actions/runs/48999482788).
+The waitlist remains disabled. No Site deployment or package release is part
+of this review. **Avoid prune on the published beta.4, even with --dry-run.**
 
 PR28 (Node26 definitions against supported Node22) and PR30 (incompatible TS7
 Compiler API) are closed with reasons, not merged. Dependabot major exclusions
@@ -66,6 +68,26 @@ Prior beta.1/beta.2/beta.3 assets and Site proofs remain immutable. Beta.1 retai
 its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
+
+- Matched #51 to its exact parent commits and all five GitHub archive digests.
+  The Linux Docker scenarios and all 24 benchmark cases passed. The local
+  dashboard tests with simulated responses passed in three CI browsers.
+- Bounded batch Git reads verify sizes and object IDs, including binary and
+  repeated content. On one Windows host, the same 128-path fixture had
+  [median preflight times](docs/BENCHMARKS.md#snapshot-reader) of 28.97 s and
+  6.18 s. The report hash matched after removing the temporary repo location.
+- The optional `--text` view covers doctor, preflight, verification and receipt
+  lookup. `inspect` now matches exact local branches.
+  [Clean 47df2f4 checks](docs/evidence/quality-core-local.json) include the Go
+  suite, race, vet, 150 Node tests, static export and browser regressions.
+  The local demo used no image. Both receipts stayed NOT_VERIFIED.
+
+- Retention review on 2026-12-12 reproduced three deletions from seven synthetic
+  records with the old dry-run option, including two journal records. Patched
+  preview, explicit apply, audit rollback and command flag validation. Eight
+  targeted tests and uncached race tests for six affected packages passed.
+  Preflight and preview open existing state without creating or migrating it.
+  The published beta.4 executable still has the earlier behavior.
 
 - Reviewed #51 at 7c11e4b. Reproduced the live workspace appearing instead
   of a requested sample receipt. Fixed sample routing in 6beb913 and verified
@@ -147,9 +169,10 @@ Enter-OpenSource.ps1 then explicitly select the owned checkout.
 - node scripts/hosted-integrity-smoke.mjs
 
 Fixture browser checks require approved ATLAS_DEMO_EVIDENCE. Preserve historical
-generated files and record exact new commands, source and outcomes. Check #51
-against the required jobs. Then prioritize safe retention, snapshot performance,
-clearer verification evidence and separately authorized provider trials.
+generated files and record exact new commands, source and outcomes.
+For subsequent dashboard changes, test branch handoff, one approval per
+submission and review of stale results. Use the current protected source
+after its checks pass. Authenticated provider trials require separate consent.
 No repeat release/deployment or evidence-only PR loop is needed.
 
 ## Promotion local checks — 2026-12-11
@@ -190,4 +213,4 @@ generator using distinct-character base62 permutations. Both scanner detection
 assertions, same-line SHA exception and redaction check stay intact; rules are
 unchanged. Focused beforeFAIL/afterPASS and normal scanner controls pass with
 gitleaks8.30.1. [Evidence](docs/evidence/security-control-entropy.json).
-The updated PR50 head needs fresh protected CI; old failed security is retained.
+PR50 subsequently passed the protected checks. The earlier failure is retained.

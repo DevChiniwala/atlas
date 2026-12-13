@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "executed_at": "2026-12-12T16:48:57.599Z",
+  "source_commit": "b4c8bd281e18c8d76552f7ce14fc8179b52e9c1b",
+  "source_dirty": false,
+  "binary_sha256": "e5a8b4490bfbcab0ee5d55a8fbb1311346137c24159e79524fc3c1067ac26b13",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 7435HS                             ",
+    "cpu_count": 16,
+    "memory_bytes": 25439199232,
+    "node": "v22.24.0",
+    "git": "git version 2.53.0.windows.2",
+    "analyzer": "atlas-ts/5 typescript/6.0.3"
+  },
+  "fixture": "rename-field",
+  "paths": 128,
+  "base_sha": "5af8eb15f8edd9f1f265eeb201640e611e23dc6a",
+  "input_shas": [
+    "7333a3f8d1bf363d42b5f5410a576382c44f6daf",
+    "719aa8fcb5056ddffcc13784f4d95260f6592e73"
+  ],
+  "candidate_tree_oid": "185464ffa41fcc4ab65695a92795baa1108f4e11",
+  "command": [
+    "atlas",
+    "preflight",
+    "left",
+    "right",
+    "--json"
+  ],
+  "classification": "CONTRACT_BREAK",
+  "gate": "FAIL",
+  "diagnostic": 2339,
+  "report_without_repository_sha256": "436614acdd3228b2f6402bed557eace97c3825d6fed3582fa35bdcb954fff53c",
+  "elapsed_ms": [
+    29346.753399999998,
+    28970.183699999998,
+    28955.314200000008
+  ],
+  "median_ms": 28970.183699999998,
+  "scope": "Three serial offline CLI processes including TypeScript startup, two TS paths and 126 unchanged text paths. Uncontrolled local timing. No verification execution or agent productivity measurement."
+}

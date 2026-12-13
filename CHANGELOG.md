@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased — retention and dashboard reliability
+
+- `doctor`, `preflight`, `verify` and `receipt show` support concise `--text`
+  reports. JSON remains the default. Branch inspection matches exact names.
+- Git reads immutable blobs in bounded batches and checks content against the
+  recorded object ID. See the [local measurements](docs/BENCHMARKS.md#snapshot-reader).
+
+- Cleanup previews eligible events and unreferenced facts. Existing cleanup
+  scripts must now pass `--apply` deliberately. The landing journal survives
+  cleanup and a failed audit write rolls back the deletion.
+- Preflight reads available ledger history without initializing or upgrading
+  the database. The CLI rejects misplaced consent flags before dispatch.
+- Product Lab sample links stay isolated from a saved local workspace. All six
+  dashboard sections fit on phones. Website signup remains disabled by default.
+
 ## Unreleased — reviewed homepage and README
 
 Review PR48/49 together: terminal-led responsive homepage, self-hosted Geist1.4.2
