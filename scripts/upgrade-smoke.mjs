@@ -118,7 +118,9 @@ try {
   // Extract exactly the checked bytes, independently of subsequent input changes.
   const archive = path.join(temp, expected.name);
   fs.writeFileSync(archive, bytes, { flag: 'wx' });
-  run('tar', ['-xf', archive, '-C', old]);
+  // Git Bash puts GNU tar ahead of the Windows ZIP-capable reader.
+  const tar = windows ? path.join(process.env.SystemRoot, 'System32', 'tar.exe') : 'tar';
+  run(tar, ['-xf', archive, '-C', old]);
   // Install the original release's locked analyzer runtime from cache.
   // Running via pnpm supplies its trusted JS entry point on Windows as well.
   const pnpm = process.env.npm_execpath;
