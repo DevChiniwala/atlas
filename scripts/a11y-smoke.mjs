@@ -1,38 +1,31 @@
-import {chromium} from '@playwright/test';
-import {spawn} from 'node:child_process';
+import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { openDashboard } from './dashboard-test-session.mjs';
 
-const root = path.resolve(import.meta.dirname, '..');
-const binary = path.join(root, 'bin', process.platform === 'win32' ? 'atlas.exe' : 'atlas');
-const evidence = JSON.parse(fs.readFileSync(path.resolve(root, process.env.ATLAS_DEMO_EVIDENCE || 'docs/evidence/offline-demo.json'), 'utf8'));
-
-const server = spawn(binary, ['--repo', evidence.evidence[1].directory, 'open'], {
-  cwd: root, windowsHide: true, env:{...process.env,ATLAS_DASHBOARD_PORT:'0'}, stdio: ['ignore', 'pipe', 'pipe'],
-});
+const session = await openDashboard();
+const { url, output } = session;
 let browser;
-
 try {
-  const url = await new Promise((resolve, reject) => {
-    let data = '';
-    const timer = setTimeout(() => reject(Error('startup timeout')), 15000);
-    server.stdout.on('data', b => {
-      data += b;
-      const m = data.match(/http:\/\/127\.0\.0\.1:\d+\/dashboard\/#token=[^\s]+/);
-      if (m) { clearTimeout(timer); resolve(m[0]); }
-    });
-    server.on('exit', () => { clearTimeout(timer); reject(Error('exited')); });
+  browser = await chromium.launch({
+    ...(process.env.ATLAS_BROWSER_CHANNEL === 'bundled'
+      ? {}
+      : { channel: process.env.ATLAS_BROWSER_CHANNEL || 'chrome' }),
+    headless: true,
   });
-
-  browser = await chromium.launch({...(process.env.ATLAS_BROWSER_CHANNEL==='bundled'?{}:{channel:process.env.ATLAS_BROWSER_CHANNEL||'chrome'}), headless: true});
-  const context = await browser.newContext({viewport: {width: 1440, height: 1000}, reducedMotion: 'reduce'});
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: 'reduce',
+  });
   const checks = [];
 
   // Landing page a11y
   const landing = await context.newPage();
-  await landing.goto(new URL(url).origin+'/');
-  await landing.getByRole('heading', {name: /Parallel agents\.\s*One verified result\./}).waitFor();
+  await landing.goto(new URL(url).origin + '/');
+  await landing
+    .getByRole('heading', { name: /Parallel agents\.\s*One verified result\./ })
+    .waitFor();
 
   const h1 = await landing.locator('h1').count();
   assert.ok(h1 >= 1, 'landing page must have at least one h1');
@@ -67,7 +60,8 @@ try {
     for (const sheet of sheets) {
       try {
         for (const rule of sheet.cssRules) {
-          if (rule.selectorText?.includes('focus-visible') || rule.selectorText?.includes(':focus')) return true;
+          if (rule.selectorText?.includes('focus-visible') || rule.selectorText?.includes(':focus'))
+            return true;
         }
       } catch {}
     }
@@ -79,7 +73,7 @@ try {
   // Dashboard a11y
   const dash = await context.newPage();
   await dash.goto(url);
-  await dash.getByText('LOCAL LEDGER', {exact: true}).waitFor();
+  await dash.getByText('LOCAL LEDGER', { exact: true }).waitFor();
 
   const dashButtons = await dash.locator('button').all();
   for (const btn of dashButtons) {
@@ -92,14 +86,14 @@ try {
   const colorContrast = await dash.evaluate(() => {
     const bg = getComputedStyle(document.body).backgroundColor;
     const text = getComputedStyle(document.body).color;
-    return {bg, text};
+    return { bg, text };
   });
   assert.ok(colorContrast.bg !== colorContrast.text, 'body bg and text colors must differ');
   checks.push('color-contrast-basic');
 
   // Theme toggle preserves structure
-  const themeBtn = dash.getByRole('button', {name: 'Toggle light and dark theme'});
-  if (await themeBtn.count() > 0) {
+  const themeBtn = dash.getByRole('button', { name: 'Toggle light and dark theme' });
+  if ((await themeBtn.count()) > 0) {
     await themeBtn.click();
     await dash.waitForFunction(() => document.documentElement.dataset.theme === 'light');
     const lightButtons = await dash.locator('button').count();
@@ -110,14 +104,17 @@ try {
   const result = {
     executed_at: new Date().toISOString(),
     browser: browser.version(),
+    mode: session.mode,
     checks,
     passed: checks.length,
   };
-  fs.mkdirSync(path.join(root, 'docs/evidence'), {recursive: true});
-  fs.writeFileSync(path.join(root, 'docs/evidence/a11y-smoke.json'), JSON.stringify(result, null, 2));
+  fs.writeFileSync(path.join(output, 'a11y-smoke.json'), JSON.stringify(result, null, 2));
   console.log(`Accessibility smoke: ${checks.length} checks passed`);
   console.log(JSON.stringify(result, null, 2));
 } finally {
-  await browser?.close();
-  server.kill();
+  try {
+    await browser?.close();
+  } finally {
+    await session.close();
+  }
 }
