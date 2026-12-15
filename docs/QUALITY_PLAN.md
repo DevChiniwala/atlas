@@ -1,6 +1,6 @@
 # ATLAS quality plan
 
-Review date 2026-12-13. The next public milestone should be a **corrective beta**
+Reviewed 2026-12-13 and updated 2026-12-14. The next public milestone should be a **corrective beta**
 with the retention and receipt fixes, followed by a measured first-run trial.
 The shortest useful path for a developer is to see a Git-clean failure, identify
 the caller, repair it, verify the exact pair and understand why staging is
@@ -13,7 +13,15 @@ allowed or blocked.
 | [Public beta.4](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4) | Release source `619f3e4`, [native and provenance checks](RELEASE_AUDIT.md) | **Avoid `atlas prune`, even with `--dry-run`.** This release predates the retention and receipt fixes. Preserve the ledger. If its integrity is in doubt, verify again with corrected source before staging. |
 | [Public website](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) | Site 8 from `b75064f` and website revision `c338a1b`. [Browser](evidence/site8-hosted.json) and [100 assets](evidence/site8-integrity.json) | The terminal simulation and public fixture are available. The published files still link beta.4. The hosted dashboard never needs a repository token. |
 | Protected source | [#52](https://github.com/DevChiniwala/atlas/pull/52) and [#53](https://github.com/DevChiniwala/atlas/pull/53) | Build from source for preview-first cleanup, exact receipt identity, concise reports and faster Git reads. A source merge leaves downloaded binaries and hosted files unchanged. |
-| Dashboard changes in this revision | [Local test record](evidence/quality-ui-local.json) | Inspect two committed branches, carry them into a review, approve one run, inspect its receipt, or follow an earlier contract to its evidence. The CLI still owns staging. |
+| Dashboard in [#54](https://github.com/DevChiniwala/atlas/pull/54) | [Local test record](evidence/quality-ui-local.json) and [CI](evidence/pr54-ci-verified.json) | Inspect two committed branches, carry them into a review, approve one run, inspect its receipt, or follow an earlier contract to its evidence. The CLI still owns staging. |
+
+### First-run evidence in source
+
+A fresh [anonymous clone](evidence/pr54-clean-install.json) completed the
+dashboard revision's install and demo. The [compact report](evidence/demo-short.txt)
+and [new setup walkthrough](evidence/policy-setup.json) cover the next source
+revision. CLI approval can be pinned to the reviewed policy hash. This does
+not bind branch names to the server's later candidate selection.
 
 ## Review coverage
 
@@ -48,9 +56,10 @@ Do not replace beta.4 files. Keep production signup disabled.
    different classifications and two NOT_VERIFIED results. On a real approved
    Linux image, check both branches individually, the combined failure and the
    compatible staging control. Verify a failed receipt cannot move the ref.
-2. Test the upgrade on a disposable copy of a prior-format ledger. Check that
-   preview changes no rows, that apply preserves landing history, that an intact
-   older receipt is readable, and that an altered or misindexed receipt fails.
+2. The [Windows and WSL rehearsals](evidence/policy-local.json) passed against
+   an earlier schema 4 ledger. Separate schema 1–3 tests cover preservation,
+   rollback and retry. Repeat the [archive test](BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
+   on each native target. Keep the full set of release gates below.
 3. Check each of the five native downloads, the tag and source, checksums,
    attestations, SBOM, notices and actual CLI versions. Preserve the current
    download links until those checks succeed. Publish only with release approval.
@@ -62,12 +71,9 @@ Do not replace beta.4 files. Keep production signup disabled.
 
 ### P1 · Make the first verified change easy to finish
 
-**CLI and product · 2–4 days plus five voluntary trials.** Add a read-only
-policy explanation to the CLI showing the policy location, image availability,
-approval state, required check count, budgets and precise next step. Omit
-arbitrary command arguments, environment values and logs from summaries.
-Explain that the initial policy cannot run and that an approved image is
-required. Never offer automatic approval or automatic staging.
+**Product · five voluntary trials.** The opt-in text demo and
+[read-only setup command](PROTOCOL.md#diagnose-and-approve-a-policy) are
+implemented. Collect first-run evidence before expanding setup options.
 
 Give each participant a clean installation and the auth fixture. Ask them to
 identify the changed field and caller, explain the blocked result, then find the

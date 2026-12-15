@@ -1,0 +1,299 @@
+{
+  "schema_version": "1",
+  "completed": true,
+  "scope": "Local corrective checks for a Windows CI failure on PR #55. Development builds only. No release, deployment, real provider calls or local container results.",
+  "source_commit": "4021e6fe1b98e2ced6cc1f89b439eebc374f47b4",
+  "tree": "39171d4df9430397331fb1c0c5e30374cd2701b7",
+  "started_at": "2026-12-14T05:09:57.596Z",
+  "completed_at": "2026-12-14T05:18:05.363Z",
+  "original_attempt": {
+    "source_commit": "40e628833e880ced08d22d57a5a565f92130c607",
+    "tested_merge": "9f28de9337ff8cface8f3ecb8e624b59d30689ab",
+    "core_run": 49173188532,
+    "core_archives_verified": 5,
+    "native_run": 49173188579,
+    "job": 151268541803,
+    "url": "https://github.com/DevChiniwala/atlas/actions/runs/49173188579/job/151268541803",
+    "native_passed": 4,
+    "failed": "windows-amd64",
+    "step": "Rehearse upgrade from the checked beta.4 archive",
+    "failure": "tar -xf returned 128 before the upgrade. The command was launched from the Git Bash step. No stderr for tar was included in the CI log."
+  },
+  "local_reader_control": {
+    "input_sha256": "898eada0e3da51f8bc067dcee91f960c05e85699cd2b86a4b927a441dc79d63d",
+    "command": "tar.exe -tf dist/upgrade-input",
+    "git_bash_gnu_tar": "1.35",
+    "gnu_exit": 2,
+    "windows_bsdtar": "3.8.9",
+    "windows_exit": 0,
+    "scope": "Listing the same verified ZIP under a relative filename isolated format support. This control did not reproduce the CI exit number."
+  },
+  "environment": {
+    "os": "Windows x64",
+    "go": "1.27.5",
+    "node": "22.24.0",
+    "pnpm": "10.33.2",
+    "browser": "158.0.8127.108",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "ATLAS_TEST_IMAGE": "unset",
+    "ATLAS_DEMO_EVIDENCE": "docs/evidence/offline-demo.json",
+    "ATLAS_EVIDENCE_FILE": "dist/review-static-demo.json"
+  },
+  "hash_scope": "Standard output and error after removing token values. The commands below normalize machine-specific paths. Bash wrapper entries show the command under test. The two wrappers ran with Git Bash's usr/bin first, printed tool versions and disabled network dependency installation for package smoke. Tracked evidence was restored.",
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 62,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 49,
+      "stdout_sha256": "dedb68d9b59958cd7d35a4cd2b354f6a2a7df226ac1fb0a92a6a208039e1cc62",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- :(exclude)docs/evidence/**",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 66,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "exit_code": 0,
+      "duration_ms": 7598,
+      "stdout_sha256": "63b6d262c215725f6e78e0ee381fd7f97f9853cd06c3f931112cc2486cf2889f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 1953,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "ATLAS_UPGRADE_COMMIT=$HEAD pnpm --silent test:upgrade dist/upgrade-input",
+      "cwd": ".",
+      "shell": "Git Bash",
+      "exit_code": 0,
+      "duration_ms": 11602,
+      "stdout_sha256": "17cfe4f3ad0704d31ba468eb7366df8906860b3fcaee0f1d5af0404234fd5e2f",
+      "stderr_sha256": "93ca7c7ad358fc76397e1f84fccb926da36523ab36aeb16b4948994fcef0ca9b"
+    },
+    {
+      "command": "node scripts/build.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 19339,
+      "stdout_sha256": "70e3019859d5b68c38d87f9060b9e968e6ca003234f1a91f9ff4753fd997c24b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/check-build-provenance.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 121,
+      "stdout_sha256": "108d4c7c75eb8771732770e18fc1e7f18a9630fd899d16b73fdf917bb293fe3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/package.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 21338,
+      "stdout_sha256": "b5a4daa5cf138ad001e12e782552b9617a6cc684d0ff829371461b9932be4d1c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "ATLAS_PACKAGE_OFFLINE=1 node scripts/package-smoke.mjs",
+      "cwd": ".",
+      "shell": "Git Bash",
+      "exit_code": 0,
+      "duration_ms": 281913,
+      "stdout_sha256": "512d7047f40ad1a4595d26ef022e3d2b0740ded6ed4334749a22f930c50cc5eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node --test scripts/published-release.test.mjs scripts/package.test.mjs scripts/ci-evidence.test.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 11196,
+      "stdout_sha256": "b8c18c2a039891444e271174447759d3951fab1921a5334f78cb86db3ba0e0dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 92332,
+      "stdout_sha256": "0b2becc2c276a1b8ed0e01caff5e60f9ea47ce7d9c314864c6346f0c1fec5567",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 21548,
+      "stdout_sha256": "f1712e63e81799cda6d4255a8f98a19c99bc6d7e25dc5270e30d53a7bb75d1a8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2478,
+      "stdout_sha256": "40b8adc8dec27ca50be8cb68ea7df9de76fe0f7494bb301c40b1333c22abc8f0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 15553,
+      "stdout_sha256": "372df4c7a3a437f7ccfa4d1877bdb43b7691a7ad174ccfcea993955ca34f4e9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 360,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 89,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 74,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "results": {
+    "focused": 15,
+    "node": 158,
+    "web": 12,
+    "accessibility": 9,
+    "website": 47,
+    "package_windows": {
+      "commands": 14,
+      "checks": 15,
+      "offline": true,
+      "reader": "System32/tar.exe"
+    },
+    "development": {
+      "version": "0.1.0-dev",
+      "notice_inventory_entries": 237,
+      "inventory_sha256": "930db0fa5f3300c2275422356e63841c4672527f39b70ad1a86464562f138aa9",
+      "archives": [
+        {
+          "target": "linux/amd64",
+          "sha256": "2f18ebbc3962d19736558b25cb14b5d5fdfb7e6e2557a6342b688e65aa84796f",
+          "entries": 426,
+          "exe_sha256": "43e94ad77ef09d9354a18a5f495a399a160e030e4721dd0066b089ac8a647ca6"
+        },
+        {
+          "target": "linux/arm64",
+          "sha256": "772d746df89036b218aa92d830a11ebd93366dde3cf998d8f61015e10ca9d747",
+          "entries": 426,
+          "exe_sha256": "752055973051ef74df4bf54b39f75d366247910d4c08a75bce27bb4e352d913c"
+        },
+        {
+          "target": "darwin/amd64",
+          "sha256": "6cf8a4fcd75781b2d1ad8c19f0cc40a8b09e2569c6f1243c858e0dded58ffcd3",
+          "entries": 426,
+          "exe_sha256": "27c858ceac30466aaad2e5855121118aceee98b45d38fe5e9197bb80bc0f072a"
+        },
+        {
+          "target": "darwin/arm64",
+          "sha256": "0c0b6faad401ec76a1c330344b2b92e0c232e92a7ba62eba3a95d01595af52fb",
+          "entries": 426,
+          "exe_sha256": "45523916bdc5935111630cdc786de19362961ee30b9795ee33d7a72971c9bbf7"
+        },
+        {
+          "target": "windows/amd64",
+          "sha256": "74817a38d25ef1c6ecf256effb824877f5f385976f03ecc6bd8cfade0c5a9db1",
+          "entries": 426,
+          "exe_sha256": "0987a9238642db47e00dd153550dc086b9c701fd2965028faa800c824e769a52"
+        }
+      ]
+    },
+    "upgrade_windows": {
+      "completed": true,
+      "baseline": "v0.1.0-beta.4",
+      "candidate_source": "4021e6fe1b98e2ced6cc1f89b439eebc374f47b4",
+      "candidate_binary_sha256": "87c3e085b98fd3abbc0d4e8c402b80d7769f4abbb0b65966fcbd5a2d7b0beab3",
+      "archive": "atlas-0.1.0-beta.4-windows-amd64.zip",
+      "sha256": "898eada0e3da51f8bc067dcee91f960c05e85699cd2b86a4b927a441dc79d63d",
+      "ledger_schema": 4,
+      "stored_receipt": "NOT_VERIFIED",
+      "setup_status": "incomplete",
+      "old_receipt_readable": true,
+      "previews_unchanged": 3,
+      "deleted": {
+        "events_deleted": 1,
+        "facts_deleted": 1
+      },
+      "reapplied_deletions": 0,
+      "protected_seed_events": 7,
+      "audit_records_added": 1,
+      "invalid_lookups_refused": 2,
+      "landing_attempts_refused": 2,
+      "unchanged_refs": true,
+      "original_preserved": true
+    },
+    "linux_wsl": {
+      "completed": true,
+      "at": "2026-12-14T05:13:01.843Z",
+      "source": "4021e6fe1b98e2ced6cc1f89b439eebc374f47b4",
+      "input": "2f18ebbc3962d19736558b25cb14b5d5fdfb7e6e2557a6342b688e65aa84796f",
+      "scope": "Local Linux x64 development package on Ubuntu WSL, offline, nonroot",
+      "version": "0.1.0-dev",
+      "doctor_json": true,
+      "compact_demo_equal": true,
+      "demo_sha256": "cc59a3fa22ccf001a09ee0ae95785cf28a2842df72ffd37227fe02bc0c65895e",
+      "upgrade": {
+        "completed": true,
+        "baseline": "v0.1.0-beta.4",
+        "candidate_binary_sha256": "43e94ad77ef09d9354a18a5f495a399a160e030e4721dd0066b089ac8a647ca6",
+        "archive": "atlas-0.1.0-beta.4-linux-amd64.tar.gz",
+        "sha256": "9ddccc10d12ef3598c6b0e8b4aaef3ab903802675d9545b8651ed6228cc3027e",
+        "ledger_schema": 4,
+        "stored_receipt": "NOT_VERIFIED",
+        "setup_status": "incomplete",
+        "old_receipt_readable": true,
+        "previews_unchanged": 3,
+        "deleted": {
+          "events_deleted": 1,
+          "facts_deleted": 1
+        },
+        "reapplied_deletions": 0,
+        "protected_seed_events": 7,
+        "audit_records_added": 1,
+        "invalid_lookups_refused": 2,
+        "landing_attempts_refused": 2,
+        "unchanged_refs": true,
+        "original_preserved": true
+      }
+    }
+  }
+}

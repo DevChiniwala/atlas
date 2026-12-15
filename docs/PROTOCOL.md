@@ -56,18 +56,37 @@ Reports default to JSON. Use `--repo PATH` to choose a local repository.
 full `refs/heads/` refs. Preflight and verification compare exactly two
 distinct branches with one merge base.
 
-Source builds also accept `--text` on `doctor`, `preflight`, `verify` and
+Source builds also accept `--text` on `doctor`, `demo`, `config explain`, `preflight`, `verify` and
 `receipt show`. Use a single format per command. Text output summarizes
 the first four new diagnostics, three changes, two consumer references per
 change and three analysis limitations. It escapes terminal control characters
 and shortens individual fields. Check logs, command arguments and cached
 history excerpts stay out of the summary. Use the default JSON report for
-full evidence and automation. Command and configuration errors still return
-JSON. The choice of renderer leaves the exit status and the stored receipt
+full evidence and automation. Usage errors still return JSON. The setup
+report below also supports text output for invalid policy. The choice of renderer leaves the exit status and the stored receipt
 unchanged. Retrieving a failed or incomplete receipt successfully exits 0.
 Inspect its `verdict` before making any decision.
 
-Exit codes: 0 successful operation or no static conflict detected; 1 detected conflict, failed verification or refused landing; 2 invalid invocation/configuration; 3 UNKNOWN static analysis or NOT_VERIFIED gate; 4 execution/environment failure. Exit 0 from preflight is not permission to land.
+Exit 0 means a successful operation or no static conflict detected. Exit 1
+indicates a conflict, failed check or refused landing. Exit 2 covers invalid
+invocation or configuration. Exit 3 covers unknown analysis, incomplete setup
+or missing verification. Exit 4 indicates execution or environment failure.
+A preflight or setup exit of 0 cannot authorize staging.
+
+### Example output
+
+`atlas demo --text` and `pnpm demo --text` run the two real generated
+projects. The compact report separates TypeScript diagnostic counts, Git
+merge results, and verification status. With no verifier image, zero branch
+diagnostics and a clean Git merge still produce two NOT_VERIFIED receipts.
+With the fixture image, successful individual checks and the combined
+FAIL and PASS come from separate receipts. Demo success means the example
+behaved as expected. It cannot authorize changes in your project.
+
+JSON remains the default. An explicit `ATLAS_EVIDENCE_FILE` still receives
+the complete report in either display mode. Keep it private because full
+reports include temporary paths and check arguments. Raw logs and absolute
+paths are omitted from the compact view.
 
 ### Receipt reads
 
@@ -90,7 +109,55 @@ inputs, the target, policy and execution proof.
 {"version":1,"image":"sha256:<64 lowercase hex characters from docker image inspect>","checks":[{"name":"typecheck","argv":["/usr/local/bin/node","/opt/atlas/node_modules/typescript/bin/tsc","--strict","--noEmit","--ignoreConfig","auth.ts","consumer.ts"],"timeout_seconds":30}]}
 ```
 
-The digest placeholder must be replaced with a local image ID. Every check is required. There must be 1–16 uniquely named checks, absolute executable paths, and timeouts of 1–600 seconds. The user reviews the full image/argv policy, then runs `atlas config approve --accept-execution`. Approval is stored separately by policy hash; editing the policy invalidates it. Repository scripts are executable only inside this explicitly approved container policy.
+The digest placeholder must be replaced with a local image ID. Every check
+is required. Choose 1–16 uniquely named checks, absolute executable paths and
+timeouts of 1–600 seconds. Review the image and every argument in the file.
+
+### Diagnose and approve a policy
+
+`atlas config explain` and `atlas config explain --text` are read-only.
+They never create or migrate a ledger, approve policy, pull an image, start a
+container or run a check. A WAL reader may still need SQLite sidecar files.
+A valid policy produces its digest, image ID, required check count, ordered
+timeouts, approval, image availability and one next step. A missing ledger
+means there is no approval. An unreadable one gives no approval decision.
+Names, arguments, raw parser errors and engine responses are withheld.
+
+The [JSON schema](../pkg/protocol/config-report.schema.json) describes a
+setup report. Its `verification` is always `NOT_VERIFIED`, even on exit 0.
+
+| Exit | Result |
+| --- | --- |
+| 0 | Valid, approved policy and exact image confirmed on the local Linux engine. |
+| 2 | Missing, starter or invalid policy. Usage errors use the usual error envelope. |
+| 3 | Valid policy with missing approval, unavailable engine or unconfirmed image. |
+| 4 | Policy access denied, unreadable ledger or environment failure. |
+
+Image inspection has a five-second budget including engine checks. Engine
+and image failures never fall back to host execution. `unconfirmed` covers
+a missing image, inspection failure or mismatched ID. A setup report cannot
+predict a later engine failure. `doctor` also restricts its Docker version
+query to a local Linux engine.
+
+`atlas config validate` reports the parsed policy's `policy_hash` and
+`approved` flag without probing Docker. Compare the fingerprint with the
+policy you inspected. Replace `REVIEWED_HASH` with its full 64 lowercase
+hex digits. Run the command below only after you accept the image and every
+command, including arguments and timeouts.
+
+```sh
+atlas config approve --expect REVIEWED_HASH --accept-execution
+```
+
+A different fingerprint stops the command with exit 2 before a writable
+ledger open. The older form without `--expect` still approves the current
+parsed policy and requires explicit consent. The hash covers the parsed
+policy, so whitespace changes alone leave it unchanged. Approval stays
+bound to that hash. Reverting to a previously approved policy can restore
+its approval. Repeating `init` preserves an existing file and reports the
+current approval for a valid policy.
+
+### Verification and staging
 
 `atlas verify A B --target refs/heads/atlas/staging` creates a receipt. `atlas receipt show ID` displays it. `atlas land --receipt ID --target refs/heads/atlas/staging` is separate and explicit. It requires PASS, complete checks, the same current policy, unchanged input refs/tree and target old OID. Target refs must be under `refs/heads/atlas/`, nonsymbolic and not checked out. Existing staging must be an ancestor of both inputs before verification.
 

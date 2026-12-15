@@ -1,0 +1,154 @@
+{
+  "schema_version": "1",
+  "started_at": "2026-12-13T22:19:42.808Z",
+  "completed": true,
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 82,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 64,
+      "stdout_sha256": "3e8a2c3fb5f46870b379ca41e907d10a96dc06d90ffef0c697960be77919b131",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- :(exclude)docs/evidence/**",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 87,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2578,
+      "stdout_sha256": "27b0756a85b694b25adb7b763b4ef8d268a063624c4491587713801f67cd8afe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web typecheck",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2747,
+      "stdout_sha256": "e98731002f47ea5e45a5e515cafc3f9fe12037f7c77014ae6c02eef93b37d41d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 92272,
+      "stdout_sha256": "d75eae0aab16f64ef54fa6f14196d139fbbf13f08b8a256a7cd627550f28bdb9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 21784,
+      "stdout_sha256": "65913af6533c56fe1b9129cc9ed1190093f14338a75c4ba194d303696a61e693",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 2463,
+      "stdout_sha256": "b5adfc03047025e4eea6e3dbc98c5ed45d2e109d16ff59721acf0895b0fa961b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 109,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 89,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit_code": 0,
+      "duration_ms": 89,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_commit": "0707a1577d1a12e751d4d43ac020e08b98cb4087",
+  "diff_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "browser_provenance": "Loopback browser jobs use the recorded approved sample in docs/evidence/offline-demo.json. Dashboard origin and inspection use local mocks. No current Docker or hosted proof.",
+  "worktree_change_list_preserved": true,
+  "completed_at": "2026-12-13T22:21:45.203Z",
+  "results": {
+    "node_tests_passed": 158,
+    "web": 12,
+    "chrome": "158.0.8127.108",
+    "accessibility": 9
+  },
+  "environment": {
+    "os": "Windows x64",
+    "node": "22.24.0",
+    "go": "1.27.5",
+    "pnpm": "10.33.2",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_ATLAS_WAITLIST": "0",
+    "ATLAS_DEMO_EVIDENCE": "docs/evidence/offline-demo.json",
+    "ATLAS_EVIDENCE_FILE": "dist/review-static-demo.json",
+    "ATLAS_TEST_IMAGE": "unset"
+  },
+  "hash_scope": "Standard output and error as UTF-8 after removal of token values. Absolute tool and checkout paths normalized in commands. Generated evidence was saved privately and original tracked records restored.",
+  "staged_upgrade": {
+    "completed": true,
+    "baseline": "v0.1.0-beta.4",
+    "candidate_source": "0707a1577d1a12e751d4d43ac020e08b98cb4087",
+    "candidate_binary_sha256": "f4153d991df395f90d9098e277434076e6b76c320acd7441e651788c90c6247c",
+    "archive": "atlas-0.1.0-beta.4-windows-amd64.zip",
+    "sha256": "898eada0e3da51f8bc067dcee91f960c05e85699cd2b86a4b927a441dc79d63d",
+    "ledger_schema": 4,
+    "stored_receipt": "NOT_VERIFIED",
+    "setup_status": "incomplete",
+    "old_receipt_readable": true,
+    "previews_unchanged": 3,
+    "deleted": {
+      "events_deleted": 1,
+      "facts_deleted": 1
+    },
+    "reapplied_deletions": 0,
+    "protected_seed_events": 7,
+    "audit_records_added": 1,
+    "invalid_lookups_refused": 2,
+    "landing_attempts_refused": 2,
+    "unchanged_refs": true,
+    "original_preserved": true,
+    "commands": [
+      "go build -o bin/atlas.exe ./cmd/atlas",
+      "stageUpgradeInput(checked Windows archive, dist, retained beta.4 record)",
+      "ATLAS_UPGRADE_COMMIT=0707a1577d1a12e751d4d43ac020e08b98cb4087 pnpm --silent test:upgrade dist/upgrade-input"
+    ],
+    "scope": "Locally reused the Windows archive pinned by the existing release record. The pull request runner separately rechecks the release, attestations and native commands."
+  },
+  "extra": {
+    "command": "node --test scripts/published-release.test.mjs scripts/release.test.mjs",
+    "passed": 11,
+    "failed": 0
+  },
+  "scope": "Rechecked the CI harness change after the full 30-command run on 8a977b4. Web and Go runtime sources unchanged. The release workflow dispatch does not perform upgrades."
+}

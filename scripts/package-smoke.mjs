@@ -63,7 +63,12 @@ function run(command, args, cwd, timeout = 180000) {
   return result.stdout;
 }
 try {
-  run("tar", ["-xf", archive, "-C", temp], root);
+  // Standalone tagged checks also need a ZIP-capable reader under Git Bash.
+  const tar =
+    process.platform === "win32"
+      ? path.join(process.env.SystemRoot, "System32", "tar.exe")
+      : "tar";
+  run(tar, ["-xf", archive, "-C", temp], root);
   assert.ok(fs.existsSync(path.join(temp, "docs/licenses/inventory.json")));
   assert.ok(fs.existsSync(path.join(temp, "web/out/dashboard/index.html")));
   assert.ok(fs.existsSync(path.join(temp, "web/out/third-party-notices.txt")));

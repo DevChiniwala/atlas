@@ -1,5 +1,43 @@
 # Engineering decisions
 
+## 2026-12-14 — use the system ZIP reader on Windows
+
+Windows packages are ZIP files. The published package step succeeded in
+PowerShell but the upgrade step using the same bytes failed in Git Bash.
+The local comparison confirmed that GNU tar could not list that ZIP. Use
+the Windows system reader for both package and upgrade smoke tests.
+Keep the tagged package script self-contained so a published archive
+can still be exercised with the harness from its own source commit.
+Unix packages continue to use tar with gzip.
+
+## 2026-12-14 — test the interactive area across the footer breakpoint
+
+The mobile screenshot looked legible while the Documentation link's
+interactive height was just 12 CSS pixels. Check bounding boxes for all
+three links in both themes. Test either side of the 600px layout change
+and keep a visible keyboard focus indicator. The local dashboard bundle
+must retain its indexing restrictions even when testing publication
+metadata with a separate export.
+
+## 2026-12-14 — distinguish policy diagnosis, approval and proof
+
+A new developer could see a valid policy yet have no image or approval.
+Running validation or rejecting an approval could initialize a database.
+Repeated initialization also reported false for an approved policy.
+
+Use a read-only approval lookup that distinguishes no record from failed
+access. Validate the action and explicit consent before writable access.
+For reviewed automation, compare the optional expected fingerprint with
+the same parsed policy used for storage. A different digest must leave
+approval untouched. Existing explicit approvals without a fingerprint
+continue working for compatibility.
+
+Probe only the configured local Linux engine. Restrict inspection to one
+validated image ID. Never print arbitrary check names, arguments or raw
+engine output. A successful diagnostic reports setup prerequisites and
+always retains `NOT_VERIFIED`. The CLI remains the only approval surface.
+The HTTP and MCP request contracts are unchanged.
+
 ## 2026-12-13 — carry a reviewed pair through verification
 
 A developer should be able to investigate a break, run the approved checks

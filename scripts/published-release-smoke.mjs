@@ -178,6 +178,26 @@ function run(command, args, cwd, timeout = 120000, env = process.env) {
   return result.stdout;
 }
 
+// The PR-only rehearsal uses the same downloaded, attested archive after
+// the tagged package smoke has completed. Only JSON reports are uploaded.
+export function stageUpgradeInput(file, out, proof) {
+  const name = path.basename(file);
+  const asset = proof.assets.find((entry) => entry.name === name);
+  if (
+    proof.tag !== "v0.1.0-beta.4" ||
+    !/^atlas-0\.1\.0-beta\.4-(?:(?:linux|darwin)-(?:amd64|arm64)\.tar\.gz|windows-amd64\.zip)$/.test(name) ||
+    !asset || !Number.isSafeInteger(asset.bytes) || asset.bytes < 1 ||
+    asset.bytes > 32 * 1024 * 1024 || !fs.lstatSync(out).isDirectory()
+  ) throw Error("Expected a native beta.4 package for upgrade");
+  const stat = fs.lstatSync(file);
+  if (!stat.isFile() || stat.size !== asset.bytes)
+    throw Error("Upgrade archive changed after verification");
+  const data = fs.readFileSync(file);
+  if (digest(data) !== asset.sha256)
+    throw Error("Upgrade archive changed after verification");
+  fs.writeFileSync(path.join(out, "upgrade-input"), data, { flag: "wx", mode: 0o600 });
+}
+
 export async function publishedReleaseSmoke() {
   const { tag, source } = selectedRelease();
   if (run("git", ["rev-parse", `${tag}^{commit}`], root).trim() !== source)
@@ -308,6 +328,9 @@ export async function publishedReleaseSmoke() {
       report.commands.some((c) => c.exit_code !== 0)
     )
       throw Error("Native package evidence incomplete");
+    if (process.env.ATLAS_STAGE_UPGRADE_INPUT === "1") {
+      stageUpgradeInput(path.join(packages, archive), path.join(root, "dist"), proof);
+    }
     completed = true;
     return {
       schema_version: "1",

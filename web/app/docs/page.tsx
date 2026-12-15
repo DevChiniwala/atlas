@@ -63,7 +63,9 @@ export default function Docs() {
         <p>
           <code>atlas init</code> creates <code>.atlas/config.json</code>. The initial policy
           deliberately cannot execute checks. Pin an installed Docker image and review every
-          argument before approving.
+          argument before approving. Source builds provide a{' '}
+          <a href="/docs/cli/#verification-setup">read-only setup check</a> for the image, approval
+          and timeouts.
         </p>
         <pre>
           {JSON.stringify(

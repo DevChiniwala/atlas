@@ -32,6 +32,7 @@
 .atlas-experience button:focus-visible,
 .atlas-workspace a:focus-visible,
 .atlas-workspace button:focus-visible,
+.experience-footer a:focus-visible,
 .home-header :focus-visible {
   outline-color: var(--good);
 }
@@ -486,7 +487,28 @@
 .experience-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  align-items: center;
+  gap: 6px 22px;
+  font-size: 0.875rem;
+}
+.experience-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.experience-footer b {
+  letter-spacing: 0.025em;
+  font-size: 0.75rem;
+}
+@media (max-width: 600px) {
+  .experience-footer {
+    align-items: stretch;
+    gap: 2px;
+  }
+  .experience-footer b {
+    margin-bottom: 8px;
+  }
 }
 .atlas-guided-demo {
   padding: clamp(30px, 5vw, 70px) 0;

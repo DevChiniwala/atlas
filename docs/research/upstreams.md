@@ -1,5 +1,19 @@
 # Upstream audit — 2026-11-24
 
+## 2026-12-13 — local image and prior package checks
+
+The setup diagnostic uses the verifier's existing local-engine check and
+[Docker image inspection](https://docs.docker.com/reference/cli/docker/image/inspect/)
+with the same ID template as the documented build. It accepts only a
+lowercase SHA-256 image ID and verifies the returned ID. The Docker CLI
+remains an external prerequisite. No Docker code was copied or bundled.
+The Linux CI demo exercises the check with its locally built image.
+
+The optional offline upgrade rehearsal uses [Node 22 SQLite](https://nodejs.org/download/release/v22.13.0/docs/api/sqlite.html)
+through the built-in synchronous database API on the pinned Node 22.24.0
+runtime. It runs against temporary files and the user's supplied, checksum-matched ATLAS beta.4 archive. The production engine continues using Go
+SQLite. There is no new runtime, dependency or license grant in this change.
+
 ## 2026-12-12 — font and dependency-major policy review
 
 The pinned Geist1.4.2 npm archive was SHA512-verified against official registry

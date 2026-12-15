@@ -32,6 +32,7 @@ const requiredFiles = [
   "benchmarks/fixtures.mjs",
   "benchmarks/metrics.mjs",
   "scripts/demo.mjs",
+  "scripts/demo-summary.mjs",
   "scripts/mcp-smoke.mjs",
   "scripts/context-smoke.mjs",
   "scripts/board-smoke.mjs",

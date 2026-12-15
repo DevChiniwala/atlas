@@ -337,6 +337,12 @@ try {
   const right = page.getByRole('textbox', { name: 'Right branch' });
   await review.press('Enter');
   await page.getByText('Review and approve the policy in the CLI first.').waitFor();
+  await page.getByText('atlas config explain --text', { exact: true }).waitFor();
+  assert.equal(
+    await page.getByRole('link', { name: 'Setup guide' }).getAttribute('href'),
+    '/docs/cli/#verification-setup',
+  );
+  assert.equal(submissions, 0);
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'verify-heading');
   assert.equal(await left.inputValue(), 'refs/heads/agent/a');
   assert.equal(await right.inputValue(), 'refs/heads/agent/b');
@@ -403,16 +409,14 @@ try {
     const box = document.querySelector('.graph-scroll');
     return box && box.scrollWidth <= box.clientWidth;
   });
-  const tiles = await canvas
-    .locator('.contract-node')
-    .evaluateAll((nodes) =>
-      nodes.map((n) => ({
-        label: n.getAttribute('aria-label'),
-        x: n.offsetLeft,
-        y: n.offsetTop,
-        bottom: n.offsetTop + n.offsetHeight,
-      })),
-    );
+  const tiles = await canvas.locator('.contract-node').evaluateAll((nodes) =>
+    nodes.map((n) => ({
+      label: n.getAttribute('aria-label'),
+      x: n.offsetLeft,
+      y: n.offsetTop,
+      bottom: n.offsetTop + n.offsetHeight,
+    })),
+  );
   assert.match(tiles[0].label, /^Inspect agent session codex session-74$/);
   assert.match(tiles[1].label, /^Inspect AuthResponse in auth.ts$/);
   assert.ok(
@@ -480,7 +484,8 @@ try {
   checks.push('filtered session opens its exact receipt without carrying over the earlier verdict');
   await openSection(page, 'Settings');
   await page.getByText('Policy hash:').waitFor();
-  checks.push('actual policy projection rendered');
+  await page.getByText('atlas config explain --text', { exact: true }).waitFor();
+  checks.push('policy details and the unapproved form link to read-only setup without submission');
   await openSection(page, 'Verification');
   await page.getByLabel('Receipt ID', { exact: true }).fill('incomplete');
   await page.getByRole('button', { name: 'Load receipt' }).click();

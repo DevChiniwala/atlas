@@ -81,6 +81,11 @@ export default function Page() {
         checks.
       </p>
       <p>
+        Source builds include <code>atlas config explain --text</code>. Run it inside the project to
+        see the next setup step. The <a href="/docs/cli/#verification-setup">setup guide</a>{' '}
+        explains the result.
+      </p>
+      <p>
         Review your <a href="/docs/#configuration">policy</a> and approve it in the CLI before
         running checks. Verify the input commits in the resulting receipt. A staging update is a
         <a href="/docs/cli/"> separate CLI action</a>.

@@ -22,7 +22,9 @@ archives are ZIP. Extract to a private directory, then run:
 
     pnpm install --prod --frozen-lockfile --ignore-scripts
     ./bin/atlas doctor
-    pnpm demo
+    pnpm demo --text
+
+Use `pnpm demo` without the flag for the full JSON report.
 
 On Windows use .\bin\atlas.exe instead of ./bin/atlas. The first dependency
 installation requires network access unless the pinned packages are cached.
@@ -38,6 +40,12 @@ For a project:
 The last command prints a private local dashboard URL. Do not share its token.
 The public pages contain labeled simulated data; authenticated dashboard views
 read the local repository ledger. No telemetry or history upload is enabled.
+
+For a setup check, run `./bin/atlas --repo /path/to/project config explain --text`.
+It shows missing prerequisites without executing checks. A valid setup still
+needs verification on the actual candidate. Use the policy hash from
+`config validate` to pin your review with `--expect REVIEWED_HASH` on explicit
+approval. The command is new since beta.4. See docs/PROTOCOL.md.
 
 Verification requires an immutable local Docker image and a separately approved
 .atlas/config.json policy. Read docs/PROTOCOL.md before approving execution.

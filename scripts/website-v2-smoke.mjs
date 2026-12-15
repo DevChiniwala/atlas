@@ -27,10 +27,23 @@ try{
   for(const theme of ['dark','light']){
     await page.goto(base+'/');
     await page.evaluate(theme=>{localStorage.setItem('atlas-theme',theme);document.documentElement.dataset.theme=theme},theme);
-    for(const width of [320,375,390,768,1024,1280,1440,1920,3840]){
+    for(const width of [320,375,390,412,600,601,768,1024,1280,1440,1920,3840]){
       await page.setViewportSize({width,height:1000});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${theme} overflow at ${width}`);
-      checks.push(`${theme} landing layout ${width}`);
+      const targets = await page.getByRole('contentinfo').getByRole('link').evaluateAll(links =>
+        links.map(link => {
+          const {width, height} = link.getBoundingClientRect();
+          return {label: link.textContent.trim(), width, height};
+        })
+      );
+      assert.equal(targets.length, 3);
+      for (const target of targets) {
+        assert.ok(
+          target.width >= 44 && target.height >= 44,
+          `${theme} ${target.label} footer target at ${width}px measured ${target.width} × ${target.height}`
+        );
+      }
+      checks.push(`${theme} landing layout and footer targets ${width}`);
     }
     await page.setViewportSize({width:1440,height:1000});
     await page.screenshot({path:path.join(root,`docs/evidence/website-v2-${theme}.png`),fullPage:true});
@@ -191,10 +204,15 @@ try{
   await page.goto(base+'/downloads/');
   await page.getByRole('note',{name:'Retention warning'}).getByText('atlas prune',{exact:true}).waitFor();
   await page.goto(base+'/docs/getting-started/');
+  await page.getByRole('link',{name:'setup guide',exact:true}).click();
+  await page.locator('#verification-setup').waitFor();
+  await page.getByText('atlas --repo /path/to/repo config explain --text',{exact:true}).waitFor();
+  assert.equal(new URL(page.url()).hash,'#verification-setup');
+  await page.goto(base+'/docs/getting-started/');
   await page.getByText('CONTRACT_BREAK',{exact:true}).waitFor();
   await page.getByRole('link',{name:'explore the sample workspace'}).click();
   await page.getByRole('note',{name:'Sample workspace'}).waitFor();
-  checks.push('beta retention warning and walkthrough link to isolated sample');
+  checks.push('beta retention warning, read-only verification setup and isolated sample links');
   await page.goto(base+'/docs/');await page.getByRole('heading',{name:'Local API reference'}).waitFor();
   await page.getByRole('heading',{name:'Configuration reference'}).waitFor();checks.push('API and policy reference rendered');
   await page.route('**/api/v1/state',route=>route.fulfill({json:{mode:'live',repository:{root:'mock-local-api'},tasks:[],claims:[],events:[],receipts:[],graph:[]}}));

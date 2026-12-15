@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased — policy setup and upgrade checks
+
+- `atlas demo --text` and `pnpm demo --text` show both actual fixture
+  outcomes, the affected caller and the missing-check decision. JSON remains
+  the default.
+- `config explain` shows the approval state, required check budgets and
+  local image availability in JSON or text. `doctor` skips remote Docker
+  endpoints. Neither command starts a verification.
+- `config validate` and denied approvals leave fresh ledgers uninitialized.
+  Repeating `init` reports existing approval. The optional `--expect` flag on
+  `config approve` rejects a changed fingerprint before a write.
+- The dashboard links to the [setup guide](docs/PROTOCOL.md#diagnose-and-approve-a-policy).
+  Maintainers can exercise an [upgrade from beta.4](docs/BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
+  on a disposable ledger with a matching archive.
+
 ## Unreleased — retention and dashboard reliability
 
 - Review the two branches from a preflight, recheck policy and head changes,

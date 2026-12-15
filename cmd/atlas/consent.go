@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"github.com/DevChiniwala/atlas/internal/ledger"
 )
 
 // Authorization flags are specific to one action. Unknown arguments cannot
@@ -33,6 +35,14 @@ func validateConsent(pos []string, flags map[string]bool) error {
 		return errors.New("--target requires verify or land")
 	}
 	switch command {
+	case "config":
+		expected := action == "approve" && len(pos) == 4 && pos[2] == "--expect" && ledger.ValidHash(pos[3])
+		if !expected && (len(pos) != 2 || (action != "approve" && action != "validate" && action != "explain")) {
+			return errors.New("usage: config explain | config validate | config approve [--expect SHA256] --accept-execution")
+		}
+		if action == "approve" && !flags["--accept-execution"] {
+			return errors.New("review policy then supply --accept-execution")
+		}
 	case "init", "open", "mcp", "demo", "status", "doctor", "version", "--version":
 		if len(pos) != 1 {
 			return fmt.Errorf("%s takes no positional arguments", command)

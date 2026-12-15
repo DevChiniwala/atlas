@@ -103,6 +103,12 @@ pnpm demo
 > [!TIP]
 > On Windows, build `bin/atlas.exe` (`go build -o bin/atlas.exe ./cmd/atlas`) and invoke `.\bin\atlas.exe`. Keep the binary inside `bin/` because it locates the trusted TypeScript analyzer (`analyzers/typescript/`) and adapters (`adapters/`) relative to that executable path.
 
+For a shorter first run from source, use `pnpm demo --text` or
+`./bin/atlas demo --text`. The report identifies the changed field and
+the caller, then explains why each candidate did or did not pass.
+[See a recorded no-image run](docs/evidence/demo-short.txt).
+Use `pnpm demo` for the full JSON.
+
 In a source build, `./bin/atlas doctor --text` summarizes local tools.
 With two committed branches, add `--text` to `preflight` to see the changed
 contract, consumer and next step. `verify` and `receipt show` also support
@@ -116,7 +122,18 @@ branches remain blocked; a distinct compatible control can pass verification.
 
 Docker is optional for static `preflight` and required for `verify`. Keep `.atlas/config.json` a regular file in a regular `.atlas` directory — policy reads use root-relative handles (`os.OpenRoot`), reject symlinks/reparse points/junctions, enforce a `64 KiB` size cap, and refuse metadata changes during read.
 
-`atlas init` intentionally creates an incomplete, unapproved policy (`{"version":1,"image":"","checks":[]}`). Review `.atlas/config.json` (1–16 uniquely named checks, absolute executable paths, 1–600s timeouts, local `sha256:...` image ID) and the [protocol docs](docs/PROTOCOL.md) before running `atlas config approve --accept-execution`.
+`atlas init` creates an incomplete, unapproved policy in `.atlas/config.json`.
+In a source build, run `atlas config explain --text` inside the project to see
+what is missing. The command shows one next step and never starts checks.
+An unfinished policy returns exit 2. A blocked prerequisite returns exit 3.
+
+Review the pinned local image and each argument. Run `atlas config validate`
+and retain the `policy_hash` for the policy you reviewed. Once you trust it,
+use `atlas config approve --expect REVIEWED_HASH --accept-execution`, replacing
+`REVIEWED_HASH` with that full digest. A changed policy stops the approval.
+[Setup guide](docs/PROTOCOL.md#diagnose-and-approve-a-policy) ·
+[Example outcomes](docs/evidence/policy-setup.json). The diagnostic and
+`--expect` on policy approval are new in source and absent from beta.4.
 
 **Linux / macOS:**
 
@@ -163,7 +180,8 @@ To analyze and verify your own repository (never modifies your active checkout; 
 | `atlas init` | Create unapproved `.atlas/config.json` & SQLite ledger | Rejects symlinked policy paths |
 | `atlas status` | List worktrees and dirty state | Uncommitted edits are never analyzed |
 | `atlas preflight A B [--context-task ID]` | Candidate merge-tree + TypeScript AST conflict check | `0` clean, `1` break/text, `3` `UNKNOWN` |
-| `atlas config validate` / `approve --accept-execution` | Validate `.atlas/config.json` or approve exact policy hash | Approval invalidated if policy changes |
+| `atlas config explain --text` (source) | Inspect policy, approval, engine and image | No execution or permission changes |
+| `atlas config validate` / `approve --accept-execution` | Validate or approve the parsed policy | Source also accepts `--expect REVIEWED_HASH` on approval |
 | `atlas verify A B [--target REF]` | Run approved tmpfs Docker policy & persist receipt + graph | `0` `PASS`, `1` `FAIL`, `3` `NOT_VERIFIED` |
 | `atlas receipt show ID` | Display stored verification receipt JSON | Exit `2` if missing or invalid ID |
 | `atlas land --receipt ID --target REF` | Re-derive preconditions & CAS-update `refs/heads/atlas/*` | Refuses non-`PASS` or moved refs (`1`) |

@@ -41,7 +41,6 @@ func command(ctx context.Context, args []string) int {
 	target := "refs/heads/atlas/staging"
 	receipt := ""
 	contextTask := ""
-	accept := false
 	apply := false
 	verbose := false
 	explicitTarget := false
@@ -59,7 +58,7 @@ func command(ctx context.Context, args []string) int {
 		switch a {
 		case "--json":
 			seen[a] = true
-		case "--text", "--no-color":
+		case "--text", "--no-color", "--accept-execution":
 		case "--verbose":
 			verbose = true
 		case "--repo", "--target", "--receipt", "--context-task":
@@ -81,8 +80,6 @@ func command(ctx context.Context, args []string) int {
 					return failure(fmt.Errorf("--context-task requires a task ID"), 2)
 				}
 			}
-		case "--accept-execution":
-			accept = true
 		case "--apply":
 			apply = true
 		case "--older-than":
@@ -112,9 +109,11 @@ func command(ctx context.Context, args []string) int {
 			return failure(err, 2)
 		}
 	}
+	configExplain := len(pos) == 2 && pos[0] == "config" && pos[1] == "explain"
 	asText := seen["--text"]
-	if asText && (seen["--json"] || (pos[0] != "preflight" && pos[0] != "verify" && pos[0] != "receipt" && pos[0] != "doctor")) {
-		return failure(errors.New("use --text alone for doctor, preflight, verify or receipt show"), 2)
+	supportsText := configExplain || pos[0] == "demo" || pos[0] == "preflight" || pos[0] == "verify" || pos[0] == "receipt" || pos[0] == "doctor"
+	if asText && (seen["--json"] || !supportsText) {
+		return failure(errors.New("use --text alone for doctor, demo, config explain, preflight, verify or receipt show"), 2)
 	}
 	if contextTask != "" && pos[0] != "preflight" {
 		return failure(fmt.Errorf("--context-task is only supported by preflight"), 2)
@@ -134,7 +133,7 @@ func command(ctx context.Context, args []string) int {
   init | doctor | status | version
   preflight A B | verify A B [--target refs/heads/atlas/staging]
   receipt show ID | land --receipt ID --target REF
-  config validate | config approve --accept-execution
+  config explain | config validate | config approve [--expect SHA256] --accept-execution
   deps import PLAN.json [--apply --expect PREVIEW_SHA256]
   context preview|fetch TASK --scope SCOPE [--accept-context-sharing --expect HASH]
   context show|forget TASK [--apply] | preflight A B [--context-task TASK]
@@ -151,7 +150,7 @@ func command(ctx context.Context, args []string) int {
   agents run codex PROMPT | agent-event claude | agent-event codex SESSION
   connect opencrawl ENDPOINT | mcp | open | demo | recover [--apply]
   prune [--older-than DAYS] [--dry-run | --apply]  (preview by default)
-Use --text on doctor, preflight, verify or receipt show for a short report.
+Use --text on doctor, demo, config explain, preflight, verify or receipt show for a short report.
 Reports default to JSON. Use --json explicitly for automation. --no-color is accepted.
 --verbose enables debug logging to stderr.
 Preflight never runs repository scripts. Verify requires an approved container policy.
@@ -160,6 +159,9 @@ Provider execution is explicit and may incur costs.`)
 	case "demo":
 		exe, _ := os.Executable()
 		cmd := exec.CommandContext(ctx, "node", filepath.Join(filepath.Dir(exe), "..", "scripts", "demo.mjs"))
+		if asText {
+			cmd.Args = append(cmd.Args, "--text")
+		}
 		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 		if err := cmd.Run(); err != nil {
 			return failure(err, 4)
@@ -196,6 +198,9 @@ Provider execution is explicit and may incur costs.`)
 	r, e := gitops.Discover(ctx, repo)
 	if e != nil {
 		return failure(e, 4)
+	}
+	if pos[0] == "config" {
+		return configCommand(ctx, r, pos[1:], asText)
 	}
 	if pos[0] == "prune" {
 		return pruneCommand(r, pos[1:], apply)
@@ -290,12 +295,6 @@ Provider execution is explicit and may incur costs.`)
 		return inspectCommand(s, branch)
 	case "land":
 		return landCommand(ctx, r, s, receipt, target)
-	case "config":
-		p, e := verification.Load(r.Root)
-		if e != nil {
-			return failure(e, 2)
-		}
-		return configCommand(s, p, pos, accept)
 	}
 	return 2
 }
@@ -364,8 +363,15 @@ func initCommand(r gitops.Repository) int {
 	if e != nil {
 		return failure(e, 4)
 	}
-	s.Close()
-	output(map[string]any{"initialized": true, "repository": r, "execution_approved": false})
+	defer s.Close()
+	approved := false
+	if p, err := verification.Load(r.Root); err == nil && p.Validate() == nil {
+		approved, e = s.LookupApproval(ledger.Hash(p))
+		if e != nil {
+			return failure(errApproval, 4)
+		}
+	}
+	output(map[string]any{"initialized": true, "repository": r, "execution_approved": approved})
 	return 0
 }
 
@@ -552,12 +558,10 @@ func doctor(ctx context.Context, repo string, asText bool) int {
 			missing = true
 		}
 		if name == "docker" && e == nil {
-			c, cancel := context.WithTimeout(ctx, 5*time.Second)
-			b, e := exec.CommandContext(c, "docker", "version", "--format", "{{.Server.Version}}").Output()
-			cancel()
-			item["engine_available"] = e == nil
-			if e == nil {
-				item["engine_version"] = strings.TrimSpace(string(b))
+			version, err := verification.LocalDockerVersion(ctx)
+			item["engine_available"] = err == nil
+			if err == nil {
+				item["engine_version"] = version
 			}
 		}
 		if (name == "claude" || name == "codex") && e == nil {

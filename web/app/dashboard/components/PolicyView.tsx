@@ -65,6 +65,16 @@ export function usePolicy(token: string, active = true) {
   return { policy, error, reload: () => setGeneration((n) => n + 1) };
 }
 
+export function PolicyHelp() {
+  return (
+    <p className="wrap">
+      In your repository, run <code>atlas config explain --text</code> to check the image, approval
+      and time limits. This reads setup without starting a job.{' '}
+      <a href="/docs/cli/#verification-setup">Setup guide</a>
+    </p>
+  );
+}
+
 export default function PolicyView({ token }: { token: string }) {
   const { policy, error, reload } = usePolicy(token);
   return (
@@ -101,9 +111,10 @@ export default function PolicyView({ token }: { token: string }) {
             </p>
           ))}
           <p>
-            Command names and arguments are withheld because they can contain credentials. Review
-            .atlas/config.json locally; policy approval remains an explicit CLI action.
+            Review names and arguments in <code>.atlas/config.json</code> before approval. They are
+            hidden here because they can contain credentials.
           </p>
+          <PolicyHelp />
         </>
       )}
     </section>

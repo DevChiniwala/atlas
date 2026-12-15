@@ -3,31 +3,33 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { demoSummary } from "./demo-summary.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const binary = path.join(
   root,
   "bin",
   process.platform === "win32" ? "atlas.exe" : "atlas",
 );
-const configured = process.argv.slice(2).includes("--project-config");
-const referenced = process.argv.slice(2).includes("--project-references");
-const imported = process.argv.slice(2).includes("--imported-packages");
-const packaged = imported || process.argv.slice(2).includes("--snapshot-packages");
+const options = process.argv.slice(2);
+const asText = options.includes("--text");
+const configured = options.includes("--project-config");
+const referenced = options.includes("--project-references");
+const imported = options.includes("--imported-packages");
+const packaged = imported || options.includes("--snapshot-packages");
 const packageRoot = imported ? "vendor/atlas-deps/fixture/snapshot/node_modules/" : "node_modules/";
 assert.ok(
-  [configured, referenced, packaged].filter(Boolean).length <= 1 &&
-    process.argv.slice(2).length <= 1 &&
-    process.argv
-      .slice(2)
-      .every((a) =>
-        [
-          "--project-config",
-          "--project-references",
-          "--snapshot-packages",
-          "--imported-packages",
-        ].includes(a),
-      ),
-  "usage: node scripts/demo.mjs [--project-config | --project-references | --snapshot-packages | --imported-packages]",
+  options.filter((a) => a !== "--text").length <= 1 &&
+    new Set(options).size === options.length &&
+    options.every((a) =>
+      [
+        "--text",
+        "--project-config",
+        "--project-references",
+        "--snapshot-packages",
+        "--imported-packages",
+      ].includes(a),
+    ),
+  "usage: node scripts/demo.mjs [--text] [--project-config | --project-references | --snapshot-packages | --imported-packages]",
 );
 const authFile = packaged
     ? packageRoot + "@atlas-fixture/contracts/index.d.ts"
@@ -312,6 +314,13 @@ for (const compatible of [false, true]) {
     );
   }
   run(binary, ["--repo", dir, "init"], root);
+  const explain = (status) => {
+    const result = JSON.parse(run(binary, ["--repo", dir, "config", "explain"], root, status));
+    assert.equal(result.verification, "NOT_VERIFIED");
+    assert.equal(result.exit_code, status);
+    return result;
+  };
+  assert.equal(explain(2).status, "incomplete");
   let receipt;
   const individual = [];
   if (image) {
@@ -346,11 +355,18 @@ for (const compatible of [false, true]) {
       ],
     };
     write(".atlas/config.json", JSON.stringify(config));
+    const pending = explain(3);
+    assert.equal(pending.approval, "unapproved");
+    assert.equal(pending.image_status, "present");
     run(
       binary,
-      ["--repo", dir, "config", "approve", "--accept-execution"],
+      ["--repo", dir, "config", "approve", "--expect", pending.policy_hash, "--accept-execution"],
       root,
     );
+    const ready = explain(0);
+    assert.equal(ready.approval, "approved");
+    assert.equal(ready.policy_hash, pending.policy_hash);
+    assert.deepEqual(ready.timeouts_seconds, [60]);
     for (const branch of ["agent/a", "agent/b"]) {
       const check = JSON.parse(
         run(binary, ["--repo", dir, "verify", "main", branch], root),
@@ -572,6 +588,9 @@ if (process.env.ATLAS_EVIDENCE_FILE) {
     process.env.ATLAS_EVIDENCE_FILE,
     JSON.stringify(result, null, 2),
   );
+}
+if (asText) console.log(demoSummary(result));
+else if (process.env.ATLAS_EVIDENCE_FILE) {
   console.log(
     JSON.stringify(
       evidence.map((e) => ({
