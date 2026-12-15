@@ -147,6 +147,11 @@ try {
   await page.screenshot({ path: path.join(output, 'dashboard-live.png'), fullPage: true });
   await openSection(page, 'Runs');
   await page.getByRole('heading', { name: 'Event ledger' }).waitFor();
+  await openSection(page, 'Settings');
+  await page.getByRole('heading', { name: 'Repository folder' }).waitFor();
+  const fullPath = await page.locator('.workspace-path').textContent();
+  assert.ok(fullPath && fullPath === (await page.locator('.repo-crumb code').textContent()));
+  assert.equal(await page.locator('.repo-crumb code').getAttribute('title'), fullPath);
   await page.goto(origin + '/docs/');
   await page.getByRole('heading', { name: 'Run the evidence.' }).waitFor();
   await page.keyboard.press('Tab');

@@ -87,7 +87,11 @@ function Workspace({
               <>
                 <span aria-hidden="true">/</span>
                 <code title={state.repository.root}>
-                  {state.repository.root.replace(/ — simulated display$/, '')}
+                  <bdi dir="ltr">
+                    {live
+                      ? state.repository.root
+                      : state.repository.root.replace(/ — simulated display$/, '')}
+                  </bdi>
                 </code>
               </>
             )}
