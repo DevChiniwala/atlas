@@ -1,0 +1,147 @@
+{
+  "source_commit": "6479692fe8803cb4115301fa12bef5c82a2100e5",
+  "tree": "b532834133354c6ef41c90ff4a84b7aae8bc6796",
+  "started_at": "2026-12-15T12:55:09.366Z",
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "duration_ms": 49,
+      "exit": 0,
+      "stdout_sha256": "4d1664dacc89da09ef1dac054efa76a405da7cf5fbd129ca3c0fa604a617d5e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD^{tree}",
+      "duration_ms": 53,
+      "exit": 0,
+      "stdout_sha256": "e6d8811bdcddf761966c59f08a373a3676e8492d90865287e26db8deb51ad84b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain",
+      "duration_ms": 66,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm install --frozen-lockfile --ignore-scripts",
+      "duration_ms": 15985,
+      "exit": 0,
+      "stdout_sha256": "e9fd2843619cf17531aa19143081dcb987c911aea18e983a7009cbd24307d1d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "duration_ms": 16856,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "./bin/atlas.exe doctor",
+      "duration_ms": 4242,
+      "exit": 0,
+      "stdout_sha256": "578012d495dc4a7c97196eec3ab9d7c0730b24a23ca2d5e810d68bf7c5724b86",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "./bin/atlas.exe doctor --text",
+      "duration_ms": 1554,
+      "exit": 0,
+      "stdout_sha256": "f11aa0823b076e2d1df43f249d3c35f29c9cad76006846746da0d4f5f2860beb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm demo",
+      "duration_ms": 39579,
+      "exit": 0,
+      "stdout_sha256": "7a608a6060d20809a8bd01901710dbf3fe754e4d14f8f706d3b25d87f2efa714",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "./bin/atlas.exe demo --text",
+      "duration_ms": 32810,
+      "exit": 0,
+      "stdout_sha256": "cc59a3fa22ccf001a09ee0ae95785cf28a2842df72ffd37227fe02bc0c65895e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm demo --text",
+      "duration_ms": 33552,
+      "exit": 0,
+      "stdout_sha256": "48269d0e68e4ad14855e5e7f991ea5a115ed30bb4c8e601da29a4d868b67b2e4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web build",
+      "duration_ms": 14874,
+      "exit": 0,
+      "stdout_sha256": "e3a5e4eb343c02b9383967342130442e356c04dea99e32f91e74d8a7639b327e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web typecheck",
+      "duration_ms": 5742,
+      "exit": 0,
+      "stdout_sha256": "c81b4d115bfa02621fc51bedf0f808c1f99d62be73b99844130bd5792e574da1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain",
+      "duration_ms": 82,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test -count=1 ./...",
+      "duration_ms": 37165,
+      "exit": 0,
+      "stdout_sha256": "482ab4a0e7efd779879d247dde98845402a058bc9df830fcd8af9ed06e566810",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go vet ./...",
+      "duration_ms": 1895,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm test",
+      "duration_ms": 94572,
+      "exit": 0,
+      "stdout_sha256": "6713ee9e0ac17dcb9162fe032734741f48946dee4fdf4b4c167f01e77ac46a99",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain",
+      "duration_ms": 79,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "completed": true,
+  "doctor": {
+    "analyzer_available": true,
+    "verification": "NOT_VERIFIED",
+    "docker_engine": false
+  },
+  "demo": [
+    [
+      "CONTRACT_BREAK",
+      "NOT_VERIFIED"
+    ],
+    [
+      "NO_DETECTED_CONFLICT",
+      "NOT_VERIFIED"
+    ]
+  ],
+  "short_matches_both": true,
+  "go_packages": 17,
+  "node_tests": 158,
+  "finished_at": "2026-12-15T13:00:08.539Z",
+  "scope": "Anonymous Windows clone at the reviewed PR head, populated local dependency caches, no Docker or provider calls. Commands use workspace toolchain names."
+}

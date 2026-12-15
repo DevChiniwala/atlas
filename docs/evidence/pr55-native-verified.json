@@ -1,0 +1,292 @@
+{
+  "schema_version": "1",
+  "recorded_at": "2026-12-15T13:03:32.863Z",
+  "completed": true,
+  "pr": 55,
+  "run_id": 49544542860,
+  "url": "https://github.com/DevChiniwala/atlas/actions/runs/49544542860",
+  "head": "6479692fe8803cb4115301fa12bef5c82a2100e5",
+  "base": "fda2b1f46602f86a5aeb591121f3b7ac48eb1e04",
+  "source_commit": "c2263ab4604ead0f09824b97afaaa9e70650aa6b",
+  "tested_tree": "b532834133354c6ef41c90ff4a84b7aae8bc6796",
+  "release_source": "619f3e4b1af4c2a54436762e45ef31fa49777da2",
+  "tag": "v0.1.0-beta.4",
+  "native_targets": 5,
+  "checks_per_target": 15,
+  "version_assertions_each": 2,
+  "archive_digests_verified": true,
+  "source_and_freshness_verified": true,
+  "proofs": [
+    {
+      "target": "linux-amd64",
+      "upgrade": {
+        "completed": true,
+        "baseline": "v0.1.0-beta.4",
+        "candidate_source": "c2263ab4604ead0f09824b97afaaa9e70650aa6b",
+        "candidate_binary_sha256": "a0820e314b88bed1d4ad881af405c246ff52a27520ed3e0e31aea9152442cc6e",
+        "archive": "atlas-0.1.0-beta.4-linux-amd64.tar.gz",
+        "sha256": "9ddccc10d12ef3598c6b0e8b4aaef3ab903802675d9545b8651ed6228cc3027e",
+        "ledger_schema": 4,
+        "stored_receipt": "NOT_VERIFIED",
+        "setup_status": "incomplete",
+        "old_receipt_readable": true,
+        "previews_unchanged": 3,
+        "deleted": {
+          "events_deleted": 1,
+          "facts_deleted": 1
+        },
+        "reapplied_deletions": 0,
+        "protected_seed_events": 7,
+        "audit_records_added": 1,
+        "invalid_lookups_refused": 2,
+        "landing_attempts_refused": 2,
+        "unchanged_refs": true,
+        "original_preserved": true
+      },
+      "upgrade_sha256": "e83c429a9affe954554f452ae4fdc75cfa7af3548ea6b7e7df622c0ca36d0251",
+      "attempt": 1,
+      "artifact_id": 16880779698,
+      "artifact_name": "published-beta-linux-amd64",
+      "archive_sha256": "sha256:36f6a104854224a26178d191b693946f9a0f1dd048436be9e007f9aef00d0f17",
+      "original_report_sha256": "370a40f5dba763052057e8ace30c57e8820c476c9a46430e730f6d95e4e034a4",
+      "job_id": 152542218946,
+      "native_checks": 15,
+      "commands": 14,
+      "all_commands_passed": true,
+      "attestations": [
+        {
+          "name": "manifest.json",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "SHA256SUMS",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "atlas-0.1.0-beta.4-linux-amd64.tar.gz",
+          "records": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "target": "linux-arm64",
+      "upgrade": {
+        "completed": true,
+        "baseline": "v0.1.0-beta.4",
+        "candidate_source": "c2263ab4604ead0f09824b97afaaa9e70650aa6b",
+        "candidate_binary_sha256": "77cee69564335705b3e36d487b2bd21dead33d8793216d60ce4e2591dfa148d3",
+        "archive": "atlas-0.1.0-beta.4-linux-arm64.tar.gz",
+        "sha256": "e84ecf9914de73c6c7bf837d8d4179c64e0b4398c8be104b2a515a035d7222ca",
+        "ledger_schema": 4,
+        "stored_receipt": "NOT_VERIFIED",
+        "setup_status": "incomplete",
+        "old_receipt_readable": true,
+        "previews_unchanged": 3,
+        "deleted": {
+          "events_deleted": 1,
+          "facts_deleted": 1
+        },
+        "reapplied_deletions": 0,
+        "protected_seed_events": 7,
+        "audit_records_added": 1,
+        "invalid_lookups_refused": 2,
+        "landing_attempts_refused": 2,
+        "unchanged_refs": true,
+        "original_preserved": true
+      },
+      "upgrade_sha256": "d2eacfd22d875fea0ff874d52f13b90abf965371e8a470d6ca131a6d60c8744f",
+      "attempt": 1,
+      "artifact_id": 16881562505,
+      "artifact_name": "published-beta-linux-arm64",
+      "archive_sha256": "sha256:b52df138ef419ff0e4d9efe68df709bfa695efb73c6d692e1952e6a0cd619464",
+      "original_report_sha256": "d397ff0b0a510dfd01fd63f0531a0b0fbbfe4b901e8f5519b73608f1fa2a8f2d",
+      "job_id": 152542218974,
+      "native_checks": 15,
+      "commands": 14,
+      "all_commands_passed": true,
+      "attestations": [
+        {
+          "name": "manifest.json",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "SHA256SUMS",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "atlas-0.1.0-beta.4-linux-arm64.tar.gz",
+          "records": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "target": "darwin-amd64",
+      "upgrade": {
+        "completed": true,
+        "baseline": "v0.1.0-beta.4",
+        "candidate_source": "c2263ab4604ead0f09824b97afaaa9e70650aa6b",
+        "candidate_binary_sha256": "1c65a17f5ea7c45b3ee1e0311365243b5982621848d5cb0f9db1d697c49b1b85",
+        "archive": "atlas-0.1.0-beta.4-darwin-amd64.tar.gz",
+        "sha256": "ecb7cd07184f326fef4ed3d059b648b5e9eda2e18ad21560f09a1b6d39e2b963",
+        "ledger_schema": 4,
+        "stored_receipt": "NOT_VERIFIED",
+        "setup_status": "incomplete",
+        "old_receipt_readable": true,
+        "previews_unchanged": 3,
+        "deleted": {
+          "events_deleted": 1,
+          "facts_deleted": 1
+        },
+        "reapplied_deletions": 0,
+        "protected_seed_events": 7,
+        "audit_records_added": 1,
+        "invalid_lookups_refused": 2,
+        "landing_attempts_refused": 2,
+        "unchanged_refs": true,
+        "original_preserved": true
+      },
+      "upgrade_sha256": "ed5dab90f48972cbccefd31817b920ee5ce0d61cf509d21fdd945bd995e5378a",
+      "attempt": 1,
+      "artifact_id": 16883465203,
+      "artifact_name": "published-beta-darwin-amd64",
+      "archive_sha256": "sha256:b743c9d56fb9847c6448958d37e6bd2e44296e41e6a0cc314f5bd1260ae86a40",
+      "original_report_sha256": "383c2cc6b496511b46b18344e5d3acab100e6d436766cf1399dc4d870846d518",
+      "job_id": 152542218938,
+      "native_checks": 15,
+      "commands": 14,
+      "all_commands_passed": true,
+      "attestations": [
+        {
+          "name": "manifest.json",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "SHA256SUMS",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "atlas-0.1.0-beta.4-darwin-amd64.tar.gz",
+          "records": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "target": "darwin-arm64",
+      "upgrade": {
+        "completed": true,
+        "baseline": "v0.1.0-beta.4",
+        "candidate_source": "c2263ab4604ead0f09824b97afaaa9e70650aa6b",
+        "candidate_binary_sha256": "2967833951e53b32eb28e8a55a2317046c4fc0ee129ee79103598b29ac87888b",
+        "archive": "atlas-0.1.0-beta.4-darwin-arm64.tar.gz",
+        "sha256": "9dc0e82410def94e4c3e370a9dd848c4754f6132fc5d1a6f85e8145ae8d4a7e3",
+        "ledger_schema": 4,
+        "stored_receipt": "NOT_VERIFIED",
+        "setup_status": "incomplete",
+        "old_receipt_readable": true,
+        "previews_unchanged": 3,
+        "deleted": {
+          "events_deleted": 1,
+          "facts_deleted": 1
+        },
+        "reapplied_deletions": 0,
+        "protected_seed_events": 7,
+        "audit_records_added": 1,
+        "invalid_lookups_refused": 2,
+        "landing_attempts_refused": 2,
+        "unchanged_refs": true,
+        "original_preserved": true
+      },
+      "upgrade_sha256": "a72151bae74329bdc16f85068a5a2febe4e3ef96289837ba06d2d1b6839b5c73",
+      "attempt": 1,
+      "artifact_id": 16881547882,
+      "artifact_name": "published-beta-darwin-arm64",
+      "archive_sha256": "sha256:93ecc65a6baee868bd112b5ba25d5b382eb0431779441c73c69cbacfdea2a71e",
+      "original_report_sha256": "0915a6938a29224b0d1e47d74c262658b71bdfabcbcde7d6f46e6ca327326900",
+      "job_id": 152542218982,
+      "native_checks": 15,
+      "commands": 14,
+      "all_commands_passed": true,
+      "attestations": [
+        {
+          "name": "manifest.json",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "SHA256SUMS",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "atlas-0.1.0-beta.4-darwin-arm64.tar.gz",
+          "records": 1,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "target": "windows-amd64",
+      "upgrade": {
+        "completed": true,
+        "baseline": "v0.1.0-beta.4",
+        "candidate_source": "c2263ab4604ead0f09824b97afaaa9e70650aa6b",
+        "candidate_binary_sha256": "8f98cdbac7a3afb70760ef960548a308a5b16c1a3aea6de8d156fc53ad29e931",
+        "archive": "atlas-0.1.0-beta.4-windows-amd64.zip",
+        "sha256": "898eada0e3da51f8bc067dcee91f960c05e85699cd2b86a4b927a441dc79d63d",
+        "ledger_schema": 4,
+        "stored_receipt": "NOT_VERIFIED",
+        "setup_status": "incomplete",
+        "old_receipt_readable": true,
+        "previews_unchanged": 3,
+        "deleted": {
+          "events_deleted": 1,
+          "facts_deleted": 1
+        },
+        "reapplied_deletions": 0,
+        "protected_seed_events": 7,
+        "audit_records_added": 1,
+        "invalid_lookups_refused": 2,
+        "landing_attempts_refused": 2,
+        "unchanged_refs": true,
+        "original_preserved": true
+      },
+      "upgrade_sha256": "83fc33848e91c9838358ae365b60410fce9e55180f13e56ae9b5ee76d6a4bea4",
+      "attempt": 1,
+      "artifact_id": 16882187370,
+      "artifact_name": "published-beta-windows-amd64",
+      "archive_sha256": "sha256:f1be63583a0f936d97a01f516643b0325f0a1b6c1be523e30460e31ba07daaeb",
+      "original_report_sha256": "f5dcd3f21384ba1e050ae727413be546acb9c28d1712db1a9f972320267df54b",
+      "job_id": 152542218444,
+      "native_checks": 15,
+      "commands": 14,
+      "all_commands_passed": true,
+      "attestations": [
+        {
+          "name": "manifest.json",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "SHA256SUMS",
+          "records": 1,
+          "verified": true
+        },
+        {
+          "name": "atlas-0.1.0-beta.4-windows-amd64.zip",
+          "records": 1,
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "scope": "Native published beta.4 CLI, mock MCP and disposable upgrades. No release publication, authenticated providers, Docker test or certification inferred."
+}

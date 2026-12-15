@@ -261,6 +261,8 @@ Verification writes receipt, event, and graph projection inside a single SQLite 
 
 ### Local REST API, Dashboard, MCP & Optional Integrations
 
+[Use the local dashboard](docs/LOCAL_DASHBOARD.md) to inspect two branches, find receipts and review the checks behind each verdict.
+
 Build the static Next.js dashboard once (`pnpm --filter @atlas/web build`), then launch `./bin/atlas --repo /path/to/project open`. The loopback server binds `127.0.0.1:7431` (or `ATLAS_DASHBOARD_PORT`), prints a private Bearer token in the URL fragment, enforces Host/Origin matching and `120 req/min` rate limiting, and serves local ledger projections — while hosted pages on the [public website](https://atlas-agent-infrastructure.dev-chiniwala.chatgpt.site) run solely in labeled deterministic fixture mode.
 
 | Surface | Details & Safety Controls | Reference |

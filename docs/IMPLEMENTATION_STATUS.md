@@ -1,5 +1,39 @@
 # Implementation status
 
+## Dashboard and verification on 2026-12-16
+
+**Completed in source.** [PR #55](https://github.com/DevChiniwala/atlas/pull/55)
+merged at `b3d9762` after [four core jobs](evidence/pr55-ci-verified.json)
+and [five native upgrade jobs](evidence/pr55-native-verified.json) passed.
+The corrected Windows extraction path passed. A [fresh Windows checkout](evidence/pr55-clean-install.json)
+on the same tree passed all 17 recorded commands with cached dependencies.
+
+**Local checks.** The [server regression suite](evidence/job-inputs-local.json)
+tests a queued job against changed heads and policy, missing inputs,
+cancellation, restart, duplicates and unchanged controls. The server compares
+the worker's candidate to the commits it resolved before returning HTTP 202.
+A selection mismatch fails the job without a receipt. Browser smoke now
+starts a fresh isolated repo with no real approval by default. The approved
+CI run must prove a new PASS, read the receipt back and exercise cancellation.
+
+[Dashboard tests](evidence/dashboard-local.json) at `b81d9c6` include 163
+passing Node tests. [The final path and layout checks](evidence/dashboard-path-local.json)
+at `3eb5ec1` cover 72 live layouts, 50 website checks, 37 Chromium
+inspection checks, 13 web and nine accessibility checks, six origin
+cases and 32 axe audits. No automated violation or incomplete finding
+was reported. These runs cover the real
+loopback server, the offline negative control, the sample workspace and
+mocked API variations. Receipt filters operate on loaded history. Use
+Verification to retrieve a known older ID. The claims list filters expired
+entries at render time. A saved receipt never starts checks or stages code.
+
+**Partial and unverified.** The v1 request carries branch names. A change
+between the browser review and the server's initial read still needs the
+[protocol follow-up](QUALITY_PLAN.md). Current local runs have no Docker
+engine. Cross-browser and real approved execution require current CI.
+The source changes do not update Site 8 or replace published beta.4.
+No authenticated agent trial or OpenCrawl upload is included.
+
 ## Windows ZIP extraction on 2026-12-14
 
 [The first native run](https://github.com/DevChiniwala/atlas/actions/runs/49173188579)
@@ -135,7 +169,7 @@ passed. The published interface still uses the direct terminal and links
 beta.4. The newer dashboard and Product Lab are source changes. **Avoid
 `atlas prune` on beta.4, even with `--dry-run`.**
 
-**Partial.** V1 job submission accepts refs and resolves them asynchronously.
+**At this revision** v1 job submission accepted refs and resolved them asynchronously.
 A client recheck cannot close the race. Reload restores the running ID,
 without restoring the full previous review. Graph paging does not reduce
 the size of state or graph responses. Automated checks do not certify
@@ -318,8 +352,9 @@ board writes, billing/global-agent changes or announcements occurred.
 
 ## Next action
 
-Check the five native CI reports against the candidate source before merging.
-Review the corrective beta source and release evidence separately.
+Check current CI for the approved dashboard job and browser suites.
+Review the corrective beta source and replacement release evidence separately.
+The five PR #55 upgrades apply to its tested source tree.
 Keep the beta.4 warning visible until the new distribution is verified.
 See [quality priorities](QUALITY_PLAN.md).
 
