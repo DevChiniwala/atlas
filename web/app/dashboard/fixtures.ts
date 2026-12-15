@@ -13,6 +13,7 @@ export const fixture: State = {
       reason: 'Combined contract typecheck failed',
       report: {
         candidate_tree_oid: 'sample-conflicting-tree',
+        refs: ['refs/heads/agent/auth', 'refs/heads/agent/client'],
         classification: 'CONTRACT_BREAK',
       },
       checks: [
@@ -29,6 +30,7 @@ export const fixture: State = {
       reason: 'The repaired consumer reads subjectId and the combined typecheck passes',
       report: {
         candidate_tree_oid: 'sample-repaired-tree',
+        refs: ['refs/heads/agent/auth', 'refs/heads/agent/client'],
         classification: 'NO_DETECTED_CONFLICT',
       },
       checks: [

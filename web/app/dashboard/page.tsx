@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { Icon } from './components/DashboardIcon';
 import LiveChecks from './components/LiveChecks';
 import PolicyView from './components/PolicyView';
 import OverviewTab from './components/OverviewTab';
@@ -32,18 +33,29 @@ function Workspace({
   canResume,
 }: ReturnType<typeof useConnection>) {
   const [lookup, setLookup] = useState(0);
-  const [tab, setTab] = useState('Overview'),
+  const [tab, showTab] = useState('Overview'),
     [selected, setSelected] = useState('');
+  const setTab = useCallback((next: string) => {
+    const url = new URL(location.href);
+    // A sample link stays in sample mode even with a saved live session.
+    if (sampleReceipt(url.searchParams.get('receipt'))) url.searchParams.set('sample', '1');
+    if (next !== 'Verification') url.searchParams.delete('receipt');
+    if (next === 'Overview') url.searchParams.delete('view');
+    else url.searchParams.set('view', next);
+    history.replaceState(history.state, '', url.pathname + url.search);
+    showTab(next);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
   const { state: ledger, graph } = useLocalLedger(token);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const receipt = params.get('receipt');
     if (receipt) {
-      setTab('Verification');
+      showTab('Verification');
       if (sampleReceipt(receipt)) setSelected(receipt);
     } else {
       const view = params.get('view');
-      if (view === 'Graph' || view === 'Settings') setTab(view);
+      if (view && Object.hasOwn(descriptions, view)) showTab(view);
     }
   }, []);
   const state = ledger.data,
@@ -55,19 +67,49 @@ function Workspace({
     const sample = sampleReceipt(id);
     if ((live && sample) || (!live && !sample)) return;
     const url = new URL(location.href);
+    url.searchParams.delete('view');
     url.searchParams.set('receipt', id);
     history.replaceState(null, '', url.pathname + url.search);
     if (live) setLookup((n) => n + 1);
     else setSelected(id);
-    setTab('Verification');
+    showTab('Verification');
+    if (!live) window.scrollTo({ top: 0, behavior: 'instant' });
   }
   return (
     <div className="dashboard atlas-workspace">
       <Sidebar tab={tab} setTab={setTab} />
       <main id="main">
+        <div className="dashboard-context">
+          <div className="repo-crumb">
+            <Icon name="folder" />
+            <span className="atlas-dash-eyebrow">{live ? 'LOCAL LEDGER' : 'ATLAS WORKSPACE'}</span>
+            {!loading && (
+              <>
+                <span aria-hidden="true">/</span>
+                <code title={state.repository.root}>
+                  {state.repository.root.replace(/ — simulated display$/, '')}
+                </code>
+              </>
+            )}
+          </div>
+          <span
+            className="atlas-mode-pill"
+            data-error={!!ledger.error}
+            data-live={live && !loading}
+          >
+            {!initialized
+              ? 'Loading workspace'
+              : !live
+                ? 'Sample workspace'
+                : ledger.error
+                  ? 'Connection interrupted'
+                  : loading
+                    ? 'Connecting'
+                    : 'Local connection'}
+          </span>
+        </div>
         <div className="atlas-dash-heading">
           <div>
-            <div className="atlas-dash-eyebrow">{live ? 'LOCAL LEDGER' : 'ATLAS WORKSPACE'}</div>
             <h1>{tab}</h1>
             <p>
               {live && tab === 'Verification'
@@ -75,24 +117,30 @@ function Workspace({
                 : descriptions[tab]}
             </p>
           </div>
-          <div className="atlas-dash-location">
-            <span className="atlas-mode-pill" data-error={!!ledger.error}>
-              {!initialized
-                ? 'Loading workspace'
-                : !live
-                  ? 'Sample workspace'
-                  : ledger.error
-                    ? 'Connection interrupted'
-                    : loading
-                      ? 'Connecting'
-                      : 'Local connection'}
-            </span>
-            {!loading && <code>{state.repository.root.replace(/ — simulated display$/, '')}</code>}
-          </div>
+          {!loading &&
+            tab === 'Overview' &&
+            (live ? (
+              <button
+                type="button"
+                className="primary dash-jump"
+                onClick={() => setTab('Verification')}
+              >
+                <Icon name="claim" />
+                Review checks <Icon name="arrow" />
+              </button>
+            ) : (
+              <button type="button" className="primary dash-jump" onClick={() => setTab('Graph')}>
+                <Icon name="graph" />
+                Explore graph <Icon name="arrow" />
+              </button>
+            ))}
         </div>
         {initialized && !live && (
           <p className="notice atlas-demo-notice" role="note" aria-label="Sample workspace">
-            <strong>Sample data</strong>
+            <strong>
+              <Icon name="info" />
+              Sample data
+            </strong>
             <span>
               No live agent activity is shown.{' '}
               {canResume ? (
@@ -128,6 +176,7 @@ function Workspace({
                 graph.retry();
               }}
             >
+              <Icon name="refresh" />
               {ledger.error || graph.error ? 'Retry connection' : 'Refresh now'}
             </button>
             <button className="theme" onClick={disconnect}>
@@ -177,9 +226,11 @@ function Workspace({
                 selected={selected}
                 setSelected={setSelected}
                 inspect={live ? () => setTab('Conflicts') : undefined}
+                key={tab}
+                openReceipt={tab === 'Overview' ? openReceipt : undefined}
               />
             )}
-            {tab === 'Conflicts' && !live && (
+            {tab === 'Conflicts' && (!live || state.receipts.some((r) => r.verdict === 'FAIL')) && (
               <OverviewTab
                 state={{
                   ...state,
@@ -187,6 +238,8 @@ function Workspace({
                 }}
                 selected={selected}
                 setSelected={setSelected}
+                key="blocked"
+                openReceipt={openReceipt}
                 conflictsOnly
               />
             )}

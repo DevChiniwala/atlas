@@ -56,7 +56,9 @@ try {
   await page.screenshot({ path: path.join(output, 'website-mobile.png'), fullPage: true });
   await page.goto(url);
   await page.getByText('LOCAL LEDGER', { exact: true }).waitFor();
-  await openSection(page, 'Conflicts');
+  await page.getByRole('heading', { name: 'No verification receipts yet' }).waitFor();
+  await page.getByRole('button', { name: 'Inspect branches', exact: true }).click();
+  await page.getByRole('heading', { name: 'Conflicts', level: 1 }).waitFor();
   for (const [label, ref] of [
     ['Left branch', 'refs/heads/agent/a'],
     ['Right branch', 'refs/heads/agent/b'],
@@ -163,7 +165,7 @@ try {
       'demo toggle',
       'light theme',
       'mobile overflow',
-      'live ledger dashboard',
+      'live ledger dashboard with an empty history and direct inspection',
       'live preflight handoff',
       ...verificationChecks,
       'events',

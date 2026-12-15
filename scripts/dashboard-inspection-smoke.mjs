@@ -26,6 +26,17 @@ try {
     report: { classification: 'CONTRACT_BREAK', candidate_tree_oid: 'abc' },
     checks: [],
   };
+  let showHistory = false;
+  const longReceipt = {
+    ...receipt,
+    report: {
+      ...receipt.report,
+      refs: ['refs/heads/' + 'x'.repeat(180), 'refs/heads/agent/right'],
+      input_shas: ['b'.repeat(40), 'd'.repeat(40)],
+      candidate_tree_oid: 'a'.repeat(64),
+    },
+    reason: '<img src=x onerror=alert(1)>',
+  };
   let submissions = 0;
   let jobMissing = false;
   let authDenied = false;
@@ -103,7 +114,7 @@ try {
           expires_ms,
         })),
         events: [],
-        receipts: [],
+        receipts: showHistory ? [longReceipt] : [],
         graph: [],
       };
     else if (path.endsWith('/graph')) body = graph;
@@ -280,8 +291,41 @@ try {
       .innerText(),
     '1',
   );
+  await page.getByRole('button', { name: /Active claims/ }).click();
+  const leases = page.getByRole('region', { name: 'Active claims' });
+  await leases.getByText('file:1', { exact: true }).waitFor();
+  assert.equal(await leases.getByText('file:0', { exact: true }).count(), 0);
+  await leases.getByText('sample · Epoch 1', { exact: true }).waitFor();
+  assert.equal(await leases.locator('time').count(), 1);
+  await openSection(page, 'Overview');
+  assert.equal(new URL(page.url()).searchParams.get('keep'), 'yes');
+  assert.equal(new URL(page.url()).hash, '');
+  checks.push('active claim links expose the unexpired scope, holder, epoch and expiry only');
   await page.getByRole('button', { name: 'Inspect branches' }).click();
   checks.push('expired leases are excluded and an empty workspace leads to inspection');
+  showHistory = true;
+  await openSection(page, 'Overview');
+  await page.getByRole('button', { name: 'Refresh now' }).click();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.getByRole('searchbox', { name: 'Search receipts' }).fill('bbbbbbbb');
+  const selectedHistory = page.getByRole('region', { name: 'Selected receipt' });
+  await selectedHistory.getByText(longReceipt.reason, { exact: true }).waitFor();
+  assert.equal(await selectedHistory.locator('img').count(), 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('.receipt-row').click();
+  await page.waitForFunction(() => document.activeElement?.classList.contains('result-inspector'));
+  await selectedHistory.getByRole('button', { name: 'Open in Verification' }).click();
+  await page.getByText('Combined contract fails', { exact: true }).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('receipt'), 'durable');
+  assert.equal(submissions, 0);
+  showHistory = false;
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openSection(page, 'Conflicts');
+  await page.getByRole('button', { name: 'Refresh now' }).click();
+  await page.locator('.receipt-row').waitFor({ state: 'detached' });
+  checks.push(
+    'mobile history filters by commit, escapes evidence and opens an exact receipt without execution',
+  );
   await page.getByRole('heading', { name: 'Inspect combined changes' }).waitFor();
   await page.locator('select').nth(0).selectOption('refs/heads/agent/a');
   await page.locator('select').nth(1).selectOption('refs/heads/agent/b');

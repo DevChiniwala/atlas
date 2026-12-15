@@ -1,4 +1,6 @@
 import type { GraphView, State } from '../types';
+import { Icon, type Mark } from './DashboardIcon';
+import { activeClaims } from '../activeClaims';
 
 export default function WorkspaceRail({
   state,
@@ -9,44 +11,43 @@ export default function WorkspaceRail({
   graph?: GraphView;
   setTab: (tab: string) => void;
 }) {
-  const links = graph?.edges?.length ?? 0;
-  const passed = state.receipts.filter((receipt) => receipt.verdict === 'PASS').length;
-  const blocked = state.receipts.filter((receipt) => receipt.verdict === 'FAIL').length;
-  const stops = [
-    ['Agent runs', graph ? `${graph.sessions?.length ?? 0} recorded` : 'Graph not loaded', 'Runs'],
+  const active = activeClaims(state).length;
+  const failed = state.receipts.filter((r) => r.verdict === 'FAIL').length;
+  const metrics: [Mark, string, number | null, string, string][] = [
+    ['runs', 'Agent runs', graph ? (graph.sessions?.length ?? 0) : null, 'Runs', 'recorded'],
+    ['claim', 'Active claims', active, 'Runs', 'unexpired'],
     [
+      'fail',
       'Conflict evidence',
-      blocked
-        ? `${blocked} failed receipt${blocked === 1 ? '' : 's'}`
-        : 'No failed receipts loaded',
+      failed,
       'Conflicts',
+      failed === 1 ? 'failed receipt' : 'failed receipts',
     ],
     [
+      'graph',
       'Contract graph',
-      graph ? `${links} recorded link${links === 1 ? '' : 's'}` : 'Evidence not loaded',
+      graph ? (graph.edges?.length ?? 0) : null,
       'Graph',
-    ],
-    [
-      'Verification',
-      passed ? `${passed} passing receipt${passed === 1 ? '' : 's'}` : 'No passing receipts loaded',
-      'Verification',
+      graph?.edges?.length === 1 ? 'dependency' : 'dependencies',
     ],
   ];
   return (
-    <section className="panel workspace-rail" aria-label="Overview rail">
-      <div className="atlas-panel-head">
-        <h2>Follow the integration</h2>
-        <span className="rail-mode">Ledger summary</span>
-      </div>
-      <div>
-        {stops.map(([title, body, tab], i) => (
-          <button key={tab} type="button" onClick={() => setTab(tab)}>
-            <small>{String(i + 1).padStart(2, '0')}</small>
-            <strong>{title}</strong>
-            <span>{body}</span>
+    <section className="stats dash-metrics" aria-label="Overview rail">
+      {metrics.map(([mark, title, count, tab, note]) => (
+        <div key={mark} data-alert={mark === 'fail' && !!count}>
+          <button type="button" onClick={() => setTab(tab)}>
+            <span className="metric-cap">
+              <Icon name={mark} />
+              {title}
+              <Icon name="up" />
+            </span>
+            <span className="metric-data">
+              <strong>{count ?? '—'}</strong>
+              {count === null ? 'Not loaded' : note}
+            </span>
           </button>
-        ))}
-      </div>
+        </div>
+      ))}
     </section>
   );
 }

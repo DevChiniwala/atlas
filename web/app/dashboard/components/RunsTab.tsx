@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { PageWindow, usePageWindow } from './PageWindow';
 import ReceiptLink from './ReceiptLink';
+import { activeClaims } from '../activeClaims';
 import type { State, GraphView, GChangeset } from '../types';
 
 export default function RunsTab({
@@ -13,6 +14,7 @@ export default function RunsTab({
   openReceipt: (id: string) => void;
 }) {
   const [query, setQuery] = useState('');
+  const claims = usePageWindow(activeClaims(state), 6);
   const sessions = graph?.sessions ?? [];
   const bySession = useMemo(() => {
     const index = new Map<string, GChangeset[]>();
@@ -40,6 +42,33 @@ export default function RunsTab({
   const range = usePageWindow([...filtered].reverse(), 10);
   return (
     <div className="atlas-runs-layout">
+      <section className="panel atlas-claims" aria-label="Active claims">
+        <div className="atlas-panel-head">
+          <h2>Active claims</h2>
+          <span>{claims.total}</span>
+        </div>
+        {claims.total ? (
+          <>
+            <p>These local claims are advisory. Each epoch identifies a lease on a scope.</p>
+            <PageWindow label="Claims" range={claims} />
+            <ul>
+              {claims.items.map((claim) => (
+                <li key={JSON.stringify([claim.scope, claim.agent, claim.epoch])}>
+                  <code>{claim.scope}</code>
+                  <span>
+                    {claim.agent} · Epoch {claim.epoch}
+                  </span>
+                  <time dateTime={new Date(claim.expires_ms).toISOString()}>
+                    Expires {new Date(claim.expires_ms).toLocaleString()}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p>No unexpired claims in this ledger.</p>
+        )}
+      </section>
       <section className="panel atlas-sessions">
         <div className="atlas-panel-head">
           <h2>Recorded sessions</h2>

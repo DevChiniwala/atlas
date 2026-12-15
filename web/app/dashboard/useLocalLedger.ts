@@ -102,7 +102,8 @@ const stateValid = (value: unknown): boolean => {
         typeof c.agent === 'string' &&
         typeof c.state === 'string' &&
         Number.isSafeInteger(c.epoch) &&
-        Number.isSafeInteger(c.expires_ms),
+        Number.isSafeInteger(c.expires_ms) &&
+        Math.abs(c.expires_ms) <= 8.64e15,
     ) &&
     Array.isArray(s.events) &&
     s.events.every(
