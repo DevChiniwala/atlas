@@ -1,5 +1,28 @@
 # Implementation status
 
+## Windows ZIP extraction on 2026-12-14
+
+[The first native run](https://github.com/DevChiniwala/atlas/actions/runs/49173188579)
+on PR #55 passed Linux and macOS on both architectures. Windows stopped
+at extraction with exit 128. The first [core run](https://github.com/DevChiniwala/atlas/actions/runs/49173188532)
+passed all four jobs. The release package check ran in the default shell
+and the upgrade ran in Git Bash.
+
+**Fixed in source.** With the same verified archive, Git Bash's GNU tar
+could not list the ZIP and Windows' built-in reader could. Both smoke
+scripts now select the system reader explicitly on Windows. They still
+verify the archive before extraction. The [local record](evidence/windows-zip-upgrade.json)
+distinguishes the failed CI run from the local reproduction, including
+the different exit codes.
+
+On `4021e6f` all 18 commands passed. Five development archives matched
+their manifests. Git Bash passed 15 Windows package checks and the
+beta.4 rehearsal. The Linux x64 package passed offline installation,
+doctor, a byte-for-byte text demo comparison and the upgrade in WSL.
+The 158 Node tests, 47 website checks, 12 web checks, nine accessibility
+checks and actionlint passed. This local evidence does not cover hosted
+native runners on the revised source. Keep the native CI requirement.
+
 ## Mobile footer on 2026-12-14
 
 On `4ce82bd` both static builds and their publication checks passed.
@@ -19,7 +42,7 @@ digests. Linux, Windows, macOS and security passed. The browser suite includes
 35 dashboard assertions apiece on Chromium, Firefox and WebKit, six origin
 cases, 41 website checks, 12 live-server checks and nine accessibility checks.
 The origin flow includes the reconnect that timed out on the preceding
-master run. [Post-merge checks](https://github.com/DevChiniwala/atlas/actions/runs/49170348943).
+master run. All four [post-merge checks](https://github.com/DevChiniwala/atlas/actions/runs/49170348943) passed.
 
 **Implemented in source.** `config explain` and `config validate` inspect
 the existing policy and approval without creating or migrating a ledger.

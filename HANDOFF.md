@@ -15,7 +15,7 @@ digests. Linux, Windows, macOS and security passed. The browser suite includes
 35 dashboard assertions apiece on Chromium, Firefox and WebKit, six origin
 cases, 41 website checks, 12 live-server checks and nine accessibility checks.
 The origin flow includes the reconnect that timed out on the preceding
-master run. [Post-merge checks](https://github.com/DevChiniwala/atlas/actions/runs/49170348943).
+master run. All four [post-merge checks](https://github.com/DevChiniwala/atlas/actions/runs/49170348943) passed.
 
 The setup and upgrade work used `codex/atlas-policy-readiness-dec13` in
 `D:/OpenSource/repositories/atlas-quality-check-dec13`, an independent
@@ -114,6 +114,15 @@ Prior beta.1/beta.2/beta.3 assets and Site proofs remain immutable. Beta.1 retai
 its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
+
+- 2026-12-14. [PR #55](https://github.com/DevChiniwala/atlas/pull/55)
+  initially passed four core jobs and four native upgrades. The
+  [Windows job](https://github.com/DevChiniwala/atlas/actions/runs/49173188579/job/151268541803)
+  failed at archive extraction. Both package checks now select the Windows
+  ZIP reader even when Git Bash puts GNU tar first. The [local rerun](docs/evidence/windows-zip-upgrade.json)
+  on `4021e6f` covers the Windows and Linux x64 upgrades, five development
+  archives, the Windows package and the compact Linux demo. Check all nine
+  current PR jobs and their recorded source before merging.
 
 - 2026-12-14. Reproduced a 12px-high footer link at 320px. Raised all
   three link targets to at least 44 by 44 CSS pixels and checked both

@@ -19,6 +19,11 @@ in the source checkout with the archive's actual path.
 pnpm test:upgrade PATH_TO_BETA4_ARCHIVE
 ```
 
+On Windows, run the rehearsal with the system ZIP reader available at
+`%SystemRoot%\System32\tar.exe`. The current scripts select it explicitly
+under Git Bash. Run historical tagged Windows package checks from PowerShell
+so an older script cannot pick GNU tar first. See the [reader comparison](evidence/windows-zip-upgrade.json).
+
 This opt-in rehearsal compares the archive length and SHA-256 with the
 [retained release record](evidence/beta4-release-verification.json) before
 extracting the checked bytes. The older package installs its production

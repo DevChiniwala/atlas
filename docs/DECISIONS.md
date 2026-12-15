@@ -1,5 +1,15 @@
 # Engineering decisions
 
+## 2026-12-14 — use the system ZIP reader on Windows
+
+Windows packages are ZIP files. The published package step succeeded in
+PowerShell but the upgrade step using the same bytes failed in Git Bash.
+The local comparison confirmed that GNU tar could not list that ZIP. Use
+the Windows system reader for both package and upgrade smoke tests.
+Keep the tagged package script self-contained so a published archive
+can still be exercised with the harness from its own source commit.
+Unix packages continue to use tar with gzip.
+
 ## 2026-12-14 — test the interactive area across the footer breakpoint
 
 The mobile screenshot looked legible while the Documentation link's
