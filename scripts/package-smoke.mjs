@@ -97,9 +97,17 @@ try {
     "--ignore-scripts",
   ];
   if (process.env.ATLAS_PACKAGE_OFFLINE === "1") install.push("--offline");
-  if (process.platform === "win32")
+  if (candidateReport) {
+    const pnpm = process.env.npm_execpath;
+    assert.ok(pnpm && path.isAbsolute(pnpm) && /^pnpm\.c?js$/.test(path.basename(pnpm)),
+      "Run the candidate rehearsal via pnpm test:package");
+    assert.equal(run(process.execPath, [pnpm, "--version"], temp).trim(), "10.33.2");
+    run(process.execPath, [pnpm, ...install], temp);
+  } else if (process.platform === "win32") {
     run("cmd.exe", ["/d", "/s", "/c", "pnpm " + install.join(" ")], temp);
-  else run("pnpm", install, temp);
+  } else {
+    run("pnpm", install, temp);
+  }
   const executable = path.join(
     temp,
     "bin",
