@@ -141,6 +141,13 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
 
+- The beta.5 branch introduces a separate promotion step and checks for
+  five platform reports, archive identity and build attestations. The
+  package-first quickstart links to GitHub feedback and guides users through
+  the offline conflict demo before Docker. See [the release runbook](docs/BETA_RELEASE_RUNBOOK.md).
+  Approval of the release notes and a qualifying report per final archive
+  remain necessary before publication.
+
 - 2026-12-16. Added a responsive overview, receipt search by ID, branch,
   commit and verdict, a two-input tree diagram, an empty-ledger path to
   inspection and direct receipt review. Runs shows the active leases

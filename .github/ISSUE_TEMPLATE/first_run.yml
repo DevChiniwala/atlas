@@ -1,0 +1,31 @@
+name: First-run feedback
+description: Tell us where installation, the demo or verification got stuck
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out private code, credentials, dashboard links, raw receipts and logs.
+        For a suspected vulnerability, use [private reporting](https://github.com/DevChiniwala/atlas/security/advisories/new).
+  - type: dropdown
+    id: step
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Downloading or installing
+        - Offline demo
+        - Docker setup or verification
+        - Local dashboard
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you try, and what did you expect to happen?
+      description: Use a disposable example and sanitized output if possible.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and ATLAS version, if available

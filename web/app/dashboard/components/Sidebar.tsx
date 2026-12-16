@@ -1,4 +1,5 @@
 import { Logo, Theme } from '../../components';
+import { feedbackURL } from '../../../release.mjs';
 
 const sections = [
   ['Overview', 'M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z'],
@@ -58,6 +59,20 @@ export default function Sidebar({ tab, setTab }: { tab: string; setTab: (tab: st
             <path d="M10 5C7 3 4 3 2 4v12c3-1 6-1 8 1 2-2 5-2 8-1V4c-3-1-6-1-8 1Zm0 0v12" />
           </svg>
           <span>Documentation</span>
+        </a>
+        <a href={feedbackURL} title="Give feedback on GitHub" aria-label="Give feedback on GitHub">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <path d="M3 4h14v9H9l-4 3v-3H3zM6 8h8" />
+          </svg>
+          <span>Give feedback</span>
         </a>
         <Theme />
       </div>

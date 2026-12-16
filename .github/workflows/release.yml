@@ -2,17 +2,28 @@ name: beta-release
 on:
   push:
     tags: ["v0.1.0-beta.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Corrective beta tag for the verified draft
+        required: true
+        type: string
+      reports:
+        description: JSON array of the five candidate reports
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: beta-release-${{ github.ref }}
+  group: beta-release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 jobs:
   checks:
+    if: github.event_name == 'push'
     uses: ./.github/workflows/ci.yml
-  publish:
+  prepare:
     needs: checks
-    if: github.repository == 'DevChiniwala/atlas' && !github.event.repository.private
+    if: github.event_name == 'push' && github.repository == 'DevChiniwala/atlas' && !github.event.repository.private
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -36,7 +47,10 @@ jobs:
       - name: Validate exact release source
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: node scripts/release-verify.mjs "$RELEASE_TAG"
+        run: |
+          set -euo pipefail
+          node scripts/release-verify.mjs "$RELEASE_TAG"
+          test "$(head -n 1 docs/BETA_RELEASE_NOTES.md)" = "# ATLAS $RELEASE_TAG"
       - name: Build local runtime export and packages
         env:
           ATLAS_VERSION: ${{ github.ref_name }}
@@ -56,7 +70,7 @@ jobs:
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/packages/*
-      - name: Create and publish beta without replacing existing assets
+      - name: Prepare an unpublished beta draft
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
@@ -64,5 +78,53 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api repos/DevChiniwala/atlas/commits/master --jq .sha)" = "$(git rev-parse HEAD)"
-          gh release create "$RELEASE_TAG" dist/packages/* --verify-tag --draft --prerelease --title "ATLAS $RELEASE_TAG" --notes-file docs/BETA_RELEASE_NOTES.md
-          gh release edit "$RELEASE_TAG" --draft=false --prerelease
+          gh release create "$RELEASE_TAG" dist/packages/* --verify-tag --draft --prerelease \
+            --target "$GITHUB_SHA" --title "ATLAS $RELEASE_TAG" --notes-file docs/BETA_RELEASE_NOTES.md
+  promote:
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&
+      github.repository == 'DevChiniwala/atlas' && !github.event.repository.private &&
+      github.actor == 'DevChiniwala' && github.triggering_actor == 'DevChiniwala'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      attestations: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.2
+        with:
+          node-version: "22.24.0"
+          package-manager-cache: false
+      - name: Verify five platform reports and publish the exact draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          PLATFORM_REPORTS: ${{ inputs.reports }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v0\.1\.0-beta\.[1-9][0-9]*$ ]]
+          node scripts/release-verify.mjs "$RELEASE_TAG"
+          repo=DevChiniwala/atlas
+          release_id=$(gh api "repos/$repo/releases?per_page=100" --paginate --slurp |
+            jq -er --arg tag "$RELEASE_TAG" '[.[][] | select(.tag_name == $tag and .draft == true)] | if length == 1 then .[0].id else error("Expected one matching draft") end')
+          [[ "$release_id" =~ ^[1-9][0-9]*$ ]]
+          staging=$(mktemp -d)
+          gh release download "$RELEASE_TAG" --repo "$repo" --pattern '*' --dir "$staging/packages"
+          printf '%s' "$PLATFORM_REPORTS" > "$staging/reports.json"
+          gh api "repos/$repo/releases/$release_id" > "$staging/release.json"
+          node scripts/release-gate.mjs "$staging/packages" "$staging/reports.json" \
+            "$staging/release.json" "$RELEASE_TAG" "$GITHUB_SHA"
+          for file in "$staging"/packages/*; do
+            gh attestation verify "$file" --repo "$repo" \
+              --signer-workflow "$repo/.github/workflows/release.yml" \
+              --source-ref "refs/tags/$RELEASE_TAG" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          done
+          test "$(gh api "repos/$repo/commits/master" --jq .sha)" = "$GITHUB_SHA"
+          gh api "repos/$repo/releases/$release_id" > "$staging/current.json"
+          node scripts/release-gate.mjs "$staging/packages" "$staging/reports.json" \
+            "$staging/current.json" "$RELEASE_TAG" "$GITHUB_SHA"
+          gh api --method PATCH "repos/$repo/releases/$release_id" -F draft=false --jq .html_url

@@ -1,5 +1,6 @@
 import { publicMetadataFor } from '../../publication.mjs';
 import { Header } from '../components';
+import { feedbackURL } from '../../release.mjs';
 import HeroPreview from '../experience/HeroPreview';
 import ProductLab from '../experience/ProductLab';
 import '../marketing.css';
@@ -42,6 +43,9 @@ export default function Page() {
             </p>
             <a className="experience-link" href="/docs/getting-started/">
               Run the local fixture
+            </a>
+            <a className="experience-link" href={feedbackURL}>
+              Give feedback on GitHub
             </a>
           </div>
         </div>

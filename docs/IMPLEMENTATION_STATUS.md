@@ -1,5 +1,24 @@
 # Implementation status
 
+## Corrective beta preparation
+
+The beta.5 branch adds a draft-only tag workflow and a separate owner-triggered
+promotion. Tests cover missing reports, duplicate targets, changed archive bytes,
+stale source and executable identity, and skipped Docker or browser checks.
+The new candidate package mode is distinct from historical published-package
+checks and requires evidence from real Docker execution. See the
+[beta release runbook](BETA_RELEASE_RUNBOOK.md#prepare-and-verify-the-replacement-draft).
+
+The site now guides new users through a verified download, offline detection
+and then Docker. GitHub is the feedback channel. The beta.4 cleanup warning
+stays visible during the version change.
+
+Local verification passed 164 Node tests, the 17 Go packages, Go vet, TypeScript
+checking, the static export, 13 web smoke checks, nine accessibility checks and
+18 publication checks. Tests for the release gate use synthetic report inputs.
+No final beta.5 archive has five-platform evidence. The release notes, tag,
+actual published downloads and hosted deployment are separate gates.
+
 ## Dashboard and verification on 2026-12-16
 
 **Completed in source.** [PR #55](https://github.com/DevChiniwala/atlas/pull/55)
