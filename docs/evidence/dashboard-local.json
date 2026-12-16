@@ -1,0 +1,221 @@
+{
+  "schema_version": "1",
+  "source_commit": "b81d9c6144f77cf4d38f509d2cfa198be8f5fa33",
+  "tree": "a00d79a7e01f3adbad31537cb0c95d4cf7d750a6",
+  "platform": "windows-amd64",
+  "tools": {
+    "go": "1.27.5",
+    "node": "22.24.0",
+    "pnpm": "10.33.2"
+  },
+  "started_at": "2026-12-15T20:46:00.600Z",
+  "completed_at": "2026-12-15T20:50:06.179Z",
+  "completed": true,
+  "clean_before_and_after": true,
+  "scope": "Fresh offline browser scenario in an isolated Git repository with an unapproved policy. Dashboard origin and inspection use local mocks. No Docker or hosted proof.",
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 84,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 58,
+      "stdout_sha256": "cc947ae388615bfe22e6005377aea7e86ed7d2242a588b5e9f2cea55027aa663",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- \":(exclude)docs/evidence/**\"",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 83,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 13092,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "exit": 0,
+      "duration_ms": 6795,
+      "stdout_sha256": "080fe9514bc3ce1f72238b213bb7c515b1f9baf931727b84e29b8f5b410e8ad9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web typecheck",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 2587,
+      "stdout_sha256": "c81b4d115bfa02621fc51bedf0f808c1f99d62be73b99844130bd5792e574da1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 2512,
+      "stdout_sha256": "e9597efe0585c188c07b91b2e736257344c5d5a113bcf36617e7e4307c558ebf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm exec prettier --check scripts/dashboard-test-session.mjs scripts/dashboard-test-session.test.mjs scripts/a11y-smoke.mjs scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 971,
+      "stdout_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 46655,
+      "stdout_sha256": "936ed911d3eb936c03b26b13b4930df030ffc2160962eec00bb9bffb9a9564aa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 33821,
+      "stdout_sha256": "b1fb42089a3f66df31221ad58731408e0349d67def03c8fcc379df2400b9a2fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 17904,
+      "stdout_sha256": "7db5e28fc031f47c03b92894f15530441ddb1cfa7cf8e20175709df462b05db8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-inspection-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 15204,
+      "stdout_sha256": "92c5b309744088c33088579933dd67a633f1a4abd62dd243690ceb1fd6292cde",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-origin-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 6431,
+      "stdout_sha256": "e2569bc47200ed813c8a99bd58c14789e796eaffe72d5b61caa2b941c9d37192",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-audit.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 14903,
+      "stdout_sha256": "26da7ca2ecc23a99f024ca7f1f7d2dffe47e0e3db588995164012b633dc9a8dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 158,
+      "stdout_sha256": "d32df786871a8dda39c63731d3893ef6c83ae48ef736533ae3865a4f2cc720df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 470,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 83576,
+      "stdout_sha256": "66be3cc630b81fe7a76d2013b63d0653547edc2587427dbd8c78fdab3eeffad3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 86,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 78,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "node_tests": 163,
+  "browser": {
+    "version": "159.0.8154.59",
+    "real_loopback_mode": "fresh-offline",
+    "web_checks": 13,
+    "verification": {
+      "verdict": "NOT_VERIFIED",
+      "checks": 0
+    },
+    "submissions": 0,
+    "accessibility": 9,
+    "website_v2": 50,
+    "mock_inspection": 37,
+    "simulated_origin_checks": 6,
+    "publication_checks": 18,
+    "axe_cases": 32,
+    "violations": 0,
+    "needs_review": 0
+  },
+  "live_layout": {
+    "server": "atlas open on a disposable repository",
+    "browser": "159.0.8154.59",
+    "mode": "fresh-offline",
+    "viewports": [
+      320,
+      390,
+      768,
+      1024,
+      1440,
+      3840
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "sections": [
+      "Overview",
+      "Runs",
+      "Conflicts",
+      "Graph",
+      "Verification",
+      "Settings"
+    ],
+    "layouts": 72,
+    "document_overflow": 0,
+    "visible_buttons_without_label": 0,
+    "requests_to_other_origins": 0,
+    "posts": 0,
+    "private_screenshots": 12,
+    "private_report_sha256": "bf24108601c1840f923210b3390b9a78ff6b6a622dfc8936acb1883defa9c610"
+  }
+}

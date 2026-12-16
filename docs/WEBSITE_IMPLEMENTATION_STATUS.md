@@ -1,5 +1,19 @@
 # Website implementation status
 
+## Local dashboard on 2026-12-16
+
+The [source dashboard](LOCAL_DASHBOARD.md) includes a responsive receipt
+browser, a diagram of the two commits and candidate, direct historical
+lookup, and claim details. The workspace preserves the section on refresh
+and keeps sample links offline. The [local checks](evidence/dashboard-local.json)
+include real loopback preflight, an empty ledger, long input names,
+escaped HTML, copy denial, mobile focus and the failed-receipt path.
+[Final layout checks](evidence/dashboard-path-local.json) cover the exact
+repository folder in local settings and the shortened mobile header.
+The [approved CI mode](WEBSITE_DEPLOYMENT.md#local-verification-fixture)
+additionally requires a fresh stored PASS and cancellation of a second job.
+Site 8 remains on the earlier static build.
+
 ## Source review on 2026-12-14
 
 The [footer regression](evidence/footer-local.json) failed on the old layout

@@ -133,7 +133,50 @@ try{
   await page.goto(base+'/dashboard/');
   await page.getByText('Sample data',{exact:true}).waitFor();
   const rail=page.getByRole('region',{name:'Overview rail'});
+  const searchReceipts=page.getByRole('searchbox',{name:'Search receipts'});
+  const verdictFilter=page.getByRole('combobox',{name:'Filter receipts by verdict'});
+  const selectedReceipt=page.getByRole('region',{name:'Selected receipt'});
+  const rows=page.locator('.receipt-row');
+  await searchReceipts.fill('FIXTURE-COMPATIBLE');
+  assert.equal(await rows.count(),1);
+  assert.equal(await rows.getAttribute('aria-pressed'),'true');
+  await selectedReceipt.getByText('PASS',{exact:true}).waitFor();
+  await searchReceipts.fill('missing-id');
+  assert.equal(await rows.count(),0);
+  await selectedReceipt.getByText('No evidence selected',{exact:true}).waitFor();
+  assert.equal(await selectedReceipt.locator('.receipt-detail').count(),0);
+  await page.getByRole('button',{name:'Clear filters'}).click();
+  assert.equal(await rows.count(),2);
+  await verdictFilter.selectOption('FAIL');
+  await searchReceipts.fill('agent/auth');
+  assert.equal(await rows.count(),1);
+  await selectedReceipt.getByText('fixture-incompatible',{exact:true}).waitFor();
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}}));
+  await selectedReceipt.getByRole('button',{name:'Copy receipt ID'}).click();
+  await selectedReceipt.getByText('Select the ID to copy',{exact:true}).waitFor();
+  checks.push('receipt search, combined verdict and branch filters, empty selection, and copy fallback');
+  await selectedReceipt.getByRole('button',{name:'Open in Verification'}).click();
+  await page.getByRole('heading',{level:1,name:'Verification'}).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('receipt'),'fixture-incompatible');
+  await page.getByRole('button',{name:'Overview',exact:true}).click();
+  assert.equal(new URL(page.url()).searchParams.has('receipt'),false);
+  for(const width of [320,390,768,1024,1440,3840]){
+    await page.setViewportSize({width,height:840});
+    const geometry=await rail.evaluate(el=>({
+      padding:parseFloat(getComputedStyle(el).paddingTop),
+      overflow:document.documentElement.scrollWidth>innerWidth
+    }));
+    assert.ok(geometry.padding<24&&!geometry.overflow,'dashboard metrics at '+width);
+  }
+  await page.setViewportSize({width:1440,height:960});
+  checks.push('sample receipt opens its own verification and overview fits 320 through 3840 pixels');
   await rail.getByRole('button',{name:/Contract graph/}).click();
+  await page.reload();
+  await page.getByRole('heading',{level:1,name:'Graph',exact:true}).waitFor();
+  await page.getByText('Sample data',{exact:true}).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('sample'),'1');
+  assert.equal(new URL(page.url()).hash,'');
+  checks.push('dashboard reload restores the graph and preserves sample isolation');
   const confidence=page.getByRole('heading',{name:'Dependency confidence'});
   await confidence.waitFor();
   await page.getByRole('button',{name:/Compiler-bound/}).click();

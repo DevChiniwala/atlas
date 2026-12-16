@@ -142,7 +142,7 @@ jobs:
           ATLAS_BROWSER=firefox node scripts/dashboard-inspection-smoke.mjs
           ATLAS_BROWSER=webkit node scripts/dashboard-inspection-smoke.mjs
           node scripts/website-v2-smoke.mjs
-          node scripts/web-smoke.mjs
+          node scripts/web-smoke.mjs --require-verified
           node scripts/a11y-smoke.mjs
           node scripts/website-audit.mjs
           node scripts/site-worker.mjs web/out dist/site-worker appgprj_6b0829817a648191b0ca4966bd0e4e1d

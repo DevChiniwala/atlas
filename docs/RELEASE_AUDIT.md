@@ -1,6 +1,6 @@
 # Release acceptance audit
 
-Updated 2026-12-13. PASS covers only the evidence stated in each row.
+Updated 2026-12-16. PASS covers only the evidence stated in each row.
 This is an early beta. **Avoid `atlas prune` on beta.4, even with `--dry-run`.**
 The published binaries lack the source fixes in [#52](evidence/pr52-ci-verified.json)
 and [#53](evidence/pr53-ci-verified.json). [Pre-publication audit](evidence/pre-beta4-publication-archives.json)
@@ -55,20 +55,21 @@ audience/design/builder are preserved. Only static output/notices are hosted.
 | Optional OpenCrawl | Discovery/schema/failure/injection/consent/ambiguous-delivery mocks; no endpoint | PASS mock; real UNVERIFIED |
 | Sensitive history defaults | Capture/upload off, bounded metadata/redaction and explicit consent | PASS scoped |
 | Website/dashboard | [Site 8](evidence/site8-integrity.json) 100 hashes and five headers, [12 routes and fixture isolation](evidence/site8-hosted.json) | PASS hosted |
-| Source CI | [#54](evidence/pr54-ci-verified.json) passes the reconnect regression after the [earlier timeout](https://github.com/DevChiniwala/atlas/actions/runs/49096485072). [Policy and upgrade checks](evidence/policy-local.json) are a separate revision. | See per-revision results |
+| Source CI | [PR #55](evidence/pr55-ci-verified.json) passed four jobs and [five native upgrades](evidence/pr55-native-verified.json). [Server](evidence/job-inputs-local.json) and [dashboard](evidence/dashboard-local.json) changes have separate local results. | See per-revision results |
 | Benchmarks | 24 labeled synthetic cases, actual Git/path/compiler/container outputs; no real-agent productivity claim | PASS synthetic |
 | Licenses/notices | Dependency inventory, original texts, bundled/browser notices retained | PASS audit scope |
 | Accurate docs/status | Versioned beta.4, native, Site 7 and Site 8 records | PASS stated scope |
 
 ## Corrective beta rehearsal
 
-The [clean dashboard clone](evidence/pr54-clean-install.json) and [policy
-walkthrough](evidence/policy-setup.json) ran offline after dependency setup.
-The [Windows and WSL rehearsals](evidence/policy-local.json) used checked
-beta.4 archives and disposable ledgers. The upgrade preserved the earlier receipts
-and refused two invalid lookups. Schema 1–3 tests use historical definitions
-and synthetic data. Repeat [these checks](BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
-on remaining platforms before a new public release.
+The [Windows checkout](evidence/pr55-clean-install.json) completed 17 commands.
+[PR #55](evidence/pr55-native-verified.json) verified five published archives
+and upgraded disposable beta.4 ledgers using source tree `b532834` on Linux
+and macOS x64/ARM64 and Windows x64. Each retained the original ledger and
+receipt, refused two invalid lookups and two landing attempts, and preserved
+the refs. Schema 1–3 tests use historical definitions and synthetic data.
+Repeat the [release checks](BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
+with the actual corrective release.
 
 ## Remaining work
 

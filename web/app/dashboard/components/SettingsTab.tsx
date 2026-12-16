@@ -46,6 +46,12 @@ export default function SettingsTab({ state, live }: { state: State; live: boole
         </section>
         <section className="panel atlas-privacy">
           <h2>Execution and privacy</h2>
+          {live && (
+            <>
+              <h3>Repository folder</h3>
+              <code className="workspace-path">{state.repository.root}</code>
+            </>
+          )}
           <dl>
             {constraints.map(([name, value, details]) => (
               <div key={name}>

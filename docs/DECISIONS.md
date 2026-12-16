@@ -1,5 +1,34 @@
 # Engineering decisions
 
+## 2026-12-16 — freeze the server's selection before accepting a job
+
+The v1 API transmits branch names and an explicit execution decision.
+Previously the background worker could choose a new commit after the
+client had already received its job ID. Reserve the job slot, release
+the mutex and read both tips within five seconds. Keep the admitted
+policy and compare its parsed hash and the ordered commit pair when the
+worker prepares the candidate. A mismatch fails before verification.
+This preserves existing request and polling contracts, including duplicate
+submission and cancellation behavior. The browser still needs to compare
+its own reviewed inputs. Closing that earlier gap requires an opt-in
+protocol change.
+
+## 2026-12-16 — separate offline UI coverage from execution proof
+
+A browser check must never inherit a recorded repository path by default.
+Create fresh inputs and a new ledger. Keep the policy unapproved during
+offline tests and assert zero verification submissions. The explicit
+approved path uses an existing verified fixture's Git objects and policy,
+checks the exact policy digest and runs on an independent staging target.
+Only a fresh passing job matching the original inputs and the stored
+receipt can satisfy that test. Browser reports distinguish the modes.
+
+Use the same input diagram and receipt viewer for local results and
+labeled examples. Keep view state in a short allowlisted query parameter,
+keep credentials out of links and preserve sample isolation across reloads.
+Filter the loaded history in memory. This avoids a protocol change and
+leaves full-ledger paging as separate work.
+
 ## 2026-12-14 — use the system ZIP reader on Windows
 
 Windows packages are ZIP files. The published package step succeeded in

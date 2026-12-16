@@ -4,18 +4,41 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/json"
+	"errors"
+	"io"
+	"net/http"
+	"regexp"
+	"slices"
+	"strings"
+	"time"
+
 	"github.com/DevChiniwala/atlas/internal/conflicts"
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/ledger"
 	"github.com/DevChiniwala/atlas/internal/verification"
-	"io"
-	"net/http"
-	"regexp"
-	"strings"
-	"time"
 )
 
 var branchPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_./-]{0,255}$`)
+
+// Report only a fixed recovery instruction. Git and policy errors can contain
+// repository paths and raw values, which must not enter the job response.
+var errSelectionChanged = errors.New("reviewed inputs unavailable")
+
+// Capture input identities before acknowledging a job. A later ref lookup
+// must never select a different tip, even when its tree has the same bytes.
+func admissionHeads(ctx context.Context, repo gitops.Repository, left, right string) ([2]string, error) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	var heads [2]string
+	for i, name := range [2]string{left, right} {
+		_, oid, err := gitops.Ref(ctx, repo, name)
+		if err != nil {
+			return [2]string{}, errSelectionChanged
+		}
+		heads[i] = oid
+	}
+	return heads, ctx.Err()
+}
 
 type Job struct {
 	ID      string                `json:"id"`
@@ -133,14 +156,27 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 	s.jobs[job.ID] = job
 	response := *job
 	s.mu.Unlock()
+	// Reserve the single job slot before doing bounded Git I/O. Release the
+	// mutex so a second request can get 429 and other jobs can still be read.
+	heads, admissionErr := admissionHeads(r.Context(), s.Repo, request.Left, request.Right)
 	w.WriteHeader(202)
 	json.NewEncoder(w).Encode(response)
 	go s.runVerificationJob(ctx, job, func() (verification.Receipt, error) {
+		if admissionErr != nil || ctx.Err() != nil {
+			return verification.Receipt{}, errSelectionChanged
+		}
 		c, e := gitops.Prepare(ctx, s.Repo, request.Left, request.Right)
 		if e != nil {
-			return verification.Receipt{}, e
+			return verification.Receipt{}, errSelectionChanged
 		}
 		defer c.Close()
+		// Prepare resolved both names again. Only the immutable candidate and
+		// policy captured at admission can reach the verifier. An approved
+		// replacement policy is still a different selection.
+		current, err := verification.Load(s.Repo.Root)
+		if err != nil || ledger.Hash(current) != ledger.Hash(p) || !slices.Equal(c.Heads, heads[:]) {
+			return verification.Receipt{}, errSelectionChanged
+		}
 		return verification.Verify(ctx, c, p, s.Store, "refs/heads/atlas/staging")
 	})
 	return true
@@ -174,6 +210,9 @@ func (s *Server) runVerificationJob(ctx context.Context, job *Job, run func() (v
 	if e != nil {
 		job.State = "failed"
 		job.Error = "verification unavailable; inspect CLI diagnostics"
+		if errors.Is(e, errSelectionChanged) {
+			job.Error = "Verification inputs changed or are unavailable. Refresh both branches and the policy, then review again."
+		}
 		return
 	}
 	job.State = "completed"

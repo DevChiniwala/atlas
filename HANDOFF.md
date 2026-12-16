@@ -1,8 +1,34 @@
 # ATLAS coordination handoff
 
+## Local dashboard and verification on 2026-12-16
+
+**Start here.** The public downloads still contain beta.4. Avoid `atlas prune`
+on that build, including `--dry-run`. The protected source contains the
+retention and receipt corrections. Public releases and Site 8 are separate.
+
+[PR #55](https://github.com/DevChiniwala/atlas/pull/55) merged at
+`b3d9762fd606e7d45a922d73df2709108cb99901`. The
+[clean checkout](docs/evidence/pr55-clean-install.json), [core jobs](docs/evidence/pr55-ci-verified.json)
+and [five native upgrades](docs/evidence/pr55-native-verified.json) cover the
+same tree. Those upgrades tested old packages against corrected source.
+
+Continue from `codex/atlas-job-inputs-dec15` in the independent
+`D:/OpenSource/repositories/atlas-first-run-dec15` checkout until merged.
+After merging, use a new branch based on protected master. Keep the v1
+request format and single active job. The worker refuses changed input
+identities or a changed policy before entering verification. Client-side
+review can still go stale **before** the server accepts a job.
+
+For local use, build the CLI and web export, then run `atlas open` for the
+chosen project. The private link belongs only on loopback. The sample
+workspace remains available offline. See the [dashboard guide](docs/LOCAL_DASHBOARD.md) and
+[current browser commands](docs/WEBSITE_DEPLOYMENT.md#local-verification-fixture)
+and keep the original evidence files intact. Do not infer authorization
+to publish, deploy, call providers or share live ledger data.
+
 ## First run and upgrade review on 2026-12-14
 
-**Read first.** [Site 8](docs/WEBSITE_DEPLOYMENT.md) still links the
+**Earlier checkpoint.** [Site 8](docs/WEBSITE_DEPLOYMENT.md) still links the
 public beta.4 binaries. **Do not use `atlas prune` on beta.4, including
 `--dry-run`.** The published build lacks preview-first retention and receipt
 integrity fixes. Build from reviewed source to exercise these changes.
@@ -114,6 +140,19 @@ Prior beta.1/beta.2/beta.3 assets and Site proofs remain immutable. Beta.1 retai
 its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
+
+- 2026-12-16. Added a responsive overview, receipt search by ID, branch,
+  commit and verdict, a two-input tree diagram, an empty-ledger path to
+  inspection and direct receipt review. Runs shows the active leases
+  behind the overview count. The selected view survives refresh. Sample
+  links stay offline even with a saved local session.
+- 2026-12-16. Added [server admission tests](internal/api/admission_test.go)
+  and immutable input checks before the verifier. Local browser tests use
+  disposable repositories. The approved CI path checks a fresh job against
+  its recorded receipt and cancels a separately approved second job.
+  [API checks](docs/evidence/job-inputs-local.json) and
+  [dashboard checks](docs/evidence/dashboard-local.json) have separate
+  source revisions. Neither local run used Docker.
 
 - 2026-12-14. [PR #55](https://github.com/DevChiniwala/atlas/pull/55)
   initially passed four core jobs and four native upgrades. The
@@ -275,7 +314,7 @@ Enter-OpenSource.ps1 then explicitly select the owned checkout.
 - node scripts/hosted-smoke.mjs --require-headers --site-version=8
 - node scripts/hosted-integrity-smoke.mjs
 
-Fixture browser checks require approved ATLAS_DEMO_EVIDENCE. Preserve historical
+Only the approved verification path requires fresh ATLAS_DEMO_EVIDENCE. Preserve historical
 generated files and record exact new commands, source and outcomes.
 Keep testing branch handoff, one approval per submission, stale results and
 job recovery. The next public deliverable is a verified corrective beta. Authenticated provider trials require separate consent.

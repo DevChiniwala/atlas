@@ -1,0 +1,270 @@
+{
+  "schema_version": "1",
+  "source_commit": "845d1b9daad4bb891c04e2bb900c5f44b6d76ad1",
+  "tree": "9fc7dbcab6a5f964d131063211f9b44cc7d525e1",
+  "platform": "windows-amd64",
+  "tools": {
+    "go": "1.27.5",
+    "node": "22.24.0",
+    "pnpm": "10.33.2"
+  },
+  "started_at": "2026-12-15T13:18:09.690Z",
+  "completed_at": "2026-12-15T13:23:21.306Z",
+  "completed": true,
+  "clean_before_and_after": true,
+  "scope": "Fresh offline browser scenario in an isolated Git repository with an unapproved policy. Dashboard origin and inspection use local mocks. No Docker or hosted proof.",
+  "commands": [
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 97,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 70,
+      "stdout_sha256": "47a78cb4d69ce268c6baa9067ec415e8f1ab534c8fe4038fbbc4b1c60a444d03",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --no-ext-diff HEAD -- \":(exclude)docs/evidence/**\"",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 98,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go build -o bin/atlas.exe ./cmd/atlas",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 2007,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test -count=1 ./...",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 36953,
+      "stdout_sha256": "aad69aa36b16549a61cc31954f45964591e1a6a1adb13efaa22275006cd519e3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test -race -count=1 ./...",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 49708,
+      "stdout_sha256": "68e02f5568b75cfb787462c874ba1c939ac2c2a804deceb824d685c678622197",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go vet ./...",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 896,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "go test -count=1 -v -run ^TestVerificationAdmission$ ./internal/api",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 15387,
+      "stdout_sha256": "70dbfe39a59ec55102e8bf94caca413af0dbcd36df384a524e0ac63bb0314e09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm test",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 81561,
+      "stdout_sha256": "8286521e58184b2970932366baf414b1da4b9b1a2814540d923d11213d401910",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node ../scripts/next.mjs build",
+      "cwd": "web",
+      "exit": 0,
+      "duration_ms": 5927,
+      "stdout_sha256": "2d3cf04fd6115475b86b5bd61eaf8133a53a1d425a92c1061da0c26a1978d273",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm --filter @atlas/web typecheck",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 2081,
+      "stdout_sha256": "c81b4d115bfa02621fc51bedf0f808c1f99d62be73b99844130bd5792e574da1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm format:web:check",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 2242,
+      "stdout_sha256": "e9597efe0585c188c07b91b2e736257344c5d5a113bcf36617e7e4307c558ebf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm exec prettier --check scripts/dashboard-test-session.mjs scripts/dashboard-test-session.test.mjs scripts/a11y-smoke.mjs scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 728,
+      "stdout_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "gofmt -l internal/api/jobs.go internal/api/admission_test.go",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 43,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/web-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 34376,
+      "stdout_sha256": "83d851abc7952966feebd4585119ec2c33e67c2830f4f0fcdee8c6fc13e9504c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/a11y-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 26192,
+      "stdout_sha256": "ed25909c5dc47d52c7d8bfd511d7c518bce5f12742b6ed0fad5953538e91d842",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-v2-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 15742,
+      "stdout_sha256": "4b0e5fc15625195b1ff33a72c063518f809c5d9f0c8196b72c791650eede4eb3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/website-audit.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 15964,
+      "stdout_sha256": "26da7ca2ecc23a99f024ca7f1f7d2dffe47e0e3db588995164012b633dc9a8dd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-origin-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 6486,
+      "stdout_sha256": "d7b4c4869890725189d0cf6ae3a9fd961879b049c3c6dee1f942e1a84175883b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/dashboard-inspection-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 14358,
+      "stdout_sha256": "891ce5118390519ed7dca8e97535f29ca3f68ddd19393f732f0905c3e98e465e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node scripts/publication-smoke.mjs",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 139,
+      "stdout_sha256": "66c28cd3c8a6e1bc302cd5cc433b9b9fb17f16c70387f6d88faef8e5ae7b1eb3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/published-release.yml",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 97,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git status --porcelain --untracked-files=all",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 89,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "exit": 0,
+      "duration_ms": 75,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "go_packages": 17,
+  "race_packages": 17,
+  "node_tests": 163,
+  "admission_cases": [
+    "left",
+    "right",
+    "policy",
+    "policy-removed",
+    "missing-at-admission",
+    "removed",
+    "unchanged",
+    "policy-reformatted",
+    "cancel",
+    "restart",
+    "duplicate"
+  ],
+  "regressions": [
+    {
+      "stage": "previous implementation",
+      "failed": [
+        "left",
+        "right",
+        "policy",
+        "missing-at-admission"
+      ],
+      "reason": "After admission the worker accepted a different selection and produced one FAIL receipt in the text-conflict fixture. This fixture starts no repository checks.",
+      "sha256": "28893857eabe0f4da79c482a4a302688e54a976146fcf26e8a9adba0de1c49db"
+    },
+    {
+      "stage": "initial retest",
+      "failed": [
+        "restart"
+      ],
+      "reason": "The ref observer reused the cancelled server context. Kept the observer alive independently for the check.",
+      "sha256": "4bee0a9321ab473fac7c8e14a68e554013a8166ee12cba67d9f20eaf6646f2cb"
+    },
+    {
+      "stage": "final repeated API race test",
+      "passes": 2,
+      "sha256": "1a6438c916d465a91e4ee461e6a2c290027144bea722b0f2d0309841ab28e81b"
+    }
+  ],
+  "browser": {
+    "version": "158.0.8127.108",
+    "real_loopback_mode": "fresh-offline",
+    "web_checks": 13,
+    "verification": {
+      "verdict": "NOT_VERIFIED",
+      "checks": 0
+    },
+    "submissions": 0,
+    "accessibility": 9,
+    "website_v2": 47,
+    "mock_inspection": 35,
+    "simulated_origin_checks": 6,
+    "publication_checks": 18,
+    "axe_cases": 32,
+    "violations": 0,
+    "needs_review": 0
+  }
+}

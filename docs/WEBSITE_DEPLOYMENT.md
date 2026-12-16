@@ -180,27 +180,51 @@ explicitly report that no deployment occurred.
 
 ## Local verification fixture
 
-The local live-dashboard smoke test starts a real verification job, so it needs
-a valid, explicitly approved image policy. A static-only demo deliberately has
-an incomplete policy and is correctly refused before any job starts. After the
-README build and explicit verifier-image build, use this PowerShell setup:
+After building the CLI and static export, use the two browser scripts
+with no ATLAS environment overrides. They create disposable local Git
+inputs, run `atlas open` and remove their own temporary directories.
+The offline web test exercises actual branch preflight and asserts
+NOT_VERIFIED with zero verification submissions. Reports go under
+`dist/browser-smoke` locally.
 
-```powershell
-New-Item -ItemType Directory -Path dist -Force | Out-Null
-$env:ATLAS_TEST_IMAGE = docker image inspect atlas-verifier:dev --format '{{.Id}}'
-$env:ATLAS_EVIDENCE_FILE = 'dist/web-demo.json'
-node scripts/demo.mjs
-Remove-Item Env:ATLAS_TEST_IMAGE
-Remove-Item Env:ATLAS_EVIDENCE_FILE
-$env:ATLAS_DEMO_EVIDENCE = 'dist/web-demo.json'
+```sh
 node scripts/web-smoke.mjs
 node scripts/a11y-smoke.mjs
 ```
 
-Only a successfully generated approved-image fixture is suitable for those job
-checks. If Docker is unavailable, static/responsive checks still work; do not
-report the live verification flow as passed. The anonymous hosted test is separate
-and needs no local engine or policy. Use the version-specific commands above.
+To test execution, first review and build the verifier image using the
+README. In PowerShell, generate a fresh approved demo, then use the
+explicit verification mode on the same machine.
+
+```powershell
+New-Item -ItemType Directory -Path dist -Force | Out-Null
+$env:ATLAS_TEST_IMAGE = docker image inspect atlas-verifier:dev --format '{{.Id}}'
+if ($LASTEXITCODE -ne 0) { throw 'Build the local verifier image first' }
+$env:ATLAS_EVIDENCE_FILE = 'dist/web-demo.json'
+try {
+  node scripts/demo.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Demo failed' }
+} finally {
+  Remove-Item Env:ATLAS_TEST_IMAGE
+  Remove-Item Env:ATLAS_EVIDENCE_FILE
+}
+$env:ATLAS_DEMO_EVIDENCE = 'dist/web-demo.json'
+try {
+  node scripts/web-smoke.mjs --require-verified
+  if ($LASTEXITCODE -ne 0) { throw 'Approved verification failed' }
+  node scripts/a11y-smoke.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Accessibility smoke failed' }
+} finally {
+  Remove-Item Env:ATLAS_DEMO_EVIDENCE
+}
+```
+
+The execution test recreates the inputs in a separate repository, approves
+the matching configuration by digest and compares a new passing receipt
+to the reviewed inputs, tree, policy and stored result. It separately
+approves and cancels another job. Providing the evidence path alone keeps
+execution disabled. Accessibility tests remain read-only. The anonymous
+hosted checks use the version-specific commands above.
 
 ## Earlier private hosted preview (historical version 1)
 

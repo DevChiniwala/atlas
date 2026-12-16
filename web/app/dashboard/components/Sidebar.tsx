@@ -30,8 +30,35 @@ export default function Sidebar({ tab, setTab }: { tab: string; setTab: (tab: st
         ))}
       </nav>
       <div className="aside-bottom">
-        <a href="/demo/">Guided demo</a>
-        <a href="/docs/">Documentation</a>
+        <a href="/demo/" title="Guided demo" aria-label="Guided demo">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <circle cx="10" cy="10" r="8" />
+            <path d="m8 6 6 4-6 4Z" />
+          </svg>
+          <span>Guided demo</span>
+        </a>
+        <a href="/docs/" title="Documentation" aria-label="Documentation">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <path d="M10 5C7 3 4 3 2 4v12c3-1 6-1 8 1 2-2 5-2 8-1V4c-3-1-6-1-8 1Zm0 0v12" />
+          </svg>
+          <span>Documentation</span>
+        </a>
         <Theme />
       </div>
     </aside>

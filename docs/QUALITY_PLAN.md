@@ -1,6 +1,6 @@
 # ATLAS quality plan
 
-Reviewed 2026-12-13 and updated 2026-12-14. The next public milestone should be a **corrective beta**
+Reviewed 2026-12-13 and updated 2026-12-16. The next public milestone should be a **corrective beta**
 with the retention and receipt fixes, followed by a measured first-run trial.
 The shortest useful path for a developer is to see a Git-clean failure, identify
 the caller, repair it, verify the exact pair and understand why staging is
@@ -15,13 +15,20 @@ allowed or blocked.
 | Protected source | [#52](https://github.com/DevChiniwala/atlas/pull/52) and [#53](https://github.com/DevChiniwala/atlas/pull/53) | Build from source for preview-first cleanup, exact receipt identity, concise reports and faster Git reads. A source merge leaves downloaded binaries and hosted files unchanged. |
 | Dashboard in [#54](https://github.com/DevChiniwala/atlas/pull/54) | [Local test record](evidence/quality-ui-local.json) and [CI](evidence/pr54-ci-verified.json) | Inspect two committed branches, carry them into a review, approve one run, inspect its receipt, or follow an earlier contract to its evidence. The CLI still owns staging. |
 
+### Local dashboard
+
+[Open the local dashboard](LOCAL_DASHBOARD.md) for receipt filters, branch
+inspection and a guided first run. The [local dashboard checks](evidence/dashboard-local.json)
+separate the sample UI, mocked responses and the actual loopback API.
+Preflight never executes policy commands. Verification needs an explicit decision.
+
 ### First-run evidence in source
 
-A fresh [anonymous clone](evidence/pr54-clean-install.json) completed the
-dashboard revision's install and demo. The [compact report](evidence/demo-short.txt)
-and [new setup walkthrough](evidence/policy-setup.json) cover the next source
-revision. CLI approval can be pinned to the reviewed policy hash. This does
-not bind branch names to the server's later candidate selection.
+A [clean Windows checkout](evidence/pr55-clean-install.json) used the
+same tree as [PR #55](evidence/pr55-ci-verified.json). The [compact report](evidence/demo-short.txt)
+and [setup walkthrough](evidence/policy-setup.json) explain policy approval
+by digest. The server now checks the prepared inputs against its own
+admission snapshot. The browser's last review is still a separate read.
 
 ## Review coverage
 
@@ -36,7 +43,7 @@ inspect every generated file or establish that every integration works live.
 | [Verification](../internal/verification), [stored receipts](../internal/receipt), [graph](../internal/graph) | A mismatched storage key could select the wrong receipt. A damaged row could appear in summaries or coverage. The [regression record](evidence/receipt-regressions.json) includes failures and positive controls. A digest cannot authenticate the writer. Keep policy, target, manifest and atomic ref checks separate. |
 | [TypeScript](../analyzers/typescript), [dependencies](../internal/dependencies), [benchmarks](../benchmarks) | The 24 cases are synthetic. A narrower compiler program, unsupported configuration or missing dependencies can leave evidence incomplete. Preserve UNKNOWN and count abstentions separately in every comparison. |
 | [Coordination](../internal/coordination), [agents](../internal/agents), [MCP and OpenCrawl](../adapters) | Claims and observed sessions provide local advice. An expired claim is no longer counted as active. Real provider interoperability still needs a consented trial. A board acknowledgment must have no effect on landing. |
-| [HTTP](../internal/api), [browser workspace](../web/app/dashboard), [protocol](../pkg/protocol) | The dashboard now pauses periodic ledger and graph reads when hidden and keeps the job ID for recovery. It detects changed inputs before and after submission. The server still accepts branch names and resolves them asynchronously. See the remaining race below. |
+| [HTTP](../internal/api), [browser workspace](../web/app/dashboard), [protocol](../pkg/protocol) | The dashboard now pauses periodic ledger and graph reads when hidden and keeps the job ID for recovery. It detects changed inputs before and after submission. The server resolves the names before acknowledging the job and refuses changed inputs at preparation. See the earlier browser-to-server gap below. |
 | [Website](../web/app), [release scripts](../scripts), [CI](../.github/workflows) | The old current-site record referred to version 7. The newer deployment and the GitHub package are different revisions. Use separate version-specific smoke checks and preserve each result with its source. |
 
 ## Priorities and acceptance tests
@@ -56,10 +63,11 @@ Do not replace beta.4 files. Keep production signup disabled.
    different classifications and two NOT_VERIFIED results. On a real approved
    Linux image, check both branches individually, the combined failure and the
    compatible staging control. Verify a failed receipt cannot move the ref.
-2. The [Windows and WSL rehearsals](evidence/policy-local.json) passed against
-   an earlier schema 4 ledger. Separate schema 1–3 tests cover preservation,
-   rollback and retry. Repeat the [archive test](BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
-   on each native target. Keep the full set of release gates below.
+2. [All five native targets](evidence/pr55-native-verified.json) passed the
+   beta.4-to-source rehearsal on the PR #55 tree. Separate schema 1–3
+   tests cover preservation, rollback and retry. Repeat the
+   [archive checks](BETA_RELEASE_RUNBOOK.md#rehearse-an-upgrade-from-beta4)
+   for the actual replacement release.
 3. Check each of the five native downloads, the tag and source, checksums,
    attestations, SBOM, notices and actual CLI versions. Preserve the current
    download links until those checks succeed. Publish only with release approval.
@@ -83,20 +91,19 @@ finishing unaided within ten minutes after prerequisites, and all five correctly
 distinguishing static success from a verified PASS. Publish counts and misses.
 If policy setup dominates, address that before adding providers or languages.
 
-### P1 · Bind a review to the server-side candidate
+### P1 · Close the gap between browser review and server admission
 
-**Core and protocol · 2–3 days.** A branch can move between the dashboard's
-last read and [job preparation](../internal/api/jobs.go). Today's warning can
-explain the difference after the fact. Design a versioned opt-in request that
-binds the expected input IDs, tree and policy digest. Keep v1 available. The
-server must resolve and compare once before execution and use those immutable
-inputs throughout. Return a distinct stale-selection result and require a new
-review when they differ.
+**Core and protocol · 2–3 days.** [Admission tests](evidence/job-inputs-local.json)
+cover either ref moving after submission, an unavailable input, policy
+replacement, cancellation, restart and duplicate requests. Preparation
+compares the admitted ordered heads and parsed policy. A mismatch produces
+a failed job with zero receipts, without touching refs.
 
-Pass a deterministic race test that moves either ref or changes the policy after
-submission. Require zero check starts for a mismatch, no PASS and no ref change.
-Test job cancellation, a restarted server, duplicate submits and a successful
-unchanged control. Preserve independent landing checks even after this ships.
+A change can still occur between the browser's final read and the server's
+first resolution. Add an opt-in versioned request carrying the expected
+heads, tree and policy digest. Keep v1 available. Exercise a deterministic
+change *before* admission, require zero check starts and show a distinct
+stale-selection result. Preserve independent landing checks.
 
 ### P1 · Keep long histories responsive
 

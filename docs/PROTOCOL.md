@@ -207,10 +207,18 @@ both branch names and their resolved commits into a review. A manual pair
 can also be entered. The client refreshes state before a submission, clears
 one-run consent on selection or policy changes and blocks detected drift.
 It sends the existing v1 branch names and explicit approval. The server
-resolves those names when preparing the job. They can still move between
-the refresh and resolution. Compare the returned commits and policy hash
+reserves its single job slot and resolves both commits with a bounded lookup
+before returning HTTP 202. The worker compares both prepared heads and the
+parsed policy digest with the values captured on admission. Unavailable
+inputs or a mismatch produce a failed job with a fixed recovery message
+and no receipt. Cancellation retains its separate state. These outcomes
+do not start checks. A second submission while busy gets HTTP 429.
+
+A branch or policy can still change between the browser's last refresh
+and the initial server read. Compare the returned commits and policy hash
 with the reviewed values before using a receipt. A PASS applies only to
-the candidate identified in that receipt.
+the candidate identified in that receipt. Landing independently rechecks
+the refs, target and policy.
 
 The browser keeps the running job ID in session storage by repository.
 A reload resumes polling without submitting anything. A missing job after
