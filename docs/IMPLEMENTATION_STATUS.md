@@ -16,8 +16,17 @@ stays visible during the version change.
 Local verification passed 164 Node tests, the 17 Go packages, Go vet, TypeScript
 checking, the static export, 13 web smoke checks, nine accessibility checks and
 18 publication checks. Tests for the release gate use synthetic report inputs.
-No final beta.5 archive has five-platform evidence. The release notes, tag,
-actual published downloads and hosted deployment are separate gates.
+Windows x64 and Ubuntu x64 under WSL2 completed the full native package suite
+on development source `f011a292f99e2834e7ff4cf73aabcded40f2e408`. The package
+and report hashes were checked locally. Both produced the expected failing
+and passing combined fixtures, four Docker regressions, preserved beta.4
+upgrade fixtures and a verified dashboard receipt with cancellation.
+
+The tag workflow now includes qualification jobs for hosted Linux x64,
+Linux ARM64 and Intel macOS. Those jobs have yet to run on beta.5 draft
+archives. Windows x64 and Apple silicon still need their own exact-archive
+runs. The release notes, tag, published downloads and deployment remain
+separate gates.
 
 ## Dashboard and verification on 2026-12-16
 

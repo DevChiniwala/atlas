@@ -113,3 +113,9 @@ commit pins recorded in docs/research/upstreams.md. Each is MIT licensed,
 copyright GitHub, Inc. and contributors. Their LICENSE files were checked at
 those exact commits. These remote workflow actions are not included in runtime
 archives or the website; ATLAS does not claim authorship of their implementations.
+
+The beta qualification workflow also invokes Docker's setup-docker-action
+v5.8.0 at commit 73d4724fbf5a35e09681793722cf06186c27f833. The
+[upstream Apache-2.0 license](https://github.com/docker/setup-docker-action/blob/73d4724fbf5a35e09681793722cf06186c27f833/LICENSE)
+applies to that action. The workflow invokes it remotely for Intel macOS
+qualification. The action's code is outside the distributed ATLAS packages.

@@ -145,8 +145,12 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
   five platform reports, archive identity and build attestations. The
   package-first quickstart links to GitHub feedback and guides users through
   the offline conflict demo before Docker. See [the release runbook](docs/BETA_RELEASE_RUNBOOK.md).
-  Approval of the release notes and a qualifying report per final archive
-  remain necessary before publication.
+  Windows x64 and Ubuntu x64 under WSL2 completed the native Docker,
+  upgrade and dashboard suites on development source `f011a29`. Hosted
+  Linux x64, Linux ARM64 and Intel macOS qualification now follows draft
+  preparation in the tag workflow. Windows x64 and Apple silicon need
+  native hosts for final qualification. Approval of the release notes and
+  one qualifying report per final archive remain necessary before publication.
 
 - 2026-12-16. Added a responsive overview, receipt search by ID, branch,
   commit and verdict, a two-input tree diagram, an empty-ledger path to

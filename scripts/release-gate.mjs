@@ -86,7 +86,6 @@ export function verifyPromotion(directory, reports, draft, tag, source) {
     }
     assert.deepEqual(report.container_tests, containerTests);
     assert.deepEqual(report.browser, { verdict: 'PASS', submissions: 2, cancellation: true });
-    assert.deepEqual(report.browser, { verdict: 'PASS', submissions: 2, cancellation: true });
     assert.equal(report.upgrade?.completed, true);
     assert.equal(report.upgrade?.baseline, "v0.1.0-beta.4");
     assert.equal(report.upgrade?.original_preserved, true);

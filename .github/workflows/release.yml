@@ -80,6 +80,100 @@ jobs:
           test "$(gh api repos/DevChiniwala/atlas/commits/master --jq .sha)" = "$(git rev-parse HEAD)"
           gh release create "$RELEASE_TAG" dist/packages/* --verify-tag --draft --prerelease \
             --target "$GITHUB_SHA" --title "ATLAS $RELEASE_TAG" --notes-file docs/BETA_RELEASE_NOTES.md
+  qualify:
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      attestations: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux-amd64
+          - os: ubuntu-24.04-arm
+            target: linux-arm64
+          - os: macos-26-intel
+            target: darwin-amd64
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+      ATLAS_NATIVE_TARGET: ${{ matrix.target }}
+      ATLAS_BROWSER_CHANNEL: bundled
+      NEXT_TELEMETRY_DISABLED: "1"
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.24.0"
+          package-manager-cache: false
+      - name: Download and attest the native draft inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATLAS_CANDIDATE_ASSETS: ${{ runner.temp }}/atlas-candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/release-verify.mjs "$RELEASE_TAG"
+          repo=DevChiniwala/atlas
+          archive="atlas-${RELEASE_TAG#v}-$ATLAS_NATIVE_TARGET.tar.gz"
+          gh api "repos/$repo/releases?per_page=100" --paginate --slurp |
+            jq -e --arg tag "$RELEASE_TAG" --arg sha "$GITHUB_SHA" \
+              '[.[][] | select(.tag_name == $tag and .target_commitish == $sha and .draft and .prerelease)] | length == 1' >/dev/null
+          gh release download "$RELEASE_TAG" --repo "$repo" --dir "$ATLAS_CANDIDATE_ASSETS" \
+            --pattern "$archive" --pattern manifest.json --pattern SHA256SUMS
+          for name in "$archive" manifest.json SHA256SUMS; do
+            gh attestation verify "$ATLAS_CANDIDATE_ASSETS/$name" --repo "$repo" \
+              --signer-workflow "$repo/.github/workflows/release.yml" \
+              --source-ref "refs/tags/$RELEASE_TAG" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          done
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: go.sum
+      - name: Start native Docker on Intel macOS
+        if: runner.os == 'macOS'
+        uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        env:
+          LIMA_START_ARGS: --cpus 3 --memory 7
+        with:
+          version: v29.3.1
+          github-token: ''
+      - name: Install the pinned workspace and browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@10.33.2
+          pnpm install --frozen-lockfile --ignore-scripts
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            pnpm exec playwright install --with-deps --only-shell chromium
+          else
+            pnpm exec playwright install --only-shell chromium
+          fi
+      - name: Verify the exact draft package
+        env:
+          ATLAS_CANDIDATE_ASSETS: ${{ runner.temp }}/atlas-candidate
+          ATLAS_CANDIDATE_REPORT: ${{ runner.temp }}/atlas-candidate-report.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline="atlas-0.1.0-beta.4-$ATLAS_NATIVE_TARGET.tar.gz"
+          export ATLAS_BETA4_ARCHIVE="$RUNNER_TEMP/$baseline"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 \
+            "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.4/$baseline" \
+            --output "$ATLAS_BETA4_ARCHIVE"
+          pnpm test:package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beta-candidate-${{ matrix.target }}
+          path: ${{ runner.temp }}/atlas-candidate-report.json
+          if-no-files-found: error
+          retention-days: 14
   promote:
     if: >-
       github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' &&

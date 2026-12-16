@@ -34,14 +34,21 @@ with the packaged binary and verify a fresh browser receipt plus cancellation.
 A report is written only after success. Treat reports as trusted tester
 evidence. The promotion job checks contents and digests.
 
-Collect Linux x64 and ARM64 reports from standard runners, Intel macOS from a
-standard runner with local Docker via Lima or a trusted Intel Mac, Apple
-silicon from a trusted native Mac and Windows x64 from Windows with Linux
-containers. Missing or skipped results hold publication. After approval, the
-repository owner dispatches `beta-release` on `master` with the tag and a JSON
-array of the five reports. The job verifies the unchanged draft and all
-eight attestations before publishing. Run anonymous delivery checks before
-switching site links.
+After the tag workflow prepares the draft, its qualification jobs download
+and attest the matching draft archive, manifest and checksums. They run the
+full package suite on standard GitHub-hosted Linux x64, Linux ARM64 and Intel
+macOS runners. The Intel job provisions Docker with Lima. Each job uploads
+only its completed report as `beta-candidate-<target>` for 14 days. Download
+the reports from the exact tag run. If a hosted target fails, inspect the
+failure before repeating it or using a trusted native host.
+
+Run the same qualification on a trusted Apple silicon Mac and a Windows x64
+host with a Linux Docker engine. GitHub's standard Apple silicon runner lacks
+the nested virtualization needed by the Docker setup. Missing or skipped
+results hold publication. After approval, the repository owner dispatches
+`beta-release` on `master` with the tag and a JSON array of the five reports.
+The job verifies the unchanged draft and all eight attestations before
+publishing. Run anonymous delivery checks before switching site links.
 
 ### Rehearse an upgrade from beta.4
 
