@@ -3,7 +3,9 @@
 ## Next corrective beta
 
 **Avoid `atlas prune` on beta.4, even with `--dry-run`.** The binary predates
-the cleanup and receipt integrity fixes. Run the [upgrade and release checks](QUALITY_PLAN.md)
+the cleanup and receipt integrity fixes. The warning is also on the
+[beta.4 GitHub release](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4).
+Run the [upgrade and release checks](QUALITY_PLAN.md)
 on the next candidate. Validate the existing public site with the
 [Site 8 profile](WEBSITE_DEPLOYMENT.md) until an approved Product Lab deployment.
 

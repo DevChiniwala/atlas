@@ -149,8 +149,9 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
   upgrade and dashboard suites on development source `f011a29`. Hosted
   Linux x64, Linux ARM64 and Intel macOS qualification now follows draft
   preparation in the tag workflow. Windows x64 and Apple silicon need
-  native hosts for final qualification. Approval of the release notes and
-  one qualifying report per final archive remain necessary before publication.
+  native hosts for final qualification. The owner approved the beta.5 notes,
+  and the beta.4 GitHub release now carries the prune warning. One qualifying
+  report per final archive remains necessary before publication.
 
 - 2026-12-16. Added a responsive overview, receipt search by ID, branch,
   commit and verdict, a two-input tree diagram, an empty-ledger path to

@@ -25,8 +25,10 @@ upgrade fixtures and a verified dashboard receipt with cancellation.
 The tag workflow now includes qualification jobs for hosted Linux x64,
 Linux ARM64 and Intel macOS. Those jobs have yet to run on beta.5 draft
 archives. Windows x64 and Apple silicon still need their own exact-archive
-runs. The release notes, tag, published downloads and deployment remain
-separate gates.
+runs. The owner approved the beta.5 notes and the beta.4 safety warning. The
+[beta.4 GitHub release](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4)
+now shows the warning with its original eight assets intact. Draft preparation
+requires protected-branch CI and publication requires all five draft reports.
 
 ## Dashboard and verification on 2026-12-16
 

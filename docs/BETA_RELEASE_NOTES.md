@@ -1,84 +1,71 @@
-# ATLAS v0.1.0-beta.4
+# ATLAS v0.1.0-beta.5
 
-Parallel agents. One verified result.
+This corrective beta protects local history, checks the exact commits reviewed
+in the dashboard, and guides new users through offline conflict detection
+before Docker verification.
 
-This beta packages the reviewed integration and initialization fixes after beta.3.
-Core offline Git/TypeScript preflight, exact candidate verification, immutable
-receipts and explicit staging compare-and-swap remain the integration boundary.
-The public demo uses labeled fixtures; actual project data and execution stay local.
+## Upgrade from beta.4
+
+**Avoid `atlas prune` on beta.4, even with `--dry-run`.** Beta.4 can delete
+eligible local ledger history during a preview. Keep your project ledger and
+Git common directory intact and extract the new archive in a separate directory.
+A preview in beta.5 leaves retained records unchanged. Applying cleanup is a
+separate explicit action. An upgrade cannot restore deleted records.
 
 ## Changes
 
-- Policy initialization rejects observed directory/file aliases, including Windows
-  junctions, before creating the ledger. Existing regular policy content is preserved;
-  new policy remains incomplete and unapproved. Root handles do not establish a
-  filesystem transaction against concurrent same-privilege mutation.
-- Task lifecycle updates retain every retry transition when timestamps repeat.
-  Status and event writes are atomic; rejected updates return exit 2 and storage
-  failures exit 4. Completion is advisory and cannot authorize integration.
-- API query diagnostics identify operations without raw request/backend values.
-- React and ReactDOM both use19.3.1, with a real rendering regression. Playwright
-  uses1.65.2 and Node typings stay on supported22.x. TypeScript remains6.0.3;
-  the incompatible TS7 Compiler API upgrade is excluded.
-- Focused CLI handlers, corrected setup/API/contributor guides and the approved
-  existing logo/five factual README diagrams replace unsupported proposal claims.
+- Receipt lookup, dashboard summaries, graph coverage and staging validate the
+  receipt ID and digest before using evidence. Earlier receipts stay readable.
+  Landing requires the current verification proof for the exact candidate,
+  policy and target.
+- Verification binds to the commit OIDs shown in the dashboard review. The local API
+  rejects moved inputs and extra job options, and a saved receipt never starts
+  checks. The dashboard adds receipt search, active-lease details, a combined
+  tree view and direct links from preflight to verification.
+- Download and demo pages lead with an offline TypeScript contract break. The
+  fixture has two individually valid branches that Git can combine cleanly.
+  ATLAS reports the changed field and affected caller. A compatible pair gives
+  a control result.
+- GitHub is the feedback channel. Use the
+  [first-run issue form](https://github.com/DevChiniwala/atlas/issues/new?template=first_run.yml)
+  for onboarding and product feedback. Use
+  [private vulnerability reporting](https://github.com/DevChiniwala/atlas/security)
+  for security issues. Keep source, credentials and dashboard URLs with access
+  tokens out of public reports.
 
-Real before/after regressions and exact commands are retained in
-docs/evidence/infrastructure-regressions.json, init-alias-regression.json and
-product-review-local.json. Those records have their own source and test scope;
-they do not replace this tag's workflow or published-archive native checks.
+## Install and try the demo
 
-The bounded Codex stream handling, both linked CLI version spellings, Go 1.27.5 /
-Node 22.24.0 security pins and patched dependencies from beta.3 remain. This update
-does not upgrade the compiler API, invoke models or approve user-project commands.
-
-## Install and verify
-
-Use the archive for your platform from this release after it is published. Verify
-SHA256SUMS and build provenance, then extract into a directory you own. Use Git
-with merge-tree --write-tree, Node 22.24.0 and pnpm 10.33.2:
+Use the archive for your OS and architecture. Check its SHA-256 against
+`SHA256SUMS` and verify its build attestation before extracting. The archive
+contains the CLI, TypeScript analyzer and static dashboard. Use Git with
+`merge-tree --write-tree`, Node 22.24.0 and pnpm 10.33.2.
 
 ~~~sh
 pnpm install --prod --frozen-lockfile --ignore-scripts
-./bin/atlas version
-./bin/atlas --version
 ./bin/atlas doctor
-pnpm demo
+pnpm demo --text
 ~~~
 
-Windows uses .\bin\atlas.exe. Initial dependency installation requires network
-unless cached; subsequent static preflight needs no network, model key or agent.
-The archives contain multiple runtime components, not a standalone Go binary.
-Use gh attestation verify with the exact repository/workflow/tag/source policy
-described in docs/BETA_RELEASE_RUNBOOK.md. Checksums/provenance do not prove
-security or your project's integrated correctness. SBOM scope is installed Go/JS
-runtime and build/test dependencies, not OS or verifier-image contents.
+On Windows, run `.\bin\atlas.exe doctor` in PowerShell. The initial install
+needs network access unless the package dependencies are cached. The demo
+then runs offline in disposable Git repositories. Expect `CONTRACT_BREAK`
+and `NO_DETECTED_CONFLICT` with `NOT_VERIFIED` receipts.
+
+For executed verification, follow the
+[verification guide](https://github.com/DevChiniwala/atlas/blob/v0.1.0-beta.5/README.md#verify-an-exact-candidate-in-an-isolated-container)
+to build the local Linux verifier image and run the combined fixture. Require
+an explicitly approved verification policy before running checks on your own
+project. Missing, skipped or failed checks cannot produce a PASS receipt.
 
 ## Verification and limits
 
-The tag workflow must pass source/platform/security checks before publishing a
-new prerelease with eight assets. Cross-compilation or source CI is not native
-execution of every published archive. Consult the actual tag and native-five
-workflow results; earlier beta.3 results cannot establish beta.4 native execution.
-Targets without matching published-archive evidence remain experimental.
+The release process requires the exact attested draft archives to pass the
+offline, Docker, beta.4 upgrade and dashboard checks on five native targets.
+See the [release runbook](https://github.com/DevChiniwala/atlas/blob/v0.1.0-beta.5/docs/BETA_RELEASE_RUNBOOK.md)
+for the evidence and attestation procedure. Build provenance describes the
+distributed files. Each project needs its own verification before landing.
 
-Docker and an explicitly approved immutable-image policy are required for executed
-project checks. Missing/skipped/failed checks cannot become PASS; no host fallback
-exists. Branch, target or policy changes require new verification. Containers are
-defense in depth, not hostile multi-tenant isolation. Init, tasks, hooks, claims,
-history and board acknowledgments cannot authorize landing. The HTTP API contract
-is unchanged; task updates are CLI-only.
-
-Claude/Codex and OpenCrawl have offline/mock coverage. Authenticated model runs
-and a real OpenCrawl workspace remain unverified and opt-in. No telemetry,
-transcript capture, upload or model call is enabled by default. Unsupported
-TypeScript configurations return UNKNOWN. The24 benchmark fixtures are synthetic,
-not measured agent productivity. Accessibility checks are scoped, not certification.
-
-## Upgrade and reporting
-
-Keep earlier tags/assets intact; extract upgrades separately and review policy /
-image changes before approving execution. Stop the server before removal, uninstall
-explicitly added hooks first, and preserve project ledgers/Git common directories.
-Report sanitized defects through issues and vulnerabilities through SECURITY.md's
-private route. Never put credentials or private transcripts in public reports.
+Docker provides bounded execution and requires a local Linux engine. The
+static analyzer has limited TypeScript coverage and reports UNKNOWN when
+required evidence is missing. The web demo uses labeled fixtures. Authenticated
+agent and OpenCrawl workflows remain opt-in and outside this release check.
