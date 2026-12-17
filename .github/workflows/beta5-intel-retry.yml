@@ -95,6 +95,10 @@ jobs:
             --output "$ATLAS_BETA4_ARCHIVE"
           export npm_execpath="$(npm root -g)/pnpm/bin/pnpm.cjs"
           git show "$GITHUB_SHA:.github/atlas-intel-package-launcher.mjs" > "$RUNNER_TEMP/atlas-intel-package-launcher.mjs"
+          git show "$GITHUB_SHA:.github/atlas-intel-browser-probe.mjs" > "$RUNNER_TEMP/atlas-intel-browser-probe.mjs"
+          # The cache stores compiled Node modules and stays private to this job.
+          export NODE_COMPILE_CACHE="$RUNNER_TEMP/atlas-node-compile-cache"
+          (umask 077; mkdir "$NODE_COMPILE_CACHE")
           node "$RUNNER_TEMP/atlas-intel-package-launcher.mjs"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

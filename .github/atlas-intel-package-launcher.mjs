@@ -23,7 +23,16 @@ childProcess.spawnSync = (command, args, options) => {
   const containerRegressions = command === "go" && args.includes("./internal/verification");
   if ((nodeCheck || containerRegressions) && Number.isSafeInteger(options?.timeout)) {
     const timeout = Math.min(options.timeout * 3, 720_000);
-    return originalSpawn(command, args, { ...options, timeout });
+    const browser = nodeCheck && args[0] === "scripts/web-smoke.mjs";
+    const probe = path.join(import.meta.dirname, "atlas-intel-browser-probe.mjs");
+    const observed = browser ? ["--import", probe, ...args] : args;
+    const result = originalSpawn(command, observed, { ...options, timeout });
+    if (browser && result.status === 0) {
+      for (const line of result.stderr.split(/\r?\n/)) {
+        if (line.startsWith('{"preflightDiagnostic":')) console.error(line);
+      }
+    }
+    return result;
   }
   return originalSpawn(command, args, options);
 };
