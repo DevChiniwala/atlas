@@ -172,6 +172,38 @@ try{
   }
   await page.setViewportSize({width:1440,height:960});
   checks.push('sample receipt opens its own verification and overview fits 320 through 3840 pixels');
+  const touchPage = await browser.newPage({viewport:{width:320,height:760},hasTouch:true,isMobile:true});
+  try {
+    await touchPage.goto(base+'/dashboard/?sample=1');
+    await touchPage.getByText('Sample data',{exact:true}).waitFor();
+    const launcher = touchPage.getByRole('button',{name:'Jump to',exact:true});
+    const bounds = await launcher.boundingBox();
+    assert.ok(bounds && bounds.height >= 44 && bounds.x + bounds.width <= 320,'mobile command launcher fits');
+    await launcher.tap();
+    const palette = touchPage.getByRole('dialog',{name:'Jump to a section or receipt'});
+    const query = palette.getByRole('combobox');
+    await query.fill('fixture-incompatible');
+    await palette.getByRole('option',{name:/fixture-incompatible/}).tap();
+    await palette.waitFor({state:'hidden'});
+    assert.equal(new URL(touchPage.url()).searchParams.get('receipt'),'fixture-incompatible');
+    await touchPage.getByText('Combined contract typecheck failed',{exact:true}).waitFor();
+  } finally {
+    await touchPage.close();
+  }
+  const palette = page.getByRole('dialog',{name:'Jump to a section or receipt'});
+  await page.keyboard.press('Control+k');
+  const query = palette.getByRole('combobox');
+  assert.ok(await query.evaluate(el=>el===document.activeElement),'shortcut focuses command search');
+  await query.fill('runs');
+  await query.press('Enter');
+  await page.getByRole('heading',{level:1,name:'Runs',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Session timeline'}).waitFor();
+  await page.keyboard.press('Control+k');
+  await palette.waitFor();
+  await query.press('Escape');
+  await palette.waitFor({state:'hidden'});
+  await page.getByRole('button',{name:'Overview',exact:true}).click();
+  checks.push('touch and keyboard open the command palette, a receipt, and the sample timeline');
   await rail.getByRole('button',{name:/Contract graph/}).click();
   await page.reload();
   await page.getByRole('heading',{level:1,name:'Graph',exact:true}).waitFor();
@@ -246,9 +278,19 @@ try{
   checks.push('fixture graph opens the exact local sample receipt');
   for(const route of ['/downloads/','/integrations/','/benchmarks/','/open-source/','/changelog/','/teams/','/security/','/manifesto/',...['getting-started','concepts','cli','integrations','opencrawl','security'].map(slug=>`/docs/${slug}/`)]){const response=await page.goto(base+route);assert.equal(response.status(),200);await page.locator('h1').waitFor();await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`mobile overflow: ${route}`);await page.setViewportSize({width:1440,height:1000});}
   checks.push('all new static routes load directly without 320px overflow');
+  const feedbackURL='https://github.com/DevChiniwala/atlas/issues/new?template=first_run.yml';
+  await page.goto(base+'/teams/');
+  for (const label of ['Tell us what your team needs','GitHub Issues']) {
+    assert.equal(await page.getByRole('link',{name:label,exact:true}).getAttribute('href'),feedbackURL);
+  }
+  assert.equal(await page.locator('a[href$="/discussions"]').count(),0);
+  await page.goto(base+'/open-source/');
+  assert.equal(await page.getByRole('link',{name:'Share first-run feedback',exact:true}).getAttribute('href'),feedbackURL);
+  assert.equal(await page.locator('a[href$="/discussions"]').count(),0);
+  await page.getByRole('contentinfo').getByText('Candidate v0.1.0-beta.5',{exact:true}).waitFor();
+  checks.push('V3 feedback opens the GitHub issue form and the local footer labels the beta candidate');
   await page.goto(base+'/downloads/');
   await page.getByRole('note',{name:'Retention warning'}).getByText('atlas prune',{exact:true}).waitFor();
-  const feedbackURL='https://github.com/DevChiniwala/atlas/issues/new?template=first_run.yml';
   const feedback=()=>page.getByRole('link',{name:/^give feedback on GitHub$/i}).getAttribute('href');
   assert.equal(await feedback(),feedbackURL);
   await page.goto(base+'/docs/getting-started/');
@@ -280,6 +322,33 @@ try{
   await page.getByText('No live graph loaded.',{exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Inspect AuthResponse in src/auth.ts'}).count(),0);
   checks.push('failed live graph request never displays fixture contracts');
+  const start = Date.UTC(2026,11,1);
+  const timeAt = minutes => new Date(start + minutes*60_000).toISOString();
+  const sessions = [
+    {id:'old-session',agent:'Older agent',branch_ref:'refs/heads/old',status:'ended',
+      started_at:'2020-01-01T00:00:00Z',ended_at:'2020-01-01T00:01:00Z'},
+    ...Array.from({length:8},(_,i)=>({
+      id:'recent-'+i,agent:'Agent '+i,branch_ref:'refs/heads/recent-'+i,status:'ended',
+      started_at:timeAt(2*i),ended_at:timeAt(2*i+2)
+    }))
+  ];
+  const change = {base_sha:'abc123',head_sha:'def456',candidate_sha:'abc456'};
+  await page.unroute('**/api/v1/graph');
+  await page.route('**/api/v1/graph',route=>route.fulfill({json:{
+    sessions,changesets:[
+      {...change,id:'old-change',session_id:'old-session',created_at:'2020-01-01T00:00:30Z'},
+      {...change,id:'midpoint',session_id:'recent-4',created_at:timeAt(8)}
+    ],symbols:[],edges:[],decisions:[],stale_decisions:[]
+  }}));
+  await page.goto(base+'/dashboard/#token=local-smoke-fixture');
+  await page.getByRole('button',{name:'Runs',exact:true}).click();
+  const timeline = page.getByRole('region',{name:'Session timeline'});
+  await timeline.waitFor();
+  assert.equal(await timeline.locator('.atlas-timeline-rows > li').count(),8);
+  const marker = timeline.locator('.atlas-timeline-track .atlas-timeline-mark');
+  assert.equal(await marker.count(),1);
+  assert.equal(await marker.evaluate(el=>el.style.left),'50%');
+  checks.push('live timeline excludes old hidden sessions from the visible time scale');
   await page.route('**/api/v1/policy',route=>route.fulfill({json:{
     status:'valid',approved:true,policy_hash:'d'.repeat(64),image:'sha256:'+'a'.repeat(64),
     checks:[{index:0,timeout_seconds:30,argument_count:2}]

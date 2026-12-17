@@ -22,7 +22,7 @@ const releases: {
       'config explain shows whether your policy is approved, its check budgets and whether the image is available.',
       'Cleanup previews first and only deletes with --apply.',
       'The dashboard can reopen jobs and saved receipts, and all six sections fit on a phone.',
-      'Snapshot reads are 4.7× faster on the benchmark repository.',
+      'Median CLI preflight dropped from 29.0 s to 6.2 s in the Windows snapshot benchmark.',
     ],
   },
   {

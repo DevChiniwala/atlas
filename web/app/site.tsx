@@ -66,7 +66,9 @@ export function SiteFooter() {
         <div className="v3-status">
           <span>
             <span className="v3-dot" aria-hidden="true" />
-            {releasePublished() ? `v${betaVersion} is the latest beta` : `Beta v${betaVersion}`}
+            {releasePublished()
+              ? `v${betaVersion} is the latest beta`
+              : `Candidate v${betaVersion}`}
           </span>
           <span>Apache-2.0</span>
           <span>Runs on 127.0.0.1</span>

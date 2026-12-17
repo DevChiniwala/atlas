@@ -1,5 +1,5 @@
 import { publicMetadataFor } from '../../publication.mjs';
-import { repository } from '../../release.mjs';
+import { feedbackURL, repository } from '../../release.mjs';
 import { SitePage, Term } from '../site';
 import '../pages.css';
 
@@ -184,14 +184,10 @@ export default function OpenSource() {
           </h2>
           <div className="v3-grid-3" style={{ marginTop: 40 }}>
             <div className="v3-card pg-card">
-              <h3 className="v3-h3">GitHub Discussions</h3>
-              <p className="v3-p">Questions, ideas and show-and-tell.</p>
-              <a
-                className="v3-btn v3-btn-ghost"
-                style={{ marginTop: 20 }}
-                href={repository + '/discussions'}
-              >
-                Start a discussion
+              <h3 className="v3-h3">First-run feedback</h3>
+              <p className="v3-p">Tell us what worked and where setup got stuck.</p>
+              <a className="v3-btn v3-btn-ghost" style={{ marginTop: 20 }} href={feedbackURL}>
+                Share first-run feedback
               </a>
             </div>
             <div className="v3-card pg-card">

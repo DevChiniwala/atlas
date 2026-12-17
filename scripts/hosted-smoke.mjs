@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { chromium } from "@playwright/test";
 import { betaTag, betaVersion, targets } from "../web/release.mjs";
+import { publicPaths } from "../web/publication.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 fs.mkdirSync(dist, { recursive: true });
@@ -42,7 +43,7 @@ function checkHeaders(response) {
 const directory = path.join(dist, report);
 fs.mkdirSync(directory, { recursive: true });
 assert.equal(fs.lstatSync(directory).isSymbolicLink(), false);
-const routes = [
+const site8Routes = [
   "/",
   "/demo/",
   "/docs/",
@@ -56,6 +57,7 @@ const routes = [
   "/docs/opencrawl/",
   "/docs/security/",
 ];
+const routes = site8 ? site8Routes : publicPaths;
 const results = [],
   checks = [],
   errors = [],
@@ -90,7 +92,8 @@ try {
   for (const response of [robots, sitemap, notice]) checkHeaders(response);
   assert.ok((await notice.text()).length > 10000);
   const sitemapText = await sitemap.text();
-  assert.equal((sitemapText.match(/<loc>/g) || []).length, 12);
+  const sitemapURLs = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(sitemapURLs.sort(), routes.map((route) => origin + route).sort());
   assert.ok(!sitemapText.includes("/dashboard/"));
   assert.ok((await robots.text()).includes(origin + "/sitemap.xml"));
   const missing = await fetch(origin + "/_atlas_missing_beta_route_0943", {
@@ -99,7 +102,7 @@ try {
   assert.equal(missing.status, 404);
   checkHeaders(missing);
   checks.push(
-    "12 public routes, metadata, sitemap, robots, notices and real 404",
+    `${routes.length} public routes, metadata, sitemap, robots, notices and real 404`,
   );
   browser = await chromium.launch({
     ...(process.env.ATLAS_BROWSER_CHANNEL === "bundled"
@@ -120,7 +123,9 @@ try {
   await page.goto(origin + "/");
   await page
     .getByRole("heading", {
-      name: /Agents pass alone\.\s*Atlas proves they pass together\./,
+      name: site8
+        ? /Parallel agents\.\s*One verified result\./
+        : /Agents pass alone\.\s*Atlas proves they pass together\./,
     })
     .waitFor();
   if (site8) await compareSampleOutput(page);
@@ -235,7 +240,7 @@ try {
     completed,
     origin,
     source_tag: betaTag,
-    expected_interface: site8 ? "site-8" : "product-lab",
+    expected_interface: site8 ? "site-8" : "website-v3",
     anonymous: true,
     required_security_headers: requireHeaders,
     routes: results,

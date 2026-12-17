@@ -36,7 +36,7 @@ const stats = [
   ['10/10', 'v3-accent', 'labelled cross-file contract breaks caught by ATLAS'],
   ['0/10', 'v3-bad', 'caught by Git and path-overlap checks on the same set'],
   ['24/24', '', 'benchmark fixtures end exactly as expected'],
-  ['4.7×', '', 'faster snapshot reads, 29.0 s down to 6.2 s'],
+  ['4.7×', '', 'faster median CLI preflight in the Windows snapshot benchmark'],
 ];
 
 const trust = [

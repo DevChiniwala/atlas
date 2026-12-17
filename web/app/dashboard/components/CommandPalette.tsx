@@ -17,6 +17,7 @@ export default function CommandPalette({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const [shortcut, setShortcut] = useState('Ctrl K');
@@ -61,6 +62,11 @@ export default function CommandPalette({
     ? items.filter((item) => (item.label + ' ' + item.detail).toLowerCase().includes(needle))
     : items;
   const current = Math.min(active, Math.max(matches.length - 1, 0));
+  useEffect(() => {
+    if (dialog.current?.open) {
+      list.current?.children[current]?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [current, query]);
   function choose(item?: Item) {
     if (!item) return;
     dialog.current?.close();
@@ -68,7 +74,7 @@ export default function CommandPalette({
   }
   return (
     <>
-      <button type="button" className="atlas-palette-open" onClick={open}>
+      <button type="button" className="atlas-palette-open" aria-haspopup="dialog" onClick={open}>
         Jump to
         <kbd>{shortcut}</kbd>
       </button>
@@ -97,7 +103,7 @@ export default function CommandPalette({
           onKeyDown={(event) => {
             if (event.key === 'ArrowDown') {
               event.preventDefault();
-              setActive(Math.min(current + 1, matches.length - 1));
+              setActive(Math.min(current + 1, Math.max(matches.length - 1, 0)));
             } else if (event.key === 'ArrowUp') {
               event.preventDefault();
               setActive(Math.max(current - 1, 0));
@@ -107,7 +113,7 @@ export default function CommandPalette({
             }
           }}
         />
-        <ul id="atlas-palette-list" role="listbox" aria-label="Results">
+        <ul ref={list} id="atlas-palette-list" role="listbox" aria-label="Results">
           {matches.map((item, index) => (
             <li
               key={item.id}

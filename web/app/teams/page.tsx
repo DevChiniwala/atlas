@@ -1,5 +1,5 @@
 import { publicMetadataFor } from '../../publication.mjs';
-import { repository } from '../../release.mjs';
+import { feedbackURL } from '../../release.mjs';
 import Waitlist from '../experience/Waitlist';
 import { SitePage, Term } from '../site';
 import '../pages.css';
@@ -53,7 +53,7 @@ export default function Teams() {
               <a className="v3-btn v3-btn-lime v3-btn-lg" href="/downloads/">
                 Install Atlas
               </a>
-              <a className="v3-btn v3-btn-ghost v3-btn-lg" href={repository + '/discussions'}>
+              <a className="v3-btn v3-btn-ghost v3-btn-lg" href={feedbackURL}>
                 Tell us what your team needs
               </a>
             </div>
@@ -161,9 +161,9 @@ export default function Teams() {
               <span className="v3-tag v3-tag-good">your input</span>
               <h3 className="v3-h3">Tell us what your team needs</h3>
               <p className="v3-p">
-                Open a thread in{' '}
-                <a className="v3-link" href={repository + '/discussions'}>
-                  GitHub Discussions
+                Share your team’s first-run experience in{' '}
+                <a className="v3-link" href={feedbackURL}>
+                  GitHub Issues
                 </a>
                 . The roadmap is public.
               </p>
