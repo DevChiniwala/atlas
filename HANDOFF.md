@@ -144,7 +144,8 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 - Website V3 in [PR #62](https://github.com/DevChiniwala/atlas/pull/62)
   preserves the legacy Site 8 smoke profile and checks all V3 public routes
   in its current profile. Teams and Open Source use the GitHub first-run issue
-  form. The dashboard command palette has a touch launcher and the Runs
+  form. The dashboard command palette has a touch launcher, and a stationary
+  pointer cannot interrupt keyboard selection while results scroll. The Runs
   timeline scales across the sessions it displays. The unpublished footer
   labels the beta candidate, and the benchmark copy names the measured CLI
   preflight. The beta.5 draft and protected `master` stay pinned for Apple

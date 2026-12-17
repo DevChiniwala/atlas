@@ -1245,6 +1245,9 @@ html[data-theme='light'] .atlas-slip-paper::after {
   border-radius: 10px;
   cursor: pointer;
 }
+.atlas-palette li:hover {
+  background: var(--bg);
+}
 .atlas-palette li[aria-selected='true'] {
   background: color-mix(in srgb, var(--good) 10%, var(--bg));
   box-shadow: inset 2px 0 0 var(--good);

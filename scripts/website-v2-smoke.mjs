@@ -202,8 +202,26 @@ try{
   await palette.waitFor();
   await query.press('Escape');
   await palette.waitFor({state:'hidden'});
+  await page.setViewportSize({width:320,height:450});
+  await page.getByRole('button',{name:'Jump to',exact:true}).click();
+  await query.waitFor();
+  const options = palette.getByRole('option');
+  const optionCount = await options.count();
+  assert.ok(optionCount >= 8);
+  for (let i = 1; i < optionCount; i++) await query.press('ArrowDown');
+  assert.equal(await options.last().getAttribute('aria-selected'),'true');
+  await options.last().evaluate(el=>{
+    const list = el.parentElement.getBoundingClientRect();
+    const selected = el.getBoundingClientRect();
+    if (selected.top < list.top || selected.bottom > list.bottom + 1) {
+      throw Error('Keyboard selection scrolled out of the result list');
+    }
+  });
+  await query.press('Escape');
+  await palette.waitFor({state:'hidden'});
+  await page.setViewportSize({width:1440,height:960});
   await page.getByRole('button',{name:'Overview',exact:true}).click();
-  checks.push('touch and keyboard open the command palette, a receipt, and the sample timeline');
+  checks.push('touch and keyboard open receipts and the timeline, and selection stays visible at 320px');
   await rail.getByRole('button',{name:/Contract graph/}).click();
   await page.reload();
   await page.getByRole('heading',{level:1,name:'Graph',exact:true}).waitFor();

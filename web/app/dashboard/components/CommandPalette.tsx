@@ -120,7 +120,6 @@ export default function CommandPalette({
               id={'atlas-palette-' + index}
               role="option"
               aria-selected={index === current}
-              onMouseEnter={() => setActive(index)}
               onClick={() => choose(item)}
             >
               <span className="atlas-palette-group">{item.group}</span>
