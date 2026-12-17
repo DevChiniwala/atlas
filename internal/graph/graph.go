@@ -263,7 +263,7 @@ func staleDecisions(q queryer) ([]StaleDecision, error) {
 	}
 	defer rows.Close()
 
-	var result []StaleDecision
+	result := []StaleDecision{}
 	for rows.Next() {
 		var sd StaleDecision
 		if e := rows.Scan(&sd.DecisionID, &sd.ReceiptID, &sd.ContractPath, &sd.ContractName, &sd.OldSignatureHash, &sd.Assessment, &sd.Reason); e != nil {
@@ -317,7 +317,14 @@ type GraphView struct {
 }
 
 func (svc *Service) FullGraph() (GraphView, error) {
-	var v GraphView
+	v := GraphView{
+		Sessions:   []Session{},
+		Changesets: []Changeset{},
+		Symbols:    []Symbol{},
+		Edges:      []Edge{},
+		Decisions:  []Decision{},
+		Stale:      []StaleDecision{},
+	}
 	tx, e := svc.Store.DB.Begin()
 	if e != nil {
 		return v, e
