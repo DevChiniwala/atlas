@@ -9,7 +9,7 @@ jobs:
     if: >-
       github.repository == 'DevChiniwala/atlas' && !github.event.repository.private &&
       github.actor == 'DevChiniwala' && github.triggering_actor == 'DevChiniwala'
-    runs-on: macos-26-intel
+    runs-on: macos-15-intel
     timeout-minutes: 60
     permissions:
       contents: write
