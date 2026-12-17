@@ -25,7 +25,7 @@ assert.ok(
   expected?.attestation_verified && baseline.completed && baseline.tag === 'v0.1.0-beta.4',
   'Missing verified native beta.4 record for this target',
 );
-assert.equal(process.argv.length, 3, 'Usage: pnpm test:upgrade PATH_TO_BETA4_ARCHIVE');
+assert.ok([3, 4].includes(process.argv.length), 'Usage: pnpm test:upgrade PATH_TO_BETA4_ARCHIVE [CANDIDATE_BINARY]');
 const input = path.resolve(process.argv[2]);
 const stat = fs.lstatSync(input);
 assert.ok(stat.isFile() && stat.size === expected.bytes, 'Unexpected archive type or length');
@@ -33,7 +33,7 @@ const hash = (data) => createHash('sha256').update(data).digest('hex');
 const bytes = fs.readFileSync(input);
 assert.equal(hash(bytes), expected.sha256, 'Archive digest does not match the release record');
 const binary = path.join('bin', windows ? 'atlas.exe' : 'atlas');
-const current = path.join(root, binary);
+const current = process.argv[3] ? path.resolve(process.argv[3]) : path.join(root, binary);
 assert.ok(fs.lstatSync(current).isFile(), 'Build the candidate CLI first');
 const env = Object.fromEntries(
   Object.entries(process.env).filter(

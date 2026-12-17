@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import {chromium} from '@playwright/test';
 
 const root=path.resolve(import.meta.dirname,'..'), out=path.join(root,'web/out');
+const evidence=path.resolve(process.env.ATLAS_WEBSITE_SMOKE_OUTPUT||path.join(root,'docs/evidence'));
+fs.mkdirSync(evidence,{recursive:true});
 const server=createServer((req,res)=>{
   let pathname;
   try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{res.writeHead(400).end();return}
@@ -46,7 +48,7 @@ try{
       checks.push(`${theme} landing layout and footer targets ${width}`);
     }
     await page.setViewportSize({width:1440,height:1000});
-    await page.screenshot({path:path.join(root,`docs/evidence/website-v2-${theme}.png`),fullPage:true});
+    await page.screenshot({path:path.join(evidence,`website-v2-${theme}.png`),fullPage:true});
   }
   await page.getByRole('heading',{level:1,name:/Parallel agents.*One verified result/}).waitFor();
   const faces=await page.evaluate(async()=>{const loaded=await document.fonts.load('16px Geist');return loaded.map(face=>({family:face.family,status:face.status}));});
@@ -94,7 +96,7 @@ try{
   await page.keyboard.press('Escape');
   assert.equal(await page.getByRole('dialog',{name:'Site navigation'}).isVisible(),false);
   checks.push('mobile navigation opens and Escape restores page');
-  await page.screenshot({path:path.join(root,'docs/evidence/website-v2-mobile.png'),fullPage:true});
+  await page.screenshot({path:path.join(evidence,'website-v2-mobile.png'),fullPage:true});
   await page.setViewportSize({width:1440,height:1000});
   await page.getByRole('tab',{name:'Coordinate',exact:false}).click();
   await page.getByRole('tabpanel').getByText('atlas graph affected auth.ts AuthResponse',{exact:true}).waitFor();
@@ -236,7 +238,7 @@ try{
   await page.getByRole('button',{name:'Zoom in',exact:true}).click();
   await page.getByLabel('Graph zoom',{exact:true}).filter({hasText:'125%'}).waitFor();
   checks.push('fixture graph keyboard inspection, filtering, reset and zoom');
-  await page.screenshot({path:path.join(root,'docs/evidence/dashboard-v2-graph.png'),fullPage:true});
+  await page.screenshot({path:path.join(evidence,'dashboard-v2-graph.png'),fullPage:true});
   await page.getByRole('button',{name:'Open receipt fixture-incompatible',exact:true}).first().click();
   await page.getByRole('note',{name:'Sample workspace'}).waitFor();
   await page.getByText('Combined contract typecheck failed',{exact:true}).waitFor();
@@ -246,7 +248,13 @@ try{
   checks.push('all new static routes load directly without 320px overflow');
   await page.goto(base+'/downloads/');
   await page.getByRole('note',{name:'Retention warning'}).getByText('atlas prune',{exact:true}).waitFor();
+  const feedbackURL='https://github.com/DevChiniwala/atlas/issues/new?template=first_run.yml';
+  const feedback=()=>page.getByRole('link',{name:/^give feedback on GitHub$/i}).getAttribute('href');
+  assert.equal(await feedback(),feedbackURL);
   await page.goto(base+'/docs/getting-started/');
+  assert.equal(await feedback(),feedbackURL);
+  await page.getByRole('heading',{name:'1. Install a release package',exact:true}).waitFor();
+  await page.locator('pre').filter({hasText:'pnpm demo --text'}).waitFor();
   await page.getByRole('link',{name:'setup guide',exact:true}).click();
   await page.locator('#verification-setup').waitFor();
   await page.getByText('atlas --repo /path/to/repo config explain --text',{exact:true}).waitFor();
@@ -255,7 +263,9 @@ try{
   await page.getByText('CONTRACT_BREAK',{exact:true}).waitFor();
   await page.getByRole('link',{name:'explore the sample workspace'}).click();
   await page.getByRole('note',{name:'Sample workspace'}).waitFor();
+  assert.equal(await feedback(),feedbackURL);
   checks.push('beta retention warning, read-only verification setup and isolated sample links');
+  checks.push('package-first quickstart and fixed GitHub feedback links on downloads, docs and dashboard');
   await page.goto(base+'/docs/');await page.getByRole('heading',{name:'Local API reference'}).waitFor();
   await page.getByRole('heading',{name:'Configuration reference'}).waitFor();checks.push('API and policy reference rendered');
   await page.route('**/api/v1/state',route=>route.fulfill({json:{mode:'live',repository:{root:'mock-local-api'},tasks:[],claims:[],events:[],receipts:[],graph:[]}}));
@@ -288,6 +298,6 @@ try{
   checks.push('pending submission disabled and cancellation failure remains visible after polling');
   assert.deepEqual(errors,[]);
   const result={executed_at:new Date().toISOString(),browser:browser.version(),checks,passed:checks.length,page_errors:errors};
-  fs.writeFileSync(path.join(root,'docs/evidence/website-v2-smoke.json'),JSON.stringify(result,null,2));
+  fs.writeFileSync(path.join(evidence,'website-v2-smoke.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify(result,null,2));
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}

@@ -1,5 +1,5 @@
 import { publicMetadataFor } from '../publication.mjs';
-import { betaTag, repository } from '../release.mjs';
+import { betaTag, feedbackURL, releasePublished } from '../release.mjs';
 import { Demo, Header } from './components';
 import Workflow from './experience/Workflow';
 import ProductLab from './experience/ProductLab';
@@ -20,7 +20,7 @@ export default function Home() {
           <div className="experience-wrap">
             <div className="experience-hero-copy">
               <a className="experience-pill" href="/downloads/">
-                <span>{betaTag}</span> Open-source beta
+                {releasePublished() && <span>{betaTag}</span>} Open-source beta
               </a>
               <h1>
                 Parallel agents.
@@ -201,7 +201,7 @@ export default function Home() {
       <footer className="experience-footer">
         <b>atlas / AGENT INTEGRATION</b>
         <a href="/docs/">Documentation</a>
-        <a href={repository}>GitHub</a>
+        <a href={feedbackURL}>Give feedback</a>
         <a href="/third-party-notices.txt">Third-party notices</a>
       </footer>
     </>

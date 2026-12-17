@@ -2,6 +2,7 @@ import { publicMetadataFor } from '../../publication.mjs';
 import {
   betaVersion,
   betaRelease,
+  feedbackURL,
   releaseAsset,
   releasePublished,
   repository,
@@ -25,13 +26,11 @@ export default function Downloads() {
           ? 'Choose your platform, verify the archive, then extract it to a directory you own.'
           : 'Downloads are not enabled in this export. Check GitHub Releases for current publication status; local packaging does not publish a release.'}
       </p>
-      {betaVersion === '0.1.0-beta.4' && (
-        <p className="guide-callout" role="note" aria-label="Retention warning">
-          <strong>Preserve your ledger.</strong> Avoid <code>atlas prune</code> in beta.4, including{' '}
-          <code>--dry-run</code>. That build can delete history immediately.
-          <a href="/docs/security/"> Read the retention guidance</a>.
-        </p>
-      )}
+      <p className="guide-callout" role="note" aria-label="Retention warning">
+        <strong>Already using beta.4?</strong> Avoid <code>atlas prune</code> on that version,
+        including <code>--dry-run</code>. It can delete history immediately.{' '}
+        <a href="/docs/security/">Read the retention guidance</a>.
+      </p>
       {!available && (
         <p>
           <a href={`${repository}/releases`}>Check GitHub Releases</a>
@@ -59,6 +58,9 @@ export default function Downloads() {
           <a href={releaseAsset('sbom.cdx.json')}>Dependency inventory</a>
         </p>
       )}
+      <p>
+        <a href="#verify-download">Verify the archive before extracting</a>.
+      </p>
       <h2>Install the runtime dependencies</h2>
       <p>
         Use Git with <code>merge-tree --write-tree</code>, Node 22.24.0 and pnpm 10.33.2. These are
@@ -67,7 +69,7 @@ export default function Downloads() {
       </p>
       <pre>
         {
-          '# From the extracted package directory\npnpm install --prod --frozen-lockfile --ignore-scripts\n./bin/atlas doctor\npnpm demo'
+          '# From the extracted package directory\npnpm install --prod --frozen-lockfile --ignore-scripts\n./bin/atlas doctor\npnpm demo --text'
         }
       </pre>
       <p>
@@ -75,7 +77,7 @@ export default function Downloads() {
         initial dependency download needs network access unless the pinned packages are already
         cached. After setup, preflight works offline.
       </p>
-      <h2>Verify what you downloaded</h2>
+      <h2 id="verify-download">Verify what you downloaded</h2>
       <pre>
         {
           '# Linux\nsha256sum --check SHA256SUMS --ignore-missing\n# macOS: compare the archive with its SHA256SUMS entry\nshasum -a 256 atlas-<version>-darwin-<architecture>.tar.gz\n# PowerShell: compare the result with its SHA256SUMS entry\nGet-FileHash .\\atlas-<version>-windows-amd64.zip -Algorithm SHA256'
@@ -92,7 +94,8 @@ export default function Downloads() {
       </p>
       <p>
         <a href="/docs/getting-started/">Follow the full getting-started guide</a> or{' '}
-        <a href={repository}>inspect the source</a>.
+        <a href={repository}>inspect the source</a>. If you get stuck,{' '}
+        <a href={feedbackURL}>give feedback on GitHub</a>.
       </p>
       <h2>Upgrade and remove</h2>
       <p>

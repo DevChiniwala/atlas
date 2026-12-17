@@ -449,3 +449,19 @@ These existing controls remain; checksums/provenance are not project correctness
 or security certification. Keep structural validation pinned to the existing
 [CycloneDX1.6 reference](https://cyclonedx.org/docs/1.6/json/), with format assertions
 disclosed separately. No dependency or upstream implementation source is added.
+
+## Hosted corrective beta qualification
+
+The [GitHub runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+lists the standard, free public-repository runners used for Linux x64
+(`ubuntu-24.04`), Linux ARM64 (`ubuntu-24.04-arm`) and Intel macOS
+(`macos-26-intel`). GitHub documents the Apple silicon runner's nested
+virtualization limitation. Use a trusted native Apple silicon Mac for its
+full Docker check.
+
+[Docker setup v5.8.0](https://github.com/docker/setup-docker-action/releases/tag/v5.8.0)
+resolves to `73d4724fbf5a35e09681793722cf06186c27f833`. The
+[pinned action manifest](https://github.com/docker/setup-docker-action/blob/73d4724fbf5a35e09681793722cf06186c27f833/action.yml)
+and [Apache-2.0 license](https://github.com/docker/setup-docker-action/blob/73d4724fbf5a35e09681793722cf06186c27f833/LICENSE)
+were reviewed. ATLAS uses the upstream workflow action with a pinned
+Docker version and does not bundle the action.

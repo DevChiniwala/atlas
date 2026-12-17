@@ -17,7 +17,8 @@ assert.ok(
   "Usage: node scripts/hosted-smoke.mjs [--require-headers] [--site-version=8]",
 );
 const site8 = args.includes("--site-version=8");
-if (site8) assert.equal(betaTag, "v0.1.0-beta.4", "Site 8 expects the beta.4 downloads");
+const hostedTag = site8 ? "v0.1.0-beta.4" : betaTag;
+const hostedVersion = site8 ? "0.1.0-beta.4" : betaVersion;
 const requireHeaders = args.includes("--require-headers");
 const report = site8 ? "hosted-smoke-site8" : "hosted-smoke";
 const requiredHeaders = [
@@ -168,7 +169,7 @@ try {
     assert.ok(
       (await page
         .locator(
-          `a[href="https://github.com/DevChiniwala/atlas/releases/download/${betaTag}/atlas-${betaVersion}-${target}.${ext}"]`,
+          `a[href="https://github.com/DevChiniwala/atlas/releases/download/${hostedTag}/atlas-${hostedVersion}-${target}.${ext}"]`,
         )
         .count()) > 0,
     );

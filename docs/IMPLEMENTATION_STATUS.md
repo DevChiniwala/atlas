@@ -1,5 +1,35 @@
 # Implementation status
 
+## Corrective beta preparation
+
+The beta.5 branch adds a draft-only tag workflow and a separate owner-triggered
+promotion. Tests cover missing reports, duplicate targets, changed archive bytes,
+stale source and executable identity, and skipped Docker or browser checks.
+The new candidate package mode is distinct from historical published-package
+checks and requires evidence from real Docker execution. See the
+[beta release runbook](BETA_RELEASE_RUNBOOK.md#prepare-and-verify-the-replacement-draft).
+
+The site now guides new users through a verified download, offline detection
+and then Docker. GitHub is the feedback channel. The beta.4 cleanup warning
+stays visible during the version change.
+
+Local verification passed 164 Node tests, the 17 Go packages, Go vet, TypeScript
+checking, the static export, 13 web smoke checks, nine accessibility checks and
+18 publication checks. Tests for the release gate use synthetic report inputs.
+Windows x64 and Ubuntu x64 under WSL2 completed the full native package suite
+on development source `f011a292f99e2834e7ff4cf73aabcded40f2e408`. The package
+and report hashes were checked locally. Both produced the expected failing
+and passing combined fixtures, four Docker regressions, preserved beta.4
+upgrade fixtures and a verified dashboard receipt with cancellation.
+
+The tag workflow now includes qualification jobs for hosted Linux x64,
+Linux ARM64 and Intel macOS. Those jobs have yet to run on beta.5 draft
+archives. Windows x64 and Apple silicon still need their own exact-archive
+runs. The owner approved the beta.5 notes and the beta.4 safety warning. The
+[beta.4 GitHub release](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4)
+now shows the warning with its original eight assets intact. Draft preparation
+requires protected-branch CI and publication requires all five draft reports.
+
 ## Dashboard and verification on 2026-12-16
 
 **Completed in source.** [PR #55](https://github.com/DevChiniwala/atlas/pull/55)

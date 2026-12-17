@@ -3,9 +3,54 @@
 ## Next corrective beta
 
 **Avoid `atlas prune` on beta.4, even with `--dry-run`.** The binary predates
-the cleanup and receipt integrity fixes. Run the [upgrade and release checks](QUALITY_PLAN.md)
+the cleanup and receipt integrity fixes. The warning is also on the
+[beta.4 GitHub release](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4).
+Run the [upgrade and release checks](QUALITY_PLAN.md)
 on the next candidate. Validate the existing public site with the
 [Site 8 profile](WEBSITE_DEPLOYMENT.md) until an approved Product Lab deployment.
+
+### Prepare and verify the replacement draft
+
+Before tagging, approve release notes for the selected version. The tag workflow
+builds, attests and uploads the eight candidate files to a GitHub draft. The
+draft stays private. Share only the matching archive, manifest, checksum list
+and pinned beta.4 archive with authorized testers. Have them verify the candidate
+archive's exact source and tag using the [attestation instructions](https://cli.github.com/manual/gh_attestation_verify).
+Use disposable repositories and restricted transfer for redacted reports.
+
+Check out the exact candidate source in a clean directory. Install the pinned
+workspace dependencies and a Chromium browser. Use native Node and Docker.
+Run with Go, pnpm and a local Linux Docker engine that enforces resource limits.
+
+~~~sh
+ATLAS_CANDIDATE_ASSETS=/path/to/candidate-assets \
+ATLAS_BETA4_ARCHIVE=/path/to/atlas-beta4-native-archive \
+ATLAS_CANDIDATE_REPORT=/path/to/new-native-report.json \
+ATLAS_BROWSER_CHANNEL=bundled pnpm test:package
+~~~
+
+For PowerShell set the four variables with `$env:NAME = 'value'` for the test
+session. The checks build the verifier from the extracted package, verify
+five fixture variants, run the real container regressions, rehearse upgrade
+with the packaged binary and verify a fresh browser receipt plus cancellation.
+A report is written only after success. Treat reports as trusted tester
+evidence. The promotion job checks contents and digests.
+
+After the tag workflow prepares the draft, its qualification jobs download
+and attest the matching draft archive, manifest and checksums. They run the
+full package suite on standard GitHub-hosted Linux x64, Linux ARM64 and Intel
+macOS runners. The Intel job provisions Docker with Lima. Each job uploads
+only its completed report as `beta-candidate-<target>` for 14 days. Download
+the reports from the exact tag run. If a hosted target fails, inspect the
+failure before repeating it or using a trusted native host.
+
+Run the same qualification on a trusted Apple silicon Mac and a Windows x64
+host with a Linux Docker engine. GitHub's standard Apple silicon runner lacks
+the nested virtualization needed by the Docker setup. Missing or skipped
+results hold publication. After approval, the repository owner dispatches
+`beta-release` on `master` with the tag and a JSON array of the five reports.
+The job verifies the unchanged draft and all eight attestations before
+publishing. Run anonymous delivery checks before switching site links.
 
 ### Rehearse an upgrade from beta.4
 
@@ -186,8 +231,8 @@ git push origin refs/tags/v0.1.0-beta.1
 The tag workflow runs the reusable full CI before publication. Its publisher
 checks that tag, checkout and master still match, builds five clean-provenance
 runtime archives, retains notices, tests the native package, creates the
-inventory-derived CycloneDX SBOM and attests the assets. It creates a new draft
-prerelease before publishing; it does not overwrite existing release assets.
+inventory-derived CycloneDX SBOM and attests the assets. For the corrective
+beta, tagging prepares a draft. Follow the separate promotion procedure above.
 Inspect real workflow completion and downloaded assets. An uploaded local archive
 or a prepared YAML file does not prove attestation or publication.
 

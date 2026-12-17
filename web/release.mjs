@@ -1,6 +1,7 @@
-export const betaVersion = "0.1.0-beta.4";
+export const betaVersion = "0.1.0-beta.5";
 export const repository = "https://github.com/DevChiniwala/atlas";
 export const betaTag = `v${betaVersion}`;
+export const feedbackURL = repository + "/issues/new?template=first_run.yml";
 export const betaRelease = `${repository}/releases/tag/${betaTag}`;
 export const targets = [
   ["linux-amd64", "Linux · Intel / AMD 64-bit", "tar.gz"],

@@ -6,7 +6,8 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
 const root = path.resolve(import.meta.dirname, '..');
-const binary = path.join(root, 'bin', process.platform === 'win32' ? 'atlas.exe' : 'atlas');
+const packageRoot = process.env.ATLAS_TEST_PACKAGE_ROOT;
+const binary = path.join(packageRoot ? path.resolve(packageRoot) : root, 'bin', process.platform === 'win32' ? 'atlas.exe' : 'atlas');
 const oid = /^[0-9a-f]{40}([0-9a-f]{24})?$/;
 const digest = /^[0-9a-f]{64}$/;
 const id = /^[A-Za-z0-9_-]{1,128}$/;
@@ -257,10 +258,9 @@ export async function openDashboard({ requireVerified = false } = {}) {
   }
   try {
     const { directory, expected } = prepare(temporary, explicit, requireVerified);
-    const output = path.join(
-      root,
-      process.env.GITHUB_ACTIONS === 'true' ? 'docs/evidence' : 'dist/browser-smoke',
-    );
+    const output = process.env.ATLAS_WEB_SMOKE_OUTPUT
+      ? path.resolve(process.env.ATLAS_WEB_SMOKE_OUTPUT)
+      : path.join(root, process.env.GITHUB_ACTIONS === 'true' ? 'docs/evidence' : 'dist/browser-smoke');
     fs.mkdirSync(output, { recursive: true });
     server = spawn(binary, ['--repo', directory, 'open'], {
       cwd: root,

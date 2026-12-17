@@ -11,6 +11,10 @@ COPY LICENSE THIRD_PARTY_NOTICES.md /opt/atlas/notices/atlas/
 COPY --from=runner /atlas-runner /opt/atlas/runner
 COPY --from=runner /usr/local/go/LICENSE /usr/local/go/PATENTS /opt/atlas/notices/go/
 COPY node_modules/.pnpm/typescript@6.0.3/node_modules/typescript /opt/atlas/node_modules/typescript
+# An install in a private directory can give copied dependency files mode 0700.
+# Normalize access only for these public files inside the verifier image.
+RUN chmod -R a+rX /opt/atlas/node_modules/typescript /opt/atlas/notices
 USER 65534:65534
+RUN ["/usr/local/bin/node", "/opt/atlas/node_modules/typescript/bin/tsc", "--version"]
 WORKDIR /work
 ENTRYPOINT ["/usr/local/bin/node"]
