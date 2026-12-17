@@ -10,7 +10,7 @@ jobs:
       github.repository == 'DevChiniwala/atlas' && !github.event.repository.private &&
       github.actor == 'DevChiniwala' && github.triggering_actor == 'DevChiniwala'
     runs-on: macos-15-intel
-    timeout-minutes: 80
+    timeout-minutes: 95
     permissions:
       contents: write
       attestations: read
@@ -55,6 +55,35 @@ jobs:
         with:
           go-version: "1.27.5"
           cache-dependency-path: go.sum
+      - name: Install pinned tools and prepare the private Node cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@10.33.2
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm exec playwright install --only-shell chromium
+          git show "$GITHUB_SHA:.github/atlas-intel-package-launcher.mjs" > "$RUNNER_TEMP/atlas-intel-package-launcher.mjs"
+          git show "$GITHUB_SHA:.github/atlas-intel-browser-probe.mjs" > "$RUNNER_TEMP/atlas-intel-browser-probe.mjs"
+          cache="$RUNNER_TEMP/atlas-node-compile-cache"
+          (umask 077; mkdir "$cache")
+          printf 'NODE_COMPILE_CACHE=%s\n' "$cache" >> "$GITHUB_ENV"
+      - name: Diagnose native dashboard preflight before starting the Docker VM
+        continue-on-error: true
+        env:
+          ATLAS_CANDIDATE_ASSETS: ${{ runner.temp }}/atlas-candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe="$RUNNER_TEMP/atlas-intel-browser-package"
+          mkdir "$probe"
+          tar -xf "$ATLAS_CANDIDATE_ASSETS/atlas-0.1.0-beta.5-darwin-amd64.tar.gz" -C "$probe"
+          pnpm --dir "$probe" install --prod --frozen-lockfile --ignore-scripts
+          test "$("$probe/bin/atlas" version)" = 'atlas 0.1.0-beta.5'
+          mkdir -p bin
+          test ! -e bin/atlas
+          install -m 0755 "$probe/bin/atlas" bin/atlas
+          ATLAS_TEST_PACKAGE_ROOT="$probe" ATLAS_WEB_SMOKE_OUTPUT="$RUNNER_TEMP/early-dashboard" \
+            node --import "$RUNNER_TEMP/atlas-intel-browser-probe.mjs" scripts/web-smoke.mjs
       - uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
         env:
           LIMA_START_ARGS: --cpus 3 --memory 7
@@ -85,20 +114,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install --global pnpm@10.33.2
-          pnpm install --frozen-lockfile --ignore-scripts
-          pnpm exec playwright install --only-shell chromium
           baseline=atlas-0.1.0-beta.4-darwin-amd64.tar.gz
           export ATLAS_BETA4_ARCHIVE="$RUNNER_TEMP/$baseline"
           curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 \
             "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.4/$baseline" \
             --output "$ATLAS_BETA4_ARCHIVE"
           export npm_execpath="$(npm root -g)/pnpm/bin/pnpm.cjs"
-          git show "$GITHUB_SHA:.github/atlas-intel-package-launcher.mjs" > "$RUNNER_TEMP/atlas-intel-package-launcher.mjs"
-          git show "$GITHUB_SHA:.github/atlas-intel-browser-probe.mjs" > "$RUNNER_TEMP/atlas-intel-browser-probe.mjs"
-          # The cache stores compiled Node modules and stays private to this job.
-          export NODE_COMPILE_CACHE="$RUNNER_TEMP/atlas-node-compile-cache"
-          (umask 077; mkdir "$NODE_COMPILE_CACHE")
           node "$RUNNER_TEMP/atlas-intel-package-launcher.mjs"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

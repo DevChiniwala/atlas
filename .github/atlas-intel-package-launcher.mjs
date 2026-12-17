@@ -19,6 +19,16 @@ const nodeChecks = new Set([
 // A hosted Intel VM can need extra time to run several bounded checks in
 // sequence. Extend only the package harness's wait for these processes.
 childProcess.spawnSync = (command, args, options) => {
+  const build = command === "docker" && args[0] === "build";
+  if (build) {
+    const first = originalSpawn(command, args, options);
+    const compilerCrash = /signal SIGSEGV|fatal error: (?:fault|runtime: split stack overflow)/;
+    if (first.status !== 0 && compilerCrash.test(first.stderr ?? "")) {
+      console.error("Intel verifier image build hit a compiler crash. Retrying the same build once.");
+      return originalSpawn(command, args, options);
+    }
+    return first;
+  }
   const nodeCheck = command === process.execPath && nodeChecks.has(args[0]);
   const containerRegressions = command === "go" && args.includes("./internal/verification");
   if ((nodeCheck || containerRegressions) && Number.isSafeInteger(options?.timeout)) {
