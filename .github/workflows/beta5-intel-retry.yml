@@ -86,7 +86,7 @@ jobs:
             node --import "$RUNNER_TEMP/atlas-intel-browser-probe.mjs" scripts/web-smoke.mjs
       - uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
         env:
-          LIMA_START_ARGS: --cpus 3 --memory 7
+          LIMA_START_ARGS: --cpus 4 --memory 8
         with:
           version: v29.3.1
           github-token: ''
