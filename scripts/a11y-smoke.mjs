@@ -24,7 +24,7 @@ try {
   const landing = await context.newPage();
   await landing.goto(new URL(url).origin + '/');
   await landing
-    .getByRole('heading', { name: /Parallel agents\.\s*One verified result\./ })
+    .getByRole('heading', { name: /Agents pass alone\.\s*Atlas proves they pass together\./ })
     .waitFor();
 
   const h1 = await landing.locator('h1').count();

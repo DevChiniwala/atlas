@@ -1,6 +1,7 @@
 import { publicMetadataFor } from '../../publication.mjs';
 import { guideLinks } from './Guide';
 import { Header } from '../components';
+import { SiteFooter } from '../site';
 export const metadata = publicMetadataFor('/docs/');
 export default function Docs() {
   return (
@@ -185,6 +186,7 @@ export default function Docs() {
           concurrent agents in separate worktrees.
         </p>
       </main>
+      <SiteFooter />
     </>
   );
 }

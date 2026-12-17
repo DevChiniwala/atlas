@@ -120,7 +120,7 @@ try {
   await page.goto(origin + "/");
   await page
     .getByRole("heading", {
-      name: /Parallel agents\.\s*One verified result\./,
+      name: /Agents pass alone\.\s*Atlas proves they pass together\./,
     })
     .waitFor();
   if (site8) await compareSampleOutput(page);

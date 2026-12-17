@@ -1,4 +1,5 @@
 import { Header } from '../components';
+import { SiteFooter } from '../site';
 import type { ReactNode } from 'react';
 export const guideLinks = [
   ['Getting started', 'getting-started'],
@@ -38,6 +39,7 @@ export default function Guide({
           See Downloads for publication status and runtime requirements.
         </p>
       </main>
+      <SiteFooter />
     </>
   );
 }

@@ -38,7 +38,7 @@ try{
           return {label: link.textContent.trim(), width, height};
         })
       );
-      assert.equal(targets.length, 3);
+      assert.equal(targets.length, 17);
       for (const target of targets) {
         assert.ok(
           target.width >= 44 && target.height >= 44,
@@ -50,7 +50,7 @@ try{
     await page.setViewportSize({width:1440,height:1000});
     await page.screenshot({path:path.join(evidence,`website-v2-${theme}.png`),fullPage:true});
   }
-  await page.getByRole('heading',{level:1,name:/Parallel agents.*One verified result/}).waitFor();
+  await page.getByRole('heading',{level:1,name:/Agents pass alone.*Atlas proves they pass together/}).waitFor();
   const faces=await page.evaluate(async()=>{const loaded=await document.fonts.load('16px Geist');return loaded.map(face=>({family:face.family,status:face.status}));});
   assert.ok(faces.some(face=>face.family==='Geist'&&face.status==='loaded'),'self-hosted Geist font loads');
   assert.ok((await page.locator('.atlas-new-home').evaluate(el=>getComputedStyle(el).fontFamily)).startsWith('Geist'),'homepage applies Geist');
@@ -244,7 +244,7 @@ try{
   await page.getByText('Combined contract typecheck failed',{exact:true}).waitFor();
   assert.equal(new URL(page.url()).searchParams.get('receipt'),'fixture-incompatible');
   checks.push('fixture graph opens the exact local sample receipt');
-  for(const route of ['/downloads/','/integrations/','/benchmarks/',...['getting-started','concepts','cli','integrations','opencrawl','security'].map(slug=>`/docs/${slug}/`)]){const response=await page.goto(base+route);assert.equal(response.status(),200);await page.locator('h1').waitFor();await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`mobile overflow: ${route}`);await page.setViewportSize({width:1440,height:1000});}
+  for(const route of ['/downloads/','/integrations/','/benchmarks/','/open-source/','/changelog/','/teams/','/security/','/manifesto/',...['getting-started','concepts','cli','integrations','opencrawl','security'].map(slug=>`/docs/${slug}/`)]){const response=await page.goto(base+route);assert.equal(response.status(),200);await page.locator('h1').waitFor();await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`mobile overflow: ${route}`);await page.setViewportSize({width:1440,height:1000});}
   checks.push('all new static routes load directly without 320px overflow');
   await page.goto(base+'/downloads/');
   await page.getByRole('note',{name:'Retention warning'}).getByText('atlas prune',{exact:true}).waitFor();
