@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-12-17T16:07:30.402Z",
-  "browser": "158.0.8127.107",
+  "executed_at": "2026-12-03T23:31:48.224Z",
+  "browser": "158.0.8127.89",
   "results": [
     {
       "route": "/",
@@ -16,128 +16,68 @@
       "theme": "dark",
       "violations": [],
       "incomplete": [
-        "color-contrast"
+        "aria-prohibited-attr"
       ]
     },
     {
       "route": "/docs/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/downloads/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/integrations/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/benchmarks/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/open-source/",
-      "theme": "dark",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/changelog/",
-      "theme": "dark",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/teams/",
-      "theme": "dark",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/security/",
-      "theme": "dark",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/manifesto/",
-      "theme": "dark",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/getting-started/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/concepts/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/cli/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/integrations/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/opencrawl/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/security/",
       "theme": "dark",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/dashboard/",
@@ -148,20 +88,17 @@
     {
       "route": "/dashboard/#Graph",
       "theme": "dark",
-      "violations": [],
-      "incomplete": []
+      "violations": []
     },
     {
       "route": "/dashboard/#Verification",
       "theme": "dark",
-      "violations": [],
-      "incomplete": []
+      "violations": []
     },
     {
       "route": "/dashboard/#Settings",
       "theme": "dark",
-      "violations": [],
-      "incomplete": []
+      "violations": []
     },
     {
       "route": "/",
@@ -177,128 +114,68 @@
       "theme": "light",
       "violations": [],
       "incomplete": [
-        "color-contrast"
+        "aria-prohibited-attr"
       ]
     },
     {
       "route": "/docs/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/downloads/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/integrations/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/benchmarks/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/open-source/",
-      "theme": "light",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/changelog/",
-      "theme": "light",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/teams/",
-      "theme": "light",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/security/",
-      "theme": "light",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
-    },
-    {
-      "route": "/manifesto/",
-      "theme": "light",
-      "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/getting-started/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/concepts/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/cli/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/integrations/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/opencrawl/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/docs/security/",
       "theme": "light",
       "violations": [],
-      "incomplete": [
-        "color-contrast"
-      ]
+      "incomplete": []
     },
     {
       "route": "/dashboard/",
@@ -309,20 +186,17 @@
     {
       "route": "/dashboard/#Graph",
       "theme": "light",
-      "violations": [],
-      "incomplete": []
+      "violations": []
     },
     {
       "route": "/dashboard/#Verification",
       "theme": "light",
-      "violations": [],
-      "incomplete": []
+      "violations": []
     },
     {
       "route": "/dashboard/#Settings",
       "theme": "light",
-      "violations": [],
-      "incomplete": []
+      "violations": []
     }
   ]
 }
