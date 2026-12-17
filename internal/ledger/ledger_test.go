@@ -100,7 +100,8 @@ func TestV3MigrationKeepsHistoryAndUnknownProvenance(t *testing.T) {
 	if e = s.Receipt("old", map[string]string{"verdict": "NOT_VERIFIED"}); e != nil {
 		t.Fatal(e)
 	}
-	if _, e = s.DB.Exec(`DROP TABLE graph_projections;
+	if _, e = s.DB.Exec(`DROP INDEX IF EXISTS idx_sessions_lookup;
+ DROP TABLE graph_projections;
  ALTER TABLE sessions DROP COLUMN observed_sha;
  ALTER TABLE graph_symbols DROP COLUMN commit_sha;
  ALTER TABLE graph_symbols DROP COLUMN analyzer_version;

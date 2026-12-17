@@ -209,6 +209,7 @@ CREATE INDEX IF NOT EXISTS idx_changesets_session ON changesets(session_id);
 CREATE INDEX IF NOT EXISTS idx_changesets_receipt ON changesets(receipt_id);
 CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
 CREATE INDEX IF NOT EXISTS idx_decisions_changeset ON decisions(changeset_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_lookup ON sessions(repo, branch_ref, observed_sha);
 PRAGMA user_version=5;`)
 		if e != nil {
 			tx.Rollback()
