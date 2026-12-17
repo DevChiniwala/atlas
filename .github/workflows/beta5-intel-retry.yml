@@ -1,0 +1,102 @@
+name: beta5-intel-draft-retry
+on:
+  push:
+    branches: [codex/atlas-beta5-intel-retry]
+permissions:
+  contents: read
+jobs:
+  qualify-intel:
+    if: >-
+      github.repository == 'DevChiniwala/atlas' && !github.event.repository.private &&
+      github.actor == 'DevChiniwala' && github.triggering_actor == 'DevChiniwala'
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      attestations: read
+    env:
+      RELEASE_TAG: v0.1.0-beta.5
+      RELEASE_SOURCE: d58e85dbb97205962584e4c81a14ecf7da3ee1f1
+      ATLAS_BROWSER_CHANNEL: bundled
+      NEXT_TELEMETRY_DISABLED: "1"
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/v0.1.0-beta.5
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.24.0"
+          package-manager-cache: false
+      - name: Verify the unchanged draft inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATLAS_CANDIDATE_ASSETS: ${{ runner.temp }}/atlas-candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_SOURCE"
+          node scripts/release-verify.mjs "$RELEASE_TAG"
+          repo=DevChiniwala/atlas
+          archive=atlas-0.1.0-beta.5-darwin-amd64.tar.gz
+          gh api "repos/$repo/releases/486201107" |
+            jq -e --arg tag "$RELEASE_TAG" --arg sha "$RELEASE_SOURCE" \
+              '.tag_name == $tag and .target_commitish == $sha and .draft and .prerelease and (.assets | length == 8)' >/dev/null
+          gh release download "$RELEASE_TAG" --repo "$repo" --dir "$ATLAS_CANDIDATE_ASSETS" \
+            --pattern "$archive" --pattern manifest.json --pattern SHA256SUMS
+          for name in "$archive" manifest.json SHA256SUMS; do
+            gh attestation verify "$ATLAS_CANDIDATE_ASSETS/$name" --repo "$repo" \
+              --signer-workflow "$repo/.github/workflows/release.yml" \
+              --source-ref "refs/tags/$RELEASE_TAG" --source-digest "$RELEASE_SOURCE" --deny-self-hosted-runners
+          done
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: go.sum
+      - uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        env:
+          LIMA_START_ARGS: --cpus 3 --memory 7
+        with:
+          version: v29.3.1
+          github-token: ''
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1, Apache-2.0
+        with:
+          version: v0.39.1
+          driver: docker
+          cache-binary: false
+      - name: Warm the pinned Linux x64 base images
+        timeout-minutes: 16
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker buildx inspect --bootstrap
+          while read -r image; do
+            [[ "$image" =~ @sha256:[a-f0-9]{64}$ ]]
+            docker pull --platform linux/amd64 "$image"
+          done < <(awk '/^FROM / {print $2}' scripts/verifier.Dockerfile)
+      - name: Verify the exact draft package
+        env:
+          DOCKER_BUILDKIT: "1"
+          BUILDKIT_PROGRESS: plain
+          ATLAS_CANDIDATE_ASSETS: ${{ runner.temp }}/atlas-candidate
+          ATLAS_CANDIDATE_REPORT: ${{ runner.temp }}/atlas-candidate-report.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@10.33.2
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm exec playwright install --only-shell chromium
+          baseline=atlas-0.1.0-beta.4-darwin-amd64.tar.gz
+          export ATLAS_BETA4_ARCHIVE="$RUNNER_TEMP/$baseline"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 \
+            "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.4/$baseline" \
+            --output "$ATLAS_BETA4_ARCHIVE"
+          pnpm test:package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beta-candidate-darwin-amd64
+          path: ${{ runner.temp }}/atlas-candidate-report.json
+          if-no-files-found: error
+          retention-days: 14
