@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { Icon } from './components/DashboardIcon';
+import CommandPalette from './components/CommandPalette';
 import LiveChecks from './components/LiveChecks';
 import PolicyView from './components/PolicyView';
 import OverviewTab from './components/OverviewTab';
@@ -96,6 +97,12 @@ function Workspace({
               </>
             )}
           </div>
+          <CommandPalette
+            sections={Object.keys(descriptions)}
+            receipts={loading ? [] : state.receipts}
+            showSection={setTab}
+            openReceipt={openReceipt}
+          />
           <span
             className="atlas-mode-pill"
             data-error={!!ledger.error}
