@@ -9,3 +9,7 @@ web/out/
 *.tsbuildinfo
 /docs/evidence/benchmark-latest.json
 /docs/evidence/ci-proof/
+.env
+.env.*
+*.pem
+*.key
