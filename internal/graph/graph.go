@@ -293,7 +293,7 @@ func (svc *Service) ReceiptCoverage(symbolPath, symbolName string) ([]CoverageRe
 	}
 	defer rows.Close()
 
-	var result []CoverageReceipt
+	result := []CoverageReceipt{}
 	for rows.Next() {
 		var cr CoverageReceipt
 		var payload []byte
