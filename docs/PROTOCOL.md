@@ -198,7 +198,7 @@ ephemeral ports so an existing user preview is left running.
 - GET `/api/v1/jobs/ID`: job state and eventual receipt.
 - POST `/api/v1/jobs/ID/cancel`: requests cancellation. Only one verifier runs at a time; jobs are retained in bounded process memory.
 
-API jobs are not durable across server restarts; receipts/events are durable. Authenticated API requests are limited to 120 per minute per server. Policy, report and receipt shapes are defined in pkg/protocol/contracts.schema.json and checked against real recorded receipts. Runtime checks additionally enforce approval, ref freshness, unique check names and executable paths; a schema-valid receipt alone never authorizes landing. The stdio MCP server exposes `atlas_status`, `atlas_preflight`, and `atlas_verify` tools. Verify requires a pre-approved container policy, is not read-only annotated, and has a 10-minute timeout. Argument injection is rejected.
+API jobs are not durable across server restarts; receipts/events are durable. Authenticated API requests are limited to 120 per minute per server. Policy, report and receipt shapes are defined in pkg/protocol/contracts.schema.json and checked against real recorded receipts. Runtime checks additionally enforce approval, ref freshness, unique check names and executable paths; a schema-valid receipt alone never authorizes landing. The stdio MCP server exposes status, preflight, verification, doctor, graph, branch inspection, receipt lookup, and two advisory task operations. Graph and inspection can initialize or migrate the local ledger. Verification requires a pre-approved container policy and has a 10-minute timeout. Arguments are validated before dispatch.
 
 ### Review and recovery in the dashboard
 

@@ -35,3 +35,16 @@ A claim is acquired only when absent, released or expired. Acquire increments it
 Static classification is independent from the gate: TEXTUAL_CONFLICT and CONTRACT_BREAK indicate deterministic evidence; UNKNOWN means insufficient supported analysis; NO_DETECTED_CONFLICT is absence of a detected problem, not safety. The separate intent conflicts command reports advisory POTENTIAL_SEMANTIC_CONFLICT for overlapping latest intents.
 
 A verification starts NOT_VERIFIED. Any absent/failed-to-start/timed-out/cancelled check cannot transition to PASS. A required check failure gives FAIL; static contract blockers also prevent acceptance. PASS requires all declared checks plus supported static analysis. A receipt is immutable and bound to the candidate. Landing validates that receipt against current inputs/policy/target, then uses Git CAS; receipt reuse after the target moves fails. Jobs can be running, completed, failed or cancelled and are ephemeral; receipt/event records persist.
+
+## Ledger schema upgrades
+
+Schema 5 adds indexes to the existing schema 4 tables in one transaction.
+A failed index migration leaves the ledger at schema 4. A successful
+migration retains approvals, events and receipts.
+
+Keep a consistent backup of the Git common directory's `atlas` state
+directory before moving from schema 4 to schema 5. Stop ATLAS processes
+using the repository before copying or restoring the state directory.
+To return to a schema 4 binary, preserve the migrated directory and
+restore the pre-upgrade copy. The restored ledger reflects the backup
+time. The older CLI rejects the schema 5 database.

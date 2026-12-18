@@ -145,7 +145,7 @@ try {
   }
   const doctor = JSON.parse(run(executable, ["doctor"], temp));
   const mcp = JSON.parse(run(process.execPath, ["scripts/mcp-smoke.mjs"], temp));
-  assert.equal(mcp.checks, 7); assert.equal(mcp.completed, true);
+  assert.equal(mcp.checks, 9); assert.equal(mcp.completed, true);
   const context = JSON.parse(run(process.execPath,["scripts/context-smoke.mjs"],temp));
   assert.equal(context.checks,9);
   assert.equal(context.classification,"CONTRACT_BREAK");
