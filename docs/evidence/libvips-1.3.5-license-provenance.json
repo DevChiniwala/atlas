@@ -1,0 +1,113 @@
+{
+  "version": "1.3.5",
+  "packages": [
+    {
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "integrity": "sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/darwin-arm64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "5dd6d3c034f925604681d49b7bedc71bd08dcf3d0cfc6d16b9f0569497d700dc",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-darwin-x64",
+      "integrity": "sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/darwin-x64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "986086beb25bd1b05712a2a0689a64f2e422ae5d7f0d9e46dad44fba3f9a13ff",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linux-arm64",
+      "integrity": "sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linux-arm64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "bdf6919b0ffd7dcd31907ca49f520f26e8543825e0358f51b9036fed428eddb6",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linux-arm",
+      "integrity": "sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm/-/sharp-libvips-linux-arm-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linux-arm/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "d2fbff9f36a84a34bd77255a844ae61de18688b15e0b7bd0a41c0c30391660d7",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "integrity": "sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linux-ppc64/-/sharp-libvips-linux-ppc64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linux-ppc64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "6fb8b7207acc691c55856a65207571da154ee155b163992f2e7d88620ca55194",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "integrity": "sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64/-/sharp-libvips-linux-riscv64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linux-riscv64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "cd5163af4e88135a82f0cd0b94bbd331e0eff4e5e47d8b5c0d97a55b0dfccfcd",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linux-s390x",
+      "integrity": "sha512-euEyiYAiYzQsQaMiD2ozdHIhv6z7zpQAQ/+DF4U+rK+WX5O/HOtoUG4gzE9RDG3SnH14fjmb0doIETOmSXIXnQ==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linux-s390x/-/sharp-libvips-linux-s390x-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linux-s390x/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "517dabfb009423898c6aa79a632b7b2110857e0e5c4889c5c1cf85c239270cf3",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linux-x64",
+      "integrity": "sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linux-x64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "b4fb1a9f5909cfd58edb4177c2028ce3033cf8651aef740a554c1dc58b3c5ee3",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "integrity": "sha512-9HL8D3phclHet2O7tYDc2iCvXWwK53K2Aq8vAhyRP0sGlaaPkNrjPSIHB0Zv70OV/k2XEOfM/R/TOQZf5YqTuA==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-arm64/-/sharp-libvips-linuxmusl-arm64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linuxmusl-arm64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "1671df5758d1976c073b74d853d5267b286cac16a6492e912afb90b1e3d81be5",
+      "included_license_files": []
+    },
+    {
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "integrity": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==",
+      "archive": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz",
+      "source_manifest": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/npm/linuxmusl-x64/package.json",
+      "license": "LGPL-3.0-or-later",
+      "readme_sha256": "df733be80a44f45878f212d7f0859ffd18fbdd8ed988b5226663487732aa1c1c",
+      "included_license_files": []
+    }
+  ],
+  "native_binary_distributed": false,
+  "files": [
+    {
+      "name": "sharp-libvips-1.3.5-THIRD-PARTY-NOTICES.md",
+      "url": "https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.5/THIRD-PARTY-NOTICES.md",
+      "sha256": "6f0d5086e3bcbee12bcdacf5878b31d1104002aeecaeb241d3fff466108082fe"
+    },
+    {
+      "name": "GNU-LGPL-3.0.txt",
+      "url": "https://www.gnu.org/licenses/lgpl-3.0.txt",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    {
+      "name": "GNU-GPL-3.0.txt",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  ]
+}

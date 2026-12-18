@@ -1,5 +1,9 @@
 # Implementation status
 
+## Next.js dependency update
+
+PR #59 pins [Next.js 16.5.3](https://github.com/vercel/next.js/releases/tag/v16.5.3), which includes the December 2026 security fixes. Its pinned Sharp dependency carries a [v1.3.5 license record](evidence/libvips-1.3.5-license-provenance.json) for all ten locked libvips distributions and retains the upstream notice table. The release draft remains bound to its original protected source.
+
 ## Website V3 review fixes
 
 [PR #62](https://github.com/DevChiniwala/atlas/pull/62) adds Website V3 and
