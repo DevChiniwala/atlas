@@ -19,6 +19,7 @@ import (
 	"github.com/DevChiniwala/atlas/internal/gitops"
 	"github.com/DevChiniwala/atlas/internal/graph"
 	"github.com/DevChiniwala/atlas/internal/ledger"
+	"github.com/DevChiniwala/atlas/internal/verification"
 )
 
 type Server struct {
@@ -32,7 +33,13 @@ type Server struct {
 	jobs          map[string]*Job
 	requestWindow time.Time
 	requestCount  int
+	running       sync.WaitGroup
+	stopping      bool
 }
+
+// A cancelled verification job still has to remove its container and scratch
+// candidate. Shutdown waits this long for that cleanup before the process exits.
+const jobCleanupTimeout = 30 * time.Second
 
 func (s *Server) Handler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -213,18 +220,67 @@ func Serve(ctx context.Context, r gitops.Repository, s *ledger.Store, web string
 	}
 	server := &Server{Repo: r, Store: s, Token: rand.Text(), Host: listener.Addr().String(), Web: filepath.Clean(web), Context: ctx}
 	fmt.Printf("Local dashboard: http://%s/dashboard/#token=%s\n", server.Host, server.Token)
-	httpServer := &http.Server{Handler: server.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16384}
+	return server.serve(ctx, listener)
+}
+
+func (s *Server) serve(ctx context.Context, listener net.Listener) error {
+	httpServer := &http.Server{Handler: s.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16384}
+	lifetime, stop := context.WithCancel(ctx)
+	defer stop()
+	stopped := make(chan struct{})
 	go func() {
-		<-ctx.Done()
+		defer close(stopped)
+		<-lifetime.Done()
 		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		httpServer.Shutdown(shutdown)
 	}()
-	e = httpServer.Serve(listener)
+	e := httpServer.Serve(listener)
+	stop()
+	// Serve returns as soon as Shutdown starts. Let it finish, then let
+	// cancelled jobs clean up before the caller closes the ledger and exits.
+	<-stopped
+	if !s.waitForJobs(jobCleanupTimeout) {
+		fmt.Fprintln(os.Stderr, "Verification cleanup did not finish; atlas recover reports leftover containers and scratch directories.")
+	}
 	if e == http.ErrServerClosed {
 		return nil
 	}
 	return e
+}
+
+// startJob runs a previously reserved job after its admission handler replies.
+func (s *Server) startJob(ctx context.Context, job *Job, run func() (verification.Receipt, error)) {
+	go func() {
+		defer s.running.Done()
+		s.runVerificationJob(ctx, job, run)
+	}()
+}
+
+// waitForJobs reports whether every running job finished within the limit.
+func (s *Server) waitForJobs(limit time.Duration) bool {
+	// No job is tracked after this point, so Add never runs concurrently with Wait.
+	s.mu.Lock()
+	s.stopping = true
+	for _, job := range s.jobs {
+		if job.State == "running" {
+			job.cancel()
+		}
+	}
+	s.mu.Unlock()
+	done := make(chan struct{})
+	go func() {
+		s.running.Wait()
+		close(done)
+	}()
+	timer := time.NewTimer(limit)
+	defer timer.Stop()
+	select {
+	case <-done:
+		return true
+	case <-timer.C:
+		return false
+	}
 }
 func dashboardAddress(raw string) (string, error) {
 	if raw == "" {
