@@ -1,0 +1,70 @@
+name: beta5-apple-docker-probe
+on:
+  push:
+    branches: [codex/atlas-beta5-apple-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  local-arm64-docker:
+    if: >-
+      github.repository == 'DevChiniwala/atlas' && !github.event.repository.private &&
+      github.actor == 'DevChiniwala' && github.triggering_actor == 'DevChiniwala'
+    runs-on: macos-15
+    timeout-minutes: 28
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: Prepare the ARM64 macOS runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Darwin
+          test "$(uname -m)" = arm64
+          printf 'Host hypervisor support: %s\n' "$(sysctl -n kern.hv_support || true)"
+          if ! command -v qemu-system-aarch64 >/dev/null; then
+            brew install qemu
+          fi
+          qemu-system-aarch64 --version | sed -n '1p'
+          qemu-system-aarch64 -accel help | grep -x tcg
+          work="$(mktemp -d "$RUNNER_TEMP/atlas-lima.XXXXXXXX")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --retry 3 --output "$work/lima.tgz" \
+            https://github.com/lima-vm/lima/releases/download/v2.3.0/lima-2.3.0-Darwin-arm64.tar.gz
+          (cd "$work" && echo 'b7af444bd8f91d3c307477e562f2cf3bd7595d62b9429185e4fa841563578cfc  lima.tgz' | shasum -a 256 -c -)
+          tar -xzf "$work/lima.tgz" -C "$work"
+          "$work/bin/limactl" --version
+          printf '%s\n' "$work/bin" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/.lima/_config"
+          (set -o noclobber; cat > "$HOME/.lima/_config/override.yaml" <<'EOF'
+          vmType: qemu
+          mountType: 9p
+          disk: 12GiB
+          EOF
+          )
+      - name: Start the local Linux ARM64 engine
+        uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        env:
+          LIMA_START_ARGS: --cpus 2 --memory 4
+          LIMA_START_TIMEOUT: 16m
+        with:
+          version: v29.3.1
+          github-token: ''
+      - name: Test a bounded network-isolated ARM64 container
+        shell: bash
+        run: |
+          set -euo pipefail
+          limactl list --json | jq -e 'select(.vmType == "qemu" and .arch == "aarch64") | {vmType, arch, status}'
+          socket="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"
+          [[ "$socket" == unix:///* ]]
+          test -S "${socket#unix://}"
+          docker info --format '{{json .}}' |
+            jq -e 'select(.OSType == "linux" and (.Architecture == "aarch64" or .Architecture == "arm64") and .MemoryLimit and .SwapLimit and .CpuCfsQuota and .PidsLimit) | {OSType, Architecture, ServerVersion}'
+          image='node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070'
+          docker pull --platform linux/arm64 "$image"
+          docker run --rm --pull never --platform linux/arm64 --network none \
+            --read-only --memory 128m --memory-swap 128m --cpus 1 --pids-limit 64 \
+            --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 "$image" \
+            node -e 'require("node:assert/strict").deepEqual([process.platform,process.arch,process.getuid()],["linux","arm64",65534])'
+          echo 'Local ARM64 Docker diagnostic passed. No beta archive was tested.' >> "$GITHUB_STEP_SUMMARY"
