@@ -9,9 +9,11 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestArchives(t *testing.T) {
+	expectedTimestamp := time.Date(1980, 1, 1, 0, 0, 0, 0, time.UTC)
 	stage := t.TempDir()
 	for name, contents := range map[string]string{"bin/atlas": "binary", "docs/licenses/example-LICENSE": "required copyright", "unicode/合同.txt": "contract"} {
 		p := filepath.Join(stage, filepath.FromSlash(name))
@@ -45,6 +47,9 @@ func TestArchives(t *testing.T) {
 				}
 				defer r.Close()
 				for _, f := range r.File {
+					if !f.Modified.Equal(expectedTimestamp) {
+						t.Fatalf("unexpected ZIP timestamp for %s: %s", f.Name, f.Modified)
+					}
 					input, e := f.Open()
 					if e != nil {
 						t.Fatal(e)

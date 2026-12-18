@@ -1,5 +1,20 @@
 # ATLAS coordination handoff
 
+## Beta.6 launch integration
+
+[PR #65](https://github.com/DevChiniwala/atlas/pull/65) merged six reviewed
+PRs at `6276523ce0004caf2cf3d4f0d1f4b9cb5e17acd7`. Its tree matches the
+four [passing protected checks](https://github.com/DevChiniwala/atlas/actions/runs/50353862148).
+The beta.5 draft and tag remain preserved. The owner authorized replacing
+that draft with beta.6.
+
+[PR #61](https://github.com/DevChiniwala/atlas/pull/61) carries the foundation
+repair and beta.6 metadata. It includes the serialized schema 5 migration,
+MCP operations, graph response fixes, pinned lint and retained notices.
+Before tagging, require a green protected merge and verify the exact source
+with the [release runbook](docs/BETA_RELEASE_RUNBOOK.md). The tag only
+prepares a draft. Promotion still requires all five fresh platform reports.
+
 ## Local dashboard and verification on 2026-12-16
 
 **Start here.** The public downloads still contain beta.4. Avoid `atlas prune`

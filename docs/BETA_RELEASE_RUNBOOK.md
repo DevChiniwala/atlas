@@ -11,6 +11,10 @@ on the next candidate. Validate the existing public site with the
 
 ### Prepare and verify the replacement draft
 
+Beta.6 supersedes the unpublished beta.5 draft. Keep its tag and archive
+history intact. Use only evidence tied to the beta.6 commit and archive
+checksums when qualifying beta.6.
+
 Before tagging, approve release notes for the selected version. The tag workflow
 builds, attests and uploads the eight candidate files to a GitHub draft. The
 draft stays private. Share only the matching archive, manifest, checksum list

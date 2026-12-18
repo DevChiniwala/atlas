@@ -91,9 +91,8 @@ func writeArchive(source, output, format string) (err error) {
 		}
 		var writer io.Writer
 		if zw != nil {
-			h := &zip.FileHeader{Name: name, Method: zip.Deflate}
+			h := &zip.FileHeader{Name: name, Method: zip.Deflate, Modified: epoch.UTC()}
 			h.SetMode(fs.FileMode(mode))
-			h.SetModTime(epoch)
 			writer, e = zw.CreateHeader(h)
 		} else {
 			e = tw.WriteHeader(&tar.Header{Name: name, Mode: mode, Size: details.Size(), ModTime: epoch, Typeflag: tar.TypeReg, Format: tar.FormatPAX})

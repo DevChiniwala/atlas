@@ -1,5 +1,24 @@
 # Third-party notices
 
+## Foundation lint tools
+
+ESLint 10.16.0 and @eslint/js 10.0.1 are MIT-licensed development tools. The
+dependency inventory retains their bundled notices. Three pinned transitive
+packages omit a standalone notice in the npm archive.
+
+- @humanfs/types 0.15.0 uses the Apache-2.0 license from the matching
+  [HumanFS source revision](https://github.com/humanwhocodes/humanfs/blob/85069f193cbacc371c3beb649ce746f8c5a493be/packages/core/LICENSE).
+- imurmurhash 0.1.4 carries its complete MIT terms in the installed README.
+  The inventory retains the original notice text and both authors' credit.
+- natural-compare 1.4.0 retains the MIT terms named in its installed README
+  and its version-specific author notice. The downloaded terms match the
+  [author's upstream LICENSE](https://github.com/litejs/natural-compare-lite/blob/main/LICENSE).
+
+[Golangci-lint 2.16.0](https://github.com/golangci/golangci-lint/releases/tag/v2.16.0)
+is a separate build-time tool. CI verifies its upstream Linux archive
+checksum before running it. ATLAS distribution archives contain no linter
+binary. For its terms, see the [pinned upstream license](https://github.com/golangci/golangci-lint/blob/v2.16.0/LICENSE).
+
 ## Homepage typeface
 
 The homepage self-hosts the unmodified Geist Sans variable WOFF2 distributed

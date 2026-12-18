@@ -1,5 +1,20 @@
 # Implementation status
 
+## Beta.6 preparation
+
+[PR #65](https://github.com/DevChiniwala/atlas/pull/65) integrated the six
+green launch changes through protected CI. The protected merge matches the
+tested tree. The foundation repair adds a concurrent schema 5 upgrade,
+empty graph response arrays, expanded MCP commands, and pinned Go and
+JavaScript lint checks. The package notice inventory includes the new
+development dependencies. See [PR #61](https://github.com/DevChiniwala/atlas/pull/61)
+for the current checks for this revision.
+
+Beta.5 remains unpublished as a historical candidate. Beta.6 requires
+a clean protected commit, an attested draft, and fresh reports for Windows
+x64, Linux x64, Linux ARM64, Intel macOS and Apple silicon before promotion.
+The public release and website still reference beta.4.
+
 ## Next.js dependency update
 
 PR #59 pins [Next.js 16.5.3](https://github.com/vercel/next.js/releases/tag/v16.5.3), which includes the December 2026 security fixes. Its pinned Sharp dependency carries a [v1.3.5 license record](evidence/libvips-1.3.5-license-provenance.json) for all ten locked libvips distributions and retains the upstream notice table. The release draft remains bound to its original protected source.

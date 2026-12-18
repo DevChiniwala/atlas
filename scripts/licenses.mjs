@@ -91,16 +91,22 @@ for (const record of records.filter((r) => !r.notices.length)) {
     }
   }
 }
+const supplementalNotices = new Map([
+  ["@humanfs/types@0.15.0", ["humanfs_types-0.15.0-LICENSE"]],
+  ["imurmurhash@0.1.4", ["imurmurhash-0.1.4-LICENSE"]],
+  [
+    "natural-compare@1.4.0",
+    ["natural-compare-1.4.0-LICENSE", "natural-compare-1.4.0-NOTICE"],
+  ],
+]);
 for (const record of records.filter((r) => !r.notices.length)) {
-  const file = ["puppeteer-core", "@puppeteer/browsers"].includes(record.name)
-    ? "puppeteer-LICENSE"
-    : record.name === "speedline-core"
-      ? "speedline-LICENSE"
-      : null;
-  if (file && fs.existsSync(path.join(dest, file))) {
-    record.notices = [file];
-    record.notice_source =
-      "Versioned upstream repository license; see THIRD_PARTY_NOTICES.md";
+  let files = supplementalNotices.get(`${record.name}@${record.version}`);
+  if (["puppeteer-core", "@puppeteer/browsers"].includes(record.name))
+    files = ["puppeteer-LICENSE"];
+  else if (record.name === "speedline-core") files = ["speedline-LICENSE"];
+  if (files?.every((file) => fs.existsSync(path.join(dest, file)))) {
+    record.notices = files;
+    record.notice_source = "Retained upstream notice, see THIRD_PARTY_NOTICES.md";
   }
 }
 records.sort((a, b) => a.name.localeCompare(b.name));

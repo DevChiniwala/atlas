@@ -111,7 +111,7 @@ export function validatePublishedManifest(
   const lines = sums
     .trim()
     .split(/\r?\n/)
-    .map((line) => line.match(/^([a-f0-9]{64})  ([a-zA-Z0-9._-]+)$/));
+    .map((line) => line.match(/^([a-f0-9]{64}) {2}([a-zA-Z0-9._-]+)$/));
   if (
     lines.some((line) => !line) ||
     lines.filter((line) => line[2] === pkg.archive).length !== 1 ||

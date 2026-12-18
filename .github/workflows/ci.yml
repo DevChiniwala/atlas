@@ -35,6 +35,21 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: go test -race ./...
       - run: go vet ./...
+      - name: Lint Go with the pinned Go 1.27-compatible analyzer
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/golangci-lint-2.16.0-linux-amd64.tar.gz"
+          binary="$RUNNER_TEMP/atlas-golangci-lint"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+            https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz \
+            --output "$archive"
+          echo "9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758  $archive" | sha256sum --check
+          tar -xOzf "$archive" golangci-lint-2.16.0-linux-amd64/golangci-lint > "$binary"
+          chmod +x "$binary"
+          "$binary" run --config .golangci.yml ./...
+      - run: pnpm lint:js
       - run: go build -o bin/atlas${{ runner.os == 'Windows' && '.exe' || '' }} ./cmd/atlas
       - run: pnpm test
       - run: node scripts/mcp-smoke.mjs

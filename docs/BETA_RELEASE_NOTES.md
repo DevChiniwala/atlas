@@ -1,4 +1,4 @@
-# ATLAS v0.1.0-beta.5
+# ATLAS v0.1.0-beta.6
 
 This corrective beta protects local history, checks the exact commits reviewed
 in the dashboard, and guides new users through offline conflict detection
@@ -9,10 +9,22 @@ before Docker verification.
 **Avoid `atlas prune` on beta.4, even with `--dry-run`.** Beta.4 can delete
 eligible local ledger history during a preview. Keep your project ledger and
 Git common directory intact and extract the new archive in a separate directory.
-A preview in beta.5 leaves retained records unchanged. Applying cleanup is a
+A preview in beta.6 leaves retained records unchanged. Applying cleanup is a
 separate explicit action. An upgrade cannot restore deleted records.
 
 ## Changes
+
+- Website V3 adds onboarding pages and a more navigable local dashboard with
+  a timeline, command palette, and receipt details. Its public demo is labeled
+  as a fixture and uses no model account.
+- Local coordination compares intents on active tasks. SQLite serializes
+  concurrent writes and upgrades older ledgers to schema 5, which adds query
+  indexes. Dashboard shutdown waits for admitted verification jobs to cancel
+  and clean up within a bounded window.
+- The local MCP interface adds doctor, graph, inspection, receipt, and
+  task operations. Those operations use the CLI's local policy and state.
+  The beta.5 draft remains unpublished. Beta.6 requires fresh qualification
+  on its own archives.
 
 - Receipt lookup, dashboard summaries, graph coverage and staging validate the
   receipt ID and digest before using evidence. Earlier receipts stay readable.
@@ -52,7 +64,7 @@ then runs offline in disposable Git repositories. Expect `CONTRACT_BREAK`
 and `NO_DETECTED_CONFLICT` with `NOT_VERIFIED` receipts.
 
 For executed verification, follow the
-[verification guide](https://github.com/DevChiniwala/atlas/blob/v0.1.0-beta.5/README.md#verify-an-exact-candidate-in-an-isolated-container)
+[verification guide](https://github.com/DevChiniwala/atlas/blob/v0.1.0-beta.6/README.md#verify-an-exact-candidate-in-an-isolated-container)
 to build the local Linux verifier image and run the combined fixture. Require
 an explicitly approved verification policy before running checks on your own
 project. Missing, skipped or failed checks cannot produce a PASS receipt.
@@ -61,7 +73,7 @@ project. Missing, skipped or failed checks cannot produce a PASS receipt.
 
 The release process requires the exact attested draft archives to pass the
 offline, Docker, beta.4 upgrade and dashboard checks on five native targets.
-See the [release runbook](https://github.com/DevChiniwala/atlas/blob/v0.1.0-beta.5/docs/BETA_RELEASE_RUNBOOK.md)
+See the [release runbook](https://github.com/DevChiniwala/atlas/blob/v0.1.0-beta.6/docs/BETA_RELEASE_RUNBOOK.md)
 for the evidence and attestation procedure. Build provenance describes the
 distributed files. Each project needs its own verification before landing.
 

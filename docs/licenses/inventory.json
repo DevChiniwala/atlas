@@ -8,6 +8,86 @@
     ]
   },
   {
+    "name": "@cacheable/memory",
+    "version": "2.2.0",
+    "license": "MIT",
+    "notices": [
+      "cacheable_memory-2.2.0-LICENSE"
+    ]
+  },
+  {
+    "name": "@cacheable/utils",
+    "version": "2.5.0",
+    "license": "MIT",
+    "notices": [
+      "cacheable_utils-2.5.0-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint-community/eslint-utils",
+    "version": "4.10.1",
+    "license": "MIT",
+    "notices": [
+      "eslint-community_eslint-utils-4.10.1-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint-community/regexpp",
+    "version": "4.12.4",
+    "license": "MIT",
+    "notices": [
+      "eslint-community_regexpp-4.12.4-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/config-array",
+    "version": "0.23.7",
+    "license": "Apache-2.0",
+    "notices": [
+      "eslint_config-array-0.23.7-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/config-helpers",
+    "version": "0.7.0",
+    "license": "Apache-2.0",
+    "notices": [
+      "eslint_config-helpers-0.7.0-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/core",
+    "version": "1.2.1",
+    "license": "Apache-2.0",
+    "notices": [
+      "eslint_core-1.2.1-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/js",
+    "version": "10.0.1",
+    "license": "MIT",
+    "notices": [
+      "eslint_js-10.0.1-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/object-schema",
+    "version": "3.0.5",
+    "license": "Apache-2.0",
+    "notices": [
+      "eslint_object-schema-3.0.5-LICENSE"
+    ]
+  },
+  {
+    "name": "@eslint/plugin-kit",
+    "version": "0.7.3",
+    "license": "Apache-2.0",
+    "notices": [
+      "eslint_plugin-kit-0.7.3-LICENSE"
+    ]
+  },
+  {
     "name": "@formatjs/ecma402-abstract",
     "version": "2.3.6",
     "license": "MIT",
@@ -56,6 +136,47 @@
     ]
   },
   {
+    "name": "@humanfs/core",
+    "version": "0.19.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "humanfs_core-0.19.2-LICENSE"
+    ]
+  },
+  {
+    "name": "@humanfs/node",
+    "version": "0.16.8",
+    "license": "Apache-2.0",
+    "notices": [
+      "humanfs_node-0.16.8-LICENSE"
+    ]
+  },
+  {
+    "name": "@humanfs/types",
+    "version": "0.15.0",
+    "license": "Apache-2.0",
+    "notices": [
+      "humanfs_types-0.15.0-LICENSE"
+    ],
+    "notice_source": "Retained upstream notice, see THIRD_PARTY_NOTICES.md"
+  },
+  {
+    "name": "@humanwhocodes/module-importer",
+    "version": "1.0.1",
+    "license": "Apache-2.0",
+    "notices": [
+      "humanwhocodes_module-importer-1.0.1-LICENSE"
+    ]
+  },
+  {
+    "name": "@humanwhocodes/retry",
+    "version": "0.4.3",
+    "license": "Apache-2.0",
+    "notices": [
+      "humanwhocodes_retry-0.4.3-LICENSE"
+    ]
+  },
+  {
     "name": "@img/colour",
     "version": "1.1.0",
     "license": "MIT",
@@ -85,6 +206,22 @@
     "license": "MIT",
     "notices": [
       "jridgewell_sourcemap-codec-1.6.0-LICENSE"
+    ]
+  },
+  {
+    "name": "@keyv/bigmap",
+    "version": "1.3.1",
+    "license": "MIT",
+    "notices": [
+      "keyv_bigmap-1.3.1-LICENSE"
+    ]
+  },
+  {
+    "name": "@keyv/serialize",
+    "version": "1.1.1",
+    "license": "MIT",
+    "notices": [
+      "keyv_serialize-1.1.1-LICENSE"
     ]
   },
   {
@@ -176,7 +313,7 @@
     "notices": [
       "puppeteer-LICENSE"
     ],
-    "notice_source": "Versioned upstream repository license; see THIRD_PARTY_NOTICES.md"
+    "notice_source": "Retained upstream notice, see THIRD_PARTY_NOTICES.md"
   },
   {
     "name": "@sentry/bundler-plugins",
@@ -243,6 +380,22 @@
     ]
   },
   {
+    "name": "@types/estree",
+    "version": "1.0.11",
+    "license": "MIT",
+    "notices": [
+      "types_estree-1.0.11-LICENSE"
+    ]
+  },
+  {
+    "name": "@types/json-schema",
+    "version": "7.0.15",
+    "license": "MIT",
+    "notices": [
+      "types_json-schema-7.0.15-LICENSE"
+    ]
+  },
+  {
     "name": "@types/node",
     "version": "22.20.8",
     "license": "MIT",
@@ -275,11 +428,35 @@
     ]
   },
   {
+    "name": "acorn",
+    "version": "8.19.2",
+    "license": "MIT",
+    "notices": [
+      "acorn-8.19.2-LICENSE"
+    ]
+  },
+  {
+    "name": "acorn-jsx",
+    "version": "5.3.2",
+    "license": "MIT",
+    "notices": [
+      "acorn-jsx-5.3.2-LICENSE"
+    ]
+  },
+  {
     "name": "ajv",
     "version": "8.20.0",
     "license": "MIT",
     "notices": [
       "ajv-8.20.0-LICENSE"
+    ]
+  },
+  {
+    "name": "ajv",
+    "version": "6.15.0",
+    "license": "MIT",
+    "notices": [
+      "ajv-6.15.0-LICENSE"
     ]
   },
   {
@@ -394,6 +571,14 @@
     "license": "MIT",
     "notices": [
       "bytes-3.1.2-LICENSE"
+    ]
+  },
+  {
+    "name": "cacheable",
+    "version": "2.5.0",
+    "license": "MIT",
+    "notices": [
+      "cacheable-2.5.0-LICENSE"
     ]
   },
   {
@@ -547,6 +732,14 @@
     "license": "MIT",
     "notices": [
       "decimal.js-10.6.0-LICENCE.md"
+    ]
+  },
+  {
+    "name": "deep-is",
+    "version": "0.1.4",
+    "license": "MIT",
+    "notices": [
+      "deep-is-0.1.4-LICENSE"
     ]
   },
   {
@@ -710,6 +903,70 @@
     ]
   },
   {
+    "name": "eslint",
+    "version": "10.16.0",
+    "license": "MIT",
+    "notices": [
+      "eslint-10.16.0-LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-scope",
+    "version": "9.1.3",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "eslint-scope-9.1.3-LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-visitor-keys",
+    "version": "3.4.3",
+    "license": "Apache-2.0",
+    "notices": [
+      "eslint-visitor-keys-3.4.3-LICENSE"
+    ]
+  },
+  {
+    "name": "eslint-visitor-keys",
+    "version": "5.0.1",
+    "license": "Apache-2.0",
+    "notices": [
+      "eslint-visitor-keys-5.0.1-LICENSE"
+    ]
+  },
+  {
+    "name": "espree",
+    "version": "11.2.0",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "espree-11.2.0-LICENSE"
+    ]
+  },
+  {
+    "name": "esquery",
+    "version": "1.7.0",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "esquery-1.7.0-license.txt"
+    ]
+  },
+  {
+    "name": "estraverse",
+    "version": "5.3.0",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "estraverse-5.3.0-LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "esutils",
+    "version": "2.0.3",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "esutils-2.0.3-LICENSE.BSD"
+    ]
+  },
+  {
     "name": "etag",
     "version": "1.8.1",
     "license": "MIT",
@@ -758,6 +1015,22 @@
     ]
   },
   {
+    "name": "fast-json-stable-stringify",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "fast-json-stable-stringify-2.1.0-LICENSE"
+    ]
+  },
+  {
+    "name": "fast-levenshtein",
+    "version": "2.0.6",
+    "license": "MIT",
+    "notices": [
+      "fast-levenshtein-2.0.6-LICENSE.md"
+    ]
+  },
+  {
     "name": "fast-uri",
     "version": "3.1.9",
     "license": "BSD-3-Clause",
@@ -766,11 +1039,43 @@
     ]
   },
   {
+    "name": "file-entry-cache",
+    "version": "11.1.5",
+    "license": "MIT",
+    "notices": [
+      "file-entry-cache-11.1.5-LICENSE"
+    ]
+  },
+  {
     "name": "finalhandler",
     "version": "2.1.1",
     "license": "MIT",
     "notices": [
       "finalhandler-2.1.1-LICENSE"
+    ]
+  },
+  {
+    "name": "find-up",
+    "version": "5.0.0",
+    "license": "MIT",
+    "notices": [
+      "find-up-5.0.0-license"
+    ]
+  },
+  {
+    "name": "flat-cache",
+    "version": "6.1.23",
+    "license": "MIT",
+    "notices": [
+      "flat-cache-6.1.23-LICENSE"
+    ]
+  },
+  {
+    "name": "flatted",
+    "version": "3.6.1",
+    "license": "ISC",
+    "notices": [
+      "flatted-3.6.1-LICENSE"
     ]
   },
   {
@@ -878,6 +1183,14 @@
     ]
   },
   {
+    "name": "glob-parent",
+    "version": "6.0.2",
+    "license": "ISC",
+    "notices": [
+      "glob-parent-6.0.2-LICENSE"
+    ]
+  },
+  {
     "name": "go-standard-library",
     "version": "1.27.5",
     "license": "BSD-3-Clause",
@@ -920,6 +1233,14 @@
     ]
   },
   {
+    "name": "hashery",
+    "version": "1.5.1",
+    "license": "MIT",
+    "notices": [
+      "hashery-1.5.1-LICENSE"
+    ]
+  },
+  {
     "name": "hasown",
     "version": "2.0.4",
     "license": "MIT",
@@ -933,6 +1254,22 @@
     "license": "MIT",
     "notices": [
       "hono-4.13.21-LICENSE"
+    ]
+  },
+  {
+    "name": "hookified",
+    "version": "1.15.1",
+    "license": "MIT",
+    "notices": [
+      "hookified-1.15.1-LICENSE"
+    ]
+  },
+  {
+    "name": "hookified",
+    "version": "2.2.0",
+    "license": "MIT",
+    "notices": [
+      "hookified-2.2.0-LICENSE"
     ]
   },
   {
@@ -960,12 +1297,29 @@
     ]
   },
   {
+    "name": "ignore",
+    "version": "5.3.2",
+    "license": "MIT",
+    "notices": [
+      "ignore-5.3.2-LICENSE-MIT"
+    ]
+  },
+  {
     "name": "image-ssim",
     "version": "0.2.0",
     "license": "MIT",
     "notices": [
       "image-ssim-0.2.0-LICENSE"
     ]
+  },
+  {
+    "name": "imurmurhash",
+    "version": "0.1.4",
+    "license": "MIT",
+    "notices": [
+      "imurmurhash-0.1.4-LICENSE"
+    ],
+    "notice_source": "Retained upstream notice, see THIRD_PARTY_NOTICES.md"
   },
   {
     "name": "inherits",
@@ -1013,6 +1367,22 @@
     "license": "MIT",
     "notices": [
       "is-docker-3.0.0-license"
+    ]
+  },
+  {
+    "name": "is-extglob",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "is-extglob-2.1.1-LICENSE"
+    ]
+  },
+  {
+    "name": "is-glob",
+    "version": "4.0.3",
+    "license": "MIT",
+    "notices": [
+      "is-glob-4.0.3-LICENSE"
     ]
   },
   {
@@ -1097,6 +1467,14 @@
   },
   {
     "name": "json-schema-traverse",
+    "version": "0.4.1",
+    "license": "MIT",
+    "notices": [
+      "json-schema-traverse-0.4.1-LICENSE"
+    ]
+  },
+  {
+    "name": "json-schema-traverse",
     "version": "1.0.0",
     "license": "MIT",
     "notices": [
@@ -1109,6 +1487,30 @@
     "license": "BSD-2-Clause",
     "notices": [
       "json-schema-typed-8.0.2-LICENSE.md"
+    ]
+  },
+  {
+    "name": "json-stable-stringify-without-jsonify",
+    "version": "1.0.1",
+    "license": "MIT",
+    "notices": [
+      "json-stable-stringify-without-jsonify-1.0.1-LICENSE"
+    ]
+  },
+  {
+    "name": "keyv",
+    "version": "5.6.0",
+    "license": "MIT",
+    "notices": [
+      "keyv-5.6.0-LICENSE"
+    ]
+  },
+  {
+    "name": "levn",
+    "version": "0.4.1",
+    "license": "MIT",
+    "notices": [
+      "levn-0.4.1-LICENSE"
     ]
   },
   {
@@ -1133,6 +1535,14 @@
     "license": "Apache-2.0",
     "notices": [
       "lighthouse-stack-packs-1.12.3-LICENSE"
+    ]
+  },
+  {
+    "name": "locate-path",
+    "version": "6.0.0",
+    "license": "MIT",
+    "notices": [
+      "locate-path-6.0.0-license"
     ]
   },
   {
@@ -1287,6 +1697,16 @@
     ]
   },
   {
+    "name": "natural-compare",
+    "version": "1.4.0",
+    "license": "MIT",
+    "notices": [
+      "natural-compare-1.4.0-LICENSE",
+      "natural-compare-1.4.0-NOTICE"
+    ],
+    "notice_source": "Retained upstream notice, see THIRD_PARTY_NOTICES.md"
+  },
+  {
     "name": "negotiator",
     "version": "1.1.0",
     "license": "MIT",
@@ -1343,6 +1763,14 @@
     ]
   },
   {
+    "name": "optionator",
+    "version": "0.9.4",
+    "license": "MIT",
+    "notices": [
+      "optionator-0.9.4-LICENSE"
+    ]
+  },
+  {
     "name": "oxc-parser",
     "version": "0.152.0",
     "license": "MIT",
@@ -1351,11 +1779,35 @@
     ]
   },
   {
+    "name": "p-limit",
+    "version": "3.1.0",
+    "license": "MIT",
+    "notices": [
+      "p-limit-3.1.0-license"
+    ]
+  },
+  {
+    "name": "p-locate",
+    "version": "5.0.0",
+    "license": "MIT",
+    "notices": [
+      "p-locate-5.0.0-license"
+    ]
+  },
+  {
     "name": "parseurl",
     "version": "1.3.3",
     "license": "MIT",
     "notices": [
       "parseurl-1.3.3-LICENSE"
+    ]
+  },
+  {
+    "name": "path-exists",
+    "version": "4.0.0",
+    "license": "MIT",
+    "notices": [
+      "path-exists-4.0.0-license"
     ]
   },
   {
@@ -1433,6 +1885,14 @@
     ]
   },
   {
+    "name": "prelude-ls",
+    "version": "1.2.1",
+    "license": "MIT",
+    "notices": [
+      "prelude-ls-1.2.1-LICENSE"
+    ]
+  },
+  {
     "name": "prettier",
     "version": "3.10.3",
     "license": "MIT",
@@ -1449,13 +1909,29 @@
     ]
   },
   {
+    "name": "punycode",
+    "version": "2.3.1",
+    "license": "MIT",
+    "notices": [
+      "punycode-2.3.1-LICENSE-MIT.txt"
+    ]
+  },
+  {
     "name": "puppeteer-core",
     "version": "25.18.1",
     "license": "Apache-2.0",
     "notices": [
       "puppeteer-LICENSE"
     ],
-    "notice_source": "Versioned upstream repository license; see THIRD_PARTY_NOTICES.md"
+    "notice_source": "Retained upstream notice, see THIRD_PARTY_NOTICES.md"
+  },
+  {
+    "name": "qified",
+    "version": "0.10.1",
+    "license": "MIT",
+    "notices": [
+      "qified-0.10.1-LICENSE"
+    ]
   },
   {
     "name": "qs",
@@ -1656,7 +2132,7 @@
     "notices": [
       "speedline-LICENSE"
     ],
-    "notice_source": "Versioned upstream repository license; see THIRD_PARTY_NOTICES.md"
+    "notice_source": "Retained upstream notice, see THIRD_PARTY_NOTICES.md"
   },
   {
     "name": "statuses",
@@ -1771,6 +2247,14 @@
     ]
   },
   {
+    "name": "type-check",
+    "version": "0.4.0",
+    "license": "MIT",
+    "notices": [
+      "type-check-0.4.0-LICENSE"
+    ]
+  },
+  {
     "name": "type-fest",
     "version": "5.10.0",
     "license": "(MIT OR CC0-1.0)",
@@ -1821,6 +2305,14 @@
     ]
   },
   {
+    "name": "uri-js",
+    "version": "4.4.1",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "uri-js-4.4.1-LICENSE"
+    ]
+  },
+  {
     "name": "vary",
     "version": "1.1.2",
     "license": "MIT",
@@ -1850,6 +2342,14 @@
     "license": "ISC",
     "notices": [
       "which-2.0.2-LICENSE"
+    ]
+  },
+  {
+    "name": "word-wrap",
+    "version": "1.2.5",
+    "license": "MIT",
+    "notices": [
+      "word-wrap-1.2.5-LICENSE"
     ]
   },
   {
@@ -1914,6 +2414,14 @@
     "license": "ISC",
     "notices": [
       "yargs-parser-22.0.0-LICENSE.txt"
+    ]
+  },
+  {
+    "name": "yocto-queue",
+    "version": "0.1.0",
+    "license": "MIT",
+    "notices": [
+      "yocto-queue-0.1.0-license"
     ]
   },
   {
