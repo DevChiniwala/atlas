@@ -260,10 +260,10 @@
   },
   {
     "name": "@types/react-dom",
-    "version": "19.2.3",
+    "version": "19.3.0",
     "license": "MIT",
     "notices": [
-      "types_react-dom-19.2.3-LICENSE"
+      "types_react-dom-19.3.0-LICENSE"
     ]
   },
   {
@@ -1434,10 +1434,10 @@
   },
   {
     "name": "prettier",
-    "version": "3.10.1",
+    "version": "3.10.3",
     "license": "MIT",
     "notices": [
-      "prettier-3.10.1-LICENSE"
+      "prettier-3.10.3-LICENSE"
     ]
   },
   {
