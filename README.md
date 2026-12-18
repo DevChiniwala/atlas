@@ -194,7 +194,7 @@ To analyze and verify your own repository (never modifies your active checkout; 
 | `atlas prune` (unreleased source only) | Preview old events and all unreferenced facts | See [retention](docs/PROTOCOL.md#local-retention) before applying. Beta.4 deletes immediately. |
 | `atlas agents list` / `install claude` / `run codex` | Inspect adapters, toggle Claude hooks (`--apply`), or run Codex NDJSON | Advisory observation only |
 | `atlas connect opencrawl` / `context ...` / `board ...` | Explicit consent-hashed OpenCrawl search & board reconciliation | Untrusted evidence only |
-| `atlas open` / `mcp` | Launch loopback dashboard (`127.0.0.1:7431`) or stdio MCP server | `mcp` exposes 3 tools (`server.mjs`) |
+| `atlas open` / `mcp` | Launch loopback dashboard (`127.0.0.1:7431`) or stdio MCP server | `mcp` exposes 9 tools (`server.mjs`) |
 
 </details>
 
@@ -268,7 +268,7 @@ Build the static Next.js dashboard once (`pnpm --filter @atlas/web build`), then
 | Surface | Details & Safety Controls | Reference |
 |---|---|---|
 | **Loopback REST API (17 routes)** | `GET /api/v1/{health,state,tasks,agents,changesets,decisions,branches,policy,receipts/:id,jobs/:id}`, `GET /api/v1/graph`, `GET /api/v1/graph/{affected,stale,coverage}`, `POST /api/v1/{preflight,verify,jobs/:id/cancel}` | [API Reference](docs/API_REFERENCE.md) |
-| **Stdio MCP Server** | `atlas mcp` exposes `atlas_status` (read-only), `atlas_preflight` (read-only, 60s), and `atlas_verify` (requires approved policy, 10m); rejects shell/argument injection | [`adapters/mcp/server.mjs`](adapters/mcp/server.mjs) |
+| **Stdio MCP Server** | `atlas mcp` exposes status, preflight, approved verification, diagnostics, graph and branch inspection, receipts, and advisory tasks | [`adapters/mcp/server.mjs`](adapters/mcp/server.mjs) |
 | **Agent Adapters** | Opt-in Claude Code hooks (`agents install claude [--apply]`) and explicit Codex wrapper (`agents run codex "prompt"`); advisory session projection only | [Agent Adapters](docs/AGENT_ADAPTERS.md) |
 | **OpenCrawl Context** | `context preview` → `context fetch --accept-context-sharing --expect HASH`; bounded to 5 redacted snippets (`trust_level: untrusted`), optional offline `--context-task` attach | [OpenCrawl Guide](docs/OPENCRAWL.md) |
 | **Board Reconciliation** | `board preview|prepare` → `board publish --expect HASH --accept-workspace-visibility` → `board reconcile` (`MATCH_OBSERVED` / `AMBIGUOUS` / `UNAVAILABLE`); zero automatic retries | [Board Guide](docs/BOARD_NOTIFICATIONS.md) |

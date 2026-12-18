@@ -1,6 +1,9 @@
 # Agent adapters
 
-The local MCP server exposes status, preflight and policy-gated verify. CLI
+The local MCP server exposes status, preflight, policy-gated verification,
+doctor, graph, branch inspection, receipt lookup, and advisory task creation
+and updates. Graph and inspection can initialize or migrate the local ledger.
+CLI
 reports must be JSON objects; malformed output and unexpected child failures
 return a fixed `isError` result without raw stdout/stderr. Expected conflict and
 NOT_VERIFIED reports remain structured results. Early branch validation rejects
