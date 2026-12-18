@@ -1,0 +1,163 @@
+name: beta5-apple-draft-qualification
+on:
+  push:
+    branches: [codex/atlas-beta5-apple-qualify]
+
+permissions:
+  contents: read
+
+jobs:
+  qualify-apple-silicon:
+    if: >-
+      github.repository == 'DevChiniwala/atlas' && !github.event.repository.private &&
+      github.actor == 'DevChiniwala' && github.triggering_actor == 'DevChiniwala'
+    runs-on: macos-15
+    timeout-minutes: 115
+    permissions:
+      contents: write
+      attestations: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      RELEASE_TAG: v0.1.0-beta.5
+      RELEASE_SOURCE: d58e85dbb97205962584e4c81a14ecf7da3ee1f1
+      ATLAS_BROWSER_CHANNEL: bundled
+      NEXT_TELEMETRY_DISABLED: "1"
+      GOTOOLCHAIN: local
+    steps:
+      - name: Prepare the ARM64 macOS runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Darwin
+          test "$(uname -m)" = arm64
+          printf 'Host hypervisor support: %s\n' "$(sysctl -n kern.hv_support || true)"
+          if ! command -v qemu-system-aarch64 >/dev/null; then
+            brew install qemu
+          fi
+          qemu-system-aarch64 --version | sed -n '1p'
+          qemu-system-aarch64 -accel help | grep -x tcg
+          work="$(mktemp -d "$RUNNER_TEMP/atlas-lima.XXXXXXXX")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --retry 3 --output "$work/lima.tgz" \
+            https://github.com/lima-vm/lima/releases/download/v2.3.0/lima-2.3.0-Darwin-arm64.tar.gz
+          (cd "$work" && echo 'b7af444bd8f91d3c307477e562f2cf3bd7595d62b9429185e4fa841563578cfc  lima.tgz' | shasum -a 256 -c -)
+          tar -xzf "$work/lima.tgz" -C "$work"
+          "$work/bin/limactl" --version
+          printf '%s\n' "$work/bin" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/.lima/_config"
+          (set -o noclobber; cat > "$HOME/.lima/_config/override.yaml" <<'EOF'
+          vmType: qemu
+          mountType: 9p
+          disk: 12GiB
+          EOF
+          )
+      - name: Start the local Linux ARM64 engine
+        uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        env:
+          LIMA_START_ARGS: --cpus 2 --memory 4
+          LIMA_START_TIMEOUT: 16m
+        with:
+          version: v29.3.1
+          github-token: ''
+      - name: Test a bounded network-isolated ARM64 container
+        shell: bash
+        run: |
+          set -euo pipefail
+          limactl list --json | jq -e 'select(.vmType == "qemu" and .arch == "aarch64") | {vmType, arch, status}'
+          socket="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"
+          [[ "$socket" == unix:///* ]]
+          test -S "${socket#unix://}"
+          docker info --format '{{json .}}' |
+            jq -e 'select(.OSType == "linux" and (.Architecture == "aarch64" or .Architecture == "arm64") and .MemoryLimit and .SwapLimit and .CpuCfsQuota and .PidsLimit) | {OSType, Architecture, ServerVersion}'
+          image='node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070'
+          docker pull --platform linux/arm64 "$image"
+          docker run --rm --pull never --platform linux/arm64 --network none \
+            --read-only --memory 128m --memory-swap 128m --cpus 1 --pids-limit 64 \
+            --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 "$image" \
+            node -e 'require("node:assert/strict").deepEqual([process.platform,process.arch,process.getuid()],["linux","arm64",65534])'
+          echo 'The local ARM64 Docker preflight passed.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/v0.1.0-beta.5
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.24.0"
+          package-manager-cache: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: go.sum
+      - name: Download and attest the original draft inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATLAS_CANDIDATE_ASSETS: ${{ runner.temp }}/atlas-candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_SOURCE"
+          node scripts/release-verify.mjs "$RELEASE_TAG"
+          repo=DevChiniwala/atlas
+          archive=atlas-0.1.0-beta.5-darwin-arm64.tar.gz
+          gh api "repos/$repo/releases/486201107" |
+            jq -e --arg tag "$RELEASE_TAG" --arg sha "$RELEASE_SOURCE" \
+              '.tag_name == $tag and .target_commitish == $sha and .draft and .prerelease and (.assets | length == 8)' >/dev/null
+          gh release download "$RELEASE_TAG" --repo "$repo" --dir "$ATLAS_CANDIDATE_ASSETS" \
+            --pattern "$archive" --pattern manifest.json --pattern SHA256SUMS
+          for name in "$archive" manifest.json SHA256SUMS; do
+            gh attestation verify "$ATLAS_CANDIDATE_ASSETS/$name" --repo "$repo" \
+              --signer-workflow "$repo/.github/workflows/release.yml" \
+              --source-ref "refs/tags/$RELEASE_TAG" --source-digest "$RELEASE_SOURCE" --deny-self-hosted-runners
+          done
+          (cd "$ATLAS_CANDIDATE_ASSETS" && echo "41fba42d759532e5b93955d8d6bd9444ddba0d2f48c5a25b6efc9d8b806880a7  $archive" | shasum -a 256 -c -)
+      - name: Install the pinned toolchain and warm the verifier images
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@10.33.2
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm exec playwright install --only-shell chromium
+          git show "$GITHUB_SHA:.github/atlas-apple-package-launcher.mjs" > "$RUNNER_TEMP/atlas-apple-package-launcher.mjs"
+          node "$RUNNER_TEMP/atlas-apple-package-launcher.mjs" --self-test
+          while read -r image; do
+            [[ "$image" =~ @sha256:[a-f0-9]{64}$ ]]
+            docker pull --platform linux/arm64 "$image"
+          done < <(awk '/^FROM / {print $2}' scripts/verifier.Dockerfile)
+      - name: Qualify the exact archive with unchanged checks
+        env:
+          DOCKER_BUILDKIT: "1"
+          BUILDKIT_PROGRESS: plain
+          ATLAS_CANDIDATE_ASSETS: ${{ runner.temp }}/atlas-candidate
+          ATLAS_CANDIDATE_REPORT: ${{ runner.temp }}/atlas-candidate-report.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=atlas-0.1.0-beta.4-darwin-arm64.tar.gz
+          export ATLAS_BETA4_ARCHIVE="$RUNNER_TEMP/$baseline"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 \
+            "https://github.com/DevChiniwala/atlas/releases/download/v0.1.0-beta.4/$baseline" \
+            --output "$ATLAS_BETA4_ARCHIVE"
+          export npm_execpath="$(npm root -g)/pnpm/bin/pnpm.cjs"
+          temporary_root="$(cd "$RUNNER_TEMP" && pwd -P)"
+          export TMPDIR="$(mktemp -d "$temporary_root/atlas-apple-qualification.XXXXXXXX")"
+          export TMP="$TMPDIR" TEMP="$TMPDIR"
+          node --input-type=module -e 'import assert from "node:assert/strict";
+            import fs from "node:fs"; import os from "node:os";
+            assert.equal(fs.realpathSync(os.tmpdir()), os.tmpdir());'
+          node "$RUNNER_TEMP/atlas-apple-package-launcher.mjs"
+          jq -e '.completed and .target == "darwin-arm64" and .engine_os == "linux" and .engine_arch == "arm64" and .browser.verdict == "PASS"' \
+            "$ATLAS_CANDIDATE_REPORT" >/dev/null
+          jq -n --arg kernel "$(uname -r)" --arg arch "$(uname -m)" \
+            --arg hypervisor "$(sysctl -n kern.hv_support || true)" --arg lima "$(limactl --version)" \
+            --arg qemu "$(qemu-system-aarch64 --version | sed -n '1p')" \
+            '{host_os:"darwin", host_arch:$arch, host_kernel:$kernel, hypervisor_support:$hypervisor, vm_driver:"qemu", lima:$lima, qemu:$qemu}' \
+            > "$RUNNER_TEMP/atlas-apple-runner.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beta-candidate-darwin-arm64
+          path: |
+            ${{ runner.temp }}/atlas-candidate-report.json
+            ${{ runner.temp }}/atlas-apple-runner.json
+          if-no-files-found: error
+          retention-days: 14
