@@ -1,0 +1,14 @@
+name: foundation-forward-port-ci
+on:
+  push:
+    branches: [codex/atlas-foundation-ci]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: >-
+      github.repository == 'DevChiniwala/atlas' && !github.event.repository.private &&
+      github.actor == 'DevChiniwala' && github.triggering_actor == 'DevChiniwala'
+    uses: ./.github/workflows/ci.yml
