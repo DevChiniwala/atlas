@@ -5,6 +5,11 @@
   "/downloads/",
   "/integrations/",
   "/benchmarks/",
+  "/open-source/",
+  "/changelog/",
+  "/teams/",
+  "/security/",
+  "/manifesto/",
   ...[
     "getting-started",
     "concepts",

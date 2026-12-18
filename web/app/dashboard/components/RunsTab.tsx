@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { PageWindow, usePageWindow } from './PageWindow';
 import ReceiptLink from './ReceiptLink';
+import SessionTimeline from './SessionTimeline';
 import { activeClaims } from '../activeClaims';
 import type { State, GraphView, GChangeset } from '../types';
 
@@ -42,6 +43,12 @@ export default function RunsTab({
   const range = usePageWindow([...filtered].reverse(), 10);
   return (
     <div className="atlas-runs-layout">
+      <SessionTimeline
+        sessions={sessions}
+        changesets={graph?.changesets ?? []}
+        receipts={state.receipts}
+        openReceipt={openReceipt}
+      />
       <section className="panel atlas-claims" aria-label="Active claims">
         <div className="atlas-panel-head">
           <h2>Active claims</h2>

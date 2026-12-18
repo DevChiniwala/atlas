@@ -79,6 +79,66 @@ function CopyID({ id }: { id: string }) {
   );
 }
 
+function ReceiptSlip({ receipt }: { receipt: Receipt }) {
+  const short = (value?: string) => (value ? value.slice(0, 12) : 'not recorded');
+  const refs = (receipt.report.refs ?? []).map((ref) => ref.replace(/^refs\/heads\//, ''));
+  const mark = receipt.verdict === 'PASS' ? '✓' : receipt.verdict === 'FAIL' ? '✕' : '◦';
+  return (
+    <figure className="atlas-slip" aria-label="Receipt summary">
+      <div className="atlas-slip-paper">
+        <div className="atlas-slip-row atlas-slip-title">
+          <span>ATLAS</span>
+          <span>Integration receipt</span>
+        </div>
+        <div className="atlas-slip-row">
+          <span>receipt</span>
+          <span>#{receipt.id}</span>
+        </div>
+        {receipt.created_at && (
+          <div className="atlas-slip-row">
+            <span>recorded</span>
+            <span>{new Date(receipt.created_at).toLocaleString()}</span>
+          </div>
+        )}
+        <hr />
+        {refs.map((ref, i) => (
+          <div className="atlas-slip-row" key={ref + i}>
+            <span>{i === 0 ? 'inputs' : ''}</span>
+            <span>{ref}</span>
+          </div>
+        ))}
+        <div className="atlas-slip-row">
+          <span>tree</span>
+          <span>{short(receipt.report.candidate_tree_oid)}…</span>
+        </div>
+        <div className="atlas-slip-row">
+          <span>policy</span>
+          <span>{receipt.policy_hash ? short(receipt.policy_hash) + '…' : 'not recorded'}</span>
+        </div>
+        <hr />
+        {receipt.checks.map((check, i) => (
+          <div className="atlas-slip-row" key={check.name + i}>
+            <span>check</span>
+            <span>{`${check.name} · ${check.status}`}</span>
+          </div>
+        ))}
+        <hr />
+        <div className="atlas-slip-row atlas-slip-result">
+          <span>result</span>
+          <span className="atlas-slip-stamp" data-outcome={receipt.verdict}>
+            {`${mark} ${receipt.verdict.replace(/_/g, ' ')}`}
+          </span>
+        </div>
+        {receipt.target_ref && (
+          <div className="atlas-slip-row">
+            <span>target</span>
+            <span>{receipt.target_ref.replace(/^refs\/heads\//, '')}</span>
+          </div>
+        )}
+      </div>
+    </figure>
+  );
+}
 export default function ReceiptCard({
   receipt,
   openReceipt,
@@ -106,6 +166,7 @@ export default function ReceiptCard({
       {receipt ? (
         <>
           <p className="receipt-reason">{receipt.reason}</p>
+          {!openReceipt && <ReceiptSlip receipt={receipt} />}
           <CandidatePath receipt={receipt} />
           <div className="receipt-id-line">
             <span>Receipt ID</span>

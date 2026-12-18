@@ -37,7 +37,7 @@ try {
     if (request.method() === 'POST' && request.url() === origin + '/api/v1/verify') submissions++;
   });
   await page.goto(origin + '/');
-  await page.getByRole('heading', { name: /Parallel agents\.\s*One verified result\./ }).waitFor();
+  await page.getByRole('heading', { name: /Agents pass alone\.\s*Atlas proves they pass together\./ }).waitFor();
   await compareTerminal(page);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForFunction(() => scrollY === 0);

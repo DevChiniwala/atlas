@@ -1,10 +1,11 @@
 import { publicationOrigin, socialMetadata } from '../publication.mjs';
 import type { Metadata } from 'next';
 import './style.css';
+import './v3.css';
 const origin = publicationOrigin();
 export const metadata: Metadata = {
   metadataBase: new URL(origin || 'http://127.0.0.1:7431'),
-  title: 'atlas — Parallel agents. One verified result.',
+  title: 'atlas — Agents pass alone. Atlas proves they pass together.',
   description:
     'Detect incompatible coding-agent changes. Verify the combined tree before staging integration.',
   icons: {

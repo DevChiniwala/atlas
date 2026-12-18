@@ -47,58 +47,77 @@ export function Theme() {
     </button>
   );
 }
-export function Header({ landing = false }: { landing?: boolean } = {}) {
+const github = 'https://github.com/DevChiniwala/atlas';
+const productLinks = [
+  ['Integrations', '/integrations/', 'Claude Code, Codex and any MCP client'],
+  ['Benchmarks', '/benchmarks/', 'How ATLAS is measured, with the raw results'],
+  ['Security', '/security/', 'The sealed verifier and what stays local'],
+  ['Live demo', '/demo/', 'Replay a contract break step by step'],
+];
+const mainLinks = [
+  ['Docs', '/docs/'],
+  ['Open source', '/open-source/'],
+  ['Teams', '/teams/'],
+  ['Changelog', '/changelog/'],
+];
+export function Header({ current }: { landing?: boolean; current?: string } = {}) {
   const menu = useRef<HTMLDialogElement>(null);
   return (
-    <header className={landing ? 'site-header home-header' : 'site-header'}>
-      <Logo />
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {landing ? (
-          <>
-            <a href="/demo/">Demo</a>
-            <a href="/#how">How it works</a>
-            <a href="/docs/">Docs</a>
-            <a href="https://github.com/DevChiniwala/atlas">GitHub</a>
-          </>
-        ) : (
-          <>
-            <details className="product-menu">
-              <summary>Product</summary>
-              <div>
-                <a href="/#product">Overview</a>
-                <a href="/#capabilities">Capabilities</a>
-                <a href="/dashboard/">Local dashboard</a>
-              </div>
-            </details>
-            <a href="/#how">How it works</a>
-            <a href="/docs/">Docs</a>
-            <a href="/downloads/">Downloads</a>
-            <a href="/demo/">Demo</a>
-          </>
-        )}
+    <header className="v3-topbar">
+      <div className="v3-nav">
+        <Logo />
+        <nav className="v3-links" aria-label="Main navigation">
+          <details className="v3-product">
+            <summary>
+              Product
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </summary>
+            <div>
+              {productLinks.map(([name, href, note]) => (
+                <a key={href} href={href}>
+                  <b>{name}</b>
+                  <small>{note}</small>
+                </a>
+              ))}
+            </div>
+          </details>
+          {mainLinks.map(([name, href]) => (
+            <a
+              key={href}
+              className="v3-nl"
+              href={href}
+              aria-current={current === href ? 'page' : undefined}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
+        <span className="v3-sep" aria-hidden="true" />
         <Theme />
-        {landing && (
-          <a className="home-nav-download" href="/downloads/">
-            Download beta
-          </a>
-        )}
-      </nav>
-      <button className="mobile-menu-button theme" onClick={() => menu.current?.showModal()}>
-        Menu
-      </button>
-      <dialog ref={menu} className="mobile-menu" aria-label="Site navigation">
+        <a className="v3-btn v3-btn-ghost v3-star" href={github}>
+          <span aria-hidden="true">★</span> Star on GitHub
+        </a>
+        <a className="v3-btn v3-btn-lime" href="/downloads/" style={{ marginLeft: 6 }}>
+          Install
+        </a>
+        <button className="v3-menu-button theme" onClick={() => menu.current?.showModal()}>
+          Menu
+        </button>
+      </div>
+      <dialog ref={menu} className="v3-menu-dialog" aria-label="Site navigation">
         <button className="theme" autoFocus onClick={() => menu.current?.close()}>
           Close menu
         </button>
         <nav aria-label="Mobile navigation">
           {[
-            ['Product', '/#product'],
-            ['How it works', '/#how'],
-            ['Docs', '/docs/'],
-            ['Downloads', '/downloads/'],
-            ['Demo', '/demo/'],
-            ['Sample dashboard', '/dashboard/'],
-            ...(landing ? [['GitHub', 'https://github.com/DevChiniwala/atlas']] : []),
+            ['Home', '/'],
+            ...productLinks.map(([name, href]) => [name, href]),
+            ...mainLinks,
+            ['Install', '/downloads/'],
+            ['Sample dashboard', '/dashboard/?sample=1'],
+            ['GitHub', github],
           ].map(([name, href]) => (
             <a key={name} href={href} onClick={() => menu.current?.close()}>
               {name}

@@ -5,6 +5,7 @@ import HeroPreview from '../experience/HeroPreview';
 import ProductLab from '../experience/ProductLab';
 import '../marketing.css';
 import '../atlas-experience.css';
+import { SiteFooter } from '../site';
 
 export const metadata = publicMetadataFor('/demo/');
 
@@ -50,6 +51,7 @@ export default function Page() {
           </div>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }
