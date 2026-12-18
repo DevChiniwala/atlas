@@ -24,6 +24,45 @@ func openTestStore(t *testing.T) *ledger.Store {
 	return s
 }
 
+func TestEmptyGraphCollectionsMarshalAsArrays(t *testing.T) {
+	svc := &Service{Store: openTestStore(t)}
+	view, err := svc.FullGraph()
+	if err != nil {
+		t.Fatal(err)
+	}
+	encoded, err := json.Marshal(view)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(encoded, &fields); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"sessions", "changesets", "symbols", "edges", "decisions", "stale_decisions"} {
+		if got := string(fields[name]); got != "[]" {
+			t.Errorf("empty graph %s = %q, want []", name, got)
+		}
+	}
+
+	stale, err := svc.StaleDecisions()
+	if err != nil {
+		t.Fatal(err)
+	}
+	coverage, err := svc.ReceiptCoverage("src/auth.ts", "AuthResponse")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, rows := range map[string]any{"stale decisions": stale, "receipt coverage": coverage} {
+		encoded, err := json.Marshal(rows)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := string(encoded); got != "[]" {
+			t.Errorf("empty %s = %q, want []", name, got)
+		}
+	}
+}
+
 func testEvidence() json.RawMessage {
 	return json.RawMessage(`{
 		"states": {
