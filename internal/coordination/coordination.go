@@ -119,9 +119,6 @@ func (s Service) Intent(task, agent, scope, operation, base string) (string, err
 	default:
 		return "", errors.New("operation must be add, modify, remove or replace")
 	}
-	instant := s.now()
-	now := instant.UTC().Format(time.RFC3339Nano)
-	nowMs := instant.UnixMilli()
 	id := rand.Text()
 	tx, e := s.Store.DB.Begin()
 	if e != nil {
@@ -131,6 +128,9 @@ func (s Service) Intent(task, agent, scope, operation, base string) (string, err
 	if e = lockForWrite(tx); e != nil {
 		return "", e
 	}
+	instant := s.now()
+	now := instant.UTC().Format(time.RFC3339Nano)
+	nowMs := instant.UnixMilli()
 	var claim Claim
 	claimErr := tx.QueryRow("SELECT scope,agent,epoch,expires_ms,state FROM claims WHERE scope=?", scope).Scan(&claim.Scope, &claim.Agent, &claim.Epoch, &claim.Expires, &claim.State)
 	if claimErr != nil && !errors.Is(claimErr, sql.ErrNoRows) {

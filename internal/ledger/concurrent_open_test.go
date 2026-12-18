@@ -75,3 +75,18 @@ func TestConcurrentOpensMigrateOnce(t *testing.T) {
 		}
 	})
 }
+
+func TestLedgerSettingsSurviveConnectionReplacement(t *testing.T) {
+	s, err := Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	s.DB.SetMaxIdleConns(0)
+	for pragma, want := range map[string]int{"busy_timeout": 5000, "foreign_keys": 1} {
+		var actual int
+		if err := s.DB.QueryRow("PRAGMA " + pragma).Scan(&actual); err != nil || actual != want {
+			t.Fatalf("%s = %d, want %d (%v)", pragma, actual, want, err)
+		}
+	}
+}

@@ -146,3 +146,41 @@ func TestRepeatedRenewAtTheSameInstantIsIdempotent(t *testing.T) {
 		t.Fatalf("later renew: %d events (%v)", renewals, err)
 	}
 }
+
+func TestIntentSamplesLeaseClockUnderWriteLock(t *testing.T) {
+	dir := t.TempDir()
+	store, err := ledger.Open(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	probe, err := ledger.Open(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer probe.Close()
+	conn, err := probe.DB.Conn(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	if _, err := conn.ExecContext(t.Context(), "PRAGMA busy_timeout=0"); err != nil {
+		t.Fatal(err)
+	}
+	s := Service{Store: store}
+	task, err := s.Task("contract")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var probeErr error
+	s.Now = func() time.Time {
+		_, probeErr = conn.ExecContext(t.Context(), "UPDATE coordinator_clock SET last_ms=last_ms WHERE id=1")
+		return time.Unix(5000, 0)
+	}
+	if _, err := s.Intent(task, "consumer", "symbol:Auth", "modify", "base"); err != nil {
+		t.Fatal(err)
+	}
+	if probeErr == nil {
+		t.Fatal("intent sampled the lease clock before acquiring the write lock")
+	}
+}

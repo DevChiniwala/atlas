@@ -8,13 +8,14 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"modernc.org/sqlite"
-	sqlite3 "modernc.org/sqlite/lib"
 	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
+
+	"modernc.org/sqlite"
+	sqlite3 "modernc.org/sqlite/lib"
 )
 
 type Store struct{ DB *sql.DB }
@@ -97,7 +98,9 @@ func openLedger(common, mode string) (*Store, error) {
 	if !strings.HasPrefix(name, "/") {
 		name = "/" + name
 	}
-	uri := url.URL{Scheme: "file", Path: name, RawQuery: "mode=" + mode}
+	// Apply connection-local settings whenever database/sql opens a connection.
+	options := url.Values{"mode": {mode}, "_pragma": {"busy_timeout=5000", "foreign_keys=ON"}}
+	uri := url.URL{Scheme: "file", Path: name, RawQuery: options.Encode()}
 	db, e := sql.Open("sqlite", uri.String())
 	if e != nil {
 		return nil, e
@@ -105,9 +108,6 @@ func openLedger(common, mode string) (*Store, error) {
 	db.SetMaxOpenConns(1)
 	s := &Store{db}
 	fail := func(e error) (*Store, error) { db.Close(); return nil, e }
-	if _, e = db.Exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;"); e != nil {
-		return fail(e)
-	}
 	var version int
 	if e = db.QueryRow("PRAGMA user_version").Scan(&version); e != nil {
 		return fail(e)
