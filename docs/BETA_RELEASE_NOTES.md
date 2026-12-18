@@ -19,7 +19,8 @@ separate explicit action. An upgrade cannot restore deleted records.
   as a fixture and uses no model account.
 - Local coordination compares intents on active tasks. SQLite serializes
   concurrent writes and upgrades older ledgers to schema 5, which adds query
-  indexes. Dashboard shutdown waits for admitted verification jobs to cancel
+  indexes. Receipt review and cleanup work on schema 4 before an explicit
+  upgrade with `atlas init`. Dashboard shutdown waits for verification jobs to cancel
   and clean up within a bounded window.
 - The local MCP interface adds doctor, graph, inspection, receipt, and
   task operations. Those operations use the CLI's local policy and state.

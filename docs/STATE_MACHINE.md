@@ -40,7 +40,9 @@ A verification starts NOT_VERIFIED. Any absent/failed-to-start/timed-out/cancell
 
 Schema 5 adds indexes to the existing schema 4 tables in one transaction.
 A failed index migration leaves the ledger at schema 4. A successful
-migration retains approvals, events and receipts.
+migration retains approvals, events and receipts. Receipt lookup and
+cleanup work with the existing schema 4 layout without upgrading it.
+Run `atlas init` with beta.6 to apply the migration explicitly.
 
 Keep a consistent backup of the Git common directory's `atlas` state
 directory before moving from schema 4 to schema 5. Stop ATLAS processes

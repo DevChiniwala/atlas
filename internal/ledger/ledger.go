@@ -52,6 +52,9 @@ func ValidHash(hash string) bool {
 
 const currentSchema = 5
 
+// Schema 5 adds indexes only, so schema 4 supports the same read and prune queries.
+const oldestCompatibleSchema = 4
+
 func Open(common string) (*Store, error) {
 	return openLedger(common, "rwc")
 }
@@ -62,7 +65,7 @@ func OpenReadOnly(common string) (*Store, error) {
 	return openLedger(common, "ro")
 }
 
-// OpenForPrune requires an existing, up-to-date database.
+// OpenForPrune opens only an existing compatible database and never migrates it.
 func OpenForPrune(common string) (*Store, error) {
 	return openLedger(common, "rw")
 }
@@ -116,7 +119,7 @@ func openLedger(common, mode string) (*Store, error) {
 		return fail(errors.New("ledger schema is newer than this binary"))
 	}
 	if mode != "rwc" {
-		if version != currentSchema {
+		if version < oldestCompatibleSchema {
 			return fail(errors.New("ledger schema needs migration before use"))
 		}
 		return s, nil

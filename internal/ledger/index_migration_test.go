@@ -93,6 +93,15 @@ func TestV4IndexMigrationIsAtomicAndKeepsLedger(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	for _, open := range []func(string) (*Store, error){OpenReadOnly, OpenForPrune} {
+		compatible, err := open(common)
+		if err != nil {
+			t.Fatal(err)
+		}
+		check(compatible.DB, 4, 0)
+		compatible.Close()
+	}
+
 	migrated, err := Open(common)
 	if err != nil {
 		t.Fatal(err)

@@ -84,7 +84,8 @@ It takes no user ledger as input. It never invokes cleanup on beta.4.
 
 Require three unchanged previews, one explicitly applied cleanup, an empty
 second pass, preservation of the seven protected records and original
-database, readable earlier evidence, and refusals after altering a receipt
+database, readable earlier evidence, a successful explicit schema
+migration, and refusals after altering a receipt
 or its storage key. Inspect the separate PASS, stale-input and compare-and-swap
 controls in CI. The [Windows and WSL runs](evidence/policy-local.json) used
 schema 4 on both sides. They cover compatibility with that release. The [ledger tests](../internal/ledger/upgrade_test.go)
