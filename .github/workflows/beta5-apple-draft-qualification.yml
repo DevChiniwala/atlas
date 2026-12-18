@@ -54,7 +54,7 @@ jobs:
       - name: Start the local Linux ARM64 engine
         uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
         env:
-          LIMA_START_ARGS: --cpus 2 --memory 4
+          LIMA_START_ARGS: --cpus 3 --memory 4
           LIMA_START_TIMEOUT: 16m
         with:
           version: v29.3.1
