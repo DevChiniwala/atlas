@@ -1,18 +1,21 @@
 package ledger
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	_ "modernc.org/sqlite"
 	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
+
+	"modernc.org/sqlite"
+	sqlite3 "modernc.org/sqlite/lib"
 )
 
 type Store struct{ DB *sql.DB }
@@ -95,7 +98,9 @@ func openLedger(common, mode string) (*Store, error) {
 	if !strings.HasPrefix(name, "/") {
 		name = "/" + name
 	}
-	uri := url.URL{Scheme: "file", Path: name, RawQuery: "mode=" + mode}
+	// Apply connection-local settings whenever database/sql opens a connection.
+	options := url.Values{"mode": {mode}, "_pragma": {"busy_timeout=5000", "foreign_keys=ON"}}
+	uri := url.URL{Scheme: "file", Path: name, RawQuery: options.Encode()}
 	db, e := sql.Open("sqlite", uri.String())
 	if e != nil {
 		return nil, e
@@ -103,9 +108,6 @@ func openLedger(common, mode string) (*Store, error) {
 	db.SetMaxOpenConns(1)
 	s := &Store{db}
 	fail := func(e error) (*Store, error) { db.Close(); return nil, e }
-	if _, e = db.Exec("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;"); e != nil {
-		return fail(e)
-	}
 	var version int
 	if e = db.QueryRow("PRAGMA user_version").Scan(&version); e != nil {
 		return fail(e)
@@ -119,52 +121,30 @@ func openLedger(common, mode string) (*Store, error) {
 		}
 		return s, nil
 	}
-	if _, e = db.Exec("PRAGMA journal_mode=WAL"); e != nil {
+	if e = enableWAL(db); e != nil {
 		return fail(e)
 	}
 	if version == 0 {
-		tx, e := db.Begin()
-		if e != nil {
-			return fail(e)
-		}
-		_, e = tx.Exec(`CREATE TABLE events(sequence INTEGER PRIMARY KEY AUTOINCREMENT, idempotency_key TEXT NOT NULL UNIQUE, type TEXT NOT NULL, payload TEXT NOT NULL, recorded_at TEXT NOT NULL);
+		if e = migrate(db, 1, `CREATE TABLE events(sequence INTEGER PRIMARY KEY AUTOINCREMENT, idempotency_key TEXT NOT NULL UNIQUE, type TEXT NOT NULL, payload TEXT NOT NULL, recorded_at TEXT NOT NULL);
  CREATE TABLE receipts(id TEXT PRIMARY KEY, payload TEXT NOT NULL);
  CREATE TABLE approvals(policy_hash TEXT PRIMARY KEY, approved_at TEXT NOT NULL);
  CREATE TABLE facts(snapshot TEXT NOT NULL, kind TEXT NOT NULL, fingerprint TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(snapshot,kind,fingerprint));
- PRAGMA user_version=1;`)
-		if e != nil {
-			tx.Rollback()
-			return fail(e)
-		}
-		if e = tx.Commit(); e != nil {
+ PRAGMA user_version=1;`); e != nil {
 			return fail(e)
 		}
 	}
 	if version < 2 {
-		tx, e := db.Begin()
-		if e != nil {
-			return fail(e)
-		}
-		_, e = tx.Exec(`CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT NOT NULL);
+		if e = migrate(db, 2, `CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT NOT NULL);
 CREATE TABLE intents(id TEXT PRIMARY KEY,task_id TEXT NOT NULL REFERENCES tasks(id),agent TEXT NOT NULL,scope TEXT NOT NULL,operation TEXT NOT NULL,version INTEGER NOT NULL,base_sha TEXT NOT NULL,created_at TEXT NOT NULL);
 CREATE TABLE claims(scope TEXT PRIMARY KEY,agent TEXT NOT NULL,epoch INTEGER NOT NULL,expires_ms INTEGER NOT NULL,state TEXT NOT NULL);
 CREATE TABLE coordinator_clock(id INTEGER PRIMARY KEY CHECK(id=1),last_ms INTEGER NOT NULL);
 INSERT INTO coordinator_clock VALUES(1,0);
-PRAGMA user_version=2;`)
-		if e != nil {
-			tx.Rollback()
-			return fail(e)
-		}
-		if e = tx.Commit(); e != nil {
+PRAGMA user_version=2;`); e != nil {
 			return fail(e)
 		}
 	}
 	if version < 3 {
-		tx, e := db.Begin()
-		if e != nil {
-			return fail(e)
-		}
-		_, e = tx.Exec(`CREATE TABLE sessions(
+		if e = migrate(db, 3, `CREATE TABLE sessions(
   id TEXT PRIMARY KEY,
   agent TEXT NOT NULL,
   repo TEXT NOT NULL,
@@ -223,37 +203,68 @@ CREATE TABLE decisions(
 );
 CREATE INDEX idx_decisions_contract ON decisions(contract_path, contract_name);
 CREATE INDEX idx_decisions_receipt ON decisions(receipt_id);
-PRAGMA user_version=3;`)
-		if e != nil {
-			tx.Rollback()
-			return fail(e)
-		}
-		if e = tx.Commit(); e != nil {
+PRAGMA user_version=3;`); e != nil {
 			return fail(e)
 		}
 	}
 	if version < 4 {
-		tx, e := db.Begin()
-		if e != nil {
-			return fail(e)
-		}
-		_, e = tx.Exec(`ALTER TABLE sessions ADD COLUMN observed_sha TEXT NOT NULL DEFAULT '';
+		if e = migrate(db, 4, `ALTER TABLE sessions ADD COLUMN observed_sha TEXT NOT NULL DEFAULT '';
 ALTER TABLE graph_symbols ADD COLUMN commit_sha TEXT NOT NULL DEFAULT '';
 ALTER TABLE graph_symbols ADD COLUMN analyzer_version TEXT NOT NULL DEFAULT '';
 ALTER TABLE graph_edges ADD COLUMN source_sha TEXT NOT NULL DEFAULT '';
 ALTER TABLE graph_edges ADD COLUMN analyzer_version TEXT NOT NULL DEFAULT '';
 CREATE TABLE graph_projections(receipt_id TEXT PRIMARY KEY REFERENCES receipts(id),projected_at TEXT NOT NULL);
-PRAGMA user_version=4;`)
-		if e != nil {
-			tx.Rollback()
-			return fail(e)
-		}
-		if e = tx.Commit(); e != nil {
+PRAGMA user_version=4;`); e != nil {
 			return fail(e)
 		}
 	}
 	return s, nil
 }
+
+// Switching a new database to WAL needs exclusive access, which busy_timeout
+// does not wait for. Retry briefly while another process opens the ledger.
+func enableWAL(db *sql.DB) error {
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		_, e := db.Exec("PRAGMA journal_mode=WAL")
+		if e == nil || !busy(e) || time.Now().After(deadline) {
+			return e
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+}
+
+func busy(e error) bool {
+	var se *sqlite.Error
+	return errors.As(e, &se) && se.Code()&0xff == sqlite3.SQLITE_BUSY
+}
+
+// migrate applies one schema step under the write lock and re-reads the
+// version there, so a process that loses a race with a concurrent open skips
+// a step that was already applied. BEGIN IMMEDIATE waits under busy_timeout.
+func migrate(db *sql.DB, target int, statements string) error {
+	ctx := context.Background()
+	conn, e := db.Conn(ctx)
+	if e != nil {
+		return e
+	}
+	defer conn.Close()
+	if _, e = conn.ExecContext(ctx, "BEGIN IMMEDIATE"); e != nil {
+		return e
+	}
+	var version int
+	if e = conn.QueryRowContext(ctx, "PRAGMA user_version").Scan(&version); e == nil && version < target {
+		_, e = conn.ExecContext(ctx, statements)
+	}
+	if e == nil {
+		_, e = conn.ExecContext(ctx, "COMMIT")
+	}
+	if e != nil {
+		conn.ExecContext(ctx, "ROLLBACK")
+	}
+	return e
+}
+
 func (s *Store) Close() { s.DB.Close() }
 func (s *Store) Event(key, kind string, payload any) error {
 	b, e := json.Marshal(payload)
