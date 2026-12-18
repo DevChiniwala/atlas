@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {chromium} from '@playwright/test';
+import {betaTag} from '../web/release.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'), out=path.join(root,'web/out');
 const evidence=path.resolve(process.env.ATLAS_WEBSITE_SMOKE_OUTPUT||path.join(root,'docs/evidence'));
@@ -305,7 +306,7 @@ try{
   await page.goto(base+'/open-source/');
   assert.equal(await page.getByRole('link',{name:'Share first-run feedback',exact:true}).getAttribute('href'),feedbackURL);
   assert.equal(await page.locator('a[href$="/discussions"]').count(),0);
-  await page.getByRole('contentinfo').getByText('Candidate v0.1.0-beta.5',{exact:true}).waitFor();
+  await page.getByRole('contentinfo').getByText(`Candidate ${betaTag}`,{exact:true}).waitFor();
   checks.push('V3 feedback opens the GitHub issue form and the local footer labels the beta candidate');
   await page.goto(base+'/downloads/');
   await page.getByRole('note',{name:'Retention warning'}).getByText('atlas prune',{exact:true}).waitFor();

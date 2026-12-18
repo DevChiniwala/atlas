@@ -1,5 +1,22 @@
 # Upstream audit — 2026-11-24
 
+## 2026-12-19 — foundation lint and dependency notices
+
+The workspace pins ESLint 10.16.0 and @eslint/js 10.0.1. Its supported Node 22
+runtime satisfies the [ESLint requirements](https://eslint.org/docs/latest/use/getting-started/).
+The recommended rules cover the project's executable JavaScript modules.
+The existing frontend formatting gate remains. The formatting audit found
+82 existing JavaScript files with style differences, which can be handled
+separately from the functional launch changes.
+
+Go 1.27.5 requires tooling that can read the compiler's newer export data.
+Golangci-lint 2.13.2 reproduced the older reader failure. The
+[2.16.0 release](https://github.com/golangci/golangci-lint/releases/tag/v2.16.0)
+provides the compatible parser. Linux CI verifies the archive SHA-256
+before executing it. `go vet` continues to run on all three runner OSes.
+See [third-party notices](../../THIRD_PARTY_NOTICES.md) for the dependency
+notice sources.
+
 ## 2026-12-13 — local image and prior package checks
 
 The setup diagnostic uses the verifier's existing local-engine check and

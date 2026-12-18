@@ -55,7 +55,6 @@ try {
   checks.push('buttons-accessible-names');
 
   const focusVisible = await landing.evaluate(() => {
-    const style = getComputedStyle(document.documentElement);
     const sheets = Array.from(document.styleSheets);
     for (const sheet of sheets) {
       try {
@@ -63,7 +62,9 @@ try {
           if (rule.selectorText?.includes('focus-visible') || rule.selectorText?.includes(':focus'))
             return true;
         }
-      } catch {}
+      } catch {
+        // Cross-origin stylesheets can hide their rules from the browser page.
+      }
     }
     return false;
   });

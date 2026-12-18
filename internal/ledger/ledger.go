@@ -50,7 +50,10 @@ func ValidHash(hash string) bool {
 	return true
 }
 
-const currentSchema = 4
+const currentSchema = 5
+
+// Schema 5 adds indexes only, so schema 4 supports the same read and prune queries.
+const oldestCompatibleSchema = 4
 
 func Open(common string) (*Store, error) {
 	return openLedger(common, "rwc")
@@ -62,7 +65,7 @@ func OpenReadOnly(common string) (*Store, error) {
 	return openLedger(common, "ro")
 }
 
-// OpenForPrune requires an existing, up-to-date database.
+// OpenForPrune opens only an existing compatible database and never migrates it.
 func OpenForPrune(common string) (*Store, error) {
 	return openLedger(common, "rw")
 }
@@ -116,7 +119,7 @@ func openLedger(common, mode string) (*Store, error) {
 		return fail(errors.New("ledger schema is newer than this binary"))
 	}
 	if mode != "rwc" {
-		if version != currentSchema {
+		if version < oldestCompatibleSchema {
 			return fail(errors.New("ledger schema needs migration before use"))
 		}
 		return s, nil
@@ -215,6 +218,21 @@ ALTER TABLE graph_edges ADD COLUMN source_sha TEXT NOT NULL DEFAULT '';
 ALTER TABLE graph_edges ADD COLUMN analyzer_version TEXT NOT NULL DEFAULT '';
 CREATE TABLE graph_projections(receipt_id TEXT PRIMARY KEY REFERENCES receipts(id),projected_at TEXT NOT NULL);
 PRAGMA user_version=4;`); e != nil {
+			return fail(e)
+		}
+	}
+	if version < 5 {
+		if e = migrate(db, 5, `CREATE INDEX IF NOT EXISTS idx_graph_edges_changeset ON graph_edges(changeset_id);
+CREATE INDEX IF NOT EXISTS idx_graph_edges_from ON graph_edges(from_symbol_id);
+CREATE INDEX IF NOT EXISTS idx_intents_lookup ON intents(task_id, agent, scope, version);
+CREATE INDEX IF NOT EXISTS idx_events_prune ON events(type, recorded_at);
+CREATE INDEX IF NOT EXISTS idx_sessions_task ON sessions(task_id);
+CREATE INDEX IF NOT EXISTS idx_changesets_session ON changesets(session_id);
+CREATE INDEX IF NOT EXISTS idx_changesets_receipt ON changesets(receipt_id);
+CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
+CREATE INDEX IF NOT EXISTS idx_decisions_changeset ON decisions(changeset_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_lookup ON sessions(repo, branch_ref, observed_sha);
+PRAGMA user_version=5;`); e != nil {
 			return fail(e)
 		}
 	}

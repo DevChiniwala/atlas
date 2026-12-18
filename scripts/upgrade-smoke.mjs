@@ -203,6 +203,14 @@ try {
   assert.deepEqual(apply().pruned, { events_deleted: 0, facts_deleted: 0 });
   assert.deepEqual(snapshot(), after, 'An empty second cleanup must have no side effects');
   assert.deepEqual(show(receipt.id), receipt);
+  const ledgerVersion = () => database((db) => db.prepare('PRAGMA user_version').get().user_version, true);
+  assert.equal(ledgerVersion(), schema, 'Receipt review and cleanup migrated the ledger');
+  const initialized = JSON.parse(run(current, ['init']));
+  assert.equal(initialized.initialized, true);
+  const candidateSchema = ledgerVersion();
+  assert.ok(candidateSchema >= 5, 'Candidate did not migrate the old ledger to schema 5 or newer');
+  assert.deepEqual(snapshot(), after, 'Index migration changed ledger rows');
+  assert.deepEqual(show(receipt.id), receipt);
   database((db) => {
     const seeded = db
       .prepare("SELECT type FROM events WHERE idempotency_key LIKE 'seed-%' ORDER BY sequence")
@@ -241,6 +249,7 @@ try {
       archive: expected.name,
       sha256: expected.sha256,
       ledger_schema: schema,
+      candidate_ledger_schema: candidateSchema,
       stored_receipt: receipt.verdict,
       setup_status: setup.status,
       old_receipt_readable: true,

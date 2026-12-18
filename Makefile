@@ -16,6 +16,8 @@ test:
 
 lint:
 	$(GO) vet ./...
+	$(GO) run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run --config .golangci.yml ./...
+	pnpm lint:js
 	pnpm format:web:check
 
 fmt:

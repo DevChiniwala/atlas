@@ -11,6 +11,10 @@ on the next candidate. Validate the existing public site with the
 
 ### Prepare and verify the replacement draft
 
+Beta.6 supersedes the unpublished beta.5 draft. Keep its tag and archive
+history intact. Use only evidence tied to the beta.6 commit and archive
+checksums when qualifying beta.6.
+
 Before tagging, approve release notes for the selected version. The tag workflow
 builds, attests and uploads the eight candidate files to a GitHub draft. The
 draft stays private. Share only the matching archive, manifest, checksum list
@@ -80,7 +84,8 @@ It takes no user ledger as input. It never invokes cleanup on beta.4.
 
 Require three unchanged previews, one explicitly applied cleanup, an empty
 second pass, preservation of the seven protected records and original
-database, readable earlier evidence, and refusals after altering a receipt
+database, readable earlier evidence, a successful explicit schema
+migration, and refusals after altering a receipt
 or its storage key. Inspect the separate PASS, stale-input and compare-and-swap
 controls in CI. The [Windows and WSL runs](evidence/policy-local.json) used
 schema 4 on both sides. They cover compatibility with that release. The [ledger tests](../internal/ledger/upgrade_test.go)
