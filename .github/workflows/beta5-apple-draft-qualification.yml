@@ -59,6 +59,12 @@ jobs:
         with:
           version: v29.3.1
           github-token: ''
+      - name: Install pinned Buildx for the local Docker engine
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          version: v0.39.1
+          driver: docker
+          cache-binary: false
       - name: Test a bounded network-isolated ARM64 container
         shell: bash
         run: |
@@ -120,6 +126,8 @@ jobs:
           pnpm exec playwright install --only-shell chromium
           git show "$GITHUB_SHA:.github/atlas-apple-package-launcher.mjs" > "$RUNNER_TEMP/atlas-apple-package-launcher.mjs"
           node "$RUNNER_TEMP/atlas-apple-package-launcher.mjs" --self-test
+          docker buildx version
+          docker buildx inspect --bootstrap
           while read -r image; do
             [[ "$image" =~ @sha256:[a-f0-9]{64}$ ]]
             docker pull --platform linux/arm64 "$image"
