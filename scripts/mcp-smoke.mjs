@@ -112,7 +112,17 @@ try {
     const tools = (await client.listTools()).tools;
     assert.deepEqual(
       tools.map((t) => t.name),
-      ["atlas_status", "atlas_preflight", "atlas_verify"],
+      [
+        "atlas_status",
+        "atlas_preflight",
+        "atlas_verify",
+        "atlas_doctor",
+        "atlas_graph",
+        "atlas_inspect",
+        "atlas_receipt",
+        "atlas_task_create",
+        "atlas_task_update",
+      ],
     );
     assert.equal(
       tools.find((t) => t.name === "atlas_verify").annotations.readOnlyHint,
@@ -145,6 +155,48 @@ try {
     });
     assert.equal(verify.structuredContent.verdict, "NOT_VERIFIED");
     checks.push("missing approved policy cannot become PASS");
+    const call = (name, args = {}) =>
+      client.callTool({ name, arguments: args });
+    const checked = await call("atlas_receipt", {
+      id: verify.structuredContent.id,
+    });
+    assert.equal(checked.structuredContent.id, verify.structuredContent.id);
+    assert.equal(checked.structuredContent.verdict, "NOT_VERIFIED");
+    assert.equal((await call("atlas_doctor")).isError, undefined);
+    const graph = await call("atlas_graph");
+    assert.ok(Array.isArray(graph.structuredContent.sessions));
+    const inspect = await call("atlas_inspect", { branch: "agent/a" });
+    assert.equal(inspect.structuredContent.branch, "agent/a");
+    for (const name of [
+      "atlas_graph",
+      "atlas_inspect",
+      "atlas_task_create",
+      "atlas_task_update",
+    ]) {
+      assert.equal(
+        tools.find((tool) => tool.name === name).annotations.readOnlyHint,
+        false,
+      );
+    }
+    checks.push(
+      "doctor, graph, branch and intact receipt lookup through real stdio",
+    );
+    const created = await call("atlas_task_create", {
+      title: "MCP planning & review",
+    });
+    assert.match(created.structuredContent.id, /^[A-Z0-9]+$/);
+    const id = created.structuredContent.id;
+    for (const status of ["in_progress", "completed"]) {
+      const update = await call("atlas_task_update", { id, status });
+      assert.deepEqual(update.structuredContent, { id, status });
+    }
+    assert.equal(
+      (await call("atlas_task_update", { id, status: "open" })).isError,
+      true,
+    );
+    checks.push(
+      "local MCP task creation and admissible transitions preserve the terminal state",
+    );
     for (const left of ["a/../../private", "a/./b", "a//b"]) {
       const denied = await client.callTool({
         name: "atlas_verify",
@@ -165,7 +217,7 @@ try {
     assert.equal(failed.content[0].text, "ATLAS execution unavailable");
     assert.equal(failed.structuredContent, undefined);
     checks.push("actual incompatible child executable returns a private error");
-    assert.equal((await client.listTools()).tools.length, 3);
+    assert.equal((await client.listTools()).tools.length, 9);
     checks.push("server responds after a child failure");
   });
   console.log(

@@ -19,7 +19,17 @@ test("real stdio server exposes tools including guarded verify and rejects argum
   const list = await client.listTools();
   assert.deepEqual(
     list.tools.map((t) => t.name),
-    ["atlas_status", "atlas_preflight", "atlas_verify"],
+    [
+      "atlas_status",
+      "atlas_preflight",
+      "atlas_verify",
+      "atlas_doctor",
+      "atlas_graph",
+      "atlas_inspect",
+      "atlas_receipt",
+      "atlas_task_create",
+      "atlas_task_update",
+    ],
   );
   const verifyTool = list.tools.find((t) => t.name === "atlas_verify");
   assert.equal(
@@ -79,5 +89,16 @@ test("stdio server reports child failure, rejects prefixed dot paths and remains
     assert.equal(result.isError, true);
     assert.equal(result.content[0].text, "Invalid tool or arguments");
   }
-  assert.equal((await client.listTools()).tools.length, 3);
+  for (const [name, args] of [
+    ["atlas_inspect", { branch: "feature/./bad" }],
+    ["atlas_receipt", { id: "-invalid" }],
+    ["atlas_task_create", { title: "🍏".repeat(65) }],
+    ["atlas_task_create", { title: "valid", approval: true }],
+    ["atlas_task_update", { id: "valid", status: "unknown" }],
+  ]) {
+    const result = await client.callTool({ name, arguments: args });
+    assert.equal(result.isError, true);
+    assert.equal(result.content[0].text, "Invalid tool or arguments");
+  }
+  assert.equal((await client.listTools()).tools.length, 9);
 });

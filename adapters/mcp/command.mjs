@@ -4,20 +4,23 @@ import { promisify } from "node:util";
 const execute = promisify(execFile);
 const error = (text) => ({ isError: true, content: [{ type: "text", text }] });
 
+export function validBranch(value) {
+  return (
+    typeof value === "string" &&
+    value.length <= 256 &&
+    /^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(value) &&
+    !value.includes("..") &&
+    value.split("/").every((part) => part !== "" && part !== ".")
+  );
+}
+
 export function validBranches(args) {
   return (
     args !== null &&
     typeof args === "object" &&
     !Array.isArray(args) &&
     Object.keys(args).sort().join(",") === "left,right" &&
-    [args.left, args.right].every(
-      (s) =>
-        typeof s === "string" &&
-        s.length <= 256 &&
-        /^[A-Za-z0-9][A-Za-z0-9_./-]*$/.test(s) &&
-        !s.includes("..") &&
-        s.split("/").every((part) => part !== "" && part !== "."),
-    )
+    [args.left, args.right].every(validBranch)
   );
 }
 

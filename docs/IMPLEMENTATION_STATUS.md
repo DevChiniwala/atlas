@@ -441,3 +441,17 @@ Local review: both Next.js static builds succeeded; the Product Lab browser
 smoke passed 37 checks and the waitlist browser smoke passed five with
 temporary SQLite. The source change does not deploy a Site, enable public
 signups, or send email.
+
+## Foundation fixes under review
+
+The local forward-port of PR #61 returns empty graph collections as JSON
+arrays and adds the schema 5 ledger indexes with an atomic migration. The
+migration tests preserve receipts, events, and approvals and verify a
+consistent schema 4 backup. The stdio MCP adapter adds diagnostics, graph
+and branch inspection, receipt lookup, and advisory task operations.
+Graph and inspection are marked as potentially mutating because the CLI
+can initialize or migrate the ledger.
+
+The full Go and Node suites and the nine-check real stdio smoke passed
+locally. The forward-port stays on a local review branch. The lint and
+formatting changes still require review.
