@@ -161,7 +161,7 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 	heads, admissionErr := admissionHeads(r.Context(), s.Repo, request.Left, request.Right)
 	w.WriteHeader(202)
 	json.NewEncoder(w).Encode(response)
-	go s.runVerificationJob(ctx, job, func() (verification.Receipt, error) {
+	s.startJob(ctx, job, func() (verification.Receipt, error) {
 		if admissionErr != nil || ctx.Err() != nil {
 			return verification.Receipt{}, errSelectionChanged
 		}
