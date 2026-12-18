@@ -18,7 +18,7 @@ type IntentRisk struct {
 // Intent evidence is advisory. It never grants or replaces verification.
 func (s Service) Risks() ([]IntentRisk, error) {
 	rows, err := s.Store.DB.Query(`SELECT i.id,i.agent,i.scope,i.operation,i.base_sha FROM intents i JOIN tasks t ON t.id=i.task_id
- WHERE t.status='open' AND NOT EXISTS(SELECT 1 FROM intents newer WHERE newer.task_id=i.task_id AND newer.agent=i.agent AND newer.scope=i.scope AND newer.version>i.version)
+ WHERE t.status IN ('open','in_progress') AND NOT EXISTS(SELECT 1 FROM intents newer WHERE newer.task_id=i.task_id AND newer.agent=i.agent AND newer.scope=i.scope AND newer.version>i.version)
  ORDER BY i.scope,i.agent,i.id LIMIT 501`)
 	if err != nil {
 		return nil, err

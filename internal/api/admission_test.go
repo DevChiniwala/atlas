@@ -41,7 +41,7 @@ func (w *admissionWriter) Write(body []byte) (int, error) {
 func TestVerificationAdmission(t *testing.T) {
 	for _, tc := range []string{
 		"left", "right", "policy", "policy-removed", "missing-at-admission", "removed",
-		"unchanged", "policy-reformatted", "cancel", "restart", "duplicate",
+		"unchanged", "policy-reformatted", "cancel", "restart", "duplicate", "shutdown",
 	} {
 		t.Run(tc, func(t *testing.T) {
 			root := t.TempDir()
@@ -138,6 +138,16 @@ func TestVerificationAdmission(t *testing.T) {
 					}
 				case "restart":
 					cancel()
+				case "shutdown":
+					cancel()
+					if s.waitForJobs(time.Millisecond) {
+						t.Fatal("shutdown ignored an admitted job before its worker started")
+					}
+					out := httptest.NewRecorder()
+					request("POST", "verify", pair, out)
+					if out.Code != http.StatusServiceUnavailable {
+						t.Fatalf("verification admission remained open during shutdown: %d", out.Code)
+					}
 				case "missing-at-admission":
 					git("", "update-ref", a, left)
 				case "removed":
@@ -196,9 +206,12 @@ func TestVerificationAdmission(t *testing.T) {
 				if len(r.Report.Heads) != 2 || r.Report.Heads[0] != left || r.Report.Heads[1] != right || r.PolicyHash != ledger.Hash(policy) || !r.Intact(r.ID) {
 					t.Fatal("receipt does not match the admitted selection")
 				}
-			case "cancel", "restart":
+			case "cancel", "restart", "shutdown":
 				if actual.State != "cancelled" || actual.Receipt != nil || rows != 0 {
 					t.Fatalf("cancellation state %q, receipts %d", actual.State, rows)
+				}
+				if tc == "shutdown" && !s.waitForJobs(time.Second) {
+					t.Fatal("cancelled admission did not settle")
 				}
 				if tc == "restart" {
 					s = &Server{Repo: repo, Store: db, Host: s.Host, Token: "test"}

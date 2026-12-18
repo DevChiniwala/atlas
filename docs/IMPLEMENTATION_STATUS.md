@@ -1,5 +1,27 @@
 # Implementation status
 
+## Next.js dependency update
+
+PR #59 pins [Next.js 16.5.3](https://github.com/vercel/next.js/releases/tag/v16.5.3), which includes the December 2026 security fixes. Its pinned Sharp dependency carries a [v1.3.5 license record](evidence/libvips-1.3.5-license-provenance.json) for all ten locked libvips distributions and retains the upstream notice table. The release draft remains bound to its original protected source.
+
+## Website V3 review fixes
+
+[PR #62](https://github.com/DevChiniwala/atlas/pull/62) adds Website V3 and
+retains a static export. Review fixes cover GitHub issue-based feedback,
+mobile access to the dashboard command palette, visible-session timeline
+scaling, candidate labeling and a benchmark label tied to the measured CLI
+preflight. The Go API and fixture data are unchanged.
+
+The local static build and TypeScript check passed. The Website V3 browser
+smoke passed 54 checks, including feedback, touch and timeline coverage. The
+live-ledger web smoke passed 13 offline checks, accessibility smoke passed
+nine, and the axe audit found no serious or critical issues across 42 views.
+Local publication metadata checks passed for all 17 public routes.
+The hosted Site 8 smoke with required headers passed all six checks against
+its existing deployment. The V3 hosted profile uses all public V3 routes and
+will require a V3 deployment for end-to-end hosted evidence. The beta.5 draft
+and `master` remain pinned pending the Apple silicon report.
+
 ## Corrective beta preparation
 
 The beta.5 branch adds a draft-only tag workflow and a separate owner-triggered

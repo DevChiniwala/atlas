@@ -65,10 +65,10 @@
   },
   {
     "name": "@img/sharp-win32-x64",
-    "version": "0.35.5",
+    "version": "0.35.6",
     "license": "Apache-2.0 AND LGPL-3.0-or-later",
     "notices": [
-      "img_sharp-win32-x64-0.35.5-LICENSE"
+      "img_sharp-win32-x64-0.35.6-LICENSE"
     ]
   },
   {
@@ -97,21 +97,35 @@
   },
   {
     "name": "@next/env",
-    "version": "16.4.6",
+    "version": "16.5.3",
     "license": "MIT",
     "notices": [
-      "next-16.4.6-license.md"
-    ],
-    "notice_source": "next repository MIT license; package metadata identifies the same upstream project"
+      "next_env-16.5.3-license.md"
+    ]
+  },
+  {
+    "name": "@next/safe-image-optimization",
+    "version": "0.0.5",
+    "license": "MIT",
+    "notices": [
+      "next_safe-image-optimization-0.0.5-license.md"
+    ]
+  },
+  {
+    "name": "@next/safe-image-optimization-win32-x64-msvc",
+    "version": "0.0.5",
+    "license": "MIT",
+    "notices": [
+      "next_safe-image-optimization-win32-x64-msvc-0.0.5-license.md"
+    ]
   },
   {
     "name": "@next/swc-win32-x64-msvc",
-    "version": "16.4.6",
+    "version": "16.5.3",
     "license": "MIT",
     "notices": [
-      "next-16.4.6-license.md"
-    ],
-    "notice_source": "next repository MIT license; package metadata identifies the same upstream project"
+      "next_swc-win32-x64-msvc-16.5.3-license.md"
+    ]
   },
   {
     "name": "@opentelemetry/api",
@@ -222,10 +236,10 @@
   },
   {
     "name": "@swc/helpers",
-    "version": "0.5.23",
+    "version": "0.5.24",
     "license": "Apache-2.0",
     "notices": [
-      "swc_helpers-0.5.23-LICENSE"
+      "swc_helpers-0.5.24-LICENSE"
     ]
   },
   {
@@ -246,10 +260,10 @@
   },
   {
     "name": "@types/react-dom",
-    "version": "19.2.3",
+    "version": "19.3.0",
     "license": "MIT",
     "notices": [
-      "types_react-dom-19.2.3-LICENSE"
+      "types_react-dom-19.3.0-LICENSE"
     ]
   },
   {
@@ -344,10 +358,10 @@
   },
   {
     "name": "baseline-browser-mapping",
-    "version": "2.11.39",
+    "version": "2.11.44",
     "license": "Apache-2.0",
     "notices": [
-      "baseline-browser-mapping-2.11.39-LICENSE.txt"
+      "baseline-browser-mapping-2.11.44-LICENSE.txt"
     ]
   },
   {
@@ -400,10 +414,10 @@
   },
   {
     "name": "caniuse-lite",
-    "version": "1.0.30001827",
+    "version": "1.0.30001833",
     "license": "CC-BY-4.0",
     "notices": [
-      "caniuse-lite-1.0.30001827-LICENSE"
+      "caniuse-lite-1.0.30001833-LICENSE"
     ]
   },
   {
@@ -1282,10 +1296,10 @@
   },
   {
     "name": "next",
-    "version": "16.4.6",
+    "version": "16.5.3",
     "license": "MIT",
     "notices": [
-      "next-16.4.6-license.md"
+      "next-16.5.3-license.md"
     ]
   },
   {
@@ -1420,10 +1434,10 @@
   },
   {
     "name": "prettier",
-    "version": "3.10.1",
+    "version": "3.10.3",
     "license": "MIT",
     "notices": [
-      "prettier-3.10.1-LICENSE"
+      "prettier-3.10.3-LICENSE"
     ]
   },
   {
@@ -1573,10 +1587,10 @@
   },
   {
     "name": "sharp",
-    "version": "0.35.5",
+    "version": "0.35.6",
     "license": "Apache-2.0",
     "notices": [
-      "sharp-0.35.5-LICENSE"
+      "sharp-0.35.6-LICENSE"
     ]
   },
   {
@@ -1629,10 +1643,10 @@
   },
   {
     "name": "source-map-js",
-    "version": "1.2.4",
+    "version": "1.3.0",
     "license": "BSD-3-Clause",
     "notices": [
-      "source-map-js-1.2.4-LICENSE"
+      "source-map-js-1.3.0-LICENSE"
     ]
   },
   {

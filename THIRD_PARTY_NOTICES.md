@@ -103,7 +103,9 @@ The Go 1.27.1 standard library/runtime is distributed under its BSD-3-Clause lic
 
 ## Pinned libvips build dependency notices (2026-11-26)
 
-The published @img/sharp-libvips-darwin-arm64 1.3.4 archive omits license text and declares LGPL-3.0-or-later. Its SHA512 integrity matches pnpm-lock.yaml. We retain the unchanged published README, the v1.3.4 upstream THIRD-PARTY-NOTICES.md, and canonical GNU LGPLv3/GPLv3 texts. This is a version-specific supplement, not a general missing-license exemption; other missing notices still fail the audit. Native Sharp/libvips binaries and node_modules are excluded from ATLAS runtime archives. This does not waive obligations if those native libraries are redistributed separately. Sources and file hashes: docs/evidence/libvips-license-provenance.json.
+The published @img/sharp-libvips-darwin-arm64 1.3.4 archive omits license text and declares LGPL-3.0-or-later. Its SHA512 integrity matches pnpm-lock.yaml. We retain the unchanged published README, the v1.3.4 upstream THIRD-PARTY-NOTICES.md, and canonical GNU LGPLv3/GPLv3 texts. This is a version-specific supplement, not a general missing-license exemption; other missing notices still fail the audit. Native Sharp/libvips binaries and node_modules are excluded from ATLAS runtime archives. This does not waive obligations if those native libraries are redistributed separately. See [the v1.3.4 provenance](docs/evidence/libvips-license-provenance.json) for source and file hashes.
+
+Sharp 0.35.6 brings the v1.3.5 libvips packages. The ten locked Darwin and Linux archives were checked against their published SHA-512 integrity and upstream manifests. They declare LGPL-3.0-or-later. The license audit preserves each published README and the exact v1.3.5 notice table with the same GNU license texts when the package omits its license. See [the v1.3.5 provenance](docs/evidence/libvips-1.3.5-license-provenance.json).
 
 ### GitHub Actions workflow references (reviewed 2026-12-11)
 

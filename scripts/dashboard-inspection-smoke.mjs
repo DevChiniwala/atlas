@@ -665,7 +665,7 @@ try {
   await page.goto(preview.url + '/');
   await page
     .getByRole('heading', {
-      name: /Parallel agents\.\s*One verified result\./,
+      name: /Agents pass alone\.\s*Atlas proves they pass together\./,
     })
     .waitFor();
   await page.getByRole('button', { name: 'Toggle light and dark theme' }).first().click();

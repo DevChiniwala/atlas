@@ -19,6 +19,16 @@ type Service struct {
 	Store *ledger.Store
 	Now   func() time.Time
 }
+
+// lockForWrite must be a transaction's first statement. Taking the write lock
+// first lets busy_timeout queue concurrent writers; a transaction that reads
+// first fails at once with SQLITE_BUSY when another process commits before it
+// writes.
+func lockForWrite(tx *sql.Tx) error {
+	_, e := tx.Exec("UPDATE coordinator_clock SET last_ms=last_ms WHERE id=1")
+	return e
+}
+
 type Claim struct {
 	Scope   string `json:"scope"`
 	Agent   string `json:"agent"`
@@ -63,6 +73,9 @@ func (s Service) TaskUpdate(id, status string) error {
 		return e
 	}
 	defer tx.Rollback()
+	if e = lockForWrite(tx); e != nil {
+		return e
+	}
 	var current string
 	if e = tx.QueryRow("SELECT status FROM tasks WHERE id=?", id).Scan(&current); e != nil {
 		if errors.Is(e, sql.ErrNoRows) {
@@ -106,15 +119,18 @@ func (s Service) Intent(task, agent, scope, operation, base string) (string, err
 	default:
 		return "", errors.New("operation must be add, modify, remove or replace")
 	}
-	instant := s.now()
-	now := instant.UTC().Format(time.RFC3339Nano)
-	nowMs := instant.UnixMilli()
 	id := rand.Text()
 	tx, e := s.Store.DB.Begin()
 	if e != nil {
 		return "", e
 	}
 	defer tx.Rollback()
+	if e = lockForWrite(tx); e != nil {
+		return "", e
+	}
+	instant := s.now()
+	now := instant.UTC().Format(time.RFC3339Nano)
+	nowMs := instant.UnixMilli()
 	var claim Claim
 	claimErr := tx.QueryRow("SELECT scope,agent,epoch,expires_ms,state FROM claims WHERE scope=?", scope).Scan(&claim.Scope, &claim.Agent, &claim.Epoch, &claim.Expires, &claim.State)
 	if claimErr != nil && !errors.Is(claimErr, sql.ErrNoRows) {
@@ -140,7 +156,7 @@ func (s Service) Lease(action, agent, scope string, epoch int64, ttl int) (Claim
 	}
 	defer tx.Rollback()
 	// The first write serializes competing holders before sampling the clock.
-	if _, e = tx.Exec("UPDATE coordinator_clock SET last_ms=last_ms WHERE id=1"); e != nil {
+	if e = lockForWrite(tx); e != nil {
 		return c, e
 	}
 	instant := s.now()
@@ -193,7 +209,9 @@ func (s Service) Lease(action, agent, scope string, epoch int64, ttl int) (Claim
 		return c, e
 	}
 	payload, _ := json.Marshal(c)
-	_, e = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?)", ledger.Hash([]string{action, string(payload), fmt.Sprint(now)}), "claim."+action, string(payload), instant.UTC().Format(time.RFC3339Nano))
+	// The key hashes the resulting claim and instant, so a repeat of the same
+	// transition (a duplicated renew) is recorded once rather than failing.
+	_, e = tx.Exec("INSERT INTO events(idempotency_key,type,payload,recorded_at) VALUES(?,?,?,?) ON CONFLICT(idempotency_key) DO NOTHING", ledger.Hash([]string{action, string(payload), fmt.Sprint(now)}), "claim."+action, string(payload), instant.UTC().Format(time.RFC3339Nano))
 	if e != nil {
 		return c, e
 	}
