@@ -225,41 +225,32 @@ func Serve(ctx context.Context, r gitops.Repository, s *ledger.Store, web string
 
 func (s *Server) serve(ctx context.Context, listener net.Listener) error {
 	httpServer := &http.Server{Handler: s.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16384}
+	lifetime, stop := context.WithCancel(ctx)
+	defer stop()
 	stopped := make(chan struct{})
 	go func() {
 		defer close(stopped)
-		<-ctx.Done()
+		<-lifetime.Done()
 		shutdown, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		httpServer.Shutdown(shutdown)
 	}()
 	e := httpServer.Serve(listener)
-	if e != http.ErrServerClosed {
-		return e
-	}
+	stop()
 	// Serve returns as soon as Shutdown starts. Let it finish, then let
 	// cancelled jobs clean up before the caller closes the ledger and exits.
 	<-stopped
 	if !s.waitForJobs(jobCleanupTimeout) {
 		fmt.Fprintln(os.Stderr, "Verification cleanup did not finish; atlas recover reports leftover containers and scratch directories.")
 	}
-	return nil
+	if e == http.ErrServerClosed {
+		return nil
+	}
+	return e
 }
 
-// startJob runs a verification job in the background and tracks it for shutdown.
+// startJob runs a previously reserved job after its admission handler replies.
 func (s *Server) startJob(ctx context.Context, job *Job, run func() (verification.Receipt, error)) {
-	s.mu.Lock()
-	stopping := s.stopping
-	if !stopping {
-		s.running.Add(1)
-	}
-	s.mu.Unlock()
-	if stopping {
-		// A request admitted before shutdown can arrive after the wait began.
-		// Its context is already cancelled, so the job ends here at once.
-		s.runVerificationJob(ctx, job, run)
-		return
-	}
 	go func() {
 		defer s.running.Done()
 		s.runVerificationJob(ctx, job, run)
@@ -271,6 +262,11 @@ func (s *Server) waitForJobs(limit time.Duration) bool {
 	// No job is tracked after this point, so Add never runs concurrently with Wait.
 	s.mu.Lock()
 	s.stopping = true
+	for _, job := range s.jobs {
+		if job.State == "running" {
+			job.cancel()
+		}
+	}
 	s.mu.Unlock()
 	done := make(chan struct{})
 	go func() {

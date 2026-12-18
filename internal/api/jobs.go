@@ -130,6 +130,11 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 		return true
 	}
 	s.mu.Lock()
+	if s.stopping || (s.Context != nil && s.Context.Err() != nil) {
+		s.mu.Unlock()
+		http.Error(w, "dashboard is shutting down", http.StatusServiceUnavailable)
+		return true
+	}
 	if s.jobs == nil {
 		s.jobs = map[string]*Job{}
 	}
@@ -154,14 +159,15 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 	ctx, cancel := context.WithTimeout(parent, 3*time.Hour)
 	job := &Job{ID: rand.Text(), State: "running", cancel: cancel}
 	s.jobs[job.ID] = job
+	s.running.Add(1)
 	response := *job
 	s.mu.Unlock()
-	// Reserve the single job slot before doing bounded Git I/O. Release the
-	// mutex so a second request can get 429 and other jobs can still be read.
-	heads, admissionErr := admissionHeads(r.Context(), s.Repo, request.Left, request.Right)
-	w.WriteHeader(202)
-	json.NewEncoder(w).Encode(response)
-	s.startJob(ctx, job, func() (verification.Receipt, error) {
+
+	// Track the reservation before capturing inputs or acknowledging it. A
+	// shutdown during either step still has to wait for this job to settle.
+	var heads [2]string
+	admissionErr := errSelectionChanged
+	defer s.startJob(ctx, job, func() (verification.Receipt, error) {
 		if admissionErr != nil || ctx.Err() != nil {
 			return verification.Receipt{}, errSelectionChanged
 		}
@@ -179,6 +185,9 @@ func (s *Server) jobsHandler(w http.ResponseWriter, r *http.Request) bool {
 		}
 		return verification.Verify(ctx, c, p, s.Store, "refs/heads/atlas/staging")
 	})
+	heads, admissionErr = admissionHeads(r.Context(), s.Repo, request.Left, request.Right)
+	w.WriteHeader(http.StatusAccepted)
+	json.NewEncoder(w).Encode(response)
 	return true
 }
 

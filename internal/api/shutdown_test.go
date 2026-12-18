@@ -25,6 +25,7 @@ func TestShutdownWaitsForCancelledJobCleanup(t *testing.T) {
 	job := &Job{ID: "cleanup", State: "running", cancel: jobCancel}
 	s.jobs[job.ID] = job
 	var cleaned atomic.Bool
+	s.running.Add(1)
 	s.startJob(jobCtx, job, func() (verification.Receipt, error) {
 		<-jobCtx.Done()
 		time.Sleep(300 * time.Millisecond) // container and scratch removal
@@ -56,6 +57,7 @@ func TestWaitForJobsIsBounded(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	release := make(chan struct{})
+	s.running.Add(1)
 	s.startJob(ctx, &Job{ID: "slow", State: "running", cancel: cancel}, func() (verification.Receipt, error) {
 		<-release
 		return verification.Receipt{}, context.Canceled
@@ -67,15 +69,7 @@ func TestWaitForJobsIsBounded(t *testing.T) {
 	if !s.waitForJobs(5 * time.Second) {
 		t.Fatal("finished job was not observed")
 	}
-	// A request admitted before shutdown may start its job after the wait
-	// began. That job is not tracked; its cancelled context ends it at once.
-	late, lateCancel := context.WithCancel(context.Background())
-	lateCancel()
-	lateJob := &Job{ID: "late", State: "running", cancel: lateCancel}
-	s.startJob(late, lateJob, func() (verification.Receipt, error) {
-		return verification.Receipt{}, late.Err()
-	})
-	if lateJob.State != "cancelled" {
-		t.Fatalf("late job state %q", lateJob.State)
+	if !s.stopping {
+		t.Fatal("job admission remained open")
 	}
 }
