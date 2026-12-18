@@ -103,6 +103,7 @@ func TestV3MigrationKeepsHistoryAndUnknownProvenance(t *testing.T) {
 		t.Fatal(e)
 	}
 	if _, e = s.DB.Exec(`DROP TABLE graph_projections;
+ DROP INDEX idx_sessions_lookup;
  ALTER TABLE sessions DROP COLUMN observed_sha;
  ALTER TABLE graph_symbols DROP COLUMN commit_sha;
  ALTER TABLE graph_symbols DROP COLUMN analyzer_version;
@@ -128,7 +129,7 @@ func TestV3MigrationKeepsHistoryAndUnknownProvenance(t *testing.T) {
 	}
 	var version int
 	s.DB.QueryRow("PRAGMA user_version").Scan(&version)
-	if version != 4 {
+	if version != currentSchema {
 		t.Fatal(version)
 	}
 	var n int
