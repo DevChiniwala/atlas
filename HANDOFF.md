@@ -141,6 +141,23 @@ its [dependency advisory](docs/SECURITY_UPDATE_2026-12-05.md).
 
 ## Codex completed work
 
+- 2026-12-18. Reviewed seven launch PRs. Website V3 and the three dependency
+  updates passed their individual core checks. The original foundation PR
+  targets an older branch. The integration branch includes the functional
+  forward-port and applies its version 5 indexes under the same SQLite
+  migration lock as the previous schema steps. See [PR #61](https://github.com/DevChiniwala/atlas/pull/61)
+  and [forward-port CI](https://github.com/DevChiniwala/atlas/actions/runs/50338464017).
+- 2026-12-18. Added regression tests and corrected ledger connection settings,
+  intent clock ordering and dashboard shutdown admission. Each job is
+  tracked from reservation through cancellation cleanup. Verify the exact
+  CI revisions before merging. [PR #63 CI](https://github.com/DevChiniwala/atlas/actions/runs/50346429837) ·
+  [PR #64 CI](https://github.com/DevChiniwala/atlas/actions/runs/50346572583).
+- Keep the beta.5 draft on protected source `d58e85d` until the owner
+  chooses the release sequence. Four exact-archive platform reports passed.
+  Apple silicon remains outstanding after the emulated Docker runner
+  exceeded the required check deadline. A change to protected source
+  requires drafting the new revision and collecting five new reports.
+
 - Website V3 in [PR #62](https://github.com/DevChiniwala/atlas/pull/62)
   preserves the legacy Site 8 smoke profile and checks all V3 public routes
   in its current profile. Teams and Open Source use the GitHub first-run issue

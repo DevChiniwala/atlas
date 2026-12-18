@@ -219,11 +219,7 @@ PRAGMA user_version=4;`); e != nil {
 		}
 	}
 	if version < 5 {
-		tx, e := db.Begin()
-		if e != nil {
-			return fail(e)
-		}
-		_, e = tx.Exec(`CREATE INDEX IF NOT EXISTS idx_graph_edges_changeset ON graph_edges(changeset_id);
+		if e = migrate(db, 5, `CREATE INDEX IF NOT EXISTS idx_graph_edges_changeset ON graph_edges(changeset_id);
 CREATE INDEX IF NOT EXISTS idx_graph_edges_from ON graph_edges(from_symbol_id);
 CREATE INDEX IF NOT EXISTS idx_intents_lookup ON intents(task_id, agent, scope, version);
 CREATE INDEX IF NOT EXISTS idx_events_prune ON events(type, recorded_at);
@@ -233,12 +229,7 @@ CREATE INDEX IF NOT EXISTS idx_changesets_receipt ON changesets(receipt_id);
 CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
 CREATE INDEX IF NOT EXISTS idx_decisions_changeset ON decisions(changeset_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_lookup ON sessions(repo, branch_ref, observed_sha);
-PRAGMA user_version=5;`)
-		if e != nil {
-			tx.Rollback()
-			return fail(e)
-		}
-		if e = tx.Commit(); e != nil {
+PRAGMA user_version=5;`); e != nil {
 			return fail(e)
 		}
 	}

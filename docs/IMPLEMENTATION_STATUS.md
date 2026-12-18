@@ -22,6 +22,27 @@ its existing deployment. The V3 hosted profile uses all public V3 routes and
 will require a V3 deployment for end-to-end hosted evidence. The beta.5 draft
 and `master` remain pinned pending the Apple silicon report.
 
+## Launch integration review on 2026-12-18
+
+The review branch brings together the Website V3 static export, three
+dependency updates, the foundation forward-port, ledger concurrency and
+dashboard shutdown. Go regressions cover reopened SQLite connections,
+write-locked lease timing and cancellation while a verification submission
+is being acknowledged. The branch applies schema 5 indexes through
+the concurrent migration runner. [Ledger CI](https://github.com/DevChiniwala/atlas/actions/runs/50346429837) ·
+[Dashboard CI](https://github.com/DevChiniwala/atlas/actions/runs/50346572583).
+
+The original foundation PR targets an older branch and has failing core
+checks. Its tested functional forward-port includes the migration, graph
+array response and MCP tools. The lint and formatting overhaul needs
+separate review. [Forward-port CI](https://github.com/DevChiniwala/atlas/actions/runs/50338464017).
+
+Beta.5 remains a draft on `d58e85d`. Exact archive qualification reports
+passed on Windows x64, both Linux targets and Intel macOS. Apple silicon
+qualification is blocked on a Docker run completing within the approved
+timeouts. The emulated runner hit the required project-reference typecheck
+timeout. [Latest attempt](https://github.com/DevChiniwala/atlas/actions/runs/50338050283).
+
 ## Corrective beta preparation
 
 The beta.5 branch adds a draft-only tag workflow and a separate owner-triggered
@@ -44,10 +65,11 @@ and report hashes were checked locally. Both produced the expected failing
 and passing combined fixtures, four Docker regressions, preserved beta.4
 upgrade fixtures and a verified dashboard receipt with cancellation.
 
-The tag workflow now includes qualification jobs for hosted Linux x64,
-Linux ARM64 and Intel macOS. Those jobs have yet to run on beta.5 draft
-archives. Windows x64 and Apple silicon still need their own exact-archive
-runs. The owner approved the beta.5 notes and the beta.4 safety warning. The
+The tag workflow includes qualification jobs for hosted Linux x64,
+Linux ARM64 and Intel macOS. Those jobs and the native Windows x64 check
+passed on the beta.5 draft archives. Apple silicon still needs a passing
+exact-archive report. The owner approved the beta.5 notes and the beta.4
+warning. The
 [beta.4 GitHub release](https://github.com/DevChiniwala/atlas/releases/tag/v0.1.0-beta.4)
 now shows the warning with its original eight assets intact. Draft preparation
 requires protected-branch CI and publication requires all five draft reports.
